@@ -1,80 +1,19 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { HERO_DEFS, SQUAD_STANCES } from './src/config/heroes.js';
+import { SpeechSystem } from './src/ui/speechBubbles.js';
+import { SquadAI } from './src/ai/squadAI.js';
+import { EnemyAI } from './src/ai/enemyAI.js';
+import { ObjectiveSystem } from './src/gameplay/objectives.js';
+import { MinimapRenderer } from './src/ui/minimap.js';
+import { BiomeHazards } from './src/gameplay/biomeHazards.js';
+import { buildRichBiome } from './src/world/levelBlueprints.js';
 
 // ============================================================================
-// JOSHUA & THE DRAGON QUEST — Wave 2 Enhanced 3D Action-Adventure
-// Three.js + 12 Meshy Rigged/Textured Models + 10 Tripo3D Props + Suno OST
+// JOSHUA & THE DRAGON QUEST — Milestone 1: Living Family Squad & Tactical AI
+// Modular Three.js + 32 Meshy/Tripo3D Models + Suno OST
 // ============================================================================
-
-const HERO_DEFS = [
-  {
-    id: 'joshua',
-    name: 'Prince Joshua',
-    color: 0x2ecc71,
-    accent: 0xf5c953,
-    baseAbility: 'Super Speed',
-    upgradedAbility: 'Hyper-Speed + Speedy',
-    dragonKey: 'speedy',
-    dragonName: 'Speedy',
-    dragonColor: 0x39e58c,
-    dragonEmoji: '🐉',
-    height: 1.66,
-    speed: 10.6,
-    hyperSpeed: 15.2,
-    jumpPower: 13.8,
-    hyperJump: 16.4,
-    maxHp: 100,
-  },
-  {
-    id: 'daniel',
-    name: 'Prince Daniel',
-    color: 0xe74c3c,
-    accent: 0xffa726,
-    baseAbility: 'Fireballs',
-    upgradedAbility: 'Inferno Blasts + Ember',
-    dragonKey: 'ember',
-    dragonName: 'Ember',
-    dragonColor: 0xff5238,
-    dragonEmoji: '🔥',
-    height: 1.66,
-    speed: 8.6,
-    jumpPower: 11.4,
-    maxHp: 105,
-  },
-  {
-    id: 'vanessa',
-    name: 'Queen Vanessa',
-    color: 0x38b6ff,
-    accent: 0xdff6ff,
-    baseAbility: 'Ice Blasts',
-    upgradedAbility: 'Glacial Surge & Ice Bridges',
-    dragonKey: 'frosty',
-    dragonName: 'Frosty',
-    dragonColor: 0x5ce1ff,
-    dragonEmoji: '❄️',
-    height: 1.82,
-    speed: 8.4,
-    jumpPower: 11.2,
-    maxHp: 110,
-  },
-  {
-    id: 'michael',
-    name: 'King Michael',
-    color: 0x9b59b6,
-    accent: 0xf7d060,
-    baseAbility: 'Super Strength',
-    upgradedAbility: 'Titan Strength & Armor',
-    dragonKey: 'samson',
-    dragonName: 'Samson',
-    dragonColor: 0xb76eff,
-    dragonEmoji: '🛡️',
-    height: 1.98,
-    speed: 7.7,
-    jumpPower: 10.6,
-    maxHp: 135,
-  },
-];
 
 const LEVEL_DEFS = [
   {
@@ -873,6 +812,12 @@ class DragonQuestGame {
     this.audio = new AudioSystem();
     this.assets = new AssetLibrary();
     this.textures = new TextureFactory();
+    this.speech = new SpeechSystem(document.getElementById('speech-layer'));
+    this.squadAI = new SquadAI(this);
+    this.enemyAI = new EnemyAI(this);
+    this.objectives = new ObjectiveSystem(this);
+    this.minimap = new MinimapRenderer(document.getElementById('minimap-canvas'), this);
+    this.hazards = new BiomeHazards(this);
 
     // Game state
     this.mode = 'title';
@@ -884,6 +829,7 @@ class DragonQuestGame {
     this.magic = 100;
     this.maxMagic = 100;
     this.magicBoostTimer = 0;
+    this.uniteCharge = 0; // 0..100 Royal Family Unite Combo Meter!
     this.inventory = { red: 2, green: 2, gold: 0, maxRed: 12, maxGreen: 12 };
     this.collectedGoldIds = new Set();
 
@@ -1077,19 +1023,18 @@ class DragonQuestGame {
     const cliffMat = new THREE.MeshStandardMaterial({ color: def.cliffColor, roughness: 0.92 });
     const rockMat = new THREE.MeshStandardMaterial({ color: def.biome === 'frost' ? 0xd9eefc : def.cliffColor, roughness: 0.88 });
 
-    // Side grassy banks / cliff ledges bordering the playable corridor
+    // Side grassy banks / cliff ledges bordering the entire 240-unit multi-zone adventure!
     for (const side of [-1, 1]) {
-      const bank = new THREE.Mesh(new THREE.BoxGeometry(34, 8, 155), cliffMat);
-      bank.position.set(side * 30.5, -2.2, -46);
+      const bank = new THREE.Mesh(new THREE.BoxGeometry(38, 12, 290), cliffMat);
+      bank.position.set(side * 34.5, -4.0, -100);
       bank.receiveShadow = true;
       this.worldGroup.add(bank);
 
-      // Rolling hills / cliff outcrops along the sides
-      for (let z = 14; z >= -112; z -= 13) {
-        const h = 4 + (Math.abs(Math.sin(z * 0.3)) * 5);
-        const hill = new THREE.Mesh(new THREE.DodecahedronGeometry(h * 0.72), rockMat);
+      for (let z = 14; z >= -225; z -= 16) {
+        const h = 4.5 + (Math.abs(Math.sin(z * 0.25)) * 5.5);
+        const hill = new THREE.Mesh(new THREE.DodecahedronGeometry(h * 0.75), rockMat);
         hill.scale.set(1.4, 0.85, 1.3);
-        hill.position.set(side * (19.5 + (Math.abs(Math.cos(z)) * 5)), h * 0.25, z);
+        hill.position.set(side * (22.5 + (Math.abs(Math.cos(z)) * 5)), h * 0.25, z);
         hill.receiveShadow = true;
         this.worldGroup.add(hill);
       }
@@ -1097,18 +1042,18 @@ class DragonQuestGame {
 
     // Distant mountain range behind the level horizon
     for (let i = -5; i <= 5; i++) {
-      const mh = 18 + Math.abs(Math.sin(i * 1.4)) * 18;
-      const peak = new THREE.Mesh(new THREE.ConeGeometry(16, mh, 6), rockMat);
-      peak.position.set(i * 22, mh * 0.4 - 4, -126 - Math.abs(i) * 4);
+      const mh = 22 + Math.abs(Math.sin(i * 1.4)) * 20;
+      const peak = new THREE.Mesh(new THREE.ConeGeometry(19, mh, 6), rockMat);
+      peak.position.set(i * 25, mh * 0.4 - 4, -236 - Math.abs(i) * 4);
       this.worldGroup.add(peak);
     }
 
-    // Ambient floating biome particles (fireflies / snow / embers / arcane motes)
+    // Ambient floating biome particles across all 3 zones
     const moteGeo = new THREE.SphereGeometry(0.11, 5, 5);
     const moteMat = new THREE.MeshBasicMaterial({ color: def.ambientParticleColor, transparent: true, opacity: 0.85 });
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < 80; i++) {
       const m = new THREE.Mesh(moteGeo, moteMat);
-      m.position.set((Math.random() - 0.5) * 32, 0.8 + Math.random() * 7.5, 10 - Math.random() * 105);
+      m.position.set((Math.random() - 0.5) * 34, 0.8 + Math.random() * 8.0, 10 - Math.random() * 215);
       this.worldGroup.add(m);
       this.ambientMotes.push({
         mesh: m,
@@ -1489,6 +1434,14 @@ class DragonQuestGame {
       this.audio.init();
       if (this.mode === 'playing' || this.mode === 'festival') this.heroJump(this.heroes[this.p1Hero]);
     });
+    document.getElementById('btn-squad-stance').addEventListener('click', () => {
+      this.audio.init();
+      if (this.mode === 'playing' || this.mode === 'festival') this.cycleSquadStance();
+    });
+    document.getElementById('btn-unite-combo').addEventListener('click', () => {
+      this.audio.init();
+      if (this.mode === 'playing' || this.mode === 'festival') this.triggerRoyalUniteCombo();
+    });
     document.getElementById('btn-retry-gameover').addEventListener('click', () => {
       document.getElementById('gameover-overlay').classList.add('hidden');
       this.startLevel(this.currentLevelIdx, false);
@@ -1557,6 +1510,7 @@ class DragonQuestGame {
     document.getElementById('hud').classList.add('hidden');
     document.getElementById('hero-dock').classList.add('hidden');
     document.getElementById('combat-bar').classList.add('hidden');
+    document.getElementById('minimap-wrap').classList.add('hidden');
     document.getElementById('boss-hud').classList.add('hidden');
     document.getElementById('controls-strip').classList.add('hidden');
     document.getElementById('pause-overlay').classList.add('hidden');
@@ -1641,6 +1595,8 @@ class DragonQuestGame {
       if (code === 'KeyR') this.useRedBerry();
       if (code === 'KeyG' && !this.isCoop) this.useGreenBerry();
       if (code === 'KeyT' && this.isCoop) this.useGreenBerry();
+      if (code === 'KeyC') this.cycleSquadStance();
+      if (code === 'KeyU') this.triggerRoyalUniteCombo();
 
       if (!this.isCoop) {
         if (code === 'Digit1') this.swapHero(1, 0);
@@ -1734,6 +1690,8 @@ class DragonQuestGame {
     while (this.worldGroup.children.length > 0) this.worldGroup.remove(this.worldGroup.children[0]);
     this.floatingPopups.forEach((p) => p.el.remove());
     this.floatingPopups = [];
+    this.speech?.clear();
+    this.hazards?.clear();
     this.heroes = [];
     this.enemies = [];
     this.boss = null;
@@ -1763,7 +1721,7 @@ class DragonQuestGame {
     this.clearWorld();
 
     this.scene.background = new THREE.Color(def.skyBottom);
-    this.scene.fog = new THREE.Fog(def.fogColor, 42, 128);
+    this.scene.fog = new THREE.Fog(def.fogColor, 52, 165);
     this.audio.setMusicMode('overworld');
 
     this.addSkyBackdrop(def.skyTop, def.skyBottom, def.biome !== 'cavern' && def.biome !== 'castle_cavern');
@@ -1774,17 +1732,18 @@ class DragonQuestGame {
     document.getElementById('hud').classList.remove('hidden');
     document.getElementById('hero-dock').classList.remove('hidden');
     document.getElementById('combat-bar').classList.remove('hidden');
+    document.getElementById('minimap-wrap').classList.remove('hidden');
     document.getElementById('controls-strip').classList.remove('hidden');
     document.getElementById('boss-hud').classList.add('hidden');
     document.getElementById('hud-level-badge').textContent = def.badge;
     document.getElementById('hud-level-name').textContent = def.name;
-    document.getElementById('hud-objective').textContent = def.objective;
 
     this.magic = this.maxMagic;
     this.magicBoostTimer = 0;
 
     this.buildBiomeGeometry(def);
     this.spawnHeroes();
+    this.objectives.initForLevel(idx);
     this.p1Hero = 0;
     this.p2Hero = 1;
     this.updateHUD();
@@ -1914,6 +1873,7 @@ class DragonQuestGame {
     document.getElementById('hud').classList.add('hidden');
     document.getElementById('hero-dock').classList.add('hidden');
     document.getElementById('combat-bar').classList.add('hidden');
+    document.getElementById('minimap-wrap').classList.add('hidden');
     document.getElementById('controls-strip').classList.add('hidden');
     document.getElementById('cutscene-ui').classList.remove('hidden');
     document.getElementById('cutscene-tag').textContent = 'PROLOGUE — SPRING MOUNTAIN FESTIVAL MORNING';
@@ -1967,6 +1927,7 @@ class DragonQuestGame {
     document.getElementById('hud').classList.add('hidden');
     document.getElementById('hero-dock').classList.add('hidden');
     document.getElementById('combat-bar').classList.add('hidden');
+    document.getElementById('minimap-wrap').classList.add('hidden');
     document.getElementById('controls-strip').classList.add('hidden');
     document.getElementById('cutscene-ui').classList.remove('hidden');
 
@@ -2256,13 +2217,24 @@ class DragonQuestGame {
     iceCube.visible = false;
     mesh.add(iceCube);
 
+    const shieldMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(1.35, 14, 14),
+      new THREE.MeshStandardMaterial({
+        color: 0xff6d00, emissive: 0xff3d00, emissiveIntensity: 0.7, transparent: true, opacity: 0.34, wireframe: true,
+      })
+    );
+    shieldMesh.position.y = 1.05;
+    shieldMesh.visible = false;
+    mesh.add(shieldMesh);
+
     this.worldGroup.add(mesh);
-    const hpMap = { spider: 35, wolf: 45, vine_minion: 50, golem_minion: 65, gargoyle_minion: 60 };
-    const speedMap = { spider: 4.5, wolf: 6.2, vine_minion: 2.2, golem_minion: 3.4, gargoyle_minion: 5.5 };
+    const hpMap = { spider: 45, wolf: 58, vine_minion: 68, golem_minion: 90, gargoyle_minion: 80 };
+    const speedMap = { spider: 4.9, wolf: 6.6, vine_minion: 2.6, golem_minion: 3.6, gargoyle_minion: 5.8 };
     this.enemies.push({
-      type, mesh, hpBg, hpFill, iceCube, pos: new THREE.Vector3(x, y, z), home: new THREE.Vector3(x, y, z),
-      hp: hpMap[type] || 40, maxHp: hpMap[type] || 40, speed: speedMap[type] || 4.0,
-      frozenTimer: 0, hitFlash: 0, attackCd: 0, dead: false, phase: Math.random() * 6,
+      type, mesh, hpBg, hpFill, iceCube, shieldMesh, pos: new THREE.Vector3(x, y, z), home: new THREE.Vector3(x, y, z),
+      hp: hpMap[type] || 50, maxHp: hpMap[type] || 50, speed: speedMap[type] || 4.2,
+      frozenTimer: 0, hitFlash: 0, attackCd: 0, specialCd: 1.5 + Math.random() * 1.5,
+      shielded: false, alerted: false, dead: false, phase: Math.random() * 6,
     });
   }
 
@@ -2325,202 +2297,7 @@ class DragonQuestGame {
   }
 
   buildBiomeGeometry(def) {
-    const idx = def.index;
-    if (idx === 0) {
-      // LEVEL 1: THE GREAT WOODS (Branching Gold Alcove + Pushable Switch Puzzle!)
-      this.addGroundSegment(0, -14, 26, 52, def.biome, 0);
-      this.addGroundSegment(16, -24, 12, 14, def.biome, 0); // Secret East Glade Alcove!
-      this.addChasmZone(0, -43, 26, 6, 'water');
-      this.addGroundSegment(0, -68, 28, 44, def.biome, 0);
-
-      const trees = [];
-      for (let z = 10; z >= -88; z -= 8.5) {
-        if (z < -16 && z > -32) trees.push([-13.2, z, 1.15]); // Leave opening into East Glade!
-        else trees.push([-13.2, z, 1.15], [13.2, z, 1.12]);
-      }
-      this.addStylizedTrees(trees);
-
-      [['deer', -8.5, -3], ['rabbit', 7.5, -10], ['owl', -11.5, -22], ['deer', 9.2, -52], ['rabbit', -8.5, -58]].forEach(
-        ([k, wx, wz]) => this.addPeacefulAnimal(k, wx, wz)
-      );
-
-      this.addCastleStructure(0, 0, -104, 1.25);
-
-      this.addSpiderWeb(-1.5, -10);
-      this.addEnemy('spider', -5, -13);
-      this.addSpiderWeb(2.5, -24);
-      this.addEnemy('spider', 6, -26);
-      this.addEnemy('wolf', -4, -33);
-      this.addEnemy('wolf', 5, -52);
-
-      this.addObstacle('bramble', 0, -18);
-      this.addObstacle('boulder', 0, -37);
-      // Pushable Rune Block Puzzle in the East Glade -> spawns secret Gold Berry!
-      this.addPushSwitchPuzzle(14.5, -21, 18.5, -26, 'l1_g1', 18.5, -22, 0);
-
-      this.addBerryBush(-8.5, -7, 'green');
-      this.addBerryBush(8.5, -28, 'red');
-      this.addBerryBush(-9, -50, 'green');
-      this.addBerryBush(9, -56, 'red');
-
-      this.addGoldBerry('l1_g2', -9.5, -34);
-      this.addGoldBerry('l1_g3', 10.5, -78);
-
-      this.addBoss(def.bossType, def.bossName, 0, -72);
-      this.spawnKeeperOfTheForest(0, -84);
-    } else if (idx === 1) {
-      // LEVEL 2: TREETOP CANOPY (Moving Wooden Canopy Platforms!)
-      this.addGroundSegment(0, -4, 22, 30, def.biome, 0);
-      this.addChasmZone(0, -22, 26, 8, 'water');
-      this.addMovingPlatform(0, -22, 7.5, 6.5, def.biome, 0.05, 'x', 5.2, 1.35);
-      this.addGroundSegment(0, -41, 20, 30, def.biome, 0);
-      this.addGroundSegment(-14, -42, 10, 12, def.biome, 0); // Secret West Canopy Branch!
-      this.addChasmZone(0, -59, 26, 8, 'water');
-      this.addMovingPlatform(0, -59, 7.5, 6.5, def.biome, 0.05, 'x', -5.2, 1.55);
-      this.addGroundSegment(0, -77, 26, 30, def.biome, 0);
-
-      const trees = [];
-      for (let z = 8; z >= -86; z -= 10) trees.push([-14.5, z, 1.45], [14.5, z, 1.45]);
-      this.addStylizedTrees(trees);
-
-      this.addObstacle('bramble', 0, -12);
-      this.addSpiderWeb(0, -32);
-      this.addEnemy('spider', 4.5, -35);
-      this.addEnemy('vine_minion', -4.5, -42);
-      this.addEnemy('wolf', 4, -48);
-      this.addEnemy('vine_minion', 0, -66);
-
-      this.addBerryBush(-7, -6, 'green');
-      this.addBerryBush(7, -36, 'red');
-      this.addBerryBush(-15, -42, 'green');
-      this.addBerryBush(8, -69, 'red');
-
-      this.addGoldBerry('l2_g1', -8.5, -14);
-      this.addGoldBerry('l2_g2', -16.5, -44);
-      this.addGoldBerry('l2_g3', -9.5, -84);
-
-      this.addBoss(def.bossType, def.bossName, 0, -76);
-      this.spawnDragonEgg(def.eggPropKey, 0x39e58c, 0, -86, 0);
-    } else if (idx === 2) {
-      // LEVEL 3: SCORCHED CAVERNS
-      this.addGroundSegment(0, -10, 24, 42, def.biome, 0);
-      this.addGroundSegment(15, -12, 10, 12, def.biome, 0); // Volcanic Side Ledge!
-      this.addSteepSlope(0, -37, 10, 12, 0, 3.5);
-      this.addChasmZone(-9, -37, 8, 12, 'lava');
-      this.addChasmZone(9, -37, 8, 12, 'lava');
-      this.addGroundSegment(0, -66, 26, 46, def.biome, 3.5);
-
-      this.addObstacle('magma_vent', -3, -15, 0);
-      this.addObstacle('magma_vent', 3, -15, 0);
-      this.addObstacle('boulder', 0, -25, 0);
-      this.addEnemy('golem_minion', -5, -20, 0);
-      this.addSpiderWeb(0, -49, 3.5);
-      this.addEnemy('spider', 5, -51, 3.5);
-      this.addEnemy('golem_minion', -5, -56, 3.5);
-
-      this.addBerryBush(-8, -5, 'green', 0);
-      this.addBerryBush(8, -22, 'red', 0);
-      this.addBerryBush(-9, -54, 'green', 3.5);
-      this.addBerryBush(9, -62, 'red', 3.5);
-
-      this.addGoldBerry('l3_g1', 16.5, -12, 1.1);
-      this.addGoldBerry('l3_g2', -10, -48, 4.6);
-      this.addGoldBerry('l3_g3', 10, -82, 4.6);
-
-      this.addBoss(def.bossType, def.bossName, 0, -72, 3.5);
-      this.spawnDragonEgg(def.eggPropKey, 0xff5238, 0, -84, 3.5);
-    } else if (idx === 3) {
-      // LEVEL 4: FROSTPEAK RIDGE
-      this.addGroundSegment(0, -14, 24, 48, def.biome, 0);
-      this.addGroundSegment(-15, -24, 10, 12, def.biome, 0); // Frozen Side Ridge!
-      this.addChasmZone(0, -42, 24, 8, 'water');
-      this.addGroundSegment(0, -68, 26, 44, def.biome, 0);
-
-      const trees = [];
-      for (let z = 8; z >= -86; z -= 9) trees.push([-13.2, z, 1.2], [13.2, z, 1.15]);
-      this.addStylizedTrees(trees, true);
-
-      this.addObstacle('ice_barrier', 0, -18, 0);
-      this.addEnemy('wolf', -5, -10);
-      this.addEnemy('wolf', 5, -28);
-      this.addSpiderWeb(-2, -32);
-      this.addEnemy('spider', 4, -33);
-      this.addObstacle('ice_barrier', 0, -54, 0);
-      this.addEnemy('wolf', -5, -60);
-
-      this.addBerryBush(-8, -7, 'green');
-      this.addBerryBush(8, -25, 'red');
-      this.addBerryBush(-9, -58, 'green');
-      this.addBerryBush(9, -63, 'red');
-
-      this.addGoldBerry('l4_g1', -16.5, -24);
-      this.addGoldBerry('l4_g2', 9.5, -34);
-      this.addGoldBerry('l4_g3', -10, -82);
-
-      this.addBoss(def.bossType, def.bossName, 0, -72);
-      this.spawnDragonEgg(def.eggPropKey, 0x5ce1ff, 0, -84, 0);
-    } else if (idx === 4) {
-      // LEVEL 5: THE CRAGLANDS (Pushable Rune Switch + Ice Bridge + Steep Ramp!)
-      this.addGroundSegment(0, -8, 24, 36, def.biome, 0);
-      this.addChasmZone(0, -32, 24, 12, 'water');
-      this.addGroundSegment(0, -52, 24, 28, def.biome, 0);
-      this.addSteepSlope(0, -70, 10, 8, 0, 2.5);
-      this.addGroundSegment(0, -86, 28, 26, def.biome, 2.5);
-
-      this.addObstacle('ice_barrier', 0, -15, 0);
-      this.addPushSwitchPuzzle(-8, -46, -8, -54, 'l5_g2', -4, -54, 0);
-      this.addEnemy('gargoyle_minion', -5, -10, 0);
-      this.addEnemy('wolf', 5, -21, 0);
-      this.addEnemy('gargoyle_minion', 0, -48, 0);
-      this.addSpiderWeb(-3, -55, 0);
-      this.addEnemy('spider', 4, -56, 0);
-      this.addObstacle('boulder', 0, -61, 0);
-
-      this.addBerryBush(-8, -5, 'green', 0);
-      this.addBerryBush(8, -22, 'red', 0);
-      this.addBerryBush(-8, -50, 'green', 0);
-      this.addBerryBush(8, -58, 'red', 0);
-
-      this.addGoldBerry('l5_g1', 9.5, -10, 1.1);
-      this.addGoldBerry('l5_g3', 10.5, -93, 3.6);
-
-      this.addBoss(def.bossType, def.bossName, 0, -84, 2.5);
-      this.spawnDragonEgg(def.eggPropKey, 0xb76eff, 0, -94, 2.5);
-    } else {
-      // LEVEL 6: MULTI-FLOOR DESCENT BENEATH THE ROYAL CASTLE!
-      // Tier 1: Castle Courtyard (y = 2.0)
-      this.addCastleStructure(0, 2.0, 17, 1.15);
-      this.addGroundSegment(0, 2, 24, 16, def.biome, 2.0);
-      this.addSteepSlope(0, -9, 14, 6, 2.0, 0.0); // Descending stairs to Tier 2!
-      // Tier 2: Obsidian Vault (y = 0.0)
-      this.addGroundSegment(0, -18, 24, 14, def.biome, 0.0);
-      this.addObstacle('obsidian_gate', 0, -16, 0.0);
-      this.addChasmZone(0, -31, 24, 12, 'water'); // Subterranean River for Vanessa + Frosty!
-      // Tier 3: Ice Seal Chamber (y = 0.0) -> Descending Ramp to Deep Under-Cavern (y = -2.0)!
-      this.addGroundSegment(0, -50, 24, 26, def.biome, 0.0);
-      this.addObstacle('ice_barrier', 0, -47, 0.0);
-      this.addSteepSlope(0, -67, 14, 8, 0.0, -2.0);
-      // Tier 4: Deep Under-Cavern Boss Lair (y = -2.0)
-      this.addGroundSegment(0, -89, 34, 38, def.biome, -2.0);
-
-      this.addEnemy('golem_minion', -5, -14, 0.0);
-      this.addEnemy('gargoyle_minion', 5, -22, 0.0);
-      this.addEnemy('golem_minion', -5, -55, 0.0);
-      this.addEnemy('gargoyle_minion', 5, -55, 0.0);
-
-      this.addBerryBush(-8, -1, 'green', 2.0);
-      this.addBerryBush(8, -21, 'red', 0.0);
-      this.addBerryBush(-9, -58, 'green', 0.0);
-      this.addBerryBush(9, -59, 'red', 0.0);
-      this.addBerryBush(-13, -82, 'red', -2.0);
-      this.addBerryBush(13, -82, 'green', -2.0);
-
-      this.addGoldBerry('l6_g1', -9.5, -20, 1.1);
-      this.addGoldBerry('l6_g2', 9.5, -53, 1.1);
-      this.addGoldBerry('l6_g3', 0, -103, -0.9);
-
-      this.addBoss(def.bossType, def.bossName, 0, -90, -2.0);
-    }
+    buildRichBiome(this, def);
   }
 
   spawnKeeperOfTheForest(x, z) {
@@ -2609,8 +2386,9 @@ class DragonQuestGame {
     document.getElementById('boss-hud').classList.add('hidden');
     document.getElementById('hud-level-badge').textContent = 'FINALE';
     document.getElementById('hud-level-name').textContent = 'Spring Mountain Festival';
-    document.getElementById('hud-objective').textContent =
-      `🎉 Celebration! ${this.inventory.gold} Gold Berries decorating the Castle Courtyard! (Esc for Level Select)`;
+    document.getElementById('minimap-wrap').classList.add('hidden');
+    const cl = document.getElementById('quest-checklist');
+    if (cl) cl.innerHTML = `<li class="q-done"><span>🎉</span> Celebrate the Spring Mountain Festival! (${this.inventory.gold}/18 Gold Berries!)</li>`;
 
     this.addGroundSegment(0, 0, 48, 48, 'festival', 0);
     this.addCastleStructure(0, 0, -15, 1.45);
@@ -2640,9 +2418,12 @@ class DragonQuestGame {
     }
 
     this.bondedDragons = [true, true, true, true];
+    this.hazards.addFestivalFireworksPad(-6, 0);
+    this.hazards.addFestivalFireworksPad(6, 0);
+    this.spawnKeeperOfTheForest(0, -6);
     this.spawnHeroes();
     this.updateHUD();
-    this.showAlert(`🎉 Welcome to the Spring Mountain Festival! (${this.inventory.gold} Gold Berries Collected!)`, 6.0);
+    this.showAlert(`🎉 Spring Mountain Festival! Step on the red pads to launch Fireworks! (${this.inventory.gold}/18 Gold Berries!)`, 6.0);
   }
 
   // ============================================================================
@@ -2949,34 +2730,99 @@ class DragonQuestGame {
     }
   }
 
-  dealAreaDamage(center, radius, dmg, element) {
+  cycleSquadStance() {
+    const idx = this.squadAI.cycleStance();
+    const st = SQUAD_STANCES[idx];
+    this.audio.sfxSwap();
+    this.showAlert(`${st.label} — ${st.desc}`, 2.4);
+    this.updateHUD();
+  }
+
+  triggerRoyalUniteCombo() {
+    if (this.uniteCharge < 100) {
+      this.showAlert(`🌟 Royal Unite Combo at ${Math.floor(this.uniteCharge)}% — fight together with your family to fill it!`, 2.0);
+      return;
+    }
+    this.uniteCharge = 0;
+    const leader = this.heroes[this.p1Hero];
+    if (!leader) return;
+
+    this.audio.sfxVictory();
+    this.triggerShake(0.65, 0.55);
+    this.showAlert('🌟 ROYAL FAMILY UNITE COMBO!! All 4 Heroes Strike Together!', 3.2);
+
+    // Every standing family member unleashes their elemental shockwave + callout + frees all webs + heals!
+    this.heroes.forEach((h, i) => {
+      if (h.downed) {
+        h.downed = false;
+        h.hp = Math.round(h.maxHp * 0.5);
+        h.reviveRing.visible = false;
+      } else {
+        h.hp = Math.min(h.maxHp, h.hp + 25);
+      }
+      if (h.trappedByWeb) {
+        h.trappedByWeb.active = false;
+        h.trappedByWeb.mesh.visible = false;
+        h.trappedByWeb.trappedHeroIdx = -1;
+        h.trappedByWeb = null;
+        h.webCocoon.visible = false;
+      }
+      this.speech.say(h.def.id, () => h.pos, h.def.barks.unite[0], h.def.cssColor, 2.5, 0);
+      this.spawnShockwaveVfx(h.pos, h.def.color, 1.3);
+      this.spawnParticles(h.pos.clone().add(new THREE.Vector3(0, 1.3, 0)), h.def.color, 26);
+    });
+
+    // Massive Royal Family AoE strike around leader!
+    const blastCenter = leader.pos.clone();
+    this.spawnShockwaveVfx(blastCenter, 0xffd700, 2.0);
+    this.dealAreaDamage(blastCenter, 16.0, 95, 'inferno', false);
+    this.updateHUD();
+  }
+
+  dealAreaDamage(center, radius, dmg, element, fromAI = false) {
     this.enemies.forEach((en) => {
-      if (!en.dead && en.pos.distanceTo(center) <= radius + 0.95) this.damageEnemy(en, dmg, element);
+      if (!en.dead && en.pos.distanceTo(center) <= radius + 0.95) this.damageEnemy(en, dmg, element, fromAI);
     });
     if (this.boss && !this.boss.dead && this.boss.pos.distanceTo(center) <= radius + 2.5) {
-      this.damageBoss(dmg, element);
+      this.damageBoss(dmg, element, fromAI);
     }
   }
 
-  damageEnemy(en, dmg, element) {
-    en.hp -= dmg;
+  damageEnemy(en, dmg, element, fromAI = false) {
+    let finalDmg = dmg;
+    // Counter Magma Golem Molten Shield with Ice!
+    if (en.shielded) {
+      if (element === 'ice' || element === 'glacial') {
+        en.shielded = false;
+        finalDmg = dmg * 2.0;
+        this.spawnFloatingText(en.pos.clone().add(new THREE.Vector3(0, 2.4, 0)), '❄️ SHIELD SHATTERED!', '#80e8ff');
+      } else {
+        finalDmg = Math.max(4, dmg * 0.45);
+      }
+    }
+
+    en.hp -= finalDmg;
     en.hitFlash = 0.18;
+    en.alerted = true;
+    this.uniteCharge = Math.min(100, this.uniteCharge + (fromAI ? 5 : 9));
+
     if (element === 'ice' || element === 'glacial') {
       en.frozenTimer = element === 'glacial' ? 4.5 : 3.0;
       this.spawnFloatingText(en.pos.clone().add(new THREE.Vector3(0, 2.0, 0)), '❄️ FROZEN!', '#80e8ff');
     } else {
-      this.spawnFloatingText(en.pos.clone().add(new THREE.Vector3(0, 1.9, 0)), `-${Math.round(dmg)}`, '#ffd54f');
+      this.spawnFloatingText(en.pos.clone().add(new THREE.Vector3(0, 1.9, 0)), `-${Math.round(finalDmg)}`, fromAI ? '#a5f3fc' : '#ffd54f');
     }
     this.audio.sfxHit();
     this.spawnParticles(en.pos.clone().add(new THREE.Vector3(0, 0.9, 0)), element === 'ice' ? 0x5ce1ff : 0xffae42, 12);
     if (en.hp <= 0) {
       en.dead = true;
       en.mesh.visible = false;
+      this.uniteCharge = Math.min(100, this.uniteCharge + 10);
       this.spawnParticles(en.pos.clone().add(new THREE.Vector3(0, 1, 0)), 0xffe066, 20);
     }
   }
 
-  damageBoss(dmg, element) {
+  damageBoss(dmg, element, fromAI = false) {
     if (!this.boss || this.boss.dead) return;
     let mult = 1.0;
     if (this.boss.type === 'vine' && (element === 'fire' || element === 'inferno')) mult = 1.45;
@@ -2987,6 +2833,7 @@ class DragonQuestGame {
     const total = Math.round(dmg * mult);
     this.boss.hp = Math.max(0, this.boss.hp - total);
     this.boss.hitFlash = 0.18;
+    this.uniteCharge = Math.min(100, this.uniteCharge + (fromAI ? 4 : 7));
     if (element === 'ice' || element === 'glacial') this.boss.frozenTimer = 1.6;
     this.audio.sfxHit();
     this.triggerShake(0.22, 0.14);
@@ -3274,6 +3121,7 @@ class DragonQuestGame {
 
     this.updateMovingPlatformsAndPuzzles(dt);
     this.updateDangerZones(dt);
+    this.hazards.update(dt);
     this.updateHeroes(dt);
     this.updateProjectiles(dt);
 
@@ -3288,6 +3136,7 @@ class DragonQuestGame {
       this.updateEnemies(dt);
       this.updateBoss(dt);
       this.checkPickupsAndObjectives(dt);
+      this.objectives.update(dt);
     }
 
     this.wildlife.forEach((w) => {
@@ -3326,6 +3175,8 @@ class DragonQuestGame {
 
     this.updateCamera(dt);
     this.updateFloatingPopups(dt);
+    this.speech.update(dt, this.camera);
+    this.minimap.render();
     this.updateHUD();
   }
 
@@ -3417,25 +3268,18 @@ class DragonQuestGame {
 
       if (h.trappedByWeb) {
         h.webCocoon.visible = true;
+        h.webTrappedTime = (h.webTrappedTime || 0) + dt;
         h.root.rotation.z = Math.sin(t * 18) * 0.12;
       } else {
         h.webCocoon.visible = false;
+        h.webTrappedTime = 0;
         h.root.rotation.z = 0;
 
         if (isP1) moveDir = this.getPlayerMoveInput(1);
         else if (isP2) moveDir = this.getPlayerMoveInput(2);
         else if (leader) {
-          const angle = idx * 1.55 + 1.1;
-          const targetPos = leader.pos.clone().add(new THREE.Vector3(Math.cos(angle) * 2.8, 0, Math.sin(angle) * 2.8 + 1.2));
-          const toTarget = targetPos.sub(h.pos);
-          toTarget.y = 0;
-          if (toTarget.length() > 14) {
-            h.pos.copy(leader.pos).add(new THREE.Vector3((idx - 1.5) * 1.4, 0.5, 1.5));
-            h.vel.set(0, 0, 0);
-          } else if (toTarget.length() > 1.2) {
-            moveDir.copy(toTarget.normalize());
-            moveSpeed = Math.min(moveSpeed, leader.def.speed * 1.12);
-          }
+          // AUTONOMOUS ROYAL FAMILY SQUAD AI!
+          moveDir = this.squadAI.computeAction(h, dt, leader);
         }
       }
 
@@ -3449,8 +3293,8 @@ class DragonQuestGame {
       }
 
       h.vel.y -= 32 * dt;
-      const nextX = THREE.MathUtils.clamp(h.pos.x + h.vel.x * dt, -21.5, 22.0);
-      const nextZ = THREE.MathUtils.clamp(h.pos.z + h.vel.z * dt, -106, 14);
+      const nextX = THREE.MathUtils.clamp(h.pos.x + h.vel.x * dt, -22.5, 22.5);
+      const nextZ = THREE.MathUtils.clamp(h.pos.z + h.vel.z * dt, -212, 14);
 
       let blocked = false;
       for (const ob of this.obstacles) {
@@ -3584,7 +3428,19 @@ class DragonQuestGame {
             if (h.armorTimer > 0) {
               this.spawnParticles(p.pos, 0xc084fc, 14);
               this.spawnFloatingText(h.pos.clone().add(new THREE.Vector3(0, 2.2, 0)), '🛡️ BLOCKED!', '#d8b4fe');
-            } else this.hurtHero(h, p.damage);
+            } else {
+              this.hurtHero(h, p.damage);
+              // Spider ranged web_spit traps the hero in a live web!
+              if (p.kind === 'web_spit' && !h.trappedByWeb && !h.downed) {
+                this.addSpiderWeb(h.pos.x, h.pos.z, h.pos.y);
+                const w = this.webs[this.webs.length - 1];
+                h.trappedByWeb = w;
+                h.webTrappedTime = 0;
+                w.trappedHeroIdx = h.index;
+                this.audio.sfxWebTrap();
+                this.showAlert(`🕸️ Spider webbed ${h.def.name} from range! Swap [1–4] or let your family break it!`, 3.0);
+              }
+            }
             hit = true;
             break;
           }
@@ -3617,17 +3473,22 @@ class DragonQuestGame {
             }
           }
         }
+        if ((p.kind === 'ice' || p.kind === 'glacial') && this.hazards.coolGeyserNear(p.pos, p.radius)) {
+          this.spawnParticles(p.pos, 0x9cecff, 16);
+          this.spawnFloatingText(p.pos.clone().add(new THREE.Vector3(0, 1.5, 0)), '❄️ GEYSER COOLED!', '#80e8ff');
+          hit = true;
+        }
         if (!hit) {
           for (const en of this.enemies) {
             if (!en.dead && en.pos.distanceTo(p.pos) < p.radius + 1.1) {
-              this.damageEnemy(en, p.damage, p.kind);
+              this.damageEnemy(en, p.damage, p.kind, !!p.fromAI);
               hit = true;
               break;
             }
           }
         }
         if (!hit && this.boss && !this.boss.dead && this.boss.pos.distanceTo(p.pos) < p.radius + 2.5) {
-          this.damageBoss(p.damage, p.kind);
+          this.damageBoss(p.damage, p.kind, !!p.fromAI);
           hit = true;
         }
       }
@@ -3639,64 +3500,7 @@ class DragonQuestGame {
   }
 
   updateEnemies(dt) {
-    const t = this.clock.elapsedTime;
-    this.enemies.forEach((en) => {
-      if (en.dead) return;
-      // Update 3D enemy HP bar + Ice Cube visual!
-      if (en.hpBg && en.hpFill) {
-        const showHp = en.hp < en.maxHp;
-        en.hpBg.visible = showHp;
-        en.hpFill.visible = showHp;
-        if (showHp) {
-          const ratio = Math.max(0.01, en.hp / en.maxHp);
-          en.hpFill.scale.x = ratio;
-          en.hpFill.position.x = -(1 - ratio) * 0.71;
-          en.hpBg.lookAt(this.camera.position);
-          en.hpFill.lookAt(this.camera.position);
-        }
-      }
-      if (en.iceCube) en.iceCube.visible = en.frozenTimer > 0;
-
-      if (en.frozenTimer > 0) {
-        en.frozenTimer -= dt;
-        en.mesh.scale.setScalar(1.0 + Math.sin(t * 25) * 0.02);
-        return;
-      }
-      en.mesh.scale.setScalar(1.0);
-      if (en.attackCd > 0) en.attackCd -= dt;
-
-      let target = this.heroes[this.p1Hero];
-      if (en.type === 'spider') {
-        const trapped = this.heroes.find((h) => !h.downed && h.trappedByWeb);
-        if (trapped && trapped.pos.distanceTo(en.pos) < 18) target = trapped;
-      } else if (this.isCoop) {
-        const h1 = this.heroes[this.p1Hero], h2 = this.heroes[this.p2Hero];
-        if (!h2.downed && h2.pos.distanceTo(en.pos) < h1.pos.distanceTo(en.pos)) target = h2;
-      }
-      if (!target || target.downed) return;
-
-      const dist = target.pos.distanceTo(en.pos);
-      if (dist < 16 && dist > 1.35) {
-        const dir = target.pos.clone().sub(en.pos);
-        dir.y = 0;
-        dir.normalize();
-        en.pos.addScaledVector(dir, en.speed * dt);
-        en.mesh.position.set(en.pos.x, en.pos.y + Math.abs(Math.sin(t * 9 + en.phase)) * 0.18, en.pos.z);
-        en.mesh.rotation.y = Math.atan2(dir.x, dir.z);
-        en.mesh.rotation.z = Math.sin(t * 9 + en.phase) * 0.08;
-      }
-
-      if (dist <= 1.75 && en.attackCd <= 0) {
-        en.attackCd = 1.25;
-        if (en.type === 'spider' && target.trappedByWeb) {
-          this.hurtHero(target, 6);
-          this.spawnFloatingText(target.pos.clone().add(new THREE.Vector3(0, 2.3, 0)), 'HAHAHA! 🕷️', '#e0aaff');
-          this.showAlert(`🕷️ Hehe! Tickling Spider is tickling ${target.def.name}! Swap hero to rescue!`, 1.8);
-        } else {
-          this.hurtHero(target, 11);
-        }
-      }
-    });
+    this.enemyAI.update(dt);
   }
 
   updateBoss(dt) {
@@ -4008,6 +3812,16 @@ class DragonQuestGame {
       const sEl = document.getElementById('cb-special-name');
       if (pEl) pEl.textContent = primaryLabels[p1.index];
       if (sEl) sEl.textContent = specialLabels[p1.index];
+    }
+
+    const stanceEl = document.getElementById('cb-stance-name');
+    if (stanceEl) stanceEl.textContent = SQUAD_STANCES[this.squadAI.stanceIndex].label;
+    const uniteBtn = document.getElementById('btn-unite-combo');
+    const uniteName = document.getElementById('cb-unite-name');
+    if (uniteBtn && uniteName) {
+      const ready = this.uniteCharge >= 100;
+      uniteBtn.classList.toggle('ready', ready);
+      uniteName.textContent = ready ? '🌟 UNITE READY!' : `🌟 Unite ${Math.floor(this.uniteCharge)}%`;
     }
 
     document.getElementById('controls-strip').textContent = this.isCoop

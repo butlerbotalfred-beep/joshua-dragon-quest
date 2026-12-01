@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=6" />
   <script type="importmap">
     {
       "imports": {
@@ -21,6 +21,7 @@
   <div id="game-root">
     <canvas id="game-canvas"></canvas>
     <div id="floating-popups"></div>
+    <div id="speech-layer"></div>
 
     <!-- TOP HUD BAR -->
     <header id="hud" class="hidden">
@@ -30,7 +31,8 @@
           <span id="hud-level-name">The Great Woods</span>
         </div>
         <div id="hud-objective" class="objective-pill">
-          Explore The Great Woods &amp; watch for Tickling Spider webs!
+          <div class="quest-title">📜 QUEST OBJECTIVES</div>
+          <ul id="quest-checklist" class="quest-checklist"></ul>
         </div>
       </div>
 
@@ -88,6 +90,11 @@
     <!-- ALERT BANNER (Web Trap / Dragon Hatch / Hint) -->
     <div id="alert-banner" class="hidden"></div>
 
+    <!-- TACTICAL CORNER MINIMAP -->
+    <div id="minimap-wrap" class="hidden" title="Tactical Minimap (Gold = Objective, Red = Enemies)">
+      <canvas id="minimap-canvas" width="132" height="132"></canvas>
+    </div>
+
     <!-- ACTIVE HERO COMBAT ACTION BAR -->
     <div id="combat-bar" class="hidden">
       <button id="btn-primary-attack" class="combat-btn primary-atk">
@@ -101,6 +108,14 @@
       <button id="btn-jump-action" class="combat-btn jump-atk">
         <span class="cb-key">Space</span>
         <span class="cb-name">⬆️ Jump</span>
+      </button>
+      <button id="btn-squad-stance" class="combat-btn stance-btn" title="Cycle AI Family Stance [C]">
+        <span class="cb-key">C</span>
+        <span id="cb-stance-name" class="cb-name">⚔️ Squad: Attack!</span>
+      </button>
+      <button id="btn-unite-combo" class="combat-btn unite-btn" title="4-Hero Royal Unite Finisher [U]">
+        <span class="cb-key">U</span>
+        <span id="cb-unite-name" class="cb-name">🌟 Unite 0%</span>
       </button>
     </div>
 
@@ -270,6 +285,6 @@
     </section>
   </div>
 
-  <script type="module" src="game.js?v=4"></script>
+  <script type="module" src="game.js?v=6"></script>
 </body>
 </html>
