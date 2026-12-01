@@ -389,10 +389,38 @@ class AudioSystem {
       if (!this.muted && this.bgAudioEl.paused) this.bgAudioEl.play().catch(() => {});
       return;
     }
-    const audio = new Audio('assets/audio/main_theme.mp3');
+    this.playTrack('title');
+  }
+
+  playTrack(key) {
+    const map = {
+      title: 'assets/audio/main_theme.mp3',
+      prologue: 'assets/audio/prologue_festival_morning.mp3',
+      level0: 'assets/audio/level1_great_woods.mp3',
+      level1: 'assets/audio/level2_treetop_canopy.mp3',
+      level2: 'assets/audio/level3_scorched_caverns.mp3',
+      level3: 'assets/audio/level4_frostpeak_ridge.mp3',
+      level4: 'assets/audio/level5_craglands.mp3',
+      level5: 'assets/audio/level6_beneath_the_castle.mp3',
+      boss: 'assets/audio/guardian_encounter.mp3',
+      hatching: 'assets/audio/hatching.mp3',
+      festival: 'assets/audio/ending_festival.mp3',
+    };
+    const url = map[key] || map.title;
+    if (this.currentTrackUrl === url && this.bgAudioEl) {
+      if (!this.muted && this.bgAudioEl.paused) this.bgAudioEl.play().catch(() => {});
+      return;
+    }
+    this.currentTrackUrl = url;
+    if (this.bgAudioEl) {
+      try { this.bgAudioEl.pause(); } catch (_) {}
+    }
+    const audio = new Audio(url);
     audio.loop = true;
     audio.volume = 0.34;
+    audio.muted = this.muted;
     audio.addEventListener('error', () => {
+      if (url !== map.title) { this.playTrack('title'); return; }
       this.hasExternalMusic = false;
       this.startSynthMusicLoop();
     }, { once: true });
@@ -401,11 +429,14 @@ class AudioSystem {
     if (!this.muted) audio.play().catch(() => {});
   }
 
-  setMusicMode(mode) {
+  setMusicMode(mode, levelIdx = null) {
     this.musicMode = mode;
-    if (this.hasExternalMusic && this.bgAudioEl) {
-      this.bgAudioEl.playbackRate = mode === 'boss' ? 1.07 : 1.0;
-    }
+    if (mode === 'boss') this.playTrack('boss');
+    else if (mode === 'festival') this.playTrack('festival');
+    else if (mode === 'prologue') this.playTrack('prologue');
+    else if (mode === 'hatching') this.playTrack('hatching');
+    else if (mode === 'level' && levelIdx !== null) this.playTrack(`level${levelIdx}`);
+    else this.playTrack('title');
   }
 
   toggleMute() {
@@ -1722,7 +1753,7 @@ class DragonQuestGame {
 
     this.scene.background = new THREE.Color(def.skyBottom);
     this.scene.fog = new THREE.Fog(def.fogColor, 52, 165);
-    this.audio.setMusicMode('overworld');
+    this.audio.setMusicMode('level', idx);
 
     this.addSkyBackdrop(def.skyTop, def.skyBottom, def.biome !== 'cavern' && def.biome !== 'castle_cavern');
     this.addSurroundingScenery(def);
@@ -1910,7 +1941,7 @@ class DragonQuestGame {
       return { mesh: e, dir: new THREE.Vector3((i - 1.5) * 14, 18 + (i % 2) * 5, -18 - i * 4), color: eggColors[i] };
     });
 
-    this.audio.setMusicMode('boss');
+    this.audio.setMusicMode('prologue');
     this.cutscene = {
       type: 'prologue',
       elapsed: 0,
@@ -1946,6 +1977,7 @@ class DragonQuestGame {
     this.worldGroup.add(beam);
 
     this.audio.sfxHatch();
+    this.audio.setMusicMode('hatching');
     this.cutscene = {
       type: 'hatch',
       elapsed: 0,
@@ -2848,7 +2880,7 @@ class DragonQuestGame {
       this.triggerShake(0.55, 0.45);
       this.spawnParticles(this.boss.pos.clone().add(new THREE.Vector3(0, 2.5, 0)), 0xffd700, 48);
       document.getElementById('boss-hud').classList.add('hidden');
-      this.audio.setMusicMode('overworld');
+      this.audio.setMusicMode('level', this.currentLevelIdx);
 
       const def = LEVEL_DEFS[this.currentLevelIdx];
       if (def.index === 0) {
