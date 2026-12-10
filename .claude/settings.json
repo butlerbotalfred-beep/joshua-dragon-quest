@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "advisorModel": "claude-opus-5-5",
+  "worktree": {
+    "baseRef": "head"
+  },
+  "extraKnownMarketplaces": {
+    "typesafe-ai": {
+      "source": { "source": "github", "repo": "typesafe-ai/skills" }
+    }
+  },
+  "enabledPlugins": {
+    "typesafe@typesafe-ai": true
+  }
+}
