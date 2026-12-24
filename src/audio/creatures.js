@@ -3,14 +3,15 @@
 import { VINE } from './canopy.js';
 import { GOLEM } from './caverns.js';
 import { YETI } from './frostpeak.js';
+import { GARGOYLE } from './craglands.js';
 // one guardian: what is heard when it gathers itself, when it strikes, when it runs, when it is stopped, and its step
 export const GUARDIANS = {
-  vine: VINE, golem: GOLEM, yeti: YETI,
+  vine: VINE, golem: GOLEM, yeti: YETI, gargoyle: GARGOYLE,
   bear: { wind: (s, p, w) => { s.at('bear-huff', p, -9); s.at('bear-groan', p, -13, 1.1, 'world', w * .35); }, strike: (s, p) => { s.at('whoosh', p, -9, .6, 'sudden'); s.at('boom', p, -8, 1, 'sudden', .08); }, run: (s, p) => s.at('bear-roar', p, -6, 1, 'sudden'), stop: (s, p) => s.at('bear-groan', p, -9), stride: 2.5, foot: ['thump', -9, .72], open: 'bear-roar', breath: 'bear-huff' },
   oldlady: { wind: (s, p, w) => { s.at('thread', p, -9, .55); s.at('creak', p, -12, .8, 'world', w * .3); }, strike: (s, p, e) => { s.at('branch', p, -9, 1.1, 'sudden'); s.at(e.web ? 'web' : 'thump', p, -10, .8, 'sudden', .05); }, stop: (s, p) => s.at('creak', p, -9, .6), stride: 1.4, foot: ['knock', -20, 1.4], open: 'creak', breath: 'creak' },
 };
 // before a guardian is met, his place already sounds like him
-const HOME = { 1: 'bear', 2: 'vine', 3: 'golem', 4: 'yeti' }, who = (s) => (s.g.s.boss && s.g.s.boss.id) || (s.g.s.beast && s.g.s.beast.id) || HOME[s.g.def.id[0]] || 'bear', G = (s) => GUARDIANS[who(s)] || GUARDIANS.bear;
+const HOME = { 1: 'bear', 2: 'vine', 3: 'golem', 4: 'yeti', 5: 'gargoyle' }, who = (s) => (s.g.s.boss && s.g.s.boss.id) || (s.g.s.beast && s.g.s.beast.id) || HOME[s.g.def.id[0]] || 'bear', G = (s) => GUARDIANS[who(s)] || GUARDIANS.bear;
 const it = (s) => s.g.s.boss || s.g.s.beast || null;
 export const MOMENTS = {
   boss: (s) => { s.clear(); s.at(G(s).open, it(s), -6, .92, 'sudden', .2); s.at('rumble', it(s), -10, 1, 'world', .3); },

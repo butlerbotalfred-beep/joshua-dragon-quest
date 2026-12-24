@@ -5,6 +5,8 @@ export const midi = (n) => N[n[0]] + (n[1] === '#' ? 1 : 0) + 12 * (+n.slice(-1)
 const TRIAD = { G: [43, 50, 55, 59, 62, 67, 71], D: [38, 50, 54, 57, 62, 66, 69], Em: [40, 52, 55, 59, 64, 67, 71], C: [36, 48, 55, 60, 64, 67, 72], Am: [45, 52, 57, 60, 64, 69, 72], '-': [43, 50, 55, 59, 62, 67, 71] };
 export const melody = (part = 'A', ending = null) => { const bars = SONG['part' + part].map((b) => b.map(([n, d]) => [midi(n), d])); if (ending) bars[bars.length - 1] = SONG.endings[ending].notes.map(([n, d]) => [midi(n), d]); return bars; };
 const CH = [...SONG.chordsA.slice(1), ...SONG.chordsB.slice(1)];
+// the family's tune, one line for each of them
+export const FAMILY = Object.fromEntries(['joshua', 'daniel', 'vanessa', 'michael'].map((id) => [id, SONG.family[id].map(midi)]));
 export const TUNE = [...melody('A'), ...melody('B')].flat().map(([n]) => n);
 export class Score {
   constructor(mix) { this.m = mix; this.level = 0; this.want = 0; this.bar = 0; this.next = 0; this.tempo = 84; this.with = ['harp']; this.drum = 0; this.tune = 0; }
