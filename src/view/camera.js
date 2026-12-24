@@ -25,4 +25,4 @@ export class Camera {
   bump(n) { this.shake = Math.min(3, Math.max(this.shake, n)); }
 }
 export const wrap = (a) => { while (a > Math.PI) a -= 6.28318531; while (a < -Math.PI) a += 6.28318531; return a; };
-function inside(g, x, y, z) { if (y < g.world.height(x, z) + .3) return true; for (const o of g.world.near(x, z)) { if (o.see === false || o.when || o.clear || o.h < 1.2) continue; const dx = x - o.x, dz = z - o.z; if (y > o.y + (o.camH || o.h) + .2 || y < o.y) continue; if (o.k === 'cyl' ? dx * dx + dz * dz < (o.r + .25) ** 2 : Math.abs(dx * o.c - dz * o.s) < o.hx + .25 && Math.abs(dx * o.s + dz * o.c) < o.hz + .25) return true; } return false; }
+export function inside(g, x, y, z) { if (y < g.world.height(x, z) + .3) return true; for (const o of g.world.near(x, z)) { if (o.see === false || o.when || o.clear || o.h < 1.2) continue; const dx = x - o.x, dz = z - o.z; if (y > o.y + (o.camH || o.h) + .2 || y < o.y) continue; if (o.k === 'cyl' ? dx * dx + dz * dz < (o.r + .25) ** 2 : Math.abs(dx * o.c - dz * o.s) < o.hx + .25 && Math.abs(dx * o.s + dz * o.c) < o.hz + .25) return true; } return false; }

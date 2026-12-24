@@ -44,12 +44,13 @@ export class Hero {
     if (e.e === 'cheer') P(this.id === 'daniel' ? 'Joyful_Dance_with_Hand_Sway' : 'Victory_Cheer', { from: 1, to: 3.2, fade: .25, out: .4 });
     if (e.e === 'line') P(this.id === 'michael' ? 'Talk_with_Hands_Open' : 'Talk_Passionately', { from: this.id === 'michael' ? .4 : 1 + (e.len * 7 % 5), to: this.id === 'michael' ? Math.min(3.8, .6 + e.len) : 1.2 + (e.len * 7 % 5) + Math.min(3.6, e.len), speed: .9, fade: .35, out: .5, weight: .7 });
   }
+  head(o) { return this.b.bones.Head.getWorldPosition(o).setY(o.y + this.b.height * .035); }
   update(g, h, k, dt, player) {
     const b = this.b, r = b.root; if (!this.px) this.px = [h.x, h.y, h.z]; const q = this.prev || h, x = lerp(q.x, h.x, k), y = lerp(q.y, h.y, k), z = lerp(q.z, h.z, k); r.position.set(x, y, z); let d = h.face - this.face_; while (d > Math.PI) d -= 6.28319; while (d < -Math.PI) d += 6.28319; const dy = d * Math.min(1, dt * 16); this.face_ += dy; r.rotation.y = this.face_;
     const v = Math.hypot(h.vx, h.vz), run = T.heroes[h.id].run; if (!h.on && !b.playing('air') && (h.vy < -4 || h.glide)) this.up = b.play('Run_and_Leap', { tag: 'air', from: 1.9, to: 2.05, hold: true, legs: 1, fade: .22, weight: .8 }); if (h.on && b.playing('air')) b.stop('air', .14); if (!(h.run > 0) && b.playing('do') && b.shots.some((s) => s.loop && s.name === 'RunFast' && !s.end)) b.stop('do'); if (h.act === null && b.shots.some((s) => s.tag === 'do' && s.hold && !s.end && s.t >= s.to)) b.stop('do'); if (h.climbing > 0 && !b.playing('climb')) b.play('Fast_Ladder_Climb', { tag: 'climb', loop: true, speed: .8, legs: 1, hold: true }); if (!(h.climbing > 0)) b.stop('climb', .15); if (!h.caught) b.stop('caught', .3);
     b.update(dt, { speed: h.on && !(h.act && h.act.k === 'dodge') ? v : 0, lean: Math.min(.32, v / run * .2 * (h.id === 'joshua' ? 1.35 : 1)), turn: THREE.MathUtils.clamp(-dy / Math.max(dt, .001) * .12, -1, 1) }); r.updateMatrixWorld(true);
     this.face.update(dt, this); if (this.hang && this.grip) { this.grip.parent.updateWorldMatrix(true, false); Q1.setFromRotationMatrix(M1.extractRotation(this.grip.parent.matrixWorld)).invert(); Q2.setFromAxisAngle(V.set(0, 1, 0), this.face_); this.sw = (this.sw || 0) * .94 + Math.sin(g.s.t * 5) * v * .0016; Q2.multiply(Q1b.setFromAxisAngle(V.set(1, 0, 0), this.sw * 2)); this.grip.quaternion.copy(Q1.multiply(Q2)); }
-    this.cape.floor = y + .03; this.cape.update(dt, 1); if (this.rope) { b.bones.RightHand.getWorldPosition(V); this.rope.update(dt, V, y + .02); }
+    this.cape.floor = y + .03; this.cape.update(dt, 1); if (this.rope) { this.rope.mesh.visible = !b.playing('read'); b.bones.RightHand.getWorldPosition(V); this.rope.update(dt, V, y + .02); }
     if (this.item && this.id === 'michael') this.item.visible = !g.s.shots.some((s) => s.k === 'wheel');
   }
 }

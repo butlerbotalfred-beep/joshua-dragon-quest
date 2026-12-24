@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>One model from four sides</title>
+<!-- ?who=owl  front, side, back, top, with the measures in window.info -->
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.js","three/addons/":"../../vendor/three/jsm/"}}</script>
+<body style="margin:0"><script type="module">
+import * as THREE from 'three'; import { model } from '../../src/view/people.js';
+const who = new URLSearchParams(location.search).get('who'), r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.toneMapping = THREE.ACESFilmicToneMapping; r.setSize(1280, 1280); r.setClearColor(0x54666a); r.autoClear = false; r.clear(); document.body.append(r.domElement);
+const s = new THREE.Scene(), L = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); s.add(l); }; L(0xffe2b8, 3, 1.4, 1.6, 2.4); L(0x9cc4ff, 1.4, -2.5, 1, -1.5); s.add(new THREE.HemisphereLight(0xdde8ff, 0x5a4838, 1.4));
+try { const m = await model(who); s.add(m.scene); m.scene.traverse((o) => { if (/lod1/.test(o.name)) o.visible = false; }); const b = new THREE.Box3().setFromObject(m.scene, true), c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()), H = Math.max(z.x, z.y, z.z) * .56;
+  [[0, 0, 1], [1, 0, 0], [0, 0, -1], [0, 1, .001]].forEach((d, i) => { const cam = new THREE.OrthographicCamera(-H, H, H, -H, -99, 99); cam.position.set(c.x + d[0], c.y + d[1], c.z + d[2]); cam.lookAt(c); r.setViewport(640 * (i % 2), 640 * (1 - (i / 2 | 0)), 640, 640); r.clearDepth(); r.render(s, cam); }); window.info = { min: b.min.toArray(), max: b.max.toArray() };
+} catch (e) { console.error(e.stack); } window.done = true;
+</script>

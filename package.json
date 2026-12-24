@@ -12,6 +12,7 @@
     "bots": "node tools/bots.mjs",
     "balance": "node tools/balance.mjs",
     "browser": "node tools/browser.mjs",
+    "film": "node tools/film.mjs",
     "frames": "node tools/frames.mjs",
     "watch": "node tools/watch.mjs",
     "matrix": "node tools/record.mjs"

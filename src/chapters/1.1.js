@@ -48,7 +48,8 @@ export default chapter('1.1', (c) => {
   c.beat({ k: 'set', d: 316, to: 372, free: true, done: (g) => g.s.prog >= 372, step: (g, t) => { g.s.vars.slow = 1; if (t.t > 12 && !t.said) { t.said = 1; g.s.queue.push('1.1p-04'); } if (t.t > 15 && !t.beast) { t.beast = 1; g.ev('beast', {}); g.s.queue.push('1.1p-05', '1.1p-06'); } }, end: (g) => { g.s.vars.slow = 0; }, s: 45 });
   c.beat({ k: 'walk' });
   c.beat({ k: 'fight', d: 438, at: c.at(446), r: 10, want: 'alone', more: { hard: { runner: 2 } }, max: { easy: 2, medium: 3, hard: 5 }, start: (g) => { g.s.queue.push('1.1p-07'); } });
-  c.beat({ k: 'walk' }).beat({ k: 'scene', d: 508 });
+  const w2nd = c.at(512.8, 1.5); w2nd.yaw += 1.25; c.box(w2nd, 1.1, 1.4, 2, { see: 'wagon' });
+  c.beat({ k: 'walk' }).beat({ k: 'scene', d: 508, lead: 3, owl: { at: [.35, 1.35], from: [6, 15, 5] }, letter: [1, 3], shots: { 0: 'owl', 1: 'group', 2: 'close:vanessa', 3: 'two:joshua' } });
   c.sleepers = [[14, 3.6, 'baker', 1.2], [22, -4, 'fiddler', -1], [31, 3.9, 'father', 2.2], [38, -3.8, 'lady', .5], [52, 4.2, 'lady', 2], [61, -4.2, 'baker', -.4], [66, 3.8, 'fiddler', 1.7], [79, -3.8, 'father', .1], [92, 3.8, 'lady', 1.1], [101, -3.7, 'fiddler', -1.3], [188, 8, 'baker', 2.4], [196, -8.4, 'lady', -.8], [226, 5.4, 'father', 2.7], [258, -6, 'lady', .4]];
   c.sleepers.forEach(([d, side, who, yaw], i) => { const p = c.at(d, side); p.yaw += yaw; c.part('sleeper' + i, 'sleeper', p, { who, r: 1.7, seed: i, find: who }); c.cyl(p, .75, 2.6, { see: false }); });
   // hidden: a berry on the baker's tray, one in the garden, one by the path; a stone in the hollow behind the fall
