@@ -1,5 +1,6 @@
 // What is heard: who speaks, what the feet touch, what the place sounds like, and how the music follows.
 // It listens to the rules and never answers back: with the sound off the game plays exactly the same.
+import { boonSound } from './boons.js';
 import { Mix, dB } from './mix.js';
 import { Score, TUNE } from './score.js';
 import { Barks } from './barks.js';
@@ -92,7 +93,7 @@ export class Sound {
   events(g, ev) {
     this.g = g; for (const e of ev) {
       if (e.e === 'line') { const w = this.who(e.id); this.voice(e.id, w && g.s.heroes[w]); this.storyTill = this.clock + e.len; continue; } if (e.e === 'skipped') { this.hush(); this.storyTill = 0; continue; } if (e.e === 'fightWon') this.after = 5;
-      const f = HEAR[e.e]; if (!f) continue; const d = e.e === 'part' || e.part ? g.def.parts[e.part || e.id] : null, p = e.x !== undefined ? e : d || (e.id && (g.s.heroes[e.id] || g.s.foes.find((q) => q.id === e.id))) || null; f(this, e, p, d);
+      if (e.e === 'boon') { boonSound(this, e); continue; } const f = HEAR[e.e]; if (!f) continue; const d = e.e === 'part' || e.part ? g.def.parts[e.part || e.id] : null, p = e.x !== undefined ? e : d || (e.id && (g.s.heroes[e.id] || g.s.foes.find((q) => q.id === e.id))) || null; f(this, e, p, d);
     }
     this.pending = this.pending ? this.pending.concat(ev) : ev;
   }

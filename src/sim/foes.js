@@ -4,6 +4,7 @@ import { dist, yawTo, turn, clamp } from '../core/math.js';
 import { moveBody } from './bodies.js';
 import { groundAt } from './world.js';
 import { hurtHero, shoot, shatter } from './combat.js';
+import { lure } from './boons.js';
 const SIZE = { runner: [.45, 1.0], tickler: [.5, .9], wolf: [.5, 1.05], moths: [.7, 1.4], guard: [.55, 2.05], archer: [.4, 1.8], snapper: [.6, 2], weaver: [.5, 1.9], clinker: [.5, .95], bellman: [.7, 2.2], snowling: [.42, 1.0], rider: [.6, 2.3], ledgeling: [.45, 1.15], choir: [.4, 2], giant: [1.7, 6.2], twin: [.35, 1.6] };
 // shape: lunge = body goes forward; arc, ring = a place is struck; bolt = something flies
 const M = {
@@ -49,9 +50,11 @@ export function stepFoes(g, dt) {
     if (f.cracked) { f.cracked.t += dt; const heal = dv(s, 'crackHeals'); if (heal && f.cracked.t > T.shell.crackTime) { f.shell = f.max * heal; f.cracked = null; g.ev('mended', { id: f.id }); } }
     if (f.held > 0) { f.held -= dt; f.vx *= .8; f.vz *= .8; moveBody(g, f, dt); continue; }
     if (f.kind === 'ledgeling') { f.stone = 0; let seen = 0; for (const h of g.heroes) if (g.isPlayer(h.id) || h.watch) { const a = Math.abs(((Math.atan2(f.x - h.x, f.z - h.z) - h.face + 9.42477) % 6.28318) - 3.14159); if (a < .6 && dist(h, f) < 14) seen = 1; } if (seen && f.st !== 'strike' && !f.cracked && f.t > .3) { f.stone = 1; f.vx = f.vz = 0; moveBody(g, f, dt); continue; } }
+    if (f.panic > s.t && f.st !== 'enter') { const q = Math.sin(s.t * 3 + f.id) * 2 + f.id; f.vx += (Math.sin(q) * 4.5 - f.vx) * .12; f.vz += (Math.cos(q) * 4.5 - f.vz) * .12; f.face = turn(f.face, Math.atan2(f.vx, f.vz), 9 * dt); f.st = 'rest'; f.t = 0; f.moving = true; moveBody(g, f, dt, { step: .6 }); continue; }
     const slow = f.slowUntil > s.t ? f.slowBy : 1, v = d.speed * sp * slow; let mx = 0, mz = 0;
     if (f.st === 'enter') { if (f.t > (f.wait || .7)) { f.st = 'roam'; f.t = 0; } }
-    let h = s.heroes[f.tgt]; if (!h || h.caught || f.t > 4 && f.st === 'roam') { h = pickTarget(g, f); f.tgt = h ? h.id : ''; }
+    let h = lure(g, f) || s.heroes[f.tgt]; if (!h || h.caught || f.t > 4 && f.st === 'roam' && !h.lure) { h = pickTarget(g, f); f.tgt = h ? h.id : ''; }
+    if (h && f.seen > 2 && f.st !== 'wind' && f.st !== 'strike' && s.n % 30 === f.id % 30) { const L = movesOf(f), mv = L[f.mv % L.length]; g.ev('boon', { b: 'foresee', id: f.id, shape: mv.shape, x: mv.shape === 'bolt' ? h.x : f.x, y: mv.shape === 'bolt' ? h.y : f.y, z: mv.shape === 'bolt' ? h.z : f.z, yaw: yawTo(f.x, f.z, h.x, h.z) }); }
     if (h && f.st === 'roam') {
       const D = dist(h, f), L = movesOf(f), mv = L[f.mv % L.length], ideal = mv.shape === 'bolt' ? 8 : mv.shape === 'lunge' ? 4.6 : mv.shape === 'link' || mv.shape === 'call' ? 9 : (mv.range || 3) * .75, a = yawTo(f.x, f.z, h.x, h.z); f.face = turn(f.face, a, 6 * dt);
       const go = D > ideal + .8 ? 1 : D < ideal - 1 ? -.8 : 0, orbit = d.speed > 3 ? .55 : .2; mx = Math.sin(a) * go + Math.cos(a) * f.side * orbit; mz = Math.cos(a) * go - Math.sin(a) * f.side * orbit; if (f.hitWall) f.side *= -1;
@@ -77,7 +80,7 @@ function strike(g, f, mv, d, h) {
   if (mv.shape === 'arc') for (const o of g.heroes) { const e = dist(o, f), a = Math.abs(((Math.atan2(o.x - f.x, o.z - f.z) - f.face + 9.42477) % 6.28318) - 3.14159); if (e < mv.reach + o.r && a < mv.half && Math.abs(o.y - f.y) < 2.4) hurtHero(g, o, dmg, f); }
   if (mv.shape === 'ring') for (const o of g.heroes) if (dist(o, f) < mv.reach + o.r && o.y - f.y < 1.1) hurtHero(g, o, dmg, f);
   if (mv.shape === 'bolt' && h) { const D = dist(h, f), y0 = f.y + f.h * .7, tt = D / mv.speed, a = f.aim; shoot(g, { k: mv.shot, by: 'foe', src: f.id, x: f.x + Math.sin(a) * .6, y: y0, z: f.z + Math.cos(a) * .6, vx: Math.sin(a) * mv.speed, vz: Math.cos(a) * mv.speed, vy: clamp((h.y + h.h * .5 - y0) / Math.max(.1, tt), -9, 9), dmg, life: mv.range * (f.far || 1) / mv.speed * 1.4, r: .28 }); }
-  if (mv.shape === 'pull' && h && dist(h, f) < mv.range + 1) { h.still = Math.max(h.still, .7); const a = yawTo(h.x, h.z, f.x, f.z); h.vx = Math.sin(a) * 9; h.vz = Math.cos(a) * 9; hurtHero(g, h, dmg * .5, f, { soft: 1 }); g.ev('pulled', { id: h.id, by: f.id }); }
+  if (mv.shape === 'pull' && h && !h.lure && dist(h, f) < mv.range + 1) { h.still = Math.max(h.still, .7); const a = yawTo(h.x, h.z, f.x, f.z); h.vx = Math.sin(a) * 9; h.vz = Math.cos(a) * 9; hurtHero(g, h, dmg * .5, f, { soft: 1 }); g.ev('pulled', { id: h.id, by: f.id }); }
   if (mv.shape === 'link') { const o = g.s.foes.filter((q) => q !== f && !q.gone && !q.hidden && !q.boss); for (const q of o) if (dist(q, f) < 12) { if (q.cracked) { q.cracked = null; q.shell = q.max * .4; g.ev('mended', { id: q.id }); } else q.shell = Math.min(q.max, q.shell + q.max * .25); } g.ev('linked', { id: f.id, to: o.map((q) => q.id) }); }
   if (mv.shape === 'call' && g.s.fight && g.s.fight.called < 4) { g.s.fight.called += 2; for (const e of [-1, 1]) makeFoe(g, 'runner', { x: f.x + e * 2, y: f.y, z: f.z }); }
 }

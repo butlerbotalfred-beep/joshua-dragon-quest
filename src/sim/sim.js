@@ -5,7 +5,7 @@ import { next, seedOf } from '../core/rng.js';
 import { crc32 } from '../core/crc.js';
 import { dist } from '../core/math.js';
 import { FOUND, makePart, stepParts, touch, onTable, KINDS, learnedOf } from './parts.js';
-import { makeHero, stepHero, blank } from './heroes.js';
+import { makeHero, stepHero, blank, free } from './heroes.js';
 import { stepShots } from './combat.js';
 import { stepFoes } from './foes.js';
 import { mind, stepTrail } from './family.js';
@@ -13,6 +13,7 @@ import { stepBeats, stepScene, again, playScene } from './beats.js';
 import { offer, stepComet } from './together.js';
 import { groundAt } from './world.js';
 import { stepGuise } from './guise.js';
+import { fit, stepBoons, whistle, landed } from './boons.js';
 import { planOf } from './chapter.js';
 import { chapters as PLAN } from '../../data/all.js';
 export const DT = T.world.step;
@@ -39,7 +40,11 @@ export class Game {
     this.link(); if (def.init) def.init(this);
   }
   load(state) { this.s = typeof state === 'string' ? JSON.parse(state) : JSON.parse(JSON.stringify(state)); for (const p of Object.values(this.def.parts)) if (!this.s.parts[p.id]) this.s.parts[p.id] = makePart(p); this.link(); }
-  link() { this.heroes = HEROES.map((id) => this.s.heroes[id]); this.refreshNear(); }
+  link() { this.heroes = HEROES.map((id) => this.s.heroes[id]); fit(this); this.refreshNear(); }
+  has(id) { return this.boons.has(id); }
+  free(c, h) { free(this, c, h); }
+  // the choice of lessons and keepsakes has changed
+  refit(lessons, worn) { if (lessons) this.s.lessons = lessons; if (worn) this.s.worn = worn; fit(this); }
   save() { return JSON.stringify(this.s); }
   hash() { return crc32(this.save()); }
   ev(k, d) { if (this.events.length < 4000) this.events.push({ e: k, ...d }); }
@@ -88,12 +93,12 @@ export class Game {
     stepTrail(this);
     if (this.def.guise) stepGuise(this, inputs, dt); else for (const h of this.heroes) { const cm = s.comet; if (cm && h.id === 'daniel') continue; const i = s.players.findIndex((p) => p.hero === (cm && h.id === 'joshua' ? cm.by : h.id)); stepHero(this, h, i >= 0 ? inputs[i] || blank() : mind(this, h, dt), dt); }
     stepComet(this, dt); if (s.players.length > 1 && !s.scene && !this.def.guise) this.fetchSecond(dt);
-    if (!this.def.guise) this.apart(); stepFoes(this, dt); if (s.boss && this.def.boss) this.def.boss.step(this, s.boss, dt); stepShots(this, dt); this.things(dt); stepParts(this, dt); for (const f of this.def.hooks) f(this, dt); stepBeats(this, dt);
+    if (!this.def.guise) this.apart(); stepFoes(this, dt); if (s.boss && this.def.boss) this.def.boss.step(this, s.boss, dt); stepShots(this, dt); stepBoons(this, dt); this.things(dt); stepParts(this, dt); for (const f of this.def.hooks) f(this, dt); stepBeats(this, dt);
   }
   choose(p, inp) { const s = this.s; let to = ''; if (inp.pick && inp.pick !== p.hero) to = inp.pick; else if (inp.lb && !p.lb) { let i = HEROES.indexOf(p.hero); for (let k = 0; k < 4; k++) { i = (i + 1) % 4; if (!s.heroes[HEROES[i]].caught && !this.isPlayer(HEROES[i])) { to = HEROES[i]; break; } } } p.lb = inp.lb ? 1 : 0; if (to && !s.heroes[to].caught && !this.isPlayer(to) && !(s.scene && s.scene.lock) && !(this.def.only && this.def.only(this))) { s.heroes[p.hero].ai = {}; if (s.heroes[p.hero].act && s.heroes[p.hero].act.k === 'brace') s.heroes[p.hero].act = null; p.hero = to; s.heroes[to].ai = {}; this.ev('swap', { id: to }); s.trail = [...s.trail.slice(-8), [s.heroes[to].x, s.heroes[to].y, s.heroes[to].z]]; this.refreshNear(); }
     if (inp.lt && !p.lt && !inp.rt && !this.def.guise) this.withMe(s.heroes[p.hero]); p.lt = inp.lt ? 1 : 0; }
   // "With me": somebody stands where they are asked to; pressed again, everybody comes along
-  withMe(h) { const s = this.s, asked = this.heroes.filter((o) => o.ai.asked); if (s.known.includes('stay') || s.known.includes('holdHands')) { const spot = this.near.parts.find((d) => (d.k === 'plate' || d.stand) && dist(d, h) < 3.5 && !this.heroes.some((o) => o.ai.asked && dist(o.ai.asked, d) < .5)); if (spot) { const free = this.heroes.filter((o) => !this.isPlayer(o.id) && !o.ai.asked && !o.caught && (!spot.best || spot.best === o.id || true)).sort((a, b) => (spot.best === b.id) - (spot.best === a.id) || dist(a, h) - dist(b, h))[0]; if (free) { free.ai = { asked: { x: spot.x, z: spot.z, y: spot.y } }; this.ev('asked', { id: free.id, part: spot.id }); return; } } }
+  withMe(h) { if (whistle(this, h)) return; const s = this.s, asked = this.heroes.filter((o) => o.ai.asked); if (s.known.includes('stay') || s.known.includes('holdHands')) { const spot = this.near.parts.find((d) => (d.k === 'plate' || d.stand) && dist(d, h) < 3.5 && !this.heroes.some((o) => o.ai.asked && dist(o.ai.asked, d) < .5)); if (spot) { const free = this.heroes.filter((o) => !this.isPlayer(o.id) && !o.ai.asked && !o.caught && (!spot.best || spot.best === o.id || true)).sort((a, b) => (spot.best === b.id) - (spot.best === a.id) || dist(a, h) - dist(b, h))[0]; if (free) { free.ai = { asked: { x: spot.x, z: spot.z, y: spot.y } }; this.ev('asked', { id: free.id, part: spot.id }); return; } } }
     if (asked.length) { for (const o of asked) o.ai = {}; this.ev('comealong', {}); return; } s.stance = { attack: 'protect', protect: 'attack', stay: 'attack' }[s.stance]; this.ev('stance', { k: s.stance }); }
   apart() { const H = this.heroes; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) { const a = H[i], b = H[j], dx = b.x - a.x, dz = b.z - a.z, m = a.r + b.r, e = dx * dx + dz * dz; if (e < m * m && Math.abs(a.y - b.y) < 1) { const d = Math.sqrt(e) || .01, push = (m - d) * .5, pa = this.isPlayer(a.id), pb = this.isPlayer(b.id), ka = pa && !pb ? 0 : 1, kb = pb && !pa ? 0 : 1; a.x -= dx / d * push * ka; a.z -= dz / d * push * ka; b.x += dx / d * push * kb; b.z += dz / d * push * kb; } } }
   // ice, little suns, clouds and everything that can be carried, pushed or thrown
@@ -104,8 +109,8 @@ export class Game {
     const s = this.s; let old = 0; for (const L of [s.ice, s.suns, s.clouds, s.lines]) for (const o of L) if ((o.life -= dt) <= 0) old = 1; if (old) { s.ice = s.ice.filter((o) => o.life > 0); s.suns = s.suns.filter((o) => o.life > 0); s.clouds = s.clouds.filter((o) => o.life > 0); s.lines = s.lines.filter((o) => o.life > 0); }
     for (const b of s.blocks) { if (b.held || b.stuck) continue; if (b.k === 'ice') b.life -= dt * (this.def.sunny && s.diff === 'hard' ? 2.4 : 1); const sp = Math.hypot(b.vx, b.vz), x0 = b.x, z0 = b.z; if (b.afloat) this.drift(b, dt);
       if (sp > .2 || !b.rest) { const ox = b.x, oz = b.z; b.x += b.vx * dt; b.z += b.vz * dt; const gr = groundAt(this.world, Object.assign(TMP, { parts: s.parts, ice: NO, blocks: NO }), b.x, b.z, b.y + .5); let floor = gr.y; const wy = this.waterY(b.x, b.z); if (b.k === 'ice' && wy > floor) { floor = wy - b.h * .72; b.afloat = 1; } else b.afloat = 0; const h1 = this.world.height(b.x, b.z); if (h1 > b.y + .55 || this.blocked(b)) { b.x = ox; b.z = oz; if (sp > 6 && b.k === 'ice' || b.thrown) this.ev('bump', { id: b.id, x: b.x, y: b.y, z: b.z }); b.vx *= -.15; b.vz *= -.15; }
-        b.vy -= 26 * dt; b.y += b.vy * dt; if (b.y <= floor) { if (b.vy < -5) this.ev('thud', { id: b.id, x: b.x, y: b.y, z: b.z }); b.y = floor; b.vy = 0; const fr = b.k === 'ice' ? (b.afloat ? 1.5 : 2.2) : 7; b.vx -= b.vx * Math.min(1, fr * dt); b.vz -= b.vz * Math.min(1, fr * dt); if (sp < .25 && !(b.afloat && b.tow)) { b.vx = b.vz = 0; b.rest = 1; b.thrown = ''; b.hit = []; } } else b.rest = 0;
-        if (sp > 3) { const kind = b.k === 'ice' ? 'iceBlock' : 'throw'; for (const f of s.foes) if (!f.gone && !f.hidden && !(b.hit = b.hit || []).includes(f.id) && dist(f, b) < f.r + b.r + .3 && Math.abs(f.y - b.y) < 2) { b.hit.push(f.id); this.hurt(f, b.dmg || T.gifts.lift.damage, kind, b.by || b.thrown || 'michael'); } touch(this, kind, b, .6, b.by || b.thrown || 'michael'); } }
+        b.vy -= 26 * dt; b.y += b.vy * dt; if (b.y <= floor) { if (b.vy < -5) this.ev('thud', { id: b.id, x: b.x, y: b.y, z: b.z }); if (b.thrown && !b.bang) { b.bang = 1; landed(this, { ...b }); } b.y = floor; b.vy = 0; const fr = b.k === 'ice' ? (b.afloat ? 1.5 : 2.2) : 7; b.vx -= b.vx * Math.min(1, fr * dt); b.vz -= b.vz * Math.min(1, fr * dt); if (sp < .25 && !(b.afloat && b.tow)) { b.vx = b.vz = 0; b.rest = 1; b.thrown = ''; b.hit = []; } } else b.rest = 0;
+        if (sp > 3) { const kind = b.k === 'ice' ? 'iceBlock' : 'throw'; for (const f of s.foes) if (!f.gone && !f.hidden && !(b.hit = b.hit || []).includes(f.id) && dist(f, b) < f.r + b.r + .3 && Math.abs(f.y - b.y) < 2) { b.hit.push(f.id); this.hurt(f, b.dmg || T.gifts.lift.damage, kind, b.by || b.thrown || 'michael'); if (b.thrown && !b.bang) { b.bang = 1; landed(this, { ...b }); } } touch(this, kind, b, .6, b.by || b.thrown || 'michael'); } }
       else if (b.k === 'ice' || b.afloat) { const wy = this.waterY(b.x, b.z); if (wy > -1e8) b.y = Math.max(wy - b.h * .72, this.world.height(b.x, b.z)); }
       if (b.afloat && (b.x !== x0 || b.z !== z0)) for (const h of this.heroes) if (h.on && Math.abs(h.y - b.y - b.h) < .2 && Math.abs(h.x - x0) < b.r + .15 && Math.abs(h.z - z0) < b.r + .15) { h.x += b.x - x0; h.z += b.z - z0; }   // whoever stands on it goes along
       if (b.home && b.y < this.world.voidY) { [b.x, b.y, b.z] = b.home; b.vx = b.vz = b.vy = 0; } }

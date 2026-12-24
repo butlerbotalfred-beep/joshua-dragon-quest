@@ -50,7 +50,7 @@ export default chapter('3.4', (c) => {
   c.beat({ k: 'ride', d: FROM, trig: 4, goal: 1, ...R, start: (g) => { setPart(g, 'barrier', 'open'); R.start(g); }, end: (g) => { R.end(g); g.ev('wreck', { x: W.x, y: W.y, z: W.z }); } }); c.only = null;
 
   // ---- upside down, one lantern under a cart, and runners that go by what they hear
-  c.lantern = { x: W.x, z: W.z - 4, y: W.y }; for (const [a, b, r] of [[-5, 2, 1.1], [4.6, -1, 1.3], [1.4, 6, 1]]) c.cyl({ x: W.x + a, z: W.z + b, fy: W.y }, r, 1.3, { see: 'wreckage', surf: 'wood' });
+  for (const [a, b, r] of [[-5, 2, 1.1], [4.6, -1, 1.3], [1.4, 6, 1]]) c.cyl({ x: W.x + a, z: W.z + b, fy: W.y }, r, 1.3, { see: 'wreckage', surf: 'wood' });
   const QUIET = { easy: 3.4, medium: 2.6, hard: 2.1 }; c.step((g, dt) => { for (const h of g.heroes) { const n = Math.hypot(h.vx, h.vz) > QUIET[g.s.diff] || h.act && !h.act.free || !h.on; h.loud = n && g.s.beat.i === 3 ? 1.4 : Math.max(0, (h.loud || 0) - dt); if (n && h.loud === 1.4 && g.s.fight) g.s.vars.heard = { x: h.x, z: h.z }; } });
   c.beat({ k: 'fight', d: ZW(-8), at: { ...W }, r: 11, want: 'sound', each: (g) => { const q = g.s.vars.heard; for (const f of g.s.foes) if (f.kind === 'runner' && !f.gone && !f.tgt && q && dist(f, q) > 1.5 && f.st === 'roam') { const d = dist(f, q); f.x += (q.x - f.x) / d * .03; f.z += (q.z - f.z) / d * .03; } } });
 

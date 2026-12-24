@@ -1,0 +1,394 @@
+{
+ "about": "The Keeper's lessons. After each guardian every hero chooses one of two. 'suggest' is what the Keeper names on Easy. All can be changed by any lantern. The code that does them is src/sim/boons.js.",
+ "values": {
+  "mend": 10,
+  "threeSparkDamage": 0.55,
+  "frostRange": 9,
+  "chillLife": 5,
+  "slamRadius": 6,
+  "slamPull": 3.2,
+  "fifthDamage": 16,
+  "threadRadius": 4,
+  "panic": 1.8,
+  "pathHold": 1.4,
+  "pathRise": 4,
+  "throwFar": 16,
+  "burst": [
+   3,
+   18
+  ],
+  "slow": [
+   0.7,
+   2.8
+  ],
+  "slowBy": 0.35,
+  "decoy": 2.2,
+  "sunHeal": 9,
+  "iceDouble": 2,
+  "patch": [
+   1.5,
+   4
+  ],
+  "runTime": 4,
+  "runDamage": 12,
+  "embers": [
+   1.2,
+   3,
+   4
+  ],
+  "ribbonHold": 1.4,
+  "bounces": 3,
+  "wheelStay": 2,
+  "rescue": 0.5,
+  "throwSun": 13,
+  "split": 0.6,
+  "wardEvery": 9,
+  "wardAll": 14,
+  "heave": [
+   4,
+   8
+  ]
+ },
+ "lessons": [
+  {
+   "after": "1.7",
+   "hero": "joshua",
+   "pair": [
+    {
+     "id": "twice",
+     "name": "Twice as quick",
+     "does": "He can dash a second time straight after the first."
+    },
+    {
+     "id": "mend",
+     "name": "A breath in passing",
+     "does": "Every foe he dashes past gives him ten strength back."
+    }
+   ],
+   "suggest": "mend"
+  },
+  {
+   "after": "1.7",
+   "hero": "daniel",
+   "pair": [
+    {
+     "id": "threesparks",
+     "name": "Three at once",
+     "does": "He throws three small sparks side by side."
+    },
+    {
+     "id": "chasesparks",
+     "name": "They know the way",
+     "does": "His sparks turn after a foe, even round a corner."
+    }
+   ],
+   "suggest": "chasesparks"
+  },
+  {
+   "after": "1.7",
+   "hero": "vanessa",
+   "pair": [
+    {
+     "id": "longfrost",
+     "name": "A longer winter",
+     "does": "Her Frost reaches nine steps."
+    },
+    {
+     "id": "deepfrost",
+     "name": "It stays cold",
+     "does": "What she has chilled stays chilled for five seconds."
+    }
+   ],
+   "suggest": "longfrost"
+  },
+  {
+   "after": "1.7",
+   "hero": "michael",
+   "pair": [
+    {
+     "id": "wideslam",
+     "name": "The whole yard",
+     "does": "His Slam reaches six steps."
+    },
+    {
+     "id": "pullslam",
+     "name": "Come here",
+     "does": "His Slam pulls foes toward him."
+    }
+   ],
+   "suggest": "wideslam"
+  },
+  {
+   "after": "2.6",
+   "hero": "joshua",
+   "pair": [
+    {
+     "id": "fifthcut",
+     "name": "One more",
+     "does": "A fifth cut ends his chain and throws the foe into the air."
+    },
+    {
+     "id": "pullthread",
+     "name": "Pull the thread",
+     "does": "The last cut of his chain pulls at every thread within four steps. Webs let go and bound creatures come loose sooner."
+    }
+   ],
+   "suggest": "pullthread"
+  },
+  {
+   "after": "2.6",
+   "hero": "daniel",
+   "pair": [
+    {
+     "id": "lanternturn",
+     "name": "Back to you",
+     "does": "Swinging his lantern sends bolts back to whoever threw them."
+    },
+    {
+     "id": "panic",
+     "name": "Too hot",
+     "does": "A burning foe forgets the fight and runs about."
+    }
+   ],
+   "suggest": "panic"
+  },
+  {
+   "after": "2.6",
+   "hero": "vanessa",
+   "pair": [
+    {
+     "id": "pathfreeze",
+     "name": "Mind the floor",
+     "does": "Ice Path freezes any foe it touches."
+    },
+    {
+     "id": "pathclimb",
+     "name": "Winter goes up",
+     "does": "Ice Path climbs: over a wall it makes a ramp."
+    }
+   ],
+   "suggest": "pathfreeze"
+  },
+  {
+   "after": "2.6",
+   "hero": "michael",
+   "pair": [
+    {
+     "id": "farthrow",
+     "name": "A good arm",
+     "does": "He throws much farther."
+    },
+    {
+     "id": "burstthrow",
+     "name": "Everybody down",
+     "does": "What he throws bursts where it lands."
+    }
+   ],
+   "suggest": "burstthrow"
+  },
+  {
+   "after": "3.6",
+   "hero": "joshua",
+   "pair": [
+    {
+     "id": "longslow",
+     "name": "All the time there is",
+     "does": "After a perfect flip the foes around him are slow for much longer."
+    },
+    {
+     "id": "leavedecoy",
+     "name": "Over here",
+     "does": "A perfect flip leaves somebody behind who looks just like him. Foes go for that one."
+    }
+   ],
+   "suggest": "longslow"
+  },
+  {
+   "after": "3.6",
+   "hero": "daniel",
+   "pair": [
+    {
+     "id": "sunfollows",
+     "name": "It comes along",
+     "does": "His Little Sun follows him about."
+    },
+    {
+     "id": "sunheals",
+     "name": "Warm inside",
+     "does": "Whoever stands in the light of his Little Sun gets strength back."
+    }
+   ],
+   "suggest": "sunheals"
+  },
+  {
+   "after": "3.6",
+   "hero": "vanessa",
+   "pair": [
+    {
+     "id": "icedouble",
+     "name": "A lady of ice",
+     "does": "Her Glide leaves a woman of ice behind, and foes go for her."
+    },
+    {
+     "id": "icepatch",
+     "name": "Slippery",
+     "does": "Her Glide leaves a patch of ice. Foes sit down on it."
+    }
+   ],
+   "suggest": "icedouble"
+  },
+  {
+   "after": "3.6",
+   "hero": "michael",
+   "pair": [
+    {
+     "id": "bracereturn",
+     "name": "No, thank you",
+     "does": "His Brace sends bolts back."
+    },
+    {
+     "id": "bracefamily",
+     "name": "Behind me, all of you",
+     "does": "His Brace covers the whole family, wherever they stand behind it."
+    }
+   ],
+   "suggest": "bracefamily"
+  },
+  {
+   "after": "4.6",
+   "hero": "joshua",
+   "pair": [
+    {
+     "id": "longrun",
+     "name": "Farther than that",
+     "does": "Wind Run lasts four seconds."
+    },
+    {
+     "id": "flatrun",
+     "name": "Coming through",
+     "does": "Whoever he runs into during a Wind Run is knocked flat."
+    }
+   ],
+   "suggest": "longrun"
+  },
+  {
+   "after": "4.6",
+   "hero": "daniel",
+   "pair": [
+    {
+     "id": "embers",
+     "name": "Mind your feet",
+     "does": "Where a spark lands, embers go on glowing."
+    },
+    {
+     "id": "twicemarked",
+     "name": "Still burning",
+     "does": "A foe he set alight is still alight after two gifts have met."
+    }
+   ],
+   "suggest": "embers"
+  },
+  {
+   "after": "4.6",
+   "hero": "vanessa",
+   "pair": [
+    {
+     "id": "ribbontwo",
+     "name": "Both of you",
+     "does": "Her ribbon catches two foes at once."
+    },
+    {
+     "id": "ribbonfreeze",
+     "name": "Cold hands",
+     "does": "Whoever her ribbon catches is frozen for a moment."
+    }
+   ],
+   "suggest": "ribbontwo"
+  },
+  {
+   "after": "4.6",
+   "hero": "michael",
+   "pair": [
+    {
+     "id": "wheelthree",
+     "name": "One, two, three",
+     "does": "His wheel springs from foe to foe three times before it comes home."
+    },
+    {
+     "id": "wheelstay",
+     "name": "Leave it running",
+     "does": "His wheel stays where it was thrown for a while, and goes on turning."
+    }
+   ],
+   "suggest": "wheelthree"
+  },
+  {
+   "after": "5.6",
+   "hero": "joshua",
+   "pair": [
+    {
+     "id": "runrescue",
+     "name": "No time to stop",
+     "does": "He frees somebody who is caught while he runs, in half the time."
+    },
+    {
+     "id": "firstcrack",
+     "name": "First things first",
+     "does": "His first strike in a fight always cracks."
+    }
+   ],
+   "suggest": "runrescue"
+  },
+  {
+   "after": "5.6",
+   "hero": "daniel",
+   "pair": [
+    {
+     "id": "sunthrow",
+     "name": "Catch",
+     "does": "He throws his Little Sun, and it bursts where it meets somebody."
+    },
+    {
+     "id": "sunsplit",
+     "name": "One for each",
+     "does": "His Little Sun falls into three."
+    }
+   ],
+   "suggest": "sunthrow"
+  },
+  {
+   "after": "5.6",
+   "hero": "vanessa",
+   "pair": [
+    {
+     "id": "wardone",
+     "name": "A cold shoulder",
+     "does": "After her Frost a shield of ice waits for whoever is struck next, and takes the whole blow."
+    },
+    {
+     "id": "wardall",
+     "name": "A blanket for everybody",
+     "does": "After her Frost everybody has a thin coat of ice that takes the edge off."
+    }
+   ],
+   "suggest": "wardall"
+  },
+  {
+   "after": "5.6",
+   "hero": "michael",
+   "pair": [
+    {
+     "id": "unmoved",
+     "name": "Like a wall",
+     "does": "Nothing knocks him back, and nothing makes him stop."
+    },
+    {
+     "id": "heave",
+     "name": "Like an avalanche",
+     "does": "When he is struck, everybody close to him is thrown back."
+    }
+   ],
+   "suggest": "unmoved"
+  }
+ ]
+}
