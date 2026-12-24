@@ -1,0 +1,67 @@
+// The whole picture: builds a chapter's place, puts its people in it and draws what the rules engine says.
+import * as THREE from 'three';
+import { AIR, Light, lookOf } from './air.js';
+import { Screen, LEVEL } from './screen.js';
+import { Kit } from './kit.js';
+import './woods.js';
+import { skyline } from './sky.js';
+import { Fx } from './fx.js';
+import { Camera } from './camera.js';
+import { Hero, Foe, modelsFor, setPeople, sleeperModels } from './cast.js';
+import { model, loadGlb, Body } from './people.js';
+import { texturesReady } from './surface.js';
+import { HEROES, T } from '../sim/tune.js';
+import { block, at, join } from './shapes.js';
+import { play } from './react.js';
+import { shell } from './glass.js';
+import { lineText } from '../sim/chapter.js';
+export class View {
+  constructor(canvas, { quality = 'high', keep = false, settings = {} } = {}) { this.scene = new THREE.Scene(); this.cam3 = new THREE.PerspectiveCamera(46, 16 / 9, .12, 420); this.screen = new Screen(canvas, this.scene, this.cam3, { quality, keep }); this.light = new Light(this.scene, this.screen.r); this.light.onLook = (L) => this.screen.setLook(L); this.set = settings; this.acc = 0; this.hold = 0; this.foes = new Map(); this.shots = new Map(); this.people = new THREE.Group(); this.scene.add(this.people); this.apply(); }
+  apply() { const L = this.screen.level; this.light.shadows(this.screen.cut.shadowOff ? 0 : L.shadow, L.reach * (this.screen.cut.reach || 1)); this.screen.comfort(this.set); if (this.kit) this.kit.level = { ...L, grass: L.grass * (this.screen.cut.grass || 1) }; }
+  async load(game, onStep = () => {}) {
+    const c = game.def, L = this.screen.level; this.g = game; onStep('light'); const need = new Set(); for (const b of c.beats) { if (b.foes) for (const k in b.foes) need.add(k); if (b.more) for (const d in b.more) for (const k in b.more[d]) need.add(k); } for (const k of c.kinds || []) need.add(k);
+    const names = [...HEROES, ...modelsFor([...need]), ...(c.sleepers ? sleeperModels : []), ...(c.cast || [])], M = this.M = {}; await Promise.all([...new Set(names)].map(async (n) => { M[n] = await model(n); })); onStep('people'); setPeople(M);
+    this.fx = new Fx(this.scene, { parts: L.parts }); const k = this.kit = new Kit(c, this.scene, { level: L }); k.fx = this.fx; k.eye = this.cam3.position; const zones = this.zones = (c.lights || [[0, c.lookId || 'woods-day']]); await this.light.set(zones[0][1], this.yawOf(zones[0][0])); for (const z of zones.slice(1)) await this.light.env(lookOf(z[1]).sky); await k.build(); onStep('place'); if (c.skyline !== false) this.line = skyline(this.scene, c.skyline || {});
+    const [wheel, lantern] = await Promise.all([loadGlb('wheel'), loadGlb('lantern')]); const prop = (s, h) => { const o = s.scene, b = new THREE.Box3().setFromObject(o), q = h / (b.max.y - b.min.y), g = new THREE.Group(); o.traverse((m) => { if (m.isMesh) { m.castShadow = true; if (/lod1/.test(m.name) || /lod1/.test(m.parent.name)) m.visible = false; } }); o.scale.multiplyScalar(q); b.getCenter(o.position).multiplyScalar(-q); g.add(o); return g; }; this.wheel = prop(wheel, .74); const lan = prop(lantern, .33); lan.children[0].position.y -= .17; const flame = new THREE.Mesh(new THREE.SphereGeometry(.028, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 3.2, 1) })); flame.position.y = -.2; lan.add(flame);
+    this.heroes = {}; for (const id of HEROES) this.heroes[id] = new Hero(id, M[id], this.people, { wheel: this.wheel, lantern: lan }); this.cam = new Camera(this.cam3); this.cam.bend = c.camera || null; this.snap(); this.apply(); this.ice = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, .86, .14, 9), k.mat('ice'), 60); this.ice.receiveShadow = true; this.ice.count = 0; this.ice.frustumCulled = false; this.scene.add(this.ice); this.blocks = new Map(); this.suns = []; if (c.dress3d) c.dress3d(this); this.update(0, 1, false); this.screen.r.compile(this.scene, this.cam3); await texturesReady(); onStep('ready');
+  }
+  yawOf(d) { return this.g.world.at(d + 2).yaw; }
+  snap() { for (const id of HEROES) { const h = this.g.s.heroes[id], v = this.heroes[id]; v.prev = { x: h.x, y: h.y, z: h.z }; v.face_ = h.face; v.cape.fresh = true; } }
+  snapOne(id) { const h = this.g.s.heroes[id], v = this.heroes[id]; v.prev = { x: h.x, y: h.y, z: h.z }; v.cape.fresh = true; }
+  pad(id, a, b, ms) { if (this.onRumble && this.g.isPlayer(id)) this.onRumble(id, a, b, ms); }
+  speaker(line) { const l = lineText(line); return l ? l.who.toLowerCase() : ''; }
+  // the crystal that closes round somebody who has been caught
+  caughtFx(id, on) { const v = this.heroes[id]; if (v.shell) { v.shell.removeFromParent(); v.shell = null; } if (on) { v.shell = new THREE.Mesh(this.kit.own('caughtshell', () => shell(3, 1.2)), this.kit.mat('crystal')); v.shell.scale.setScalar(v.b.height / 1.5); v.b.root.add(v.shell); } }
+  before() { for (const id of HEROES) { const h = this.g.s.heroes[id], p = this.heroes[id].prev; p.x = h.x; p.y = h.y; p.z = h.z; } for (const f of this.g.s.foes) { const v = this.foes.get(f.id); if (v) { v.prev = v.prev || {}; v.prev.x = f.x; v.prev.y = f.y; v.prev.z = f.z; } } }
+  events(list) { for (const e of list) { const h = this.heroes[e.id]; if (h) h.on(e); const f = this.foes.get(e.id); if (f) f.on(e); play(this, e); } }
+  who() { return this.g.s.players.map((p) => { const v = this.heroes[p.hero].b.root.position, h = this.g.s.heroes[p.hero]; return { x: v.x, y: v.y, z: v.z, on: h.on }; }); }
+  // k: how far between the last two steps of the rules this picture lies
+  update(dt, k = 1, draw = true) {
+    const g = this.g, s = g.s; for (const id of HEROES) this.heroes[id].update(g, s.heroes[id], k, dt, g.isPlayer(id)); s.heroes && HEROES.forEach((id, i) => AIR.aFeet.value[i].set(s.heroes[id].x, s.heroes[id].y, s.heroes[id].z, 1));
+    for (const f of s.foes) { if (f.hidden) continue; let v = this.foes.get(f.id); if (!v) { const n = modelsFor([f.kind])[0]; if (!this.M[n]) continue; v = new Foe(f, this.M[n], this.people, this.fx); this.foes.set(f.id, v); } v.update(g, f, k, dt); } for (const [id, v] of this.foes) if (!s.foes.some((f) => f.id === id)) { v.dispose(); this.foes.delete(id); }
+    this.moving(dt); this.cam.update(g, this.who(), dt, { shake: this.set.shake ?? 1 }); this.zone(dt); const c = this.cam3.position, d = this.cam3.getWorldDirection(DIR); d.y = 0; d.normalize(); this.light.follow(this.heroes[s.players[0].hero].b.root.position, d, dt); this.kit.update(g, dt, c); this.fx.steady = this.lamps(); this.fx.update(dt, this.cam3, this.light, this.screen.ph); if (this.kit.motes) for (const m of this.kit.motes) m.uniforms.px.value = this.screen.ph; if (draw) this.screen.render(dt);
+  }
+  lamps() { const l = [], s = this.g.s, L = this.light.look || {}; const d = this.heroes.daniel; if (d && d.item) { d.item.getWorldPosition(P); l.push({ x: P.x, y: P.y - .1, z: P.z, color: 0xffa24a, power: L.lantern ?? 3, reach: 9 }); } for (const o of s.suns) l.push({ x: o.x, y: o.y + .5, z: o.z, color: 0xffb868, power: 26 * Math.min(1, o.life), reach: o.r + 5 }); for (const o of this.kit.lights) l.push(o); for (const o of s.shots) if (o.k === 'spark' || o.k === 'coal') l.push({ x: o.x, y: o.y, z: o.z, color: 0xff9040, power: 10, reach: 8 }); return l; }
+  // the light changes while walking from one part of a chapter to the next
+  zone(dt) { const Z = this.zones; if (Z.length < 2) return; const p = this.g.s.prog; let i = 0; while (i < Z.length - 1 && p >= Z[i + 1][0]) i++; const n = Z[i + 1], soft = (n && n[2]) || 26, k = n ? Math.max(0, Math.min(1, 1 - (n[0] - p) / soft)) : 0, key = i + ':' + k.toFixed(2); if (key !== this.zkey) { this.zkey = key; this.light.mix(Z[i][1], n ? n[1] : Z[i][1], k, this.yawOf(Z[i][0]), n ? this.yawOf(n[0]) : 0); } }
+  // things that fly, float or are carried
+  moving(dt) {
+    const s = this.g.s, fx = this.fx; for (const o of s.shots) { let v = this.shots.get(o.id); if (!v) { v = makeShot(this, o); this.shots.set(o.id, v); this.scene.add(v.o); } v.o.position.set(o.x, o.y, o.z); if (v.tick) v.tick(o, dt); } for (const [id, v] of this.shots) if (!s.shots.some((o) => o.id === id)) { v.o.removeFromParent(); this.shots.delete(id); }
+    const I = this.ice; let n = 0; for (const d of s.ice) { if (n >= 60) break; O.position.set(d.x, d.y - .05, d.z); O.rotation.set(0, d.x * 3 + d.z, 0); const g = Math.min(1, (T.gifts.icePath.life - d.life) * 7 + .1) * Math.min(1, d.life * 2); O.scale.set(1.12 * g, 1, 1.12 * g); O.updateMatrix(); I.setMatrixAt(n++, O.matrix); } I.count = n; if (n) I.instanceMatrix.needsUpdate = true;
+    for (const b of s.blocks) { let v = this.blocks.get(b.id); if (!v) { v = makeBlock(this, b); this.blocks.set(b.id, v); this.scene.add(v); } v.position.set(b.x, b.y, b.z); } for (const [id, v] of this.blocks) if (!s.blocks.some((o) => o.id === id)) { v.removeFromParent(); this.blocks.delete(id); }
+    s.suns.forEach((o) => { if (Math.random() < dt * 30) fx.fire(o.x + (Math.random() - .5) * .3, o.y - .2, o.z + (Math.random() - .5) * .3, .55); fx.one(o.x, o.y, o.z, 0, 0, 0, { c: [3.4, 2, .7], life: .12, size: 1.1 + .1 * Math.sin(s.t * 9), a: .5 }); }); for (const c of s.clouds) if (Math.random() < dt * 26) { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * c.r; fx.mist(c.x + Math.sin(a) * r, (c.y || 0) + .4 + Math.random(), c.z + Math.cos(a) * r, 1.8); }
+    for (const id of HEROES) { const h = s.heroes[id]; if (h.act && h.act.k === 'grow') { const x = h.x + Math.sin(h.face) * .8, z = h.z + Math.cos(h.face) * .8, k = Math.min(1, h.act.t / 1.4); fx.one(x, h.y + 1.1, z, 0, 0, 0, { c: [3.2, 1.9, .7], life: .12, size: .4 + 1.3 * k }); if (Math.random() < dt * 40) fx.fire(x, h.y + .9, z, .3 + k * .5); } if (h.run > 0 || h.act && h.act.k === 'dash') fx.wind(h.x, h.y + .2, h.z, -h.vx * .15, -h.vz * .15, 1); if (h.glide && Math.random() < dt * 20) fx.wind(h.x, h.y + 1, h.z, -h.vx * .2, -h.vz * .2, 1); }
+  }
+  // a still picture from a chosen place, for the bookmarked views
+  still(v) { const w = this.g.world, a = w.at(v.d, v.side || 0), b = w.at(v.look[0], v.look[2] || 0); const y = w.height(a.x, a.z), dx = Math.sin(a.yaw), dz = Math.cos(a.yaw); const x = a.x - dx * (v.back || 0), z = a.z - dz * (v.back || 0); this.cam3.fov = v.fov || 46; this.cam3.updateProjectionMatrix(); this.cam3.position.set(x, Math.max(w.height(x, z) + .3, y + (v.up || 1.6)), z); this.cam3.lookAt(b.x, w.height(b.x, b.z) + v.look[1], b.z); this.cam3.updateMatrixWorld(); this.cam.shot = { update: () => { this.cam.fov = this.cam3.fov; return true; } }; }
+  info() { const r = this.screen.r.info; return { calls: r.render.calls, tris: r.render.triangles, geometries: r.memory.geometries, textures: r.memory.textures, w: this.screen.pw, h: this.screen.ph }; }
+  dispose() { if (this.kit) this.kit.dispose(); this.people.clear(); this.foes.clear(); if (this.fx) this.fx.root.removeFromParent(); if (this.line) this.line.removeFromParent(); if (this.ice) this.ice.removeFromParent(); for (const v of this.blocks ? this.blocks.values() : []) v.removeFromParent(); }
+}
+const DIR = new THREE.Vector3(), P = new THREE.Vector3(), O = new THREE.Object3D();
+function makeShot(v, o) {
+  const fx = v.fx; if (o.k === 'wheel') { const w = v.wheel.clone(); w.scale.setScalar(1.1); const g = new THREE.Group(); g.add(w); return { o: g, tick: (s, dt) => { w.rotation.x += dt * 24; g.rotation.y = Math.atan2(s.vx, s.vz) + Math.PI / 2; } }; }
+  const g = new THREE.Group(); if (o.k === 'thread' || o.k === 'web') { const m = new THREE.Mesh(new THREE.ConeGeometry(.07, .9, 6).rotateX(Math.PI / 2), v.kit.mat('crystal')); if (o.k === 'thread') g.add(m); return { o: g, tick: (s) => { g.rotation.y = Math.atan2(s.vx, s.vz); fx.one(s.x, s.y, s.z, 0, 0, 0, o.k === 'web' ? { k: 5, solid: 1, c: [.8, .8, .85], a: .5, life: .3, size: .4 } : { c: [1.1, .45, 2], life: .25, size: .3 }); } }; }
+  if (o.k === 'snow') { const m = new THREE.Mesh(new THREE.SphereGeometry(.17, 12, 8), new THREE.MeshStandardMaterial({ color: 0xeaf3ff, roughness: .9 })); g.add(m); return { o: g }; }
+  return { o: g, tick: (s) => { fx.one(s.x, s.y, s.z, 0, 0, 0, { c: [4.5, 2.4, .8], life: .1, size: .55 }); for (let i = 0; i < 2; i++) fx.one(s.x, s.y, s.z, (Math.random() - .5) * 1.5, (Math.random() - .5) * 1.5, (Math.random() - .5) * 1.5, { k: 6, c: [3.4, 1.2, .3], life: .28, size: .3 }); } };
+}
+function makeBlock(v, b) { const m = new THREE.Mesh(block(b.r * 2, b.h, b.r * 2, { cut: b.k === 'ice' ? .1 : .07, wob: .05, n: 3 }), v.kit.mat(b.k === 'ice' ? 'ice' : b.look || 'stone')); m.castShadow = m.receiveShadow = true; return m; }

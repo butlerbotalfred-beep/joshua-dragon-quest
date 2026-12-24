@@ -1,0 +1,84 @@
+// Who is on the stage: the four heroes, the foes and whoever sleeps in the crystal, all following the rules engine.
+import * as THREE from 'three';
+import { Body, model, warmEdge, HEIGHT } from './people.js';
+import { Cape, Ribbon } from './cloth.js';
+import { hollow, bound, shell, vines, cluster } from './glass.js';
+import { block, join, at, tube, ball } from './shapes.js';
+import { PART } from './kit.js';
+import { Face } from './face.js';
+import { T } from '../sim/tune.js';
+import { MOVES } from '../sim/foes.js';
+import { AIR } from './air.js';
+import { dist } from '../core/math.js';
+const V = new THREE.Vector3(), lerp = (a, b, t) => a + (b - a) * t;
+const CAPES = { michael: { tint: 0x5b2130, wide: .27, hem: .46, long: .66 }, vanessa: { tint: 0x9fb8d6, wide: .23, hem: .44, long: .64 }, daniel: { tint: 0xc4622a, wide: .27, hem: .46, long: .6 }, joshua: { tint: 0x2c6e4f, wide: .23, hem: .42, long: .5 }, keeper: { tint: 0x3a4660, wide: .28, hem: .56, long: .74 } };
+export const wooden = () => new THREE.MeshStandardMaterial({ color: 0x9a7448, roughness: .75 });
+const sword = () => { const m = new THREE.Mesh(join([at(block(.055, .62, .02, { cut: .012, wob: 0 }), 0, .08, 0), at(block(.2, .035, .04, { cut: .012, wob: 0 }), 0, .06, 0), at(tube(.016, .016, .13, 8), 0, -.07, 0), at(ball(.024, 8), 0, -.08, 0)]), wooden()); m.castShadow = true; return m; };
+
+export class Hero {
+  constructor(id, m, group, props) {
+    this.id = id; const mat = m.mat; if (!mat.userData.edge) { mat.userData.edge = 1; warmEdge(mat, .3); } this.b = new Body(m, { idle: 'Listening_Gesture', height: T.heroes[id].height, seed: T.heroes[id].height * 7 }); group.add(this.b.root); this.g = group; this.px = null; const b = this.b, H = b.height;
+    this.cape = new Cape(b, CAPES[id]); group.add(this.cape.mesh); this.face = new Face(b, id);
+    if (id === 'joshua') { this.item = sword(); this.item.scale.setScalar(1); this.grip = b.hold(this.item, 'RightHand', [0, .07, .02], [Math.PI / 2, 0, 0]); }
+    if (id === 'michael' && props.wheel) { this.item = props.wheel; this.grip = b.hold(this.item, 'LeftHand', [.03, .12, .1], [0, 0, Math.PI / 2]); }
+    if (id === 'daniel' && props.lantern) { this.item = props.lantern; this.grip = b.hold(this.item, 'LeftHand', [0, .06, 0], [0, 0, 0]); this.hang = true; }
+    if (id === 'vanessa') { this.rope = new Ribbon({ n: 18, len: 1.5, r: .017, tint: 0xc3d4ea }); group.add(this.rope.mesh); }
+    this.shell = null; this.blink = 0; this.face_ = 0; this.air = 0; this.idleT = 4 + H; this.hurt = 0;
+  }
+  // events that start a movement
+  on(e) {
+    const b = this.b, P = (n, o) => b.play(n, { tag: 'do', ...o });
+    if (e.e === 'swing') { if (this.id === 'michael') P(e.i ? 'Shield_Push_Left' : 'Right_Hand_Sword_Slash', e.i ? { from: .72, to: 1.45, speed: 1.7, fade: .06 } : { from: .4, to: 1.05, speed: 1.45, fade: .06 }); else if (this.id === 'vanessa') P(e.i % 2 ? 'mage_soell_cast' : 'Right_Hand_Sword_Slash', e.i % 2 ? { from: .4, to: 1.05, speed: 2, fade: .05 } : { from: .4, to: 1, speed: 2.1, fade: .05 }); else P(e.i % 2 ? 'Double_Combo_Attack' : 'Right_Hand_Sword_Slash', e.i % 2 ? { from: e.i === 3 ? .95 : .25, to: e.i === 3 ? 1.6 : .8, speed: 2.5, fade: .04 } : { from: .42, to: .98, speed: 2.7, fade: .04 }); }
+    if (e.e === 'windup') this.id === 'michael' ? P('Shield_Push_Left', { from: .5, to: 1.6, speed: 1, legs: 1 }) : this.id === 'vanessa' ? P('mage_soell_cast', { from: .2, to: 1.2, speed: 1.2, legs: 1 }) : P('Double_Combo_Attack', { from: .1, to: 1.05, speed: this.id === 'joshua' ? 1.9 : 1.5, legs: 1 });
+    if (e.e === 'gift') { if (e.k === 'dash') P('RunFast', { from: .05, to: .3, speed: .9, fade: .05, legs: 1 }); if (e.k === 'spark') P('mage_soell_cast', { from: .55, to: 1.15, speed: 2.1, fade: .06 }); if (e.k === 'frost') P('mage_soell_cast', { from: .35, to: 1.25, speed: 1.9, fade: .06, legs: 1 }); if (e.k === 'slam') P('Charged_Spell_Cast', { from: .26, to: .95, speed: 1.1, fade: .08, legs: 1 }); if (e.k === 'windRun') P('RunFast', { loop: true, legs: 1, speed: 1.4, hold: true }); if (e.k === 'littleSun') P('Charged_Spell_Cast', { from: 1.6, to: 2.05, speed: .8, hold: true, legs: 1 }); if (e.k === 'icePath') P('Charged_Spell_Cast', { from: .5, to: 1.5, speed: .8, legs: 1 }); }
+    if (e.e === 'dragon' || e.e === 'together') P('Charged_Spell_Cast', { from: 1.5, to: 2.5, speed: 1.4, legs: 1 });
+    if (e.e === 'dodge') P('Roll_Dodge', { from: .42, to: 1.5, speed: 3.3, fade: .05, out: .16, legs: 1 });
+    if (e.e === 'brace') P('Block1', { from: .95, to: 1.4, speed: 2.2, hold: true, legs: 1 });
+    if (e.e === 'hurt') { P('Hit_Reaction', { from: .2, to: .85, speed: 1.5, fade: .05 }); this.hurt = .3; }
+    if (e.e === 'caught') { b.stop(); b.play('Pull_Radish', { tag: 'caught', from: 1.15, to: 1.9, speed: .25, hold: true, legs: 1, fade: .35 }); }
+    if (e.e === 'freed') { b.stop('caught', .3); P('Kneel_on_One_Knee_and_Stand', { from: .5, to: 1.6, speed: 1.6, legs: 1 }); }
+    if (e.e === 'jump') { this.up = b.play('Run_and_Leap', { tag: 'air', from: 1.72, to: 2.02, speed: 1, hold: true, legs: 1, fade: .1, weight: .85 }); }
+    if (e.e === 'land') { b.stop('air', .14); if (e.v > 7) P('Basic_Jump', { from: 2.62, to: 3.4, speed: 2.2, legs: .5, fade: .05, out: .3 }); }
+    if (e.e === 'lift') b.play('Jump_and_Grab_Wall', { tag: 'carry', from: .5, to: .55, hold: true, legs: 0, fade: .25 }); if (e.e === 'throw' || e.e === 'putdown') { b.stop('carry', .1); if (e.e === 'throw') P('Shield_Push_Left', { from: .7, to: 1.4, speed: 1.8 }); }
+    if (e.e === 'use') P('Push_and_Walk_Forward', { from: .5, to: 1.3, speed: 1.2 });
+    if (e.e === 'cheer') P(this.id === 'daniel' ? 'Joyful_Dance_with_Hand_Sway' : 'Victory_Cheer', { from: 1, to: 3.2, fade: .25, out: .4 });
+    if (e.e === 'line') P(this.id === 'michael' ? 'Talk_with_Hands_Open' : 'Talk_Passionately', { from: this.id === 'michael' ? .4 : 1 + (e.len * 7 % 5), to: this.id === 'michael' ? Math.min(3.8, .6 + e.len) : 1.2 + (e.len * 7 % 5) + Math.min(3.6, e.len), speed: .9, fade: .35, out: .5, weight: .7 });
+  }
+  update(g, h, k, dt, player) {
+    const b = this.b, r = b.root; if (!this.px) this.px = [h.x, h.y, h.z]; const q = this.prev || h, x = lerp(q.x, h.x, k), y = lerp(q.y, h.y, k), z = lerp(q.z, h.z, k); r.position.set(x, y, z); let d = h.face - this.face_; while (d > Math.PI) d -= 6.28319; while (d < -Math.PI) d += 6.28319; const dy = d * Math.min(1, dt * 16); this.face_ += dy; r.rotation.y = this.face_;
+    const v = Math.hypot(h.vx, h.vz), run = T.heroes[h.id].run; if (!h.on && !b.playing('air') && (h.vy < -4 || h.glide)) this.up = b.play('Run_and_Leap', { tag: 'air', from: 1.9, to: 2.05, hold: true, legs: 1, fade: .22, weight: .8 }); if (h.on && b.playing('air')) b.stop('air', .14); if (!(h.run > 0) && b.playing('do') && b.shots.some((s) => s.loop && s.name === 'RunFast' && !s.end)) b.stop('do'); if (h.act === null && b.shots.some((s) => s.tag === 'do' && s.hold && !s.end && s.t >= s.to)) b.stop('do'); if (h.climbing > 0 && !b.playing('climb')) b.play('Fast_Ladder_Climb', { tag: 'climb', loop: true, speed: .8, legs: 1, hold: true }); if (!(h.climbing > 0)) b.stop('climb', .15); if (!h.caught) b.stop('caught', .3);
+    b.update(dt, { speed: h.on && !(h.act && h.act.k === 'dodge') ? v : 0, lean: Math.min(.32, v / run * .2 * (h.id === 'joshua' ? 1.35 : 1)), turn: THREE.MathUtils.clamp(-dy / Math.max(dt, .001) * .12, -1, 1) }); r.updateMatrixWorld(true);
+    this.face.update(dt, this); if (this.hang && this.grip) { this.grip.parent.updateWorldMatrix(true, false); Q1.setFromRotationMatrix(M1.extractRotation(this.grip.parent.matrixWorld)).invert(); Q2.setFromAxisAngle(V.set(0, 1, 0), this.face_); this.sw = (this.sw || 0) * .94 + Math.sin(g.s.t * 5) * v * .0016; Q2.multiply(Q1b.setFromAxisAngle(V.set(1, 0, 0), this.sw * 2)); this.grip.quaternion.copy(Q1.multiply(Q2)); }
+    this.cape.floor = y + .03; this.cape.update(dt, 1); if (this.rope) { b.bones.RightHand.getWorldPosition(V); this.rope.update(dt, V, y + .02); }
+    if (this.item && this.id === 'michael') this.item.visible = !g.s.shots.some((s) => s.k === 'wheel');
+  }
+}
+const M1 = new THREE.Matrix4(), Q1 = new THREE.Quaternion(), Q1b = new THREE.Quaternion(), Q2 = new THREE.Quaternion();
+
+// ---- foes
+const BODY = { runner: ['wolf', 1.02, 'hollow'], wolf: ['wolf', 1.1, 'bound'], tickler: ['tickler', .95, 'bound'], guard: ['guard', 2.1, 'hollow'], archer: ['archer', 1.9, 'hollow'], clinker: ['clinker', 1.05, 'bound'], snowling: ['snowling', 1.08, 'bound'], ledgeling: ['gargoyle', 1.3, 'bound'], rider: ['guard', 2.1, 'hollow'], giant: ['golem', 6.2, 'hollow'], twin: ['joshua', 1.4, 'hollow'], choir: ['archer', 2, 'hollow'] };
+export const modelsFor = (kinds) => [...new Set(kinds.map((k) => (BODY[k] || BODY.guard)[0]))];
+export class Foe {
+  constructor(f, m, group, fx) { const [, h, how] = BODY[f.kind] || BODY.guard; this.kind = f.kind; this.how = how; this.mat = how === 'hollow' ? hollow() : bound(m.mat); this.b = new Body(m, { height: h * (f.scale || 1), mat: this.mat, idle: f.kind === 'wolf' || f.kind === 'runner' ? 'none' : 'Idle', seed: f.id }); this.g = group; group.add(this.b.root); this.u = this.mat.userData.u; this.face_ = f.face; this.gone = 0; this.hitK = 0; this.fx = fx; this.id = f.id; this.bob = f.id * 1.7; if (how === 'hollow') for (const l of this.b.lod) for (const o of l) o.renderOrder = 3; }
+  on(e) { const b = this.b; if (e.e === 'hit') { this.hitK = 1; if (!this.quad) b.play('Hit_Reaction', { tag: 'hit', from: .22, to: .7, speed: 1.8, fade: .04 }); } if (e.e === 'warn' && b.m.hips) b.play(e.shape === 'ring' ? 'Charged_Spell_Cast' : e.shape === 'bolt' ? 'Archery_Aim_with_Lateral_Scan' : 'Double_Combo_Attack', { tag: 'do', from: 0, to: e.shape === 'ring' ? .42 : e.shape === 'bolt' ? .5 : .42, speed: .42 / e.time, hold: true, legs: 1, fade: .2 }); if (e.e === 'strike' && b.m.hips) b.play(/ring/.test(e.shape || '') ? 'Charged_Spell_Cast' : 'Double_Combo_Attack', { tag: 'do', from: .42, to: 1.1, speed: 2.4, legs: 1, fade: .05 }); }
+  update(g, f, k, dt) {
+    const b = this.b, r = b.root, q = this.prev || f, u = this.u; r.position.set(lerp(q.x, f.x, k), lerp(q.y, f.y, k), lerp(q.z, f.z, k)); let d = f.face - this.face_; while (d > Math.PI) d -= 6.28319; while (d < -Math.PI) d += 6.28319; this.face_ += d * Math.min(1, dt * 12); r.rotation.y = this.face_; const v = Math.hypot(f.vx, f.vz), fr = f.held > 0 || f.stone;
+    b.update(fr ? 0 : dt, { speed: v, lean: Math.min(.2, v * .02) }); const wind = f.st === 'wind' ? f.windK || 0 : 0; if (!b.m.hips) { // four legs, eight legs: crouch and shake before the leap
+      r.position.y += -wind * .12 * b.height + (f.st === 'wind' ? Math.sin(g.s.t * 50) * .008 : 0); r.rotation.x = f.on ? wind * .14 : -THREE.MathUtils.clamp(f.vy * .06, -.4, .4); if (this.kind === 'tickler') { r.position.y += Math.abs(Math.sin(g.s.t * 9 + this.bob)) * .05 * Math.min(1, v); r.rotation.z = Math.sin(g.s.t * 18 + this.bob) * .05 * Math.min(1, v); } }
+    this.hitK = Math.max(0, this.hitK - dt * 5); u.gHit.value = this.hitK; u.gWind.value += ((wind > 0 ? .35 + wind : 0) - u.gWind.value) * Math.min(1, dt * 12); const low = 1 - Math.max(0, f.shell) / f.max; u.gCrack.value += ((f.cracked ? 1 : low * .32) - u.gCrack.value) * Math.min(1, dt * 10); const mk = f.mark && f.mark.k; u.gCold.value += (((mk === 'chilled' || f.held > 0) ? 1 : 0) - u.gCold.value) * Math.min(1, dt * 8); u.gFire.value += ((mk === 'burning' ? 1 : 0) - u.gFire.value) * Math.min(1, dt * 8);
+    if (mk === 'burning' && Math.random() < dt * 22) this.fx.fire(r.position.x + (Math.random() - .5) * f.r, r.position.y + Math.random() * f.h * .8, r.position.z + (Math.random() - .5) * f.r, .5); if (mk === 'spinning') r.rotation.y += Math.sin(g.s.t * 14) * .3; if (mk === 'staggered') r.rotation.z = Math.sin(g.s.t * 8) * .09; else if (this.kind !== 'tickler') r.rotation.z *= .9; if (f.st === 'enter') { const e = Math.min(1, f.t / (f.wait || .7)); u.gGone.value = (1 - e) * .95; if (Math.random() < dt * 40) this.fx.one(f.x + (Math.random() - .5), f.y + Math.random() * .3, f.z + (Math.random() - .5), 0, 1.5, 0, { c: [1, .45, 1.9], life: .6, size: .13 }); } else if (!f.gone) u.gGone.value = Math.max(0, u.gGone.value - dt * 3);
+    if (f.gone) { if (this.how === 'hollow') { r.visible = false; } else { u.gFree && (u.gFree.value = Math.min(1, u.gFree.value + dt * 2)); r.visible = f.gone < 1.4; u.gGone.value = Math.max(0, f.gone - .8) * 1.6; } } r.updateMatrixWorld(true);
+  }
+  dispose() { this.b.root.removeFromParent(); this.mat.dispose(); }
+}
+
+// ---- sleepers: a real person, still, with a lamp of their own inside the crystal
+const WHO = { baker: 'baker', fiddler: 'fiddler', father: 'townsman', lady: 'townswoman', guard: 'guard' }, POSE = { baker: ['Crouch_Pull_and_Throw', 3.4], fiddler: ['Archery_Aim_with_Lateral_Scan', 1.6], father: ['Big_Wave_Hello', 1.5], lady: ['Talk_with_Hands_Open', 1.4] };
+export const sleeperModels = ['baker', 'fiddler', 'townsman', 'townswoman'];
+let people = {}; export const setPeople = (m) => { people = m; };
+PART.sleeper = (k, p, g) => {
+  const n = WHO[p.who] || 'townsman', m = people[n], v = (p.seed || 0) % 3; const sh = new THREE.Mesh(k.own('shell' + v, () => shell(v + 2, 1.95)), k.shellMat || (k.shellMat = k.mat('crystal').clone.call ? sleeperGlass() : null)); sh.renderOrder = 3; g.add(sh); const th = new THREE.Mesh(k.own('shellvine' + v, () => vines(v + 4, .62, 2.0, 7)), k.mat('thread')); g.add(th); let b = null; if (m) { const [clip, t] = p.pose || POSE[p.who] || POSE.father; b = new Body(m, { idle: 'none', height: HEIGHT[n], seed: p.seed || 0, shadow: false }); b.detail(p.close ? 0 : 1); b.idle && b.idle.setEffectiveWeight(0); const c = m.clips[clip]; const a = b.mx.clipAction(c); a.play(); a.time = t; b.mx.update(0); g.add(b.root); b.root.updateMatrixWorld(true); b.act = a; b.t0 = t; }
+  const warm = new THREE.Mesh(k.own('sleepglow', () => new THREE.PlaneGeometry(2.4, 2.8)), k.sleepMat || (k.sleepMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...AIR }, vertexShader: 'varying vec2 u; void main(){ u=uv*2.0-1.0; vec4 c=modelViewMatrix*vec4(0.0,1.0,0.0,1.0); c.xy+=position.xy; gl_Position=projectionMatrix*c; }', fragmentShader: 'varying vec2 u; uniform float aTime; void main(){ float r=length(u); float a=pow(max(0.0,1.0-r),2.2); gl_FragColor=vec4(vec3(1.0,.55,.22)*a*(.26+.05*sin(aTime*.9)),1.0); }' }))); warm.renderOrder = 2; g.add(warm);
+  return { b, tick: (s, dt, G) => { const d = Math.hypot(p.x - k.eye.x, p.z - k.eye.z); if (b) { b.root.visible = d < 42; if (d < 14) { b.act.time = b.t0 + Math.sin(G.s.t * .7 + p.x) * .035; b.mx.update(0); } } th.visible = d < 60; warm.visible = d < 60; if (s.st === 'dreaming' && k.fx && Math.random() < dt * 14) k.fx.one(p.x + (Math.random() - .5), p.y + 1 + Math.random(), p.z + (Math.random() - .5), 0, .7, 0, { c: [2.4, 1.5, .6], life: 1.4, size: .1, drag: .3 }); } };
+};
+import { crystal } from './glass.js'; const sleeperGlass = () => crystal({ alpha: .16, warm: .32, glow: .85 });

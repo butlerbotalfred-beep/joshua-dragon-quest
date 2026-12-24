@@ -2,8 +2,11 @@
 import { chapter } from '../sim/chapter.js';
 import { setPart } from '../sim/parts.js';
 export default chapter('1.1', (c) => {
-  c.look('woods-day'); c.dress('woods', { from: 312, hedges: [0, 312] });
+  c.look('woods-day'); c.lights = [[0, 'lane'], [306, 'woods-day', 40]]; c.ground = 'woods'; c.skyline = { h: 46, base: 2 };
+  c.dress('lane', { from: 0, to: 296, gaps: [[147, 176], [176, 210], [208, 220], [222, 266, -1], [222, 268, 1], [264, 272], [288, 304]] }); c.dress('woods', { from: 306 }); c.dress('motes', { kind: 'pollen' }); c.dress('sign', { d: 8, side: 3.8, yaw: .4 });
+  c.dress('crystals', { at: [[17, -4.4, 1, 1], [46, 4.6, .9, 2], [70, -4.8, 1.1, 3], [97, 4.4, 1, 4], [186, -9.5, 1.2, 5], [199, 9.4, 1.1, 6], [229, 7.5, .8, 7], [334, 4.6, .8, 8], [366, -4.8, 1, 9], [392, 5, .8, 10], [421, -4.6, 1.2, 11], [440, 9, 1.3, 12], [455, -8.6, 1.2, 13], [490, 4.6, .9, 14]] });
   c.route([[0, 0, 0, 3.4], [5, 45, 0, 3.4], [-4, 95, .4, 3], [-8, 130, .4, 2.8], [-4, 150, 0, 4], [-4, 170, 0, 4], [2, 192, 2.4, 9], [6, 214, 2.4, 3], [2, 236, 2.6, 6.5], [-4, 262, 2.6, 5], [-8, 288, 2.6, 2.6], [-6, 308, 2.6, 2.6], [6, 334, 2.2, 3.2], [16, 372, 1.6, 3], [10, 412, 1.2, 3], [4, 446, 1, 8], [10, 482, .6, 3], [18, 520, .4, 6]], { kind: 'hill', rise: 5.5, from: 1.5, to: 12 });
+  c.trees(306, 520, { step: 4.6, clear: [[437, 455]] }); c.trees(300, 520, { step: 9, near: 14, far: 30, r: [1.8, 3] }); c.trees(0, 300, { see: 'oak', step: 15, near: 5, far: 22, r: [.34, .6], gap: 6, h: 6, tall: 8, clear: [[222, 262]] });
   // the ford: a pool across the road, and a fall on the far side with the road going on above it
   const POOL = [151, 157], TOP = 2.4;
   const GAP = [294, 300];

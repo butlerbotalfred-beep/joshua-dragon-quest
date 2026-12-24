@@ -21,7 +21,11 @@ export function patch(m, f, key) { const old = m.userData.patches || []; m.userD
 const raw = (hex, k = 1) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16 & 255) / 255 * k, (n >> 8 & 255) / 255 * k, (n & 255) / 255 * k]; };
 // how the sky looks over each place, where one can see it: zenith color, clouds, stars
 const SKY = { park: [[.10, .24, .50], .55, 0], sky: [[.09, .22, .48], .5, 0], forest: [[.20, .30, .30], .1, 0], dawn: [[.16, .22, .42], .45, .15], sunrise: [[.17, .22, .44], .5, .1], sunset: [[.14, .15, .34], .5, .1], night: [[.012, .02, .055], .22, 1], none: [[.01, .01, .02], 0, 0] };
-export const lookOf = (id) => LOOKS[id] || LOOKS['woods-day'];
+// further kinds of light that the build needed beside those of the plan
+const MORE = { lane: { sun: '#ffe3b4', sunPower: 5.6, sunHeight: 34, sunSide: -52, sky: 'park', skyPower: .75, fogDensity: .0075, fogColor: '#6f8b96', fogTowardSun: '#ffcf8c', exposure: .98, bloom: .24, tintShadows: '#e6f0ff', tintLights: '#fff2d8', saturation: 1.08, clouds: .6 } };
+const PLAN = LOOKS.looks || LOOKS;
+export const lookOf = (id) => PLAN[id] || MORE[id] || PLAN['woods-day'];
+export const addLook = (id, l) => { MORE[id] = l; };
 
 export class Light {
   constructor(scene, renderer) {
@@ -48,14 +52,18 @@ export class Light {
   }
   // yaw: which way the route runs where this light begins; the sun's side is counted from there
   async set(id, yaw = 0, quick = false) {
-    const L = lookOf(id); this.id = id; this.look = L; this.yaw = yaw; const e = L.sunHeight * Math.PI / 180, a = yaw - (L.sunSide || 0) * Math.PI / 180, d = this.dir = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)); AIR.aSun.value.copy(d);
+    const L = lookOf(id); this.id = id; this.yaw = yaw; this.put(L, sunDir(L, yaw)); if (!quick) this.scene.environment = await this.env(L.sky) || await this.env('night'); if (this.onLook) this.onLook(L);
+  }
+  // partly one light and partly another
+  mix(a, b, k, ya, yb) { const A = lookOf(a), B = lookOf(b), L = { ...(k < .5 ? A : B) }; for (const f of ['sunPower', 'skyPower', 'fogDensity', 'exposure', 'bloom', 'saturation', 'fogHeight', 'hemi', 'fillPower', 'clouds', 'stars', 'open', 'aurora', 'lantern']) if (A[f] !== undefined || B[f] !== undefined) { const x = A[f] ?? DEF[f] ?? B[f], y = B[f] ?? DEF[f] ?? A[f]; L[f] = x + (y - x) * k; } for (const f of ['sun', 'fill', 'fogColor', 'fogTowardSun', 'tintShadows', 'tintLights', 'zenith', 'ground']) { const x = A[f] || B[f], y = B[f] || A[f]; if (x && y) L[f] = '#' + C1.set(x).lerp(C2.set(y), k).getHexString(); } const d = sunDir(A, ya).lerp(sunDir(B, yb), k).normalize(); this.put(L, d); const e = this.envs[(k < .5 ? A : B).sky]; if (e) this.scene.environment = e; if (this.onLook) this.onLook(L); }
+  put(L, d) {
+    this.look = L; this.dir = d; AIR.aSun.value.copy(d);
     const lightDir = this.lightDir = d.clone(); if (lightDir.y < .22) { lightDir.y = .22; lightDir.normalize(); }
     this.sun.color.set(L.sun); this.sun.intensity = L.sunPower; this.fill.color.set(L.fill || '#9cc4ff'); this.fill.intensity = L.fillPower ?? .55; this.fogD = L.fogDensity;
     AIR.aCool.value.fromArray(raw(L.fogColor)); AIR.aWarm.value.fromArray(raw(L.fogTowardSun)); const c = AIR.aCool.value, sk = SKY[L.sky] || SKY.forest; AIR.aHigh.value.set(c.x * 2.5 + .03, c.y * 2.1 + .02, c.z * 1.9 + .01).multiplyScalar(L.sky === 'night' || L.sky === 'none' ? .55 : 1); AIR.aFog.value.set(L.fogDensity, L.fogHeight ?? .085, 0, 1);
     const S = this.sky.material.uniforms; S.sZen.value.fromArray(L.zenith ? raw(L.zenith) : sk[0]); S.sCloud.value = L.clouds ?? sk[1]; S.sStar.value = L.stars ?? sk[2]; S.sOpen.value = L.open ?? (L.sky === 'forest' ? .25 : L.sky === 'none' ? 0 : 1); S.sAur.value = L.aurora || 0;
     this.hemi.color.setRGB(...raw(L.fogColor, 2.6).map((v) => Math.min(1, v + .12))); this.hemi.groundColor.set(L.ground || '#3c3226'); this.hemi.intensity = L.hemi ?? .3;
-    this.scene.environmentIntensity = L.skyPower; if (!quick) this.scene.environment = await this.env(L.sky) || await this.env('night');
-    if (this.onLook) this.onLook(L);
+    this.scene.environmentIntensity = L.skyPower; 
   }
   shadows(size, reach) { const s = this.sun.shadow; if (size !== s.mapSize.x) { s.mapSize.set(size, size); if (s.map) { s.map.dispose(); s.map = null; } } this.reach = reach; Object.assign(s.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 5, far: 190 }); s.camera.updateProjectionMatrix(); this.sun.castShadow = size > 0; }
   // the shadow's square follows the player, in whole steps of its own dots so that edges don't crawl
@@ -64,4 +72,6 @@ export class Light {
     S.target.position.copy(p); S.position.copy(p).addScaledVector(D, 95); S.target.updateMatrixWorld(); this.fill.target.position.copy(p); this.fill.position.copy(p).add(R_.set(-D.x * 14, 9, -D.z * 14)); this.fill.target.updateMatrixWorld(); this.sky.position.copy(at); AIR.aTime.value += dt;
   }
 }
+const sunDir = (L, yaw) => { const e = L.sunHeight * Math.PI / 180, a = yaw - (L.sunSide || 0) * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)); };
+const DEF = { fogHeight: .085, hemi: .3, fillPower: .55 }, C1 = new THREE.Color(), C2 = new THREE.Color();
 const UP = new THREE.Vector3(0, 1, 0), R_ = new THREE.Vector3(), U_ = new THREE.Vector3(), P_ = new THREE.Vector3();

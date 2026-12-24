@@ -18,7 +18,7 @@ vec3 triN(sampler2D t, vec3 p, vec3 b, vec3 n, float k, out float r){ vec4 x=tex
 // A surface laid over whatever stands there by its place in the world, with something settled on top: moss, snow, ash, leaves.
 //   surface('blocks', { scale: .4, top: 'moss', lo: .3, hi: .7 })
 export function surface(name, o = {}) {
-  const m = new THREE.MeshStandardMaterial({ color: o.color || 0xffffff, roughness: 1, metalness: o.metal || 0, side: o.side || THREE.FrontSide }), S = o.scale || .4, k = o.bump ?? .9, uv = !!o.uv;
+  const m = new THREE.MeshStandardMaterial({ color: o.color || 0xffffff, roughness: 1, metalness: o.metal || 0, side: o.side || THREE.FrontSide }), S = o.scale || .4, k = o.bump ?? .9, uv = !!o.uv; for (const n of [name, o.top]) if (n) { color(n); bumps(n); }
   patch(m, (s) => {
     worldSpace(s); Object.assign(s.uniforms, { sC: { value: color(name) }, sN: { value: bumps(name) } }); if (o.top) Object.assign(s.uniforms, { tC: { value: color(o.top) }, tN: { value: bumps(o.top) } });
     if (uv) s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvU=uv;');
@@ -30,7 +30,7 @@ export function surface(name, o = {}) {
 }
 // The ground: a way, what grows beside it, and what shows where it is steep. Water darkens it.
 export function groundMaterial({ path = 'floor', ground = 'moss', steep = 'rock', pathScale = .21, scale = .33, wet = 0, snow = 0 }) {
-  const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
+  const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 }); for (const n of [path, ground, steep]) { color(n); bumps(n); }
   patch(m, (s) => { worldSpace(s); Object.assign(s.uniforms, { pC: { value: color(path) }, pN: { value: bumps(path) }, gC: { value: color(ground) }, gN: { value: bumps(ground) }, rC: { value: color(steep) }, rN: { value: bumps(steep) } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float gw; varying float vGw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGw=gw;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying float vGw; uniform sampler2D pC,pN,gC,gN,rC,rN;\n${TRI}\nfloat gK,gS; vec3 gB2;`)
@@ -50,7 +50,7 @@ export function leafy(map, { cut = .5, thru = 1.6, sway = .06, tall = 1, atlas =
 }
 // Water: moving ripples over a color that deepens, bright toward the sun.
 export function water({ color: c = 0x1c4a4c, deep = 0x0a2226, flow = [0, .3], foam = .4, alpha = .86 } = {}) {
-  const m = new THREE.MeshStandardMaterial({ color: c, roughness: .06, metalness: 0, transparent: true, opacity: alpha }); patch(m, (s) => { worldSpace(s); Object.assign(s.uniforms, { wN: { value: bumps('moss') }, wC: { value: color('ice') }, wDeep: { value: new THREE.Color(deep) } });
+  bumps('moss'); color('ice'); const m = new THREE.MeshStandardMaterial({ color: c, roughness: .06, metalness: 0, transparent: true, opacity: alpha }); patch(m, (s) => { worldSpace(s); Object.assign(s.uniforms, { wN: { value: bumps('moss') }, wC: { value: color('ice') }, wDeep: { value: new THREE.Color(deep) } });
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform sampler2D wN,wC; uniform vec3 wDeep; uniform float aTime;`).replace('#include <map_fragment>', `vec2 fl=vec2(${flow[0].toFixed(2)},${flow[1].toFixed(2)}); vec2 w1=vWP.xz*.16+fl*aTime*.5,w2=vWP.zx*.27-fl.yx*aTime*.33; float fo=texture2D(wC,vWP.xz*.21+fl*aTime*.7).r*texture2D(wC,vWP.zx*.33-fl.yx*aTime*.4).r; diffuseColor.rgb=mix(wDeep,diffuseColor.rgb,.35+.65*fo); diffuseColor.rgb+=vec3(.75,.85,.88)*smoothstep(.62,.9,fo)*${foam.toFixed(2)};`)
       .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(wN,w1).xy+texture2D(wN,w2).xy-1.0; normal=normalize((viewMatrix*vec4(normalize(vec3(a.x*.5,1.0,a.y*.5)),0.0)).xyz); }`); }, ['water', flow, foam].join()); return m;
 }

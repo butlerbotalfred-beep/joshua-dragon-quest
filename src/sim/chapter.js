@@ -26,10 +26,14 @@ export function chapter(id, write, plan = null) {
       gate: (pid, k, d, o = {}) => { const at = w.at(d, o.side || 0); const p = c.part(pid, k, at, o); const shut = o.shut || ['shut', 'burning', 'breaking', 'flowing', 'wet', 'whole', 'up']; later.push({ k: 'box', x: at.x, z: at.z, yaw: at.yaw, hx: o.wide || at.w + 5, hz: o.thick || .7, h: o.high || 6, when: [pid, ...shut], see: false, surf: 'wood' }); return p; },
       beat: (o) => { c.beats.push(o); return c; },
       say: (d, scene, a = 1, b = a) => { const l = []; for (let i = a; i <= b; i++) l.push(`${scene}-${String(i).padStart(2, '0')}`); c.says.push({ d, l }); }, lines: (scene, a = 1, b = a) => { const l = []; for (let i = a; i <= b; i++) l.push(`${scene}-${String(i).padStart(2, '0')}`); return l; },
+      // trees along the way, standing where nobody has to walk: o.r how thick, o.near and o.far how far from the edge
+      trees: (from, to, o = {}) => { const r = maker(seedOf(id + from + (o.see || ''))), R = (a, b) => a + (b - a) * r(), step = o.step || 5, put = c.treeList = c.treeList || []; for (let d = from; d < to; d += step) for (const side of [-1, 1]) { const th = R(...(o.r || [1.5, 2.6])), p = w.at(d + R(-step, step) * .5, 0), e = (o.near ?? .8) + th * 1.45 + Math.pow(r(), 1.6) * ((o.far ?? 22) - (o.near ?? .8)), q = w.at(p.d, side * (p.w + e)); if (put.some((t) => Math.hypot(t.x - q.x, t.z - q.z) < (t.r + th) * (o.gap ?? 1.5)) || (o.clear || []).some(([a, b]) => p.d > a && p.d < b)) continue; const s = c.solid({ k: 'cyl', x: q.x, z: q.z, r: th, h: o.h || 14, sink: .3, see: o.see || 'redwood', seed: put.length, tall: o.tall, hue: o.hue, surf: 'wood', tree: 1 }); put.push(s); } },
       dress: (k, o = {}) => { c.dressing.push({ k, ...o }); }, look: (x) => { c.lookId = x; }, view: (n, o) => { c.views[n] = o; }, step: (f) => c.hooks.push(f), begin: (at) => { c.start = at; },
     };
     write(c);
     w.build(c.shapeFn, c.margin || 34, seedOf(id) & 255);
+    // no tree may stand on the way, however it winds
+    for (let i = later.length - 1; i >= 0; i--) if (later[i].tree && w.edge(later[i].x, later[i].z) < later[i].r * 1.2 + .35) later.splice(i, 1);
     for (const s of later) { if (s.y === undefined) s.y = w.height(s.x, s.z) - (s.sink ?? .4); w.solid(s); }
     for (const p of Object.values(c.parts)) if (p.y === undefined) p.y = w.height(p.x, p.z);
     c.beats = data.beats.map((b, i) => { const o = c.beats[i] || {}; if (o.k && o.k !== b.k) throw Error(`${id}: beat ${i} is ${b.k} in the plan and ${o.k} in the chapter`); return { ...b, note: b.note || '', i, ...o }; });
