@@ -1,0 +1,241 @@
+{
+ "at": "2026-12-24T16:03:36.040Z",
+ "commit": "990e1ab+",
+ "runs": [
+  {
+   "id": "6.4",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.88,
+   "wall": 0.72,
+   "speed": 324,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 11.7,
+    "1": 56.3,
+    "2": 41.5,
+    "3": 73.1,
+    "4": 50.1
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 73,
+   "hash": 3690739320,
+   "cps": [
+    [
+     2,
+     68
+    ],
+    [
+     3,
+     109.6
+    ],
+    [
+     4,
+     182.7
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "beatdone": 5,
+    "climbup": 16,
+    "land": 8,
+    "part": 19,
+    "looksat": 7,
+    "line": 28,
+    "jump": 205,
+    "checkpoint": 3,
+    "goal": 2,
+    "found": 1,
+    "caughtup": 3,
+    "offerschair": 1,
+    "sitsdown": 4,
+    "step": 3,
+    "swap": 1,
+    "getsup": 1,
+    "use": 2,
+    "takesshell": 1,
+    "shesits": 1,
+    "hint": 1,
+    "solved": 1,
+    "placed": 1,
+    "scene": 1,
+    "sceneEnd": 1,
+    "fifthlight": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "6.4",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.04,
+   "wall": 0.64,
+   "speed": 284,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 9.1,
+    "1": 54.3,
+    "2": 24.3,
+    "3": 73.1,
+    "4": 21.6
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 73,
+   "hash": 266169180,
+   "cps": [
+    [
+     2,
+     63.4
+    ],
+    [
+     3,
+     87.8
+    ],
+    [
+     4,
+     160.9
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "beatdone": 5,
+    "part": 20,
+    "looksat": 7,
+    "line": 28,
+    "climbup": 17,
+    "jump": 196,
+    "land": 6,
+    "checkpoint": 3,
+    "goal": 2,
+    "found": 2,
+    "caughtup": 2,
+    "offerschair": 1,
+    "sitsdown": 4,
+    "step": 3,
+    "swap": 1,
+    "getsup": 1,
+    "use": 3,
+    "takesshell": 1,
+    "shesits": 1,
+    "solved": 1,
+    "placed": 1,
+    "scene": 1,
+    "sceneEnd": 1,
+    "fifthlight": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "6.4",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.71,
+   "wall": 0.49,
+   "speed": 330,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 8.4,
+    "1": 45.2,
+    "2": 19.9,
+    "3": 73.1,
+    "4": 16.3
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 73,
+   "hash": 879188189,
+   "cps": [
+    [
+     2,
+     53.6
+    ],
+    [
+     3,
+     73.5
+    ],
+    [
+     4,
+     146.6
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "caughtup": 3,
+    "beatdone": 5,
+    "part": 17,
+    "looksat": 5,
+    "line": 26,
+    "climbup": 9,
+    "jump": 169,
+    "land": 1,
+    "checkpoint": 3,
+    "goal": 2,
+    "offerschair": 1,
+    "sitsdown": 4,
+    "step": 3,
+    "found": 1,
+    "swap": 1,
+    "getsup": 1,
+    "use": 2,
+    "takesshell": 1,
+    "shesits": 1,
+    "solved": 1,
+    "placed": 1,
+    "scene": 1,
+    "sceneEnd": 1,
+    "fifthlight": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}
