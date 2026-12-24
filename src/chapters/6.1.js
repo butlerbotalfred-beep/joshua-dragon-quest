@@ -4,7 +4,7 @@ import { V, by, household, bowing, table, setPart, near } from '../sim/beneath.j
 import { say } from '../sim/beats.js';
 const PI = Math.PI;
 export default chapter('6.1', (c) => {
-  c.look('home-gate'); c.skyline = false; c.cast = ['renee', 'speedy', 'ember', 'frosty', 'samson']; c.ground = 'boards';
+  c.look('home-gate'); c.skyline = false; c.cast = ['renee', 'speedy', 'ember', 'frosty', 'samson', 'townsman', 'townswoman', 'baker']; c.ground = 'plaster'; c.world.hide = () => true;
   const UP = 4.6, GATE = 26, STAIR = [164, 179], ROOM = { x: 52, z: 198 };
   c.route([[0, 0, 0, 9], [0, 18, 0, 10], [0, GATE - 1, 0, 7], [0, GATE + 1, 0, 3], [0, 33, 0, 4], [0, 35, 0, 5.4], [0, 47, 0, 5.4], [0, 49, 0, 2.2], [0, 71, 0, 2.2], [0, 73, 0, 4.4], [0, 79, 0, 4.4], [0, 81, 0, 2], [0, 83, 0, 6.4], [0, 99, 0, 6.4], [0, 101, 0, 2], [0, 103, 0, 3.6], [0, 108, 0, 3.6], [0, 110, 0, 2], [0, 112, 0, 6.4], [0, 124, 0, 6.4], [0, 126, 0, 2.6], [0, 146, 0, 2.6], [0, 148, 0, 5.4], [0, 161, 0, 5.4], [0, STAIR[0], 0, 2], [0, STAIR[1], UP, 2], [0, 182, UP, 2.4], [5, 186, UP, 2.4], [40, 186, UP, 2.4], [ROOM.x - 6, 186, UP, 2.4], [ROOM.x, 190, UP, 2], [ROOM.x, 193, UP, 5.4], [ROOM.x, 206, UP, 5.4]], { kind: 'wall', rise: 9, from: .4, to: 1.4 });
   const D = (z) => { let lo = 0, hi = c.world.progress(0, 182, 180).d; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (c.world.at(m).z < z) lo = m; else hi = m; } return lo; }, G = (x, d) => c.world.progress(x, 186, d).d, beat = (g) => g.s.beat.i, L = (a, b) => c.lines('6.1p', a, b);
@@ -21,7 +21,7 @@ export default chapter('6.1', (c) => {
   const BUTLER = { x: 0, z: 78.4 }, TABLE = { x: 3.4, z: 91 };
   c.part('trays', 'lever', { x: 4.2, z: 37.4, yaw: -PI / 2, fy: 0 }, { on: { off: { use: 'on' } }, r: 2, see: 'trayrack', did: (g) => { V(g).tray = 1; say(g, L(10, 13)); g.ev('traytaken', {}); } });
   c.part('sideboard', 'lever', { x: -2.8, z: 105.6, yaw: PI / 2, fy: 0 }, { on: { off: { use: 'on' } }, r: 2, see: 'sideboard', off: (g) => !V(g).tray, did: (g) => { V(g).tray = 0; V(g).put = 1; g.ev('traydown', {}); setPart(g, 'kitchendoor', 'open'); } });
-  c.part('chair0', 'lever', { x: 1.5, z: 89.6, yaw: PI / 2, fy: 0 }, { r: 1.3, see: 'chair' }); c.part('chair1', 'lever', { x: 1.5, z: 92.4, yaw: PI / 2, fy: 0 }, { r: 1.3, see: 'chair' }); c.box({ x: TABLE.x, z: TABLE.z, yaw: 0, fy: 0 }, .9, .85, 3.8, { see: 'longtable', surf: 'wood' });
+  c.part('chair0', 'lever', { x: 1.5, z: 89.6, yaw: PI / 2, fy: 0 }, { r: 1.3, see: 'chair' }); c.part('chair1', 'lever', { x: 1.5, z: 92.4, yaw: PI / 2, fy: 0 }, { r: 1.3, see: 'chair' }); c.box({ x: TABLE.x, z: TABLE.z, yaw: 0, fy: 0 }, .9, .85, 3.8, { see: 'dinnertable', surf: 'wood' });
   c.part('diners', 'prop', { ...TABLE, yaw: 0, fy: 0 }, { st: 'up', r: 0, see: 'diners' });
   c.gate('butlerdoor', 'prop', D(81), { st: 'shut', on: {}, wide: 5, high: 5, thick: .3, see: 'housedoor' }); c.gate('diningdoor', 'prop', D(101), { st: 'shut', on: {}, wide: 5, high: 5, thick: .3, see: 'housedoor' }); c.gate('kitchendoor', 'prop', D(110), { st: 'shut', on: {}, wide: 5, high: 5, thick: .3, see: 'housedoor' });
   const at = (g) => beat(g) === 2 && g.s.beat.st === 'on';
@@ -61,7 +61,7 @@ export default chapter('6.1', (c) => {
   const TRAP = { x: ROOM.x + 2.9, z: ROOM.z + 3.1 }, SIT = { joshua: [-2.4, -.6], daniel: [1.7, .4], vanessa: [-.6, 1.9], michael: [.4, -2.3], renee: [-3.6, 2] }, SAYS = { joshua: [1, 1], daniel: [2, 2], vanessa: [3, 3], michael: [4, 6], renee: [7, 8] };
   c.seats = SIT; c.part('trapdoor', 'lever', { ...TRAP, yaw: 0, fy: UP }, { st: 'under', on: { found: { use: 'open' } }, r: 1.6, see: 'trapdoor', off: (g) => beat(g) !== 7 });
   const place = (id) => ({ x: ROOM.x + SIT[id][0], z: ROOM.z - 1 + SIT[id][1], y: UP }), resting = (g) => beat(g) === 7 && g.s.beat.st === 'on'; c.part('reneesits', 'prop', { x: ROOM.x + SIT.renee[0], z: ROOM.z - 1 + SIT.renee[1], yaw: 1.9, fy: UP }, { st: 'away', r: 0, see: 'reneesits' }); c.part('nightlamp', 'prop', { x: ROOM.x, z: ROOM.z - 1, yaw: 0, fy: UP }, { r: 0, see: 'nightlamp' });
-  c.sits = (g, id) => { if (c.sat(g, id)) return 'sit'; return resting(g) && !g.isPlayer(id) && Math.hypot(g.s.heroes[id].x - place(id).x, g.s.heroes[id].z - place(id).z) < .7 ? 'sit' : ''; };
+  c.sits = (g, id) => { if (c.sat(g, id)) return 'chair'; return resting(g) && !g.isPlayer(id) && Math.hypot(g.s.heroes[id].x - place(id).x, g.s.heroes[id].z - place(id).z) < .7 ? 'sit' : ''; };
   const unheard = (g) => Object.keys(SAYS).filter((id) => !(V(g).by || []).includes(id) && !g.isPlayer(id));
   c.beat({ k: 'rest', d: end, trig: 2, goal: 3, music: 'family', sits: 1, start: (g) => { V(g).by = []; setPart(g, 'reneesits', 'here'); }, done: (g) => g.s.parts.trapdoor.st === 'open' && g.s.parts.trapdoor.t > 1.4,
     step: (g, b, dt) => { const s = g.s, v = V(g); for (const h of g.heroes) if (!g.isPlayer(h.id)) h.ai.asked = { ...place(h.id) }; else h.ai.asked = null; let t = null;
@@ -70,5 +70,5 @@ export default chapter('6.1', (c) => {
     bot: (g, h, inp, bot) => { const id = bot.kind === 'teen' ? null : unheard(g)[0], p = id ? place(id) : c.parts.trapdoor; if (g.s.saying || g.s.queue.length) return true; if (Math.hypot(h.x - p.x, h.z - p.z) > 1.5) { bot.go(g, h, p.x, p.z, inp, .4); return true; } if (!bot.press && bot.t > (bot.next || 0)) { bot.next = bot.t + .8; bot.hit(id ? 'y' : 'rb', .07); } return true; } });
   c.lights = [[0, 'home-gate'], [D(GATE + 1), 'home-dark'], [D(163), 'home-moon']];
   c.dress('home', { GATE, STAIR, UP, ROOM, SEAT, TABLE, BUTLER, TRAP, SIT });
-  c.view('wide', { d: D(83), back: 0, up: 1.9, side: 4.6, look: [D(95), 1.1, -2.4], fam: [D(88.5), 1.6], cast: {}, then: (g) => { g.jump(2); g.s.beat.st = 'on'; Object.assign(V(g), { tray: 1, walked: 1, bowed: 1 }); }, wait: 30 }); c.view('play', { d: D(70), back: 5, up: 1.7, fam: [D(70), 0], cast: {} });
+  c.view('wide', { d: D(83), back: 0, up: 1.9, side: 4.6, look: [D(95), 1.1, -2.4], fam: [D(88.5), 1.6], cast: {}, then: (g) => { g.jump(2); g.s.beat.st = 'on'; Object.assign(V(g), { tray: 1, walked: 1, bowed: 1 }); }, wait: 30 }); c.view('play', { d: D(55), back: 5, up: 1.8, side: .7, fam: [D(55), -.5], look: [D(68), 1.15, -.3], cast: {}, wait: 200 });
 });

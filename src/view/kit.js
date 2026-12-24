@@ -22,7 +22,7 @@ export const addMaterial = (n, f) => { if (MATS[n]) throw new Error(`two kits bo
 // materials whose heavy shapes are built of cut blocks: far away their edges are left square
 const SQUARE = new Set(['bonetrim', 'vaultstone', 'cragstone', 'stone', 'drystone', 'rusttile', 'cityiron']);
 export class Kit {
-  constructor(chapter, scene, { level } = {}) { this.c = chapter; this.w = chapter.world; this.level = level; this.root = new THREE.Group(); this.plants = new THREE.Group(); this.root.add(this.plants); scene.add(this.root); this.mats = {}; this.batches = {}; this.moving = []; this.parts = {}; this.ticks = []; this.r = maker(seedOf(chapter.id + 'kit')); this.garden = new Garden(chapter, this.plants); this.shapes = new Map(); this.lights = []; this.hears = {}; }
+  constructor(chapter, scene, { level } = {}) { this.c = chapter; this.w = chapter.world; this.rooms = this.w.rooms = []; this.level = level; this.root = new THREE.Group(); this.plants = new THREE.Group(); this.root.add(this.plants); scene.add(this.root); this.mats = {}; this.batches = {}; this.moving = []; this.parts = {}; this.ticks = []; this.r = maker(seedOf(chapter.id + 'kit')); this.garden = new Garden(chapter, this.plants); this.shapes = new Map(); this.lights = []; this.hears = {}; }
   // a piece of the scenery that answers when something happens in the rules
   hear(name, f) { (this.hears[name] = this.hears[name] || []).push(f); }
   on(e) { for (const f of this.hears[e.e] || []) f(e); }

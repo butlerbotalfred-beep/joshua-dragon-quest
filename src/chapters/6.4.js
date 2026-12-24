@@ -28,7 +28,7 @@ export default chapter('6.4', (c) => {
   c.part('fifthplace', 'lever', { ...FIFTH, fy: F }, { on: { off: { use: 'on' } }, who: ['daniel'], r: 2.6, tall: 3, see: 'shellplace', off: (g) => beat(g) !== 2 || V(g).shell !== 1, did: (g) => { V(g).shell = 2; g.ev('shesits', { ...FIFTH, y: F }); } });
   c.part('fivelights', 'prop', { x: 0, z: OUT, yaw: PI, fy: F }, { st: 'shut', r: 0, see: false }); c.gate('lightdoor', 'prop', D(OUT), { st: 'shut', on: {}, wide: 5, high: 6, thick: .4, see: 'fivelights' });
   const lit = (g) => (V(g).places || []).filter(Boolean).length; c.lit = (g) => lit(g) + (V(g).fifth ? 1 : 0);
-  c.sits = (g, id) => ((V(g).places || []).includes(id) && beat(g) < 4 ? 'sit' : '');
+  c.sits = (g, id) => ((V(g).places || []).includes(id) && beat(g) < 4 ? 'chair' : '');
   // round the table and not over it: first out beside it, then to its foot, then up the other side
   const round = (h, q) => { const a = Math.sign(h.x) || 1, b = Math.sign(q.x), beside = Math.abs(h.z - T.z) < 3.8; if (a !== b) return beside ? { x: a * 3.7, z: h.z > T.z + 3 || Math.abs(h.x) < 3.1 ? h.z - 1 : T.z - 4.8 } : { x: b * 3.7, z: Math.min(h.z, T.z - 4.6) }; return Math.abs(h.x) < 2.8 && Math.abs(h.z - q.z) > .7 ? { x: b * 3.7, z: h.z } : q; };
   const table = (g, dt) => { const s = g.s, v = V(g), P = v.places = v.places || [0, 0, 0, 0]; v.wait = v.wait || {};

@@ -1,7 +1,7 @@
 // Scenes: who speaks, who looks at whom, and where the camera stands. A shot has a reason: wide to say where we are,
 // medium for whoever speaks, over a shoulder for two, close for a change of mind. It cuts on a line, never in between.
 import * as THREE from 'three';
-import { inside, wrap } from './camera.js';
+import { inside, behind, wrap } from './camera.js';
 const A = new THREE.Vector3(), B = new THREE.Vector3(), D = new THREE.Vector3(), RAD = Math.PI / 180;
 const HERO = ['joshua', 'daniel', 'vanessa', 'michael'];
 export class Director {
@@ -53,7 +53,7 @@ export class Director {
   pair(sp, all) { sp.head(A); const to = this.who(this.last); if (to && to !== sp && all.includes(to)) return [sp, to]; let L = null, d = 99; for (const p of all) if (p !== sp) { p.head(B); const e = B.distanceTo(A); if (e < d) { d = e; L = p; } } return L ? [sp, L] : [sp]; }
   // how bad a place for the camera is: walls, faces in the way, crossing over to the other side
   cost(pos, aim, but) {
-    const g = this.v.g; let c = 0; if (inside(g, pos.x, pos.y, pos.z)) c += 20; for (let i = 1; i < 10; i++) { D.lerpVectors(pos, aim, i / 10); if (inside(g, D.x, D.y, D.z)) { c += 12; break; } } const gy = g.world.height(pos.x, pos.z); if (pos.y < gy + .35) c += 8;
+    const g = this.v.g; let c = 0; if (inside(g, pos.x, pos.y, pos.z) || behind(g, aim, pos.x, pos.y, pos.z)) c += 20; for (let i = 1; i < 10; i++) { D.lerpVectors(pos, aim, i / 10); if (inside(g, D.x, D.y, D.z)) { c += 12; break; } } const gy = g.world.height(pos.x, pos.z); if (pos.y < gy + .35) c += 8;
     for (const p of this.cast()) { p.head(D); const h = p.b.height; const ex = D.x - pos.x, ez = D.z - pos.z, d = Math.hypot(ex, ez), ax = aim.x - pos.x, az = aim.z - pos.z, l = Math.hypot(ax, az) || 1, t = (ex * ax + ez * az) / l, off = Math.abs(ex * az - ez * ax) / l; if (d < .75) c += 9; if (but.includes(p)) continue; if (t > .1 && t < l - .3 && off < .42 && pos.y + (aim.y - pos.y) * t / l < D.y + .25) c += 5; if (t > .1 && t < 1.1 && off < 1) c += 2.5; } return c;
   }
   single(H, f, fov, tall, p) {
@@ -66,8 +66,10 @@ export class Director {
   }
   // several people at once: stand back until everybody fits
   fit(all, yaw, fov, up, room, also) {
-    const P = []; for (const p of all) { p.head(A); P.push(A.clone().setY(A.y + .22)); P.push(A.clone().setY(Math.max(A.y - p.b.height * .5, A.y - .9))); } if (also) P.push(also.clone()); const c = new THREE.Vector3(); for (const p of P) c.add(p); c.divideScalar(P.length); const asp = this.v.cam3.aspect, tv = Math.tan(fov * RAD / 2) * .84, th = tv * asp; let best = null, bc = 1e9;
-    for (const da of [0, .3, -.3, .65, -.65, 1.1]) { const y = yaw + da, dx = Math.sin(y), dz = Math.cos(y); let d = 2; for (const p of P) { const rx = p.x - c.x, rz = p.z - c.z, along = rx * dx + rz * dz, si = Math.abs(rx * dz - rz * dx), ve = Math.abs(p.y - c.y); d = Math.max(d, along + (si + .3 * room) / th, along + (ve + .12 * room) / tv); } const pos = new THREE.Vector3(c.x + dx * d, c.y + up, c.z + dz * d); pos.y = Math.max(pos.y, this.v.g.world.height(pos.x, pos.z) + .5); let q = this.cost(pos, c, all) + Math.abs(da) * 2; for (const p of all) { p.head(D); D.y -= p.b.height * .38; const e = D.clone(); for (let i = 1; i < 12; i++) { D.lerpVectors(pos, e, i / 12); if (inside(this.v.g, D.x, D.y, D.z)) { q += 2.5; break; } } } if (q < bc) { bc = q; best = pos; } } return { pos: best, look: c, fov, push: .02, mark: null };
+    const g_ = this.v.g, P = []; for (const p of all) { p.head(A); P.push(A.clone().setY(A.y + .22)); P.push(A.clone().setY(Math.max(A.y - p.b.height * .5, A.y - .9))); } if (also) P.push(also.clone()); const c = new THREE.Vector3(); for (const p of P) c.add(p); c.divideScalar(P.length); const asp = this.v.cam3.aspect, tv = Math.tan(fov * RAD / 2) * .84, th = tv * asp; let best = null, bc = 1e9;
+    for (const da of [0, .3, -.3, .65, -.65, 1.1]) { const y = yaw + da, dx = Math.sin(y), dz = Math.cos(y); let d = 2; for (const p of P) { const rx = p.x - c.x, rz = p.z - c.z, along = rx * dx + rz * dz, si = Math.abs(rx * dz - rz * dx), ve = Math.abs(p.y - c.y); d = Math.max(d, along + (si + .3 * room) / th, along + (ve + .12 * room) / tv); } const pos = new THREE.Vector3(c.x + dx * d, c.y + up, c.z + dz * d); pos.y = Math.max(pos.y, this.v.g.world.height(pos.x, pos.z) + .5); let q = this.cost(pos, c, all) + Math.abs(da) * 2; for (const p of all) { p.head(D); D.y -= p.b.height * .38; const e = D.clone(); for (let i = 1; i < 12; i++) { D.lerpVectors(pos, e, i / 12); if (inside(this.v.g, D.x, D.y, D.z)) { q += 2.5; break; } } } if (q < bc) { bc = q; best = pos; } }
+    if ((g_.world.rooms || []).length) { let k = 1; for (; k > .3; k -= .05) { D.lerpVectors(c, best, k); if (!behind(g_, c, D.x, D.y, D.z)) break; } if (k < 1) { best = D.clone(); fov = Math.min(64, 2 * Math.atan(Math.tan(fov * RAD / 2) / k) / RAD); } }   // no room to stand back: look wider instead
+    return { pos: best, look: c, fov, push: .02, mark: null };
   }
   // called while a scene has the camera
   frame(cam, dt) {
