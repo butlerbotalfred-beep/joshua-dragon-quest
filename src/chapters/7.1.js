@@ -71,7 +71,7 @@ export default chapter('7.1', (c) => {
   c.part('to-yeti', 'talk', { x: W.x + 6, z: W.z - 6.5 }, { y: 0, r: 2.4, off: (g) => away(g) || on(g), text: 'Ask for a rematch', did: (g) => { const s = g.s; if (s.players.length < 2) put(g, s.players[0].hero, W.x + (SIDES[0].includes(s.players[0].hero) ? -5 : 5), W.z, 0); c.startMatch(g); } });
   c.part('to-bear', 'talk', { x: P.bear.x + 4.6, z: P.bear.z }, { y: 0, r: 2.6, off: (g) => away(g) || !(g.s.story.sides || []).includes('s1'), text: 'Say good evening', did: (g) => say(g, ['7.1g-01']) });
   // every lantern there is: then they go up, and somebody looks at her wings as if she had just remembered them
-  c.step((g, dt) => { const s = g.s, v = s.vars; if (!here(g)) return; if (!v.sky && s.beat.t > 14 && every(g, 'berry') && !s.saying && !s.queue.length) { v.sky = .01; say(g, c.lines('7.1L', 1, 2)); g.ev('lanternsup', { x: 0, y: 6, z: 40 }); ending(g, 'lanterns'); } if (v.sky) v.sky += dt; });
+  c.step((g, dt) => { const s = g.s, v = s.vars; if (!here(g)) return; if (!v.sky && s.beat.t > 14 && every(g, 'berry') && !s.saying && !s.queue.length) { v.sky = .01; say(g, c.lines('7.1L', 1, 2)); g.ev('lanternsup', { x: 0, y: 6, z: 40 }); g.show(13, [[7, 1.9, 45, -2, 7, 84, 56], [6.4, 1.8, 47, -2, 9, 84, 56], [5, 1.7, 50, -1, 19, 90, 60], [4, 1.6, 52, 0, 28, 96, 62]]); ending(g, 'lanterns'); } if (v.sky) v.sky += dt; });
   const ending = (g, k) => { const e = g.s.story.endings || (g.s.story.endings = []); if (!e.includes(k)) e.push(k); };
   // leave by going to bed. There is no hurry
   c.part('bed', 'talk', P.bed, { y: 0, r: 2.6, off: away, text: 'Go to bed', did: (g) => { g.s.vars.bed = 1; } });
