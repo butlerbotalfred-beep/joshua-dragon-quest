@@ -38,6 +38,7 @@ import { Director } from './director.js';
 import { Moments } from './moments.js';
 import { Castle } from './castle.js';
 import './opening.js';
+import './valley.js';
 import { warm } from './warm.js';
 import { shell } from './glass.js';
 import { lineText } from '../sim/chapter.js';
@@ -98,14 +99,19 @@ export class View {
     s.suns.forEach((o) => { if (Math.random() < dt * 30) fx.fire(o.x + (Math.random() - .5) * .3, o.y - .2, o.z + (Math.random() - .5) * .3, .55); fx.one(o.x, o.y, o.z, 0, 0, 0, { c: [3.4, 2, .7], life: .12, size: 1.1 + .1 * Math.sin(s.t * 9), a: .5 }); }); for (const c of s.clouds) if (Math.random() < dt * 26) { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * c.r; fx.mist(c.x + Math.sin(a) * r, (c.y || 0) + .4 + Math.random(), c.z + Math.cos(a) * r, 1.8); }
     for (const id of HEROES) { const h = s.heroes[id]; if (h.act && h.act.k === 'grow') { const x = h.x + Math.sin(h.face) * .8, z = h.z + Math.cos(h.face) * .8, k = Math.min(1, h.act.t / 1.4); fx.one(x, h.y + 1.1, z, 0, 0, 0, { c: [3.2, 1.9, .7], life: .12, size: .4 + 1.3 * k }); if (Math.random() < dt * 40) fx.fire(x, h.y + .9, z, .3 + k * .5); } if (!this.people.visible) continue; if (h.run > 0 || h.act && h.act.k === 'dash') fx.wind(h.x, h.y + .2, h.z, -h.vx * .15, -h.vz * .15, 1); if (h.glide && !(s.mount && s.mount.kind === 'wings') && Math.random() < dt * 20) fx.wind(h.x, h.y + 1, h.z, -h.vx * .2, -h.vz * .2, 1); }
   }
-  // a still picture from a chosen place, for the bookmarked views
   // whoever has jumped aboard hangs on at the side of what carries us, until two of us have shaken it off
   boarders(g, k, dt) {
     const m = g.s.mount, L = this.hangers = this.hangers || new Map(), on = m && m.aboard || [], R = m && (g.def.rides || {})[m.id]; for (const r of on) { const n = modelsFor([r.kind])[0]; if (!this.M[n]) continue; const fx = Math.sin(m.yaw), fz = Math.cos(m.yaw), e = r.side * ((R && R.hang) || 1.35), wild = r.st === 'loose', x = m.x + fx * r.u - fz * e, z = m.z + fz * r.u + fx * e;
       const f = { id: 9e5 + r.id, kind: r.kind, x, z, y: m.y + ((R && R.hangY) ?? .25) + (r.t < .4 ? Math.sin(r.t / .4 * Math.PI) * 1.1 : 0) - (wild ? .25 : 0), vx: 0, vz: 0, vy: 0, face: m.yaw + r.side * (1.5708 + (wild ? .5 * Math.sin(g.s.t * 22) : 0)), on: true, h: .9, r: .4, st: wild ? 'wind' : 'roam', windK: .6, shell: wild ? .01 : 1, max: 1, cracked: wild }; let v = L.get(r.id); if (!v) L.set(r.id, v = new Foe(f, this.M[n], this.people, this.fx)); v.last = f; v.update(g, f, 1, dt); }
     for (const [id, v] of L) if (!on.some((r) => r.id === id)) { this.fx.shatter(v.last.x, v.last.y, v.last.z, .9, 16); v.dispose(); L.delete(id); }
   }
-  still(v) { const w = this.g.world, a = w.at(v.d, v.side || 0), b = w.at(v.look[0], v.look[2] || 0), H = (x, z, p) => (v.road ? p.y : w.height(x, z)); const y = H(a.x, a.z, a), dx = Math.sin(a.yaw), dz = Math.cos(a.yaw); const x = a.x - dx * (v.back || 0), z = a.z - dz * (v.back || 0); this.cam3.fov = v.fov || 46; this.cam3.updateProjectionMatrix(); this.cam3.position.set(x, Math.max(H(x, z, a) + .3, y + (v.up || 1.6)), z); this.cam3.lookAt(b.x, H(b.x, b.z, b) + v.look[1], b.z); if (v.eye) { this.cam3.position.set(...v.eye); this.cam3.lookAt(...v.aim); } this.cam3.updateMatrixWorld(); this.cam.shot = { update: () => { this.cam.fov = this.cam3.fov; if (this.screen.focus) this.screen.focus.enabled = false; return true; } }; }
+  // nobody of the family is cut off at the knees: a little wider first, then the camera bows
+  whole() {
+    const c = this.cam3, P = new THREE.Vector3(), foot = () => { c.updateProjectionMatrix(); c.updateMatrixWorld(); let y = 1; for (const h of Object.values(this.g.s.heroes)) { P.set(h.x, h.y, h.z).project(c); if (P.z < 1 && Math.abs(P.x) < 1.1) y = Math.min(y, P.y); } return y; };
+    for (let i = 0; i < 40 && foot() < -.9; i++) { if (c.fov < 56) c.fov += 1; else c.rotateX(-.012); }
+  }
+  // a still picture from a chosen place, for the bookmarked views
+  still(v) { const w = this.g.world, a = w.at(v.d, v.side || 0), b = w.at(v.look[0], v.look[2] || 0), H = (x, z, p) => (v.road ? p.y : w.height(x, z)); const y = H(a.x, a.z, a), dx = Math.sin(a.yaw), dz = Math.cos(a.yaw); const x = a.x - dx * (v.back || 0), z = a.z - dz * (v.back || 0); this.cam3.fov = v.fov || 46; this.cam3.updateProjectionMatrix(); this.cam3.position.set(x, Math.max(H(x, z, a) + .3, y + (v.up || 1.6)), z); this.cam3.lookAt(b.x, H(b.x, b.z, b) + v.look[1], b.z); if (v.eye) { this.cam3.position.set(...v.eye); this.cam3.lookAt(...v.aim); } this.cam3.updateMatrixWorld(); if (v.cast && !v.eye) this.whole(); this.cam.shot = { update: () => { this.cam.fov = this.cam3.fov; if (this.screen.focus) this.screen.focus.enabled = false; return true; } }; }
   info() { const r = this.screen.r.info; return { calls: r.render.calls, tris: r.render.triangles, geometries: r.memory.geometries, textures: r.memory.textures, w: this.screen.pw, h: this.screen.ph }; }
   dispose() { if (this.director) this.director.stop(); if (this.nest) this.nest.dispose(); if (this.extras) this.extras.dispose(); if (this.beasts) this.beasts.dispose(); if (this.kit) this.kit.dispose(); if (this.castle) this.castle.dispose(); this.people.clear(); this.foes.clear(); if (this.fx) this.fx.root.removeFromParent(); if (this.line) this.line.removeFromParent(); if (this.ice) this.ice.removeFromParent(); for (const v of this.blocks ? this.blocks.values() : []) v.removeFromParent(); }
 }

@@ -6,8 +6,8 @@ import { yawTo, dist } from '../core/math.js';
 const FAMILY = ['michael', 'vanessa', 'daniel'];
 export default chapter('0', (c) => {
   c.look('meadow'); c.ground = { path: 'earth', ground: 'meadow', steep: 'meadow', pathScale: .24, scale: .3, bare: 60, trail: 1.5 }; c.skyline = { h: 60, base: -30 }; c.world.fall = 7;
-  c.dress('meadow', { to: 178, flags: [4, 125], bushes: 150 }); c.dress('meadow', { from: 178, in: 10 }); c.dress('castle', { far: 175, up: -22, side: -14, size: 1.15 }); c.dress('picnic', { d: 206, side: -1 }); c.dress('motes', { kind: 'petals' });
-  c.route([[0, 0, 0, 6], [5, 40, .6, 6], [0, 62, .2, 5], [-8, 100, 1.8, 6], [-14, 130, 2.6, 3], [-10, 160, 3.6, 3.2], [-2, 185, 5, 12], [4, 206, 6, 15], [8, 236, 6.4, 13], [10, 256, 6, 10]], { kind: 'hill', rise: 3.4, from: 1.5, to: 10 });
+  c.dress('meadow', { to: 178, flags: [4, 125], bushes: 150, brook: [60, 64.5] }); c.dress('meadow', { from: 178, in: 10 }); c.dress('valley'); c.dress('picnic', { d: 206, side: -1 }); c.dress('motes', { kind: 'petals' });
+  c.route([[0, 0, 0, 6], [5, 40, .6, 6], [0, 62, .2, 5], [-8, 100, 1.8, 6], [-14, 130, 2.6, 3], [-10, 160, 3.6, 3.2], [-2, 185, 5, 12], [4, 206, 6, 15], [8, 236, 5.7, 13], [10, 256, 3.9, 10]], { kind: 'hill', rise: 3.4, from: 1.5, to: 10 });
   const L = c.length, END = c.at(L), BROOK = [60, 64.5], rug = c.at(206), view = c.at(L - 5);
   // a brook across the road, and past the last wall the hill falls away to the valley
   c.shape((x, z, n, y) => { if (n.d > L - 3) { const u = (x - END.x) * Math.sin(END.yaw) + (z - END.z) * Math.cos(END.yaw); if (u > -2) { const t = Math.min(1, (u + 2) / 26); y = y * (1 - t) + (n.y - 24) * t; } } if (n.d > BROOK[0] && n.d < BROOK[1]) { const e = Math.min(n.d - BROOK[0], BROOK[1] - n.d); return Math.min(y, n.y + .1 - Math.min(1.6, e * 1.15 + .15) + Math.max(0, n.off - 14) * .5); } return y; });
@@ -44,8 +44,8 @@ export default chapter('0', (c) => {
   // the first Hollow: the first crack always closes again, so that everybody sees what the Keeper means
   c.beat({ k: 'fight', d: 208, goal: 4, at: c.at(218), r: 10, exact: true, more: { hard: { runner: 2 } }, max: { easy: 1, medium: 1, hard: 2 }, start: (g) => { g.s.fight.said = 1; say(g, c.lines('0s', 1, 2)); }, each: (g, F) => { for (const f of g.s.foes) if (!F.closed && f.cracked && f.cracked.t > .3) { F.closed = 1; f.shell = f.max * .4; f.cracked = null; g.ev('mended', { id: f.id }); say(g, c.lines('0s', 3, 4)); } }, end: (g) => say(g, c.lines('0s', 5, 6)) });
   c.beat({ k: 'scene', d: 216, music: 'none', stage: { at: c.at(220) }, folk: { keeper: [.3, 2.2] } });
-  c.trees(4, 158, { see: 'oak', step: 17, near: 6, far: 24, r: [.34, .6], gap: 6, h: 6, tall: 8, clear: [[84, 106]] });
+  c.trees(4, 158, { see: 'oak', step: 11, near: 6, far: 30, r: [.34, .6], gap: 6, h: 6, tall: 9, clear: [[84, 106]] });
   for (let i = -3; i <= 3; i++) { const p = c.at(L - 1.2, i * 3.6); c.box(p, 1.8, .85, .35, { see: 'lowwall' }); }
   c.box(c.at(L - .7), 40, 9, .3, { see: false, clear: 1 });   // nobody goes over the wall and down the hill
-  c.view('wide', { d: 208, back: 0, up: 2.3, side: 2.2, look: [L, 1.9], fam: [214.8, 0.82], cast: {} }); c.view('play', { d: 58, back: 7, up: 2.3, look: [84, 1.2], fam: [57.8, -0.5], cast: {}, pace: 2.6 });
+  c.view('wide', { d: 222, back: 0, up: 2.5, side: 2.2, look: [L, 1.9], fam: [229, 0.82], cast: {} }); c.view('play', { d: 58, back: 7, up: 2.3, look: [84, 1.2], fam: [57.8, -0.5], cast: {}, pace: 2.6 });
 });

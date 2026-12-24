@@ -31,7 +31,7 @@ void little(inout vec3 p, inout vec3 n){ vec3 r=p; float ax=abs(r.x), sg=sign(r.
   float tail=max(0.,hE.x-r.z)*(1.-wing); { float a=tail*1.35; about(p,n,vec3(0.,hE.y,hE.x),ry(hTail.x*a+hTail.z*sin(tail*7.-hTail.w))*rx(hTail.y*a),smoothstep(0.,.12,tail)); }
   float leg=smoothstep(hD.x+.06,hD.x-.2,r.y)*(1.-wing)*(1.-smoothstep(.0,.16,tail)); float fr=smoothstep(hD.w-.04,hD.w+.04,r.z); float ph=(fr>.5?sg:-sg)*hStep.x; float kn=smoothstep(hD.x-.18,hD.x-.42,r.y);
   about(p,n,vec3(0.,mix(hD.x,-.95,.55),mix(hD.z,hD.y,fr)),rx((fr>.5?1.:-1.)*-hTuck*1.1+max(0.,-ph)*hStep.y),kn*leg);
-  about(p,n,vec3(0.,hD.x+.05,mix(hD.z,hD.y,fr)),rx(ph*hStep.z+hTuck*(fr>.5?.75:1.1)),leg);
+  about(p,n,vec3(0.,hD.x+.05,mix(hD.z,hD.y,fr)),rx(ph*hStep.z+hTuck*(fr>.5?.75:1.1)+(fr>.5?max(0.,hTuck-.8)*6.:0.)),leg);
   float arm=mix(hB.x,hC.z,clamp((r.y-hB.y)/(hC.w-hB.y),0.,1.)), fore=hE.z>.5?smoothstep(.2,.55,ax):smoothstep(.02,.26,ax-arm);
   about(p,n,vec3(hC.z*sg,hC.w,hB.z-.12),rz(hWing.y*sg),fore*wing); about(p,n,vec3(hB.x*sg,hB.y,hB.z),rz(hWing.x*sg)*ry(-hWing.z*sg),wing);
   float nk=smoothstep(-.05,1.,dot(r.yz-hA.xy,hA.zw-hA.xy)/dot(hA.zw-hA.xy,hA.zw-hA.xy))*smoothstep(hA.y-.3,hA.y-.06,r.z)*(1.-wing), hd=smoothstep(hA.z-.14,hA.z+.06,r.y+.35*(r.z-hA.w))*smoothstep(hA.y-.3,hA.y-.06,r.z)*(1.-wing);
@@ -51,13 +51,14 @@ export class Hatchling {
   on() {}
   put(x, y, z, yaw) { this.p.set(x, y, z); this.v.set(0, 0, 0); this.yaw = yaw; }
   // air: 0 on its feet, 1 on the wing. sp: how fast over the ground
-  update(dt, { air = 0, bank = 0 } = {}) {
+  update(dt, { air = 0, bank = 0, rush = 0 } = {}) {
+    this.rush = near(this.rush || 0, rush, dt * 3);   // the faster they go, the flatter they lie in the air
     this.t += dt; const t = this.t, u = this.u, sp = Math.hypot(this.v.x, this.v.z), up = this.B.up; this.air += (air - this.air) * Math.min(1, dt * 5); const a = this.air; this.fp += dt * this.N.beat * (1.1 - .55 * clamp(-this.v.y / 3) + .4 * clamp(this.v.y / 2)); this.wp += dt * (2 + sp * 4.6); const f = Math.sin(this.fp), rest = Math.sin(t * 1.7) * .03, busy = this.mood;
     // folded, or beating. Hanging wings open at the wrist; raised ones only swing
-    const open = Math.max(a, this.spread); if (up) u.hWing.value.set(-.15 * (1 - open) + open * (-.55 + .75 * f) + rest, open * (.15 - .3 * Math.cos(this.fp)), .1 + .35 * open, 0); else u.hWing.value.set(rest + open * (-.55 + .8 * f), open * (1.15 - .35 * Math.cos(this.fp)), .15 + .75 * open, 0);
+    const open = Math.max(a, this.spread); if (up) u.hWing.value.set(-.15 * (1 - open) + open * (-.55 + .75 * f) + rest, open * (.15 - .3 * Math.cos(this.fp)), .1 + .35 * open, 0); else u.hWing.value.set(rest + open * (-.18 + .66 * f), open * (1.15 - .35 * Math.cos(this.fp)), .15 + .75 * open, 0);
     u.hStep.value.set(Math.sin(this.wp), Math.min(1, sp) * .9 * (1 - a), Math.min(1, sp * .7) * .5 * (1 - a), 0); u.hTuck.value = Math.max(a * .9, this.sleep * .8); u.hTail.value.set(.25 * Math.sin(t * 1.3) * (1 + busy), a * -.25 + .1 * Math.sin(t * .9), .16 + .14 * busy, t * (2.2 + 4 * busy));
-    let lx = 0, ly = 0; if (this.look) { this.head(V); W.copy(this.look).sub(V); const d = Math.hypot(W.x, W.z); ly = clamp(wrap(Math.atan2(W.x, W.z) - this.yaw), -1.25, 1.25); lx = clamp(-Math.atan2(W.y, d), -.7, .6); } else { ly = .3 * Math.sin(t * .7) * (1 - a); lx = .06 * Math.sin(t * 1.1); } const q = Math.min(1, dt * 5); this.lk[0] += (lx - this.lk[0]) * q; this.lk[1] += (ly - this.lk[1]) * q; const s = this.sleep; u.hHead.value.set(this.lk[0] * .6 + a * -.1 + s * .5, this.lk[1] * .55, this.lk[0] * .4 + a * .25 + s * .7 + .03 * Math.sin(t * 1.7), this.lk[1] * .45);
-    this.root.position.copy(this.p); this.root.rotation.y = this.yaw; this.root.scale.setScalar(this.size); this.in.rotation.set(a * .12 + clamp(-this.v.y * .06, -.3, .3) * a, 0, -bank); this.in.position.y = this.low + a * -.05 * Math.cos(this.fp) - s * .2 * this.height;
+    let lx = 0, ly = 0; if (this.look) { this.head(V); W.copy(this.look).sub(V); const d = Math.hypot(W.x, W.z); ly = clamp(wrap(Math.atan2(W.x, W.z) - this.yaw), -1.25, 1.25); lx = clamp(-Math.atan2(W.y, d), -.7, .6); } else { ly = .3 * Math.sin(t * .7) * (1 - a); lx = .06 * Math.sin(t * 1.1); } const q = Math.min(1, dt * 5); this.lk[0] += (lx - this.lk[0]) * q; this.lk[1] += (ly - this.lk[1]) * q; const s = this.sleep; u.hHead.value.set(this.lk[0] * .6 + a * -.1 + s * .5, this.lk[1] * .55, this.lk[0] * .4 + a * (.25 - .6 * this.rush) + s * .7 + .03 * Math.sin(t * 1.7), this.lk[1] * .45);
+    this.root.position.copy(this.p); this.root.rotation.y = this.yaw; this.root.scale.setScalar(this.size); this.in.rotation.set(a * (.2 + .62 * this.rush) + clamp(-this.v.y * .06, -.3, .3) * a, 0, -bank); this.in.position.y = this.low + a * -.05 * Math.cos(this.fp) - s * .2 * this.height;
   }
   far(d) { this.lod.forEach((o, i) => { o.visible = (d > 11 ? 1 : 0) === Math.min(i, 1); }); }
 }
@@ -104,7 +105,7 @@ export class Nestlings {
     else { const o = 1.5 * side, b = .35 - Math.min(.5, sp * .06); tx = H.x + c * o + q * b; tz = H.z - q * o + c * b; ty = H.y + 1.55 * Math.min(1.2, h.h / 1.3) + .14 * Math.sin(d.t * 1.7); ty += (d.up = near(d.up || 0, this.clear(d, tx, ty, tz), dt * 3)); }
     // never between the camera and the family: whoever would be goes round to the far side
     if (!d.dash) { const C = this.v.cam3.position, a = H.x - C.x, b = H.z - C.z, L = Math.hypot(a, b); if (L > 1.5) { const T = ((tx - C.x) * a + (tz - C.z) * b) / L, s_ = clamp(L * .92 - T, 0, 6); tx += a / L * s_; tz += b / L * s_; if (s_ > .8) ty = Math.max(ty, H.y + 1.2); } }
-    const dx = tx - d.p.x, dy = ty - d.p.y, dz = tz - d.p.z, far = Math.hypot(dx, dy, dz); if (far > 16) { d.put(tx, ty, tz, h.face); return d.update(dt, { air }); } const e = Math.min(1, dt * 4.5); d.v.x += (dx * k - d.v.x) * e; d.v.y += (dy * k - d.v.y) * e; d.v.z += (dz * k - d.v.z) * e; d.p.addScaledVector(d.v, dt); const vs = Math.hypot(d.v.x, d.v.z), want = vs > .8 ? Math.atan2(d.v.x, d.v.z) : d.idle > 2 ? h.face - side * .5 : h.face, turn = wrap(want - d.yaw); d.yaw += turn * Math.min(1, dt * 6); const G = g.world.height(d.p.x, d.p.z); if (d.p.y < G && G - d.p.y < 1) d.p.y = G; d.update(dt, { air, bank: clamp(-turn, -.7, .7) * d.air });
+    const rush = clamp((d.dash ? 6 : sp) / 5), dx = tx - d.p.x, dy = ty - d.p.y, dz = tz - d.p.z, far = Math.hypot(dx, dy, dz); if (far > 16) { d.put(tx, ty, tz, h.face); return d.update(dt, { air, rush }); } const e = Math.min(1, dt * 4.5); d.v.x += (dx * k - d.v.x) * e; d.v.y += (dy * k - d.v.y) * e; d.v.z += (dz * k - d.v.z) * e; d.p.addScaledVector(d.v, dt); const vs = Math.hypot(d.v.x, d.v.z), want = vs > .8 ? Math.atan2(d.v.x, d.v.z) : d.idle > 2 ? h.face - side * .5 : h.face, turn = wrap(want - d.yaw); d.yaw += turn * Math.min(1, dt * 6); const G = g.world.height(d.p.x, d.p.z); if (d.p.y < G && G - d.p.y < 1) d.p.y = G; d.update(dt, { air, rush, bank: clamp(-turn, -.7, .7) * d.air });
   }
   // how much higher it has to fly so that it is never between the camera and somebody
   clear(d, x, y, z, low = .55) {
