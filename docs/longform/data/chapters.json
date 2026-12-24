@@ -84,7 +84,7 @@
     "k": "fight",
     "id": "0F1",
     "foes": {
-     "hound": 1
+     "runner": 1
     },
     "twist": "nobody breaks it alone"
    },
@@ -160,7 +160,7 @@
     "k": "fight",
     "id": "1.1F1",
     "foes": {
-     "hound": 3
+     "runner": 3
     },
     "twist": "one at a time, room to learn"
    },
@@ -226,7 +226,7 @@
     "k": "fight",
     "id": "1.1F2",
     "foes": {
-     "hound": 5
+     "runner": 5
     },
     "twist": "they only want whoever is alone"
    },
@@ -339,7 +339,7 @@
     "k": "fight",
     "id": "1.2F2",
     "foes": {
-     "hound": 3,
+     "runner": 3,
      "tickler": 2
     },
     "twist": "halfway up a stair, send them down the middle"
@@ -624,7 +624,7 @@
     "k": "fight",
     "id": "1.4F1",
     "foes": {
-     "hound": 6
+     "runner": 6
     },
     "twist": "single file on the dam, bowl them"
    },
@@ -731,7 +731,7 @@
     "id": "1.5F1",
     "foes": {
      "moths": 3,
-     "hound": 3
+     "runner": 3
     },
     "twist": "your light is your ground, and it shrinks"
    },
@@ -850,7 +850,7 @@
     "k": "fight",
     "id": "1.6F1",
     "foes": {
-     "hound": 6
+     "runner": 6
     },
     "twist": "the Bear hits everybody"
    },
@@ -959,7 +959,7 @@
     ],
     "note": "on his back, three knots",
     "foes": {
-     "hound": 4
+     "runner": 4
     }
    },
    {
@@ -1053,7 +1053,7 @@
     "id": "2.1F1",
     "foes": {
      "guard": 3,
-     "hound": 2
+     "runner": 2
     },
     "twist": "a walking wall of shields, go over it"
    },
@@ -1104,7 +1104,7 @@
     "k": "fight",
     "id": "2.1F2",
     "foes": {
-     "hound": 4,
+     "runner": 4,
      "guard": 1
     },
     "twist": "a root no wider than a cart, with a drop on both sides"
@@ -1445,7 +1445,7 @@
     "k": "fight",
     "id": "2.4F2",
     "foes": {
-     "hound": 5
+     "runner": 5
     },
     "twist": "leaves that sink if you stand still"
    },
@@ -1595,7 +1595,7 @@
     "id": "2.5F1",
     "foes": {
      "weaver": 4,
-     "hound": 4,
+     "runner": 4,
      "guard": 2
     },
     "twist": "everything is tied together, and you are four again"
@@ -1895,7 +1895,7 @@
     "k": "fight",
     "id": "3.1F1",
     "foes": {
-     "hound": 4,
+     "runner": 4,
      "archer": 2,
      "guard": 2
     },
@@ -2203,7 +2203,7 @@
     "id": "3.4F1",
     "foes": {
      "clinker": 4,
-     "hound": 4
+     "runner": 4
     },
     "twist": "upside down, one lantern, they hunt by sound"
    },
@@ -2762,7 +2762,7 @@
     "k": "fight",
     "id": "4.2F1",
     "foes": {
-     "hound": 7,
+     "runner": 7,
      "archer": 2
     },
     "twist": "everyone is moving at the speed of the river"
@@ -3444,7 +3444,7 @@
     "foes": {
      "guard": 3,
      "archer": 3,
-     "hound": 3
+     "runner": 3
     },
     "twist": "one rank at a time, choose which"
    },
@@ -3469,7 +3469,7 @@
     "k": "fight",
     "id": "5.1F2",
     "foes": {
-     "hound": 6,
+     "runner": 6,
      "guard": 4,
      "rider": 1
     },
@@ -3844,7 +3844,7 @@
     "foes": {
      "rider": 1,
      "guard": 2,
-     "hound": 3
+     "runner": 3
     },
     "twist": "the floor leans toward the most feet"
    },
@@ -4010,7 +4010,7 @@
     "id": "5.55F1",
     "foes": {
      "guard": 7,
-     "hound": 8,
+     "runner": 8,
      "archer": 3,
      "weaver": 1
     },
@@ -4650,7 +4650,7 @@
     "foes": {
      "guard": 3,
      "archer": 2,
-     "hound": 4,
+     "runner": 4,
      "weaver": 1,
      "bellman": 1,
      "rider": 1,

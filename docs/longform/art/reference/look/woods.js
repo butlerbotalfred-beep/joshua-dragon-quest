@@ -97,21 +97,34 @@ mark('grass');
 { const s = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: '#define USE_FOG\n' + THREE.ShaderChunk.fog_pars_fragment.replace('varying vec3 vFW;', '') + '\nvarying vec3 d; void main(){ gl_FragColor=vec4(fogTint(normalize(d)),1.0); }' })); scene.add(s); }
 mark('rocks');
 // ---------- characters ----------
-const GL = new GLTFLoader(); const place = async (url, h, x, z, ry, clipT, tweak) => { const g = await GL.loadAsync(url), o = g.scene; const holder = new THREE.Group(); holder.add(o); if (g.animations.length && clipT != null) { const mx = new THREE.AnimationMixer(o); mx.clipAction(g.animations[0]).play(); mx.setTime(clipT); } o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o, true), k = h / (b.max.y - b.min.y); o.scale.multiplyScalar(k); o.position.y -= b.min.y * k; holder.position.set(x, height(x, z) + .02, z); holder.rotation.y = ry; o.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; const t = m.material; if (t.map) t.map.anisotropy = 8; t.envMapIntensity = 1; t.metalness = Math.min(t.metalness, 1); if (tweak) tweak(t, m); } }); scene.add(holder); return holder; };
+const GL = new GLTFLoader(); const stand = (g, h, x, z, ry, clipT, tweak) => { const o = g.scene; const holder = new THREE.Group(); holder.add(o); if (g.animations.length && clipT != null) { const mx = new THREE.AnimationMixer(o); mx.clipAction(g.animations[0]).play(); mx.setTime(clipT); } o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o, true), k = h / (b.max.y - b.min.y); o.scale.multiplyScalar(k); o.position.y -= b.min.y * k; holder.position.set(x, height(x, z) + .02, z); holder.rotation.y = ry; o.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; const t = m.material; if (t.map) t.map.anisotropy = 8; t.envMapIntensity = 1; t.metalness = Math.min(t.metalness, 1); if (tweak) tweak(t, m); } }); scene.add(holder); return holder; };
+const place = async (url, ...a) => stand(await GL.loadAsync(url), ...a);
 const C = '/claude/originals/3d/'; const px = (z, o) => pathX(z) + o;
-await Promise.all([
+const NEW = Q.get('cast') === 'new', FRONT = Q.get('view') === 'front', turn = FRONT ? Math.PI : 0;
+// the new cast: a body with a skeleton, and a walk kept in a small file of its own that fits it as it is
+const walker = async (who, h, x, z, ry, t) => { const [g, w] = await Promise.all([GL.loadAsync('/cast/' + who + '.glb'), GL.loadAsync('/cast/' + who + '-walk.glb')]); g.animations = w.animations; return stand(g, h, x, z, ry, t); };
+if (NEW) await Promise.all([
+  place(C + 'characters/joshua_walk.glb', 1.24, px(-.5, FRONT ? -.42 : .15), FRONT ? 2.2 : -.6, Math.PI + .10 + turn, .22),
+  walker('daniel', 1.08, px(1.6, FRONT ? 1.28 : -1.25), FRONT ? 2.0 : 1.6, Math.PI - .12 + turn, .35),
+  walker('vanessa', 1.74, px(1.35, FRONT ? .62 : -.42), FRONT ? .9 : 1.35, Math.PI + .02 + turn, .30),
+  walker('michael', 1.94, px(1.0, FRONT ? -1.62 : 1.25), FRONT ? .9 : 1.0, Math.PI - .05 + turn, .85),
+  walker('keeper', 1.80, px(-4.6, FRONT ? .55 : -.2), FRONT ? -3.4 : -4.6, Math.PI + .1 + turn, .6),
+  place('/cast/bear.glb', 8.6, px(-31, .6), -31, -.12, null),
+]);
+else await Promise.all([
   place(C + 'characters/joshua_walk.glb', 1.32, px(-.6, .15), -.6, Math.PI + .10, .22), place(C + 'characters/daniel_walk.glb', 1.08, px(1.6, -1.25), 1.6, Math.PI - .12, .70),
   place(C + 'characters/vanessa_walk.glb', 1.76, px(1.35, -.42), 1.35, Math.PI + .02, .30), place(C + 'characters/michael_walk.glb', 1.92, px(1.0, 1.25), 1.0, Math.PI - .05, .85),
   place(C + 'dragons/speedy.glb', .55, px(-.8, 1.0), -.8, Math.PI - .5, null).then((d) => { d.position.y += 1.55; }),
   place(C + 'enemies/grizzly_bear.glb', 8.6, px(-31, .6), -31, -.12, null, (t) => { t.emissive = new THREE.Color(0x000000); }),
 ]);
+if (FRONT) { const k = new THREE.DirectionalLight(0xffe2c4, +(Q.get('key') || 1.5)); k.position.set(-7, 5, 12); scene.add(k); }
 { const e = new THREE.PointLight(0xa850ff, 90, 16, 1.6); e.position.set(px(-28, .6), 6.5, -27); scene.add(e); }
-camera.position.set(px(6, .55), height(px(6, .55), 6.8) + 1.55, 7.2); camera.lookAt(px(-14, -.1), 3.15, -14); camera.updateMatrixWorld();
+if (FRONT) { camera.fov = 30; camera.updateProjectionMatrix(); camera.position.set(px(7, .1), height(px(7, .1), 7.6) + 1.12, 8.0); camera.lookAt(px(-6, .35), 1.75, -6); camera.updateMatrixWorld(); } else { camera.position.set(px(6, .55), height(px(6, .55), 6.8) + 1.55, 7.2); camera.lookAt(px(-14, -.1), 3.15, -14); camera.updateMatrixWorld(); }
 mark('characters');
 // ---------- post ----------
 const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: +(Q.get('ms') || 0) }), comp = new EffectComposer(renderer, rt); comp.addPass(new RenderPass(scene, camera));
 if (!Q.has('noao')) { const ao = new N8AOPass(scene, camera, W, H); Object.assign(ao.configuration, { aoRadius: 1.1, distanceFalloff: 1, intensity: 3.2, gammaCorrection: false, halfRes: false }); ao.setQualityMode('Medium'); comp.passes.length = 0; comp.addPass(ao); }
-comp.addPass(new BokehPass(scene, camera, { focus: 8.2, aperture: .00016, maxblur: .0055 }));
+comp.addPass(new BokehPass(scene, camera, { focus: FRONT ? 6.4 : 8.2, aperture: .00016, maxblur: .0055 }));
 comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .32, .8, .82)); comp.addPass(new OutputPass());
 comp.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 u; void main(){ vec3 c=texture2D(tDiffuse,u).rgb; float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,1.10); c=mix(c*vec3(.93,1.0,1.06),c*vec3(1.05,1.0,.93),smoothstep(.15,.75,l)); c=c*c*(3.0-2.0*c)*.35+c*.65; vec2 q=u-.5; c*=1.0-dot(q,q)*.75; float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453); c+=(n-.5)*.014; gl_FragColor=vec4(c,1.0);} ' }));
 const t0 = performance.now(); comp.render(); renderer.getContext().finish(); window.info = { ms: Math.round(performance.now() - t0), calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; window.done = true;

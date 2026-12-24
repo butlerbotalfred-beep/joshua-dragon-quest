@@ -1,6 +1,6 @@
 # What is tested, and what counts as proof
 
-`node tools/matrix.mjs make` builds the matrix from the plan's own data: **1,542 rows** at the time of writing. The build keeps it in `evidence/matrix.json` at the top of the game (`GAME_ROOT=. node docs/longform/tools/matrix.mjs …`, or `npm run matrix`), with a page to read beside it. Because the rows come from the data, a chapter, fight, puzzle or scene cannot be forgotten, and one that disappears is reported by name.
+`node tools/matrix.mjs make` builds the matrix from the plan's own data: **1,549 rows** at the time of writing. The build keeps it in `evidence/matrix.json` at the top of the game (`GAME_ROOT=. node docs/longform/tools/matrix.mjs …`, or `npm run matrix`), with a page to read beside it. Because the rows come from the data, a chapter, fight, puzzle or scene cannot be forgotten, and one that disappears is reported by name.
 
 | Area | Rows | What they ask |
 | --- | ---: | --- |
@@ -24,8 +24,8 @@
 | Sound | 65 | Every line says what is written. Levels, silence, priorities |
 | Speed | 61 | Limits for every chapter, leaks, stalls, first load, and real numbers from three real machines |
 | Bugs | 106 | Every chapter in a browser without an error, and ten minutes of nonsense in each |
-| Old faults | 9 | What was wrong in the old builds cannot happen here |
-| Story | 5 | Words, order of secrets, names, nobody hurt, licenses |
+| Old faults | 15 | What was wrong in the old builds cannot happen here, the first audit's findings included |
+| Story | 6 | Words, order of secrets, names, nobody hurt, which animals are never foes, licenses |
 | Limits | 3 | Other branches unmoved, nothing published or bought, no key anywhere |
 | People | 9 | Only a person can pass these |
 

@@ -20,7 +20,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 4. **The Binding.** A ring of purple light races out from the castle across the valley and everything it passes stops. The player is Joshua, forty meters from his family, with twelve seconds to run. (It is staged so that nobody can be late. If the player stands still, Michael comes and gets him.) Daniel shouts the first important line in the game. They hold hands. It goes over them like a wave over a rock.
 5. **Silence.** Biscuit in mid-gallop, asleep inside purple crystal. The whole kingdom, held. A door that was a tree root opens, and the Keeper steps out.
 6. **Four gifts.** Each is a playable thirty seconds: Daniel wakes the lantern, Vanessa freezes the brook in mid-splash, Joshua is on the other side of the meadow before his hat lands, Michael picks up the broken cart one-handed and keeps the wheel. The Keeper's fire rule is said and repeated.
-7. **The first Hollow.** Thread gathers itself into the shape of a hound. Joshua cracks it. It heals. He cracks it again. Then Daniel hits it, and it goes to pieces like dropped glass. "Ah," says the Keeper. "You see."
+7. **The first Hollow.** Thread gathers itself into something low and quick on four legs: a wolf, as drawn by somebody who has only ever seen one from the sky. (They come to be called runners.) Joshua cracks it. It heals. He cracks it again. Then Daniel hits it, and it goes to pieces like dropped glass. "Ah," says the Keeper. "You see."
 
 **Easy and Hard.** Same scene. On Hard the Hollow has two friends.
 
@@ -35,7 +35,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 {"k":"set","s":40,"note":"run to the family, hold hands"},
 {"k":"scene","id":"0c","s":85,"note":"the Keeper, the gifts begin"},
 {"k":"puzzle","kind":"think","stage":"learn","steps":4,"needs":["dash","spark","frost","slam"],"who":["joshua","daniel","vanessa","michael"],"note":"try each gift","hints":["Go on. It will not break. Neither will you.","One gift each. Change hands and try the next."]},
-{"k":"fight","id":"0F1","foes":{"hound":1},"twist":"nobody breaks it alone"},
+{"k":"fight","id":"0F1","foes":{"runner":1},"twist":"nobody breaks it alone"},
 {"k":"scene","id":"0d","s":25,"note":"set off"}],
 "extras":[],
 "jobs":{"joshua":"runs back to the family","daniel":"says the words that save them","vanessa":"makes the boys repeat the fire rule","michael":"takes the wheel"}}
@@ -47,13 +47,13 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 
 **Idea.** The first walk into a world on pause. Awe before danger.
 
-**Look.** The festival road between hedges and bunting, lined with people asleep in crystal exactly as they were: a baker with a tray at shoulder height, a fiddler in mid-stroke, a girl on her father's shoulders pointing at the sky. Warm light inside each crystal, as if a lamp had been left on. After the bend the hedges stop and the redwoods begin. This is the test frame in `art/target-woods-v1.png`, and it should be the first thing Michael judges.
+**Look.** The festival road between hedges and bunting, lined with people asleep in crystal exactly as they were: a baker with a tray at shoulder height, a fiddler in mid-stroke, a girl on her father's shoulders pointing at the sky. Warm light inside each crystal, as if a lamp had been left on. After the bend the hedges stop and the redwoods begin. The two target pictures, `art/target-woods.jpg` and `art/target-family.jpg`, are of this path (without the Bear, who comes later).
 
-**Route.** (1) Walk among the sleepers. Daniel asks whether it hurts. Touch a crystal and it hums a dream: somebody laughing. (2) A bramble arch across the road. Daniel's to burn. (3) The ford. The bridge has gone and the brook is loud: Frost turns the falls into a stair and the pool into a floor. (4) The market green. Thread gathers under the stalls: three hounds, slowly, one at a time, so the pair rule is learned with room to breathe. (5) A milestone boulder in a gully. Michael's slam. **Thimble Row**: six cottages with the doors open and lunch still on the tables. Go in if you like. One long string of paper lanterns runs from roof to roof across the lane, and the Binding has grown along it like ivy and shut the road. Follow the string to its four ends: one in brambles (Daniel), one dripping under a gutter that will snap if it is frozen (Vanessa), one under a fallen chimney (Michael), one on a ridge that only a run along the wall top will reach (Joshua). When the last end goes slack the whole thing comes down in a heap, and lights. (6) A rotten culvert that falls away under each step. Joshua dashes it and kicks down the log that lets everyone else over. (7) **The bend.** The hedges end, the trees go up out of sight, and far down the path something enormous moves between two trunks and is gone. Nobody speaks for twelve seconds. Slow walk, no foes, let them look. (8) A tipped festival wagon among the first roots. Five hounds, and they only go for whoever is standing alone. (9) Button the owl, cross and ruffled, with the first letter from Renee.
+**Route.** (1) Walk among the sleepers. Daniel asks whether it hurts. Touch a crystal and it hums a dream: somebody laughing. (2) A bramble arch across the road. Daniel's to burn. (3) The ford. The bridge has gone and the brook is loud: Frost turns the falls into a stair and the pool into a floor. (4) The market green. Thread gathers under the stalls: three runners, slowly, one at a time, so the pair rule is learned with room to breathe. (5) A milestone boulder in a gully. Michael's slam. **Thimble Row**: six cottages with the doors open and lunch still on the tables. Go in if you like. One long string of paper lanterns runs from roof to roof across the lane, and the Binding has grown along it like ivy and shut the road. Follow the string to its four ends: one in brambles (Daniel), one dripping under a gutter that will snap if it is frozen (Vanessa), one under a fallen chimney (Michael), one on a ridge that only a run along the wall top will reach (Joshua). When the last end goes slack the whole thing comes down in a heap, and lights. (6) A rotten culvert that falls away under each step. Joshua dashes it and kicks down the log that lets everyone else over. (7) **The bend.** The hedges end, the trees go up out of sight, and far down the path something enormous moves between two trunks and is gone. Nobody speaks for twelve seconds. Slow walk, no foes, let them look. (8) A tipped festival wagon among the first roots. Five runners, and they only go for whoever is standing alone. (9) Button the owl, cross and ruffled, with the first letter from Renee.
 
 **Hidden.** Behind the ford's fall, a dry hollow with a memory stone. A berry on the baker's tray, which Daniel is not allowed to take, and one he is.
 
-**Easy and Hard.** Easy: hounds come singly and circle wide. Hard: the wagon fight adds two that drag a companion away from the group.
+**Easy and Hard.** Easy: runners come singly and circle wide. Hard: the wagon fight adds two that drag a companion away from the group.
 
 ```json
 {"id":"1.1","name":"The Quiet Road","place":"woods","hour":"late morning","music":"woods, thin","learn":[],
@@ -62,14 +62,14 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 {"k":"talk","id":"1.1a"},
 {"k":"gate","needs":["spark"],"who":["daniel"],"note":"bramble arch"},
 {"k":"puzzle","kind":"water","stage":"learn","steps":2,"needs":["frost"],"who":["vanessa"],"note":"the ford: freeze the fall for a stair, the pool for a floor","hints":["Water remembers being ice.","Vanessa. The fall first, then the pool."]},
-{"k":"fight","id":"1.1F1","foes":{"hound":3},"twist":"one at a time, room to learn"},
+{"k":"fight","id":"1.1F1","foes":{"runner":3},"twist":"one at a time, room to learn"},
 {"k":"gate","needs":["slam"],"who":["michael"],"note":"milestone boulder"},
 {"k":"explore","s":60,"note":"Thimble Row: doors open, lunch on the tables"},
 {"k":"puzzle","kind":"think","stage":"practice","steps":4,"needs":["spark","frost","slam","dash"],"who":["joshua","daniel","vanessa","michael"],"note":"the festival string: four ends, four gifts","hints":["It is all one string. Where does it end?","Four ends, and one of you for each."]},
 {"k":"gate","needs":["dash"],"who":["joshua"],"note":"falling culvert"},
 {"k":"set","s":45,"note":"the bend, first sight of the Great Woods"},
 {"k":"walk","m":120,"note":"the redwood path"},
-{"k":"fight","id":"1.1F2","foes":{"hound":5},"twist":"they only want whoever is alone"},
+{"k":"fight","id":"1.1F2","foes":{"runner":5},"twist":"they only want whoever is alone"},
 {"k":"walk","m":60},
 {"k":"scene","id":"1.1b","s":40,"note":"Button and Renee's first letter"}],
 "extras":[{"k":"berries","n":3},{"k":"stone","id":"lantern"}],
@@ -84,7 +84,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 
 **Look.** Inside: a single shaft of noon coming down eighty feet through white silk, every strand lit. Sheets of web hang like laundry in a cathedral. Beautiful before it is horrible.
 
-**Route.** (1) Root arches and silk. Joshua runs ahead. *Thup.* He is upside down. This is where the family learns to take somebody's hand. (2) Inside, the Keeper's old spiral stair is broken in three places. He shows Michael **Lift**: a root-stone becomes a step. (3) **The three logs.** Three logs hang overhead in webs, and each will become part of the stair if it falls in the right place. Burn the wrong web first and a log lands across the one below. Read the room from the top down: high, middle, low. If it goes wrong, climb the pile and the spiders cheerfully rehang it. (4) Ticklers drop on lines while the floor itself is sticky: burn yourself a dance floor first. (5) The climb, round and round, the light getting stronger, Lift and jumps, hounds coming down the stair at them with ticklers riding on top, a crawlway for Daniel to roll a barrel down to the rest. (6) **The Old Lady.** The mother of all ticklers fills the crown of the tree. She has Vanessa before anyone can shout. She is bound, and she is not amused. Three knots: burn the line she hangs on, let Michael catch what falls, have two people take the last knot together. Freed, she sets Vanessa down, straightens her crown with one careful leg, and puts out a web to stand on. (7) The top. The whole forest to the horizon, one patch of purple in it, and a wolf.
+**Route.** (1) Root arches and silk. Joshua runs ahead. *Thup.* He is upside down. This is where the family learns to take somebody's hand. (2) Inside, the Keeper's old spiral stair is broken in three places. He shows Michael **Lift**: a root-stone becomes a step. (3) **The three logs.** Three logs hang overhead in webs, and each will become part of the stair if it falls in the right place. Burn the wrong web first and a log lands across the one below. Read the room from the top down: high, middle, low. If it goes wrong, climb the pile and the spiders cheerfully rehang it. (4) Ticklers drop on lines while the floor itself is sticky: burn yourself a dance floor first. (5) The climb, round and round, the light getting stronger, Lift and jumps, runners coming down the stair at them with ticklers riding on top, a crawlway for Daniel to roll a barrel down to the rest. (6) **The Old Lady.** The mother of all ticklers fills the crown of the tree. She has Vanessa before anyone can shout. She is bound, and she is not amused. Three knots: burn the line she hangs on, let Michael catch what falls, have two people take the last knot together. Freed, she sets Vanessa down, straightens her crown with one careful leg, and puts out a web to stand on. (7) The top. The whole forest to the horizon, one patch of purple in it, and a wolf.
 
 **Hidden.** An owlet on the wrong branch (friend). The cricket in a matchbox, inside a knot-hole only Daniel can enter.
 
@@ -99,7 +99,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 {"k":"puzzle","kind":"think","stage":"practice","steps":3,"needs":["spark","lift"],"who":["daniel","michael"],"note":"three hanging logs, top first","hints":["Look up. What would each one land on?","Daniel's fire, and begin with the highest."]},
 {"k":"fight","id":"1.2F1","foes":{"tickler":4},"twist":"clear yourself a floor first"},
 {"k":"climb","m":45,"note":"the spiral"},
-{"k":"fight","id":"1.2F2","foes":{"hound":3,"tickler":2},"twist":"halfway up a stair, send them down the middle"},
+{"k":"fight","id":"1.2F2","foes":{"runner":3,"tickler":2},"twist":"halfway up a stair, send them down the middle"},
 {"k":"gate","needs":["crawl"],"who":["daniel"],"note":"barrel from the knot-hole"},
 {"k":"climb","m":30},
 {"k":"boss","act":1,"s":80,"note":"the Old Lady, three knots","needs":["spark","lift"]},
@@ -148,7 +148,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 
 **Look.** Low gold sun straight down a still pond. A great wooden wheel, stopped. The miller asleep in his doorway in crystal with flour on his hands. Reflections do half the work here.
 
-**Route.** (1) The road goes over the dam, and the way up to the dam is the mill's own sack-lift, which needs the wheel. (2) **Ice Block.** Vanessa makes a cube, Michael shoves it. First as a step. Then into the pond, where it floats, and everyone has the same idea at once. (3) **Three water levels.** Two sluices, high pond, low pond. An ice block floated over the sill at high water and left there when the water drops will sit on the wheel's locking plate, just as heavy as a miller. Five steps, all visible from one bench. (4) The wheel turns. So does the ground floor: gears as tall as Michael, moving. (5) **The flour loft.** Dust hangs in the light. The Keeper, sharply: no flame in here, of any kind. Daniel puts the lantern down outside by himself. The room must be crossed and the hoist chain freed without the one gift you have been leaning on, so it is Daniel's size and not his fire that solves it: through the chute, hand over hand, in the half dark. (6) Six hounds on the dam, single file, and a family that has just learned to bowl. (7) Up on the sack-lift as the sun goes.
+**Route.** (1) The road goes over the dam, and the way up to the dam is the mill's own sack-lift, which needs the wheel. (2) **Ice Block.** Vanessa makes a cube, Michael shoves it. First as a step. Then into the pond, where it floats, and everyone has the same idea at once. (3) **Three water levels.** Two sluices, high pond, low pond. An ice block floated over the sill at high water and left there when the water drops will sit on the wheel's locking plate, just as heavy as a miller. Five steps, all visible from one bench. (4) The wheel turns. So does the ground floor: gears as tall as Michael, moving. (5) **The flour loft.** Dust hangs in the light. The Keeper, sharply: no flame in here, of any kind. Daniel puts the lantern down outside by himself. The room must be crossed and the hoist chain freed without the one gift you have been leaning on, so it is Daniel's size and not his fire that solves it: through the chute, hand over hand, in the half dark. (6) Six runners on the dam, single file, and a family that has just learned to bowl. (7) Up on the sack-lift as the sun goes.
 
 **Hidden.** Biscuit, crystal and harness and all, in the millrace (friend: two knots, one under water at high level and one above at low). The miller's apron (keepsake) hangs where the lift passes, and you must jump off to get it.
 
@@ -163,7 +163,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 {"k":"talk","id":"1.4a"},
 {"k":"climb","m":24,"note":"among the turning gears"},
 {"k":"puzzle","kind":"think","stage":"practice","steps":3,"needs":["crawl","lift"],"who":["daniel","michael"],"note":"the flour loft, no flame allowed","hints":["What does Daniel still have, when the lantern is outside?","The chute is exactly his size."]},
-{"k":"fight","id":"1.4F1","foes":{"hound":6},"twist":"single file on the dam, bowl them"},
+{"k":"fight","id":"1.4F1","foes":{"runner":6},"twist":"single file on the dam, bowl them"},
 {"k":"walk","m":70},
 {"k":"scene","id":"1.4b","s":20,"note":"up in the lift, sun going"}],
 "extras":[{"k":"berries","n":4},{"k":"friend","id":"biscuit"},{"k":"keepsake","id":"apron"}],
@@ -178,7 +178,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 
 **Look.** Night comes up out of the ground like water. A canyon of roots, blue on black, mushrooms that glow a moment after light has touched them. One lantern. When it goes out the screen is really dark, for five long seconds.
 
-**Route.** (1) Walk by lantern: the light shows where the ground is not. (2) Something soft goes past. Moths made of thread put the lantern out. Joshua, small voice, starts the question. Daniel finishes it. **Hold hands:** hold RB and the four become a chain that cannot be broken, led by whoever holds the button. This works anywhere, for the rest of the game. (3) The Keeper will not light it for him. Daniel opens the lantern himself, and holds, and holds: **Little Sun**. (4) **The old bridge is where its shadow falls.** Three broken arches carved in pale stone. Set a light behind them and their long shadows join up, and in moonlight a shadow of moonstone will bear weight. Move the light to swing the shadow like a clock hand, from ledge to ledge. (5) Moths and hounds together. The Little Sun is ground you own, and it is shrinking. (6) The snoring. The way out is past something the size of a barn, asleep, badly. Slow stick, no gifts, one twig. Daniel, whispering, sees that he is keeping one paw off the ground. (7) **Camp.** Stew. The tiny candle in the castle's highest window. The Lantern Song, all of it, for the first time. Two questions that do not get answered.
+**Route.** (1) Walk by lantern: the light shows where the ground is not. (2) Something soft goes past. Moths made of thread put the lantern out. Joshua, small voice, starts the question. Daniel finishes it. **Hold hands:** hold RB and the four become a chain that cannot be broken, led by whoever holds the button. This works anywhere, for the rest of the game. (3) The Keeper will not light it for him. Daniel opens the lantern himself, and holds, and holds: **Little Sun**. (4) **The old bridge is where its shadow falls.** Three broken arches carved in pale stone. Set a light behind them and their long shadows join up, and in moonlight a shadow of moonstone will bear weight. Move the light to swing the shadow like a clock hand, from ledge to ledge. (5) Moths and runners together. The Little Sun is ground you own, and it is shrinking. (6) The snoring. The way out is past something the size of a barn, asleep, badly. Slow stick, no gifts, one twig. Daniel, whispering, sees that he is keeping one paw off the ground. (7) **Camp.** Stew. The tiny candle in the castle's highest window. The Lantern Song, all of it, for the first time. Two questions that do not get answered.
 
 **Hidden.** A stone in a pocket of roots, found only by the mushrooms' after-glow. The silver thimble (keepsake, Vanessa) in the sleeping giant's reach.
 
@@ -192,7 +192,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 {"k":"walk","m":50,"note":"as a chain, led by sound"},
 {"k":"puzzle","kind":"light","stage":"learn","steps":1,"needs":["littleSun"],"who":["daniel"],"note":"open the lantern, hold it open","hints":["It is waiting for you, Daniel. It always was.","Hold the gift, and do not let go when it frightens you."]},
 {"k":"puzzle","kind":"light","stage":"practice","steps":4,"needs":["littleSun"],"who":["daniel"],"note":"swing a shadow bridge from ledge to ledge","hints":["The bridge is broken. Its shadow is not.","Move the light, and watch where the dark lands."]},
-{"k":"fight","id":"1.5F1","foes":{"moths":3,"hound":3},"twist":"your light is your ground, and it shrinks"},
+{"k":"fight","id":"1.5F1","foes":{"moths":3,"runner":3},"twist":"your light is your ground, and it shrinks"},
 {"k":"puzzle","kind":"hide","stage":"learn","steps":3,"needs":[],"who":["joshua","daniel","vanessa","michael"],"note":"past the sleeping Bear","hints":["Quietly.","Push the stick as gently as you would touch his nose."]},
 {"k":"rest","id":"1.5b","s":110,"note":"camp, the song, two questions"}],
 "extras":[{"k":"berries","n":3},{"k":"stone","id":"door"},{"k":"keepsake","id":"thimble"}],
@@ -207,7 +207,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 
 **Look.** First light through dust and flying bark. Everything in motion. The camera is out in front, looking back past the running family at what is coming.
 
-**Route.** (1) Dawn. Joshua cannot leave a sleeping bear alone. "I only want to see." He sees. (2) **Chase one,** toward the camera: the Bear goes through trees that have stood for a thousand years. Jump, slide, dash. Companions are ahead and shouting. (3) The gorge. **Wind Run** is taught at a dead sprint by a Keeper who, for once, talks quickly: along the cliff, three bounds, over. The Bear goes round. (4) **Using him.** The valley to his den was walled off long ago by three old gates that no gift can open. He can. Stand in front, wait, wait, go. *Gate one:* only nerve. *Gate two:* he turns too fast on dry ground, so Vanessa ices his corner. *Gate three:* Michael must hold the portcullis up with the Bear coming at him, and let go. Not before. (5) Between gates two and three hounds run alongside, and the Bear does not care who he hits. Let him. (6) The third gate goes down like a wave. Dust. Silence. Breathing. He is not chasing any more. He is limping. (7) **His den.** They follow the limp in at the front door, because nobody is home. It is not what anyone expected. It has been swept. There are nineteen honey pots in a row, each with a ribbon, and on the rock wall nineteen small front doors drawn in charcoal with a tick beside each. Vanessa finds the castle's cat door, third from the end.
+**Route.** (1) Dawn. Joshua cannot leave a sleeping bear alone. "I only want to see." He sees. (2) **Chase one,** toward the camera: the Bear goes through trees that have stood for a thousand years. Jump, slide, dash. Companions are ahead and shouting. (3) The gorge. **Wind Run** is taught at a dead sprint by a Keeper who, for once, talks quickly: along the cliff, three bounds, over. The Bear goes round. (4) **Using him.** The valley to his den was walled off long ago by three old gates that no gift can open. He can. Stand in front, wait, wait, go. *Gate one:* only nerve. *Gate two:* he turns too fast on dry ground, so Vanessa ices his corner. *Gate three:* Michael must hold the portcullis up with the Bear coming at him, and let go. Not before. (5) Between gates two and three runners run alongside, and the Bear does not care who he hits. Let him. (6) The third gate goes down like a wave. Dust. Silence. Breathing. He is not chasing any more. He is limping. (7) **His den.** They follow the limp in at the front door, because nobody is home. It is not what anyone expected. It has been swept. There are nineteen honey pots in a row, each with a ribbon, and on the rock wall nineteen small front doors drawn in charcoal with a tick beside each. Vanessa finds the castle's cat door, third from the end.
 
 **Hidden.** Two berries, both on the chase, both a dare.
 
@@ -220,7 +220,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 {"k":"ride","s":80,"m":380,"note":"chase one, toward the camera"},
 {"k":"puzzle","kind":"timing","stage":"learn","steps":2,"needs":["windRun"],"who":["joshua"],"note":"the gorge wall","hints":["Run at the wall. Not into it. Along it.","Joshua, hold the gift, and do not think."]},
 {"k":"puzzle","kind":"timing","stage":"practice","steps":2,"needs":["dash","frost"],"who":["joshua","vanessa"],"note":"gates one and two","hints":["He will go through anything. Stand in front of the right thing.","Ice the corner for him, Vanessa."]},
-{"k":"fight","id":"1.6F1","foes":{"hound":6},"twist":"the Bear hits everybody"},
+{"k":"fight","id":"1.6F1","foes":{"runner":6},"twist":"the Bear hits everybody"},
 {"k":"puzzle","kind":"timing","stage":"press","steps":2,"needs":["lift","windRun"],"who":["michael","joshua"],"note":"gate three, hold it, let go","hints":["Not yet, Michael.","Hold it up until you can count his teeth."]},
 {"k":"ride","s":55,"m":260,"note":"chase two"},
 {"k":"walk","m":60,"note":"slow, following a limp"},
@@ -240,7 +240,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 
 **Act one, Moving Mountain.** Charges, swipes and a slam that rolls the ground. Bait him into the four standing stones. Each impact cracks one plate of crystal. He learns: the fourth stone needs a Wind Run round behind.
 
-**Act two, On His Back.** He goes down on one knee. An Ice Block under the raised paw pins him, Michael throws his weight on it, and Joshua runs up the arm. Three knots along the spine, each needing two people, while he heaves: hold on, move when he breathes out. Whoever is on the ground keeps four hounds away.
+**Act two, On His Back.** He goes down on one knee. An Ice Block under the raised paw pins him, Michael throws his weight on it, and Joshua runs up the arm. Three knots along the spine, each needing two people, while he heaves: hold on, move when he breathes out. Whoever is on the ground keeps four runners away.
 
 **Act three, The Thorn.** He is up again and the player's hands are ready for a third round. Daniel walks out in front of everybody. "He's got an ouch." It is as long as a sword and black. Put everything down. Each of the four takes hold of a paw, a button each (alone, one after another; together, one player each). He breathes. Pull only as he breathes out. Pull too fast and he flinches and you wait; there is no failing. It comes out. It turns to smoke.
 
@@ -254,7 +254,7 @@ Distances are along the route in meters. `data` blocks are read by `tools/check-
 {"k":"walk","m":45},
 {"k":"scene","id":"1.7a","s":20,"note":"he stands up"},
 {"k":"boss","act":1,"s":95,"needs":["dash","windRun"],"note":"four stones"},
-{"k":"boss","act":2,"s":105,"needs":["iceBlock","spark","slam"],"note":"on his back, three knots","foes":{"hound":4}},
+{"k":"boss","act":2,"s":105,"needs":["iceBlock","spark","slam"],"note":"on his back, three knots","foes":{"runner":4}},
 {"k":"boss","act":3,"s":60,"needs":[],"note":"the thorn, four people, with his breath"},
 {"k":"scene","id":"1.7b","s":70,"note":"freed; birds; the Keeper; All Together; Renee's news"},
 {"k":"ride","s":60,"m":300,"note":"on the Bear's back to the Grandfather Tree"},

@@ -117,7 +117,7 @@ Made from the plan's own files by `node tools/make-structure.mjs`. "Min" is the 
 | **6.4** The Room of Five Chairs | A home made by somebody who has only ever seen homes through windows and floorboards. No fighting. The best room in the game. |  |  | 1 | 7.6 |
 | **6.5** The Closing Doors | The Binding knows they are here. Everything the player can do, as fast as they can do it. |  | 1 | 2 | 7.0 |
 | **6.6** The Great Black Dragon | She is everything the prologue promised, and they cannot beat her. |  |  |  | 7.7 |
-| **6.7** The Heart | Not a fight and not a film. Seven minutes that the player does with their own hands, and each thing is something a guardian taught them. The target frame is `art/target-ending-v1.png`. |  |  |  | 7.2 |
+| **6.7** The Heart | Not a fight and not a film. Seven minutes that the player does with their own hands, and each thing is something a guardian taught them. The target frame is `art/target-ending.jpg`. |  |  |  | 7.2 |
 | **6.8** Under Her Wings | The sky. |  |  |  | 6.7 |
 
 ### Place 7: The festival

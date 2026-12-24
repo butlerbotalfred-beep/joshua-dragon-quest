@@ -137,7 +137,7 @@
 {"id":"6.5","name":"The Closing Doors","place":"beneath","hour":"no light but yours","music":"every theme so far, at a run","learn":[],
 "beats":[
 {"k":"puzzle","kind":"timing","stage":"press","steps":5,"needs":["greatFlame","skate","mightyPush","upYouGo","comet"],"who":["daniel","vanessa","michael","joshua"],"note":"five doors, one gift each","hints":["Do not stop. You know every one of these.","Say it out loud. Fire. Ice. Strength. Up. Run."]},
-{"k":"fight","id":"6.5F1","foes":{"guard":3,"archer":2,"hound":4,"weaver":1,"bellman":1,"rider":1,"ledgeling":2},"twist":"one of everything"},
+{"k":"fight","id":"6.5F1","foes":{"guard":3,"archer":2,"runner":4,"weaver":1,"bellman":1,"rider":1,"ledgeling":2},"twist":"one of everything"},
 {"k":"scene","id":"6.5a","s":35,"note":"somebody has to hold it"},
 {"k":"ride","s":50,"m":330,"note":"the last door, Joshua alone"},
 {"k":"puzzle","kind":"split","stage":"mix","steps":2,"needs":["dash"],"who":["joshua"],"note":"he goes back and lets everyone in","hints":["You are through. Is that where you wanted to be?","There is a wheel on this side."]},
@@ -179,7 +179,7 @@
 
 ## 6.7 The Heart
 
-**Idea.** Not a fight and not a film. Seven minutes that the player does with their own hands, and each thing is something a guardian taught them. The target frame is `art/target-ending-v1.png`.
+**Idea.** Not a fight and not a film. Seven minutes that the player does with their own hands, and each thing is something a guardian taught them. The target frame is `art/target-ending.jpg`.
 
 1. **Stand still** (the Yeti). She roars, and the fire comes to within a hand of his face. The stick is live, and running is possible, and if he runs he comes back to where he was and she roars again. Three times. Nothing to press. Speedy, freed because he would not stop holding on to a boot, sits on his foot.
 2. "Run," she says. "They all run." "No," says Joshua.

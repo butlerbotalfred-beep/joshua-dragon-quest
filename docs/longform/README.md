@@ -27,20 +27,20 @@ Written on December 23, 2026 for a builder who has seen none of the conversation
 | [09-tech.md](09-tech.md) | How it is built, limits of the machines, tests, bots |
 | [10-content-budget.md](10-content-budget.md) | How much there is, how long it takes, what is in reserve |
 | [11-milestones.md](11-milestones.md) | The order of work, and when each step is done |
-| [12-test-matrix.md](12-test-matrix.md) | 1,542 checks, and what counts as proof |
+| [12-test-matrix.md](12-test-matrix.md) | 1,549 checks, and what counts as proof |
 | [13-limits.md](13-limits.md) | What may not be done, what needs a person, what is not known |
 | `places/` | Every chapter: idea, look, route, what is hidden, easy and hard, and its beats as data |
 | `script/` | Every scene and every spoken line |
 | `data/` | The same as data, which the game reads: chapters, script, tuning, foes, keepsakes, goals and recaps, looks, assets, sounds, song, voices |
-| `art/` | Two target pictures, the code that made them, the Meshy tools, a tool that looks at models |
+| `art/` | Three target pictures, the code that made them, the Meshy tools, a tool that looks at models |
 | `tools/` | Checks and generators. `node tools/check-plan.mjs --write` after any change to `places/` or `script/` |
 
 ## The first day of the build
 
 1. **Check yourself.** The model is Opus 5.6 and the effort is High. If not, say so and stop: Michael asked for exactly that. Check that the cloud environment is `joshua-dragon-quest`. If it is another, everything except Meshy still works.
-2. **Read,** in this order: this page, `13-limits.md`, `01-baseline.md`, `11-milestones.md`, `09-tech.md`, `07-art.md`, `02-story-bible.md`, `04-systems.md`. Then the rest as each milestone needs it. Look at the two pictures in `art/`.
+2. **Read,** in this order: this page, `13-limits.md`, `01-baseline.md`, `11-milestones.md`, `09-tech.md`, `07-art.md`, `02-story-bible.md`, `04-systems.md`. Then the rest as each milestone needs it. Look at the three pictures in `art/`, and at `cast.jpg` in the folder of step 4.
 3. **Make the branch** with the commands at the end of `01-baseline.md`.
-4. **See what the character thread made:** `/mnt/project-files/longform-plan/cast/cast.md`. Its files can be fetched from Meshy for only three days, so copy what is good at once.
+4. **Meet the new cast:** `/mnt/project-files/longform-plan/cast/cast.md` and `cast.jpg`. Everybody is there except Joshua, whom Michael is deciding about. `07-art.md` says what each one still needs. The files are large and stay in that folder. Only the smaller copies made for the game are committed.
 5. **Start the log,** `docs/longform/build/LOG.md`, with these headings: Now, Done and checked, Changed from the plan, Waiting for a person, Known faults, Credits spent. Whoever takes over must be able to go on from that page alone.
 6. **Begin Milestone 0** and go on through Milestone 11 without waiting for approval.
 

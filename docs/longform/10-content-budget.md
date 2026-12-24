@@ -86,7 +86,7 @@ Twelve pieces, designed now so that nobody pads later. Each has an idea that is 
 
 | | Has | Needs | If it runs out |
 | --- | --- | --- | --- |
-| Meshy credits | 1,680 on December 23, of which 1,000 lapse on December 24 | 967 now, about 1,330 more for everything marked A, 920 beyond that for the rest | The free fallback in each row of `data/assets.json` |
+| Meshy credits | 1,680 on December 23, of which 901 went into the new cast and up to 99 may have lapsed on December 24. So 680 to 780 are left | About 1,220 for everything still marked A, and 1,060 beyond that for the rest, both with second tries | The free fallback in each row of `data/assets.json` |
 | Fish Audio credits | 250,000, and it seems to refill each month | 229,000 | Free library, fewer second takes |
 | Suno downloads | 0 | 0 | |
 | Anything else | | Nothing | **Nothing may be bought without asking** |

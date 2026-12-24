@@ -55,9 +55,24 @@ Everything else (`game.js`, `src/levels*`, `src/cutscenes.js`, `src/ui.js`, `sty
 
 (Line numbers from the review. Look, do not trust.)
 
+## The old audit's findings, checked against today's versions
+
+Read in the current code during the review of December 23, not assumed. The six faults below are **still in `main`,** and both build branches have repaired them and test for them. The new game is new code, so each has its own row in the matrix (`old/…`) to prove that it does not come back.
+
+| Fault | In `main` today | In `build/claude` | What the new game does |
+| --- | --- | --- | --- |
+| Pressing a button in the hatching scene loses the dragon | Yes (`game.js:1612`, `2055`) | Repaired | Rewards are given before a scene starts. Watched or skipped, the end is the same |
+| Choosing a level overwrites dragons already won | Yes (`1524`) | Repaired | Going back to a chapter never takes anything away |
+| Michael, played by the computer, pushes puzzle blocks | Yes (`3034`) | Repaired | The family never solves. It looks, says, and then helps if asked |
+| Nothing is thrown away between levels | Yes (no `dispose` anywhere) | Repaired | All 53 chapters twice in a row, memory measured |
+| Ice can hold a guardian for ever | Yes (`2869`) | Repaired | Cold slows a guardian a little and never holds it (`cold` in the tuning data). A bot that only freezes must not win |
+| Gates can be walked around | Yes (`3335`) | Repaired | A nuisance bot tries, for ten minutes in every chapter |
+
+Also from the old builds, and also in the matrix: chapters named in code instead of data, a save with a missing field crashing a menu, a save of another version thrown away without a word, a family that skips rescues while following, foes that wait to be walked up to, and no clear goal.
+
 ## What Michael and Vanessa had already decided, and still holds
 
-The title. The four, their gifts and their dragons. The Keeper in person, Renee the Ward. The Great Black Dragon lonely and never beaten, but befriended. Animals only as creatures who are frightened or under the spell. Easy, medium and hard, no fourth setting. Sittings of about ten minutes. Controller first. Nothing sexual, nothing blasphemous, no gore. Sound from Fish Audio. A family that fights as a team (December 1), which replaces the gentler companions of November. A race for the first egg without a losing clock.
+The title. The four, their gifts and their dragons. The Keeper in person, Renee the Ward. The Great Black Dragon lonely and never beaten, but befriended. Owls, deer, rabbits, horses and dogs are never foes or frightening. Wolves, spiders that tickle, bears, vines and guardians may be, because they are frightened or under the spell. The boys call their mother Mommy. Easy, medium and hard, no fourth setting. Sittings of about ten minutes. Controller first. Nothing sexual, nothing blasphemous, no gore. Sound from Fish Audio. A family that fights as a team (December 1), which replaces the gentler companions of November. A race for the first egg without a losing clock.
 
 What this plan changed, and how to undo each change, is at the end of `02-story-bible.md`.
 

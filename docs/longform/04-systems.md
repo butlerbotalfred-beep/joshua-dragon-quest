@@ -4,7 +4,7 @@ Exact starting numbers live in `data/tuning.json`, `data/foes.json` and `data/ke
 
 ## The idea underneath
 
-**One person cracks it. Somebody else breaks it.** Everything made by the Binding, from a hound to the wall in front of the finale, has a shell. Any hero can wear the shell down until it **cracks** and glows gold along the seams. It **shatters** when a *different* member of the family touches it with a strike, a gift or a Together Move.
+**One person cracks it. Somebody else breaks it.** Everything made by the Binding, from a runner to the wall in front of the finale, has a shell. Any hero can wear the shell down until it **cracks** and glows gold along the seams. It **shatters** when a *different* member of the family touches it with a strike, a gift or a Together Move.
 
 This one rule makes changing heroes worthwhile, gives two players something to do for each other, makes the companions matter, and says what the story says. On Easy the same hero can finish as well, a moment later. On Hard a cracked foe mends itself if nobody else comes.
 
@@ -58,6 +58,8 @@ A gift leaves a mark for three seconds. A different hero's gift on a marked foe 
 | Burning + chilled (Daniel, Vanessa) | **Steam** | A cloud. Foes inside miss for 4 s |
 | Burning + staggered (Daniel, Michael) | **Soften** | Armor is gone for 8 s |
 | Chilled + spinning (Vanessa, Joshua) | **Slide** | Skids away and knocks over whatever it hits |
+
+**Cold has a limit.** In the old game ice could hold a guardian still for ever. Here a chilled foe moves at six tenths of its speed while the mark lasts. A second touch of cold holds it still for 1.2 seconds, and then it cannot be held again for five. Guardians, the giant and the twins only slow a little, to eight tenths, and Frost never holds them. The Great Freeze holds everything near for three seconds, and those three for one. The numbers are `cold` in `data/tuning.json`.
 
 ## Together Moves: big combinations
 
@@ -125,7 +127,7 @@ Most fights are against Hollows, which are empty. Bound creatures are freed, not
 
 | Foe | First | What it does | What it asks of you |
 | --- | --- | --- | --- |
-| **Hound** (Hollow) | 1.1 | Circles, darts in one at a time, runs when alone | Do not chase. Turn it with a dodge |
+| **Runner** (Hollow) | Prologue | Circles, darts in one at a time, runs when alone | Do not chase. Turn it with a dodge |
 | **Tickler** (bound spider) | 1.2 | Webs a hero from above. Laughing is involuntary | Cut each other loose, burn the web |
 | **Wolf** (bound) | 1.3 | A real pack: one in front, two behind | Protect whoever is alone |
 | **Moth cloud** (Hollow) | 1.5 | Puts out light, then swarms | Little Sun |

@@ -101,7 +101,7 @@ VANESSA: Then for once in your life, stand still.
 DANIEL: You have to count Speedy.
 
 ### 5.4r · play · The floor leans
-> Hooves, on a floor that tips toward whoever is on it.
+> One long scrape of glass, on a floor that tips toward whoever is on it.
 VANESSA: Everybody to this side!
 JOSHUA: That makes him go FASTER!
 VANESSA: Yes. (she steps out of the way) Toward the wall.

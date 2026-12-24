@@ -26,6 +26,7 @@
     "windRun":   { "hero": "joshua",  "time": 2.5, "speed": 9.5, "cooldown": 4, "learned": "1.6" }
   },
   "marks": { "life": 3 },
+  "cold": { "slow": 0.6, "hold": 1.2, "holdAgain": 5, "bigSlow": 0.8, "bigHold": 0, "greatFreezeHoldsBig": 1 },
   "reactions": {
     "shatter":   { "marks": ["chilled", "staggered"], "damage": 34, "radius": 3 },
     "cometTail": { "marks": ["burning", "spinning"], "damage": 14, "jumps": 2 },

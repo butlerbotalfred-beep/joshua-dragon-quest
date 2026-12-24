@@ -77,8 +77,8 @@
     "joshua",
     "look:michael"
    ],
-   "keep": "the tousled dark brown hair, the emerald green tunic with a gold badge, the tan breeches, the tall brown boots",
-   "is": "Prince Joshua: a quick, wiry boy of about seven with the natural proportions of a real child. Tousled dark brown hair that will not lie down, bright hazel eyes, freckles. An emerald green wool tunic with a small gold leaf badge and darned elbows, a brown belt with an empty loop for a wooden sword, leather wrist guards, tan knee breeches with grass stains, tall brown boots."
+   "keep": "the tousled dark brown hair, the emerald green tunic with a gold badge, the tan trousers, the tall brown boots",
+   "is": "Prince Joshua, a young storybook hero of about seven, fully dressed for a long journey. Tousled dark brown hair that will not lie down, bright hazel eyes, freckles. A long-sleeved emerald green wool tunic to the knee, with a small gold leaf badge and darned elbows, over a high-necked linen shirt, a brown belt with an empty loop for a wooden sword, leather wrist guards, long loose tan wool trousers tucked into tall brown boots."
   },
   {
    "name": "sheet-daniel",
@@ -139,11 +139,10 @@
    "tier": 2,
    "rules": "wings",
    "refs": [
-    "dragon",
-    "look:michael"
+    "look:speedy"
    ],
    "keep": "the black scales, the red throat scales shaped like small hearts, the amber eyes",
-   "is": "The same dragon as a hatchling, no bigger than a cat. Black scales with a blue sheen, stubs of horns, a few tiny heart-shaped red scales on the throat, amber eyes too large to look brave. Thin, careful, a little hunched, natural baby-animal anatomy."
+   "is": "A newly hatched black baby dragon, no bigger than a cat, clearly a baby animal: large head, short muzzle, short neck, thin legs, slightly oversized paws, small wings. Black scales with a blue sheen, tiny stubs of horns, a few separate small red scales on the throat, each clearly shaped like a heart, big amber eyes that try to look brave. Thin, careful, a little hunched. Not glowing, not an adult."
   },
   {
    "name": "sheet-speedy",
@@ -442,11 +441,15 @@
    "who": "gargoyle",
    "stage": "model",
    "tier": 3,
-   "from": "sheet-gargoyle",
    "set": {
     "pose_mode": "a-pose",
     "target_polycount": 80000
-   }
+   },
+   "pictures": [
+    "gargoyle-clean-1.png",
+    "gargoyle-clean-0.png",
+    "gargoyle-clean-2.png"
+   ]
   },
   {
    "name": "model-wolf",

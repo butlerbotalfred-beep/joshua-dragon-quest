@@ -12,7 +12,7 @@ The Grandfather Tree is one tree, 400 meters high and 60 across. Keep it in one 
 
 **Look.** Roots like hills, folded and mossed, with the trunk going up behind them into cloud. The first shot tilts up for ten seconds and never finds a top.
 
-**Route.** (1) The Bear leaves them. The owl lamps that should mark the way are out. (2) A ledge no one can reach. Michael looks at Joshua. Joshua looks at the ledge. Vanessa says no. The Keeper says yes. **Up You Go:** Michael throws, Joshua lands and drops the rope. (3) **Three ways up** the root-face, all visible from below: the lamp steps (easy), the vine wall (Wind Run, middling), the fin (a sequence of throws, quick and frightening). All arrive together. (4) Inside a hollow root, a wall of shields. **Guards**, shoulder to shoulder, filling the tunnel and walking. You cannot go through them or round them. Up You Go puts Joshua behind the wall. (5) The sap lift: two buckets on one rope over a branch. What goes in one brings up the other. Daniel rides alone while Michael loads the stones, and there is a half minute where he is higher than anybody and discovers he likes it. (6) A gate with two knots thirty meters apart, one on each side of the trunk. Two pairs, one count of three. (7) The way on is a root no wider than a cart, with a long way down on both sides. Four hounds and one guard have had the same idea.
+**Route.** (1) The Bear leaves them. The owl lamps that should mark the way are out. (2) A ledge no one can reach. Michael looks at Joshua. Joshua looks at the ledge. Vanessa says no. The Keeper says yes. **Up You Go:** Michael throws, Joshua lands and drops the rope. (3) **Three ways up** the root-face, all visible from below: the lamp steps (easy), the vine wall (Wind Run, middling), the fin (a sequence of throws, quick and frightening). All arrive together. (4) Inside a hollow root, a wall of shields. **Guards**, shoulder to shoulder, filling the tunnel and walking. You cannot go through them or round them. Up You Go puts Joshua behind the wall. (5) The sap lift: two buckets on one rope over a branch. What goes in one brings up the other. Daniel rides alone while Michael loads the stones, and there is a half minute where he is higher than anybody and discovers he likes it. (6) A gate with two knots thirty meters apart, one on each side of the trunk. Two pairs, one count of three. (7) The way on is a root no wider than a cart, with a long way down on both sides. Four runners and one guard have had the same idea.
 
 **Hidden.** At the top of the fin, the climbing-rope knot (keepsake, Joshua).
 
@@ -24,11 +24,11 @@ The Grandfather Tree is one tree, 400 meters high and 60 across. Keep it in one 
 {"k":"walk","m":60,"note":"the tree has no top"},
 {"k":"puzzle","kind":"climb","stage":"learn","steps":2,"needs":["upYouGo"],"who":["michael","joshua"],"note":"thrown to the ledge, drop the rope","hints":["That ledge is a long way up. Joshua is not very heavy.","Michael and Joshua, together. The family button."]},
 {"k":"climb","m":70,"note":"three routes up the root-face"},
-{"k":"fight","id":"2.1F1","foes":{"guard":3,"hound":2},"twist":"a walking wall of shields, go over it"},
+{"k":"fight","id":"2.1F1","foes":{"guard":3,"runner":2},"twist":"a walking wall of shields, go over it"},
 {"k":"puzzle","kind":"weight","stage":"practice","steps":3,"needs":["lift"],"who":["michael","daniel"],"note":"the sap lift, Daniel rides alone","hints":["Heavy goes down. Something else goes up.","Daniel in one bucket. Michael fills the other."]},
 {"k":"talk","id":"2.1a"},
 {"k":"puzzle","kind":"knots","stage":"learn","steps":2,"needs":["spark","frost"],"who":["daniel","vanessa","joshua","michael"],"note":"two knots, one on each side of the trunk","hints":["Both at once. It is no good if only one of you lets go of being cross.","Send two one way and two the other. Then count."]},
-{"k":"fight","id":"2.1F2","foes":{"hound":4,"guard":1},"twist":"a root no wider than a cart, with a drop on both sides"},
+{"k":"fight","id":"2.1F2","foes":{"runner":4,"guard":1},"twist":"a root no wider than a cart, with a drop on both sides"},
 {"k":"climb","m":30}],
 "extras":[{"k":"berries","n":3},{"k":"keepsake","id":"ropeknot"}],
 "jobs":{"joshua":"is thrown","daniel":"goes up alone","vanessa":"says no, then counts to three","michael":"throws his son at a tree"}}
@@ -101,7 +101,7 @@ The Grandfather Tree is one tree, 400 meters high and 60 across. Keep it in one 
 
 **Look.** A river falls through the hollow heart of the tree in ribbons, with doors of daylight punched through the bark. Then outside, and speed.
 
-**Route.** (1) Frost makes a fall into a stair for ten seconds. Climb, turn round, freeze the next. Whoever is slow is on a ledge with a berry, so nobody minds. (2) **Snappers**: bound vines at the edges that take an ankle and pull toward the drop. Two people pull back. (3) Three channels feed one basin. Plug two with Ice Blocks and the third fills it, and the basin is a lift. The plugs melt, so the last run is quick. (4) The top of the fall is a dead end, a pond in the open air covered in fallen leaves, one of them enormous. The small ones sink if you stand still on them, and five hounds have worked that out as well. The only way on is over the edge. Michael does the sum. Vanessa is already on the leaf. (5) **The leaf.** Two minutes down the outside of the tree on running water: lean, jump the forks, duck branches, choose the high flume or the tunnel. Hounds jump aboard and unbalance it. The flume ends in the air above a green cloud.
+**Route.** (1) Frost makes a fall into a stair for ten seconds. Climb, turn round, freeze the next. Whoever is slow is on a ledge with a berry, so nobody minds. (2) **Snappers**: bound vines at the edges that take an ankle and pull toward the drop. Two people pull back. (3) Three channels feed one basin. Plug two with Ice Blocks and the third fills it, and the basin is a lift. The plugs melt, so the last run is quick. (4) The top of the fall is a dead end, a pond in the open air covered in fallen leaves, one of them enormous. The small ones sink if you stand still on them, and five runners have worked that out as well. The only way on is over the edge. Michael does the sum. Vanessa is already on the leaf. (5) **The leaf.** Two minutes down the outside of the tree on running water: lean, jump the forks, duck branches, choose the high flume or the tunnel. Runners jump aboard and unbalance it. The flume ends in the air above a green cloud.
 
 **Hidden.** Two berries on the ride, one down each fork. A stone behind the second fall.
 
@@ -115,7 +115,7 @@ The Grandfather Tree is one tree, 400 meters high and 60 across. Keep it in one 
 {"k":"fight","id":"2.4F1","foes":{"snapper":4},"twist":"they pull you toward the drop, pull back together"},
 {"k":"puzzle","kind":"water","stage":"mix","steps":4,"needs":["iceBlock","frost"],"who":["vanessa","michael"],"note":"plug two channels to fill the basin","hints":["Three streams, and one of them is enough.","Block the other two. Quickly, they melt."]},
 {"k":"climb","m":26},
-{"k":"fight","id":"2.4F2","foes":{"hound":5},"twist":"leaves that sink if you stand still"},
+{"k":"fight","id":"2.4F2","foes":{"runner":5},"twist":"leaves that sink if you stand still"},
 {"k":"scene","id":"2.4a","s":20,"note":"Vanessa is already on the leaf"},
 {"k":"ride","s":130,"m":900,"note":"down the outside of the tree"},
 {"k":"walk","m":40}],
@@ -149,7 +149,7 @@ The Grandfather Tree is one tree, 400 meters high and 60 across. Keep it in one 
 {"k":"puzzle","kind":"flame","stage":"practice","steps":2,"needs":["comet"],"who":["joshua","daniel"],"note":"Comet through the inner hedge","hints":["Two of you now. That changes everything.","Run the flame along the dry hedge."]},
 {"k":"puzzle","kind":"split","stage":"practice","steps":3,"needs":["crawl","dash"],"who":["daniel","joshua"],"note":"Daniel goes under the wall and opens it","hints":["There is a gap for somebody very small.","Daniel inside, Joshua outside. Work the two latches together."]},
 {"k":"puzzle","kind":"weight","stage":"mix","steps":4,"needs":["iceBlock","lift","dash"],"who":["vanessa","michael","joshua"],"note":"give the roof something else to rest on","hints":["If he lets go, it falls. So what else could hold it?","Ice under each beam, then Michael can move."]},
-{"k":"fight","id":"2.5F1","foes":{"weaver":4,"hound":4,"guard":2},"twist":"everything is tied together, and you are four again"},
+{"k":"fight","id":"2.5F1","foes":{"weaver":4,"runner":4,"guard":2},"twist":"everything is tied together, and you are four again"},
 {"k":"scene","id":"2.5c","s":35,"note":"the promise"}],
 "extras":[{"k":"berries","n":3},{"k":"friend","id":"deer"},{"k":"keepsake","id":"ribbon"}],
 "jobs":{"joshua":"comes back, three times","daniel":"goes under the wall","vanessa":"was talking it round","michael":"held up the roof and ran out of jokes"}}

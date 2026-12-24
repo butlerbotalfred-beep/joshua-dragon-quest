@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Everything that has to be made, in one list. Writes data/assets.json and prints the totals.
 from: meshy = made with Meshy (credits given), code = built by our own scripts, image = a flat picture (Meshy or Fish Audio), old = already in the repository.
-need: A = the chapter cannot be finished without it, B = clearly better with it, C = only if there is time and credit. Every meshy row has a fallback that costs nothing."""
+need: A = the chapter cannot be finished without it, B = clearly better with it, C = only if there is time and credit. Every meshy row has a fallback that costs nothing.
+made: the file exists, with its folder under /mnt/project-files/longform-plan/cast/, what it cost, and what still has to be done to it."""
 import json, os, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); rows = []
 def add(kind, id, what, first, src, credits=0, need="A", tris=None, fallback=None, batch=None, n=1, note=None):
@@ -21,7 +22,7 @@ add("motion","library-1","40 library movements on Michael, shared by everybody w
 # ---- batch 2: creatures and people who speak ----
 for i, w, f, c, t, fb in [("tickler","Tickler, and the Old Lady","1.2",W,30000,"old spider model"),("owl","Owls: Button, three elders, villagers","2.3",W,20000,"old owl model from build/gemini"),
     ("clinker","Clinker","3.2",R,20000,"stones made in code, with ember eyes"),("snowling","Snowling","4.1",R,20000,"old Yeti, small and round"),("ledgeling","Ledgeling","5.2",W,20000,"old gargoyle, small"),
-    ("deer","Deer, and what the Riders ride","2.5",R,30000,"old deer model"),("biscuit","Biscuit the cart horse","0",R,30000,"the cart is pulled by nobody, and Biscuit is a voice behind the hedge")]:
+    ("deer","Deer. Never a foe, and nothing the Binding copies","2.5",R,30000,"old deer model"),("biscuit","Biscuit the cart horse","0",R,30000,"the cart is pulled by nobody, and Biscuit is a voice behind the hedge")]:
     add("creature", i, w, f, "meshy", c, "A" if i in ("tickler","owl","clinker","snowling","ledgeling") else "B", t, fb, 2)
 for i, w, f in [("guard","Hollow Guard: an empty suit of tall armor","2.1"),("archer","Hollow Archer: hooded, long","2.2"),("choir","Hollow singer in a long robe","5.3")]:
     add("hollow", i, w, f, "meshy", 34, "A", 20000, "the family's own bodies in smoked glass, with armor made in code", 2, note="shape only, no textures: the glass is a shader")
@@ -50,12 +51,24 @@ KITS = [("woods","Redwoods, roots, ferns, grass, moss rocks, brambles, hedge, co
  ("caverns","Basalt columns, bronze pipes, gauges, wheels, pistons, rails, bells turned on a lathe, ash dunes, geysers, lava","3.1"),("frostpeak","Snow with tracks, blue ice, frozen river, buried roofs, Ice Hall pillars, windows and icicle chandelier, organ pipes, aurora","4.1"),
  ("craglands","Ashlar walls, towers, arches, stairs, clock gears, pendulum, scales, black-water court, glass maze, city street and square","5.1"),("castle","Castle walls, blue roofs, corridors, kitchen, cellars, stone discs, black river, violet crystal roof, ribbed hall, the cave of five chairs","6.1"),("meadow","Flowers, berry bushes, brook, the valley and the castle far away, festival courtyard, lanterns, bunting, tables","0")]
 for i, w, f in KITS: add("kit", "kit-" + i, w, f, "code", tris=None, note="6 to 9 tiling surfaces, 15 to 30 pieces, 2 to 5 kinds of plant or scatter")
-FX = [("binding","The Binding: purple thread that grows along edges, sets into crystal, cracks gold, breaks"),("sleepers","Crystal with a lamp inside, around a person"),("hollow","Smoked glass bodies with thread inside, for every Hollow, including the giant and the twins"),("hound","Hound: the wolf, cut into facets in code"),("weaver","Weaver, Bellman and moth cloud"),
+FX = [("binding","The Binding: purple thread that grows along edges, sets into crystal, cracks gold, breaks"),("sleepers","Crystal with a lamp inside, around a person"),("hollow","Smoked glass bodies with thread inside, for every Hollow, including the giant and the twins"),("runner","Runner: the old wolf, cut into facets in code, with no face"),("weaver","Weaver, Bellman and moth cloud"),
  ("fire","Fire, embers, Little Sun, Great Flame"),("ice","Ice that grows, blocks that melt, frost on glass, Great Freeze"),("water","Ponds with reflections, brook, waterfall, black river, rapids"),("steam","Steam, mist, height fog, light shafts"),("snow","Snowfall, storm, drifts, tracks, avalanche"),("lava","Lava and heat shimmer"),
  ("wind","Leaves that show the wind, Gale, glide"),("aurora","Aurora, stars, clouds, storm, lightning"),("sound-rings","Sound drawn as gold rings (3.7)"),("magic","Reactions, Together Moves, Royal Magic, trails"),("heart","The heart scales: burning, dull, gold"),("cloth","Capes, scarves, bunting and sails that move"),("petals","Pollen, petals, dust, ash, fireflies"),("lanterns","Up to 200 paper lanterns, and the sky full of them")]
 for i, w in FX: add("effect", "fx-" + i, w, "0", "code")
 add("face","faces","Eyes that look, lids that blink, brows and mouths for 8 people and 6 dragons","0","code",note="lids and jaw as added geometry and small shape changes; see 07-art.md")
-json.dump(dict(about="Written by tools/make-assets.py. Credits are Meshy credits before second tries.", rows=rows), open(os.path.join(HERE, "..", "data", "assets.json"), "w"), indent=1, ensure_ascii=False)
+# ---- what really exists, from cast/cast.md on December 24 (looked at one by one by the thread that made them) ----
+MADE = {"michael": (49, "ready"), "renee": (49, "ready. The skirt stretches in very wide steps"), "daniel": (49, "ready. Skin a little pale: warm it in the material"), "vanessa": (49, "ready"), "keeper": (49, "ready. The robe stretches in very wide steps"),
+ "dragon": (53, "needs its skeleton from our own code, as art/reference/rig did for the old one"), "speedy": (44, "needs the shared skeleton"), "ember": (44, "needs the shared skeleton. Flames on crest and tail are solid: hide them and use the fire effect"),
+ "frosty": (44, "needs the shared skeleton. Wings are modeled raised, the other three have them lowered"), "samson": (44, "needs the shared skeleton. Big head and short neck"), "fifth": (9, "Frosty's body, recolored on our own machine, so one skeleton fits both. Make it smaller and thinner, with shorter horns, so that nobody takes one for the other"),
+ "bear": (49, "ready, with a four-legged skeleton, walk and run"), "vine": (44, "needs a skeleton for head and arms from our own code"), "golem": (49, "ready. The glow in the cracks is only painted: make it in the shader. No little fingers"), "yeti": (49, "ready"),
+ "gargoyle": (58, "one wing follows the arm and tears: give the wings joints of their own. Glow in the eyes from the shader"), "wolf": (49, "ready, with a four-legged skeleton, walk and run"), "library-1": (120, "ready: motion/movements.glb. Multiply the position of the hips by hip height / 1.017")}
+for r in rows:
+    if r["id"] in MADE and r.get("batch") == 1: r["made"] = dict(folder="motion/" if r["id"] == "library-1" else r["id"] + "/", spent=MADE[r["id"]][0], state=MADE[r["id"]][1])
+    if r["id"] == "joshua": r["note"] = "NOT MADE. Meshy's safety check declined the drawing twice. Michael has a card about it in the thread that made the cast: do as he answers, and do not ask any service for him before that. See 07-art.md"
+json.dump(dict(about="Written by tools/make-assets.py. Credits are Meshy credits before second tries. Rows with made exist.", rows=rows), open(os.path.join(HERE, "..", "data", "assets.json"), "w"), indent=1, ensure_ascii=False)
 by = collections.Counter(); need = collections.Counter(); kinds = collections.Counter()
 for r in rows: by[r.get("batch", 0)] += r["credits"]; need[r["need"]] += r["credits"]; kinds[r["kind"]] += r.get("count", 1)
+spent = sum(m["made"]["spent"] for m in rows if "made" in m); left = [r for r in rows if "made" not in r]; todo = collections.Counter()
+for r in left: todo[r["need"]] += r["credits"]
+print("made", len(rows) - len(left), "for", spent, "credits | still to make", dict(todo), "together", sum(todo.values()), "| A with 15% for second tries", round(todo["A"] * 1.15), "| all with it", round(sum(todo.values()) * 1.15))
 print(len(rows), "rows |", dict(kinds)); print("credits by batch", dict(sorted(by.items())), "| by need", dict(need), "| all", sum(by.values()), "| with 15% for second tries", round(sum(by.values()) * 1.15))

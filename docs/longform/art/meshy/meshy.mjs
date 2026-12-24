@@ -46,7 +46,7 @@ async function call(method, url, body) {
 const uri = f => `data:image/${f.endsWith('.png') ? 'png' : 'jpeg'};base64,` + fs.readFileSync(f).toString('base64');
 const files = n => (st(n).files || []).map(f => path.join(OUT, f));
 function picture(ref) { // "michael" = front, side and back of the old model; "look:michael" = the front view of a finished sheet
-  if (ref.startsWith('look:')) { const f = files('sheet-' + ref.slice(5)).filter(f => f.endsWith('.png'))[0]; if (!f) throw new Error('no finished sheet for ' + ref); return [uri(f)]; }
+  if (ref.startsWith('look:')) { const f = files('sheet-' + ref.slice(5)).filter(f => f.endsWith('.png'))[st('sheet-' + ref.slice(5)).front || 0]; if (!f) throw new Error('no finished sheet for ' + ref); return [uri(f)]; }
   return ['front', 'side', 'back'].map(v => uri(path.join(HERE, 'refs', `${ref}-${v}.jpg`)));
 }
 function request(j) {
@@ -56,7 +56,7 @@ function request(j) {
     const prompt = [own && BOOK.words.keep.replace('{keep}', j.keep), look && BOOK.words.look, BOOK.words[j.rules], j.is, s.note, BOOK.words.style].filter(Boolean).join(' ');
     return refs.length ? ['/image-to-image', { ...d.sheet, prompt, reference_image_urls: refs.slice(0, 5) }] : ['/text-to-image', { ...d.sheet, prompt }];
   }
-  if (j.stage === 'model') return ['/multi-image-to-3d', { ...d.model, ...(j.set || {}), input_task_id: st(j.from).task }];
+  if (j.stage === 'model') return ['/multi-image-to-3d', { ...d.model, ...(j.set || {}), ...(j.pictures ? { image_urls: j.pictures.map(f => uri(path.join(HERE, 'refs', f))) } : { input_task_id: st(j.from).task }) }];
   if (j.stage === 'rig') return ['/rigging', { ...d.rig[j.legs === 4 ? 'four' : 'two'], ...(j.height ? { height_meters: j.height } : {}), input_task_id: st(j.from).task }];
   if (j.stage === 'clips') return ['/animations', { rig_task_id: st(j.from).task, action_ids: j.actions }];
 }

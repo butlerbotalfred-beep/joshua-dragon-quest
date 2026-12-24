@@ -12,7 +12,7 @@ Light in here comes from below. Faces are lit from under the chin until 3.7, whe
 
 **Look.** Two bronze leaves thirty meters high at the bottom of the hollow tree, green with age, covered in the history of the kingdom. When it opens the light changes from leaf to ember on every face.
 
-**Route.** (1) Four panels, four pictures: a breath on a window, a candle, a man under a stone, a bird that will not hold still. Each wants somebody, and all four must answer within a few seconds of each other. Place the family with *Stay*, or change hands quickly. (2) Inside: the Hall of the Hearth, with pistons like towers, all stopped but one. It is far too hot. Daniel's request. Frost on the floor vents makes cool pockets with a short life: cross from one to the next. (3) Three windwheels that used to turn by themselves. Speedy sneezes at one. **Gale** starts them in order, big, small, big, and the great lift wakes. (4) **The descent.** An open iron floor the size of a village green, going down into orange dark for two minutes. Things step on from the ledges as they pass: hounds from above, archers level, guards from a gallery. The walls are moving and so is every bit of cover. (5) The lift stops. Beyond the gate there is a sea, and it is made of fire.
+**Route.** (1) Four panels, four pictures: a breath on a window, a candle, a man under a stone, a bird that will not hold still. Each wants somebody, and all four must answer within a few seconds of each other. Place the family with *Stay*, or change hands quickly. (2) Inside: the Hall of the Hearth, with pistons like towers, all stopped but one. It is far too hot. Daniel's request. Frost on the floor vents makes cool pockets with a short life: cross from one to the next. (3) Three windwheels that used to turn by themselves. Speedy sneezes at one. **Gale** starts them in order, big, small, big, and the great lift wakes. (4) **The descent.** An open iron floor the size of a village green, going down into orange dark for two minutes. Things step on from the ledges as they pass: runners from above, archers level, guards from a gallery. The walls are moving and so is every bit of cover. (5) The lift stops. Beyond the gate there is a sea, and it is made of fire.
 
 **Hidden.** A door panel that opens a second, smaller door. In it, the coal that will not go out (keepsake, Daniel).
 
@@ -25,7 +25,7 @@ Light in here comes from below. Faces are lit from under the chin until 3.7, whe
 {"k":"walk","m":90,"note":"the Hall of the Hearth"},
 {"k":"puzzle","kind":"timing","stage":"practice","steps":3,"needs":["frost"],"who":["vanessa"],"note":"cool pockets across a hot floor","hints":["Daniel has asked a sensible question. Can you make it snow?","Frost on the vents. Go from cool to cool."]},
 {"k":"puzzle","kind":"gears","stage":"practice","steps":3,"needs":["gale"],"who":["joshua"],"note":"three windwheels, big, small, big","hints":["Those have not turned since the wind stopped coming down here.","You have brought your own wind, Joshua."]},
-{"k":"fight","id":"3.1F1","foes":{"hound":4,"archer":2,"guard":2},"twist":"the walls are moving"},
+{"k":"fight","id":"3.1F1","foes":{"runner":4,"archer":2,"guard":2},"twist":"the walls are moving"},
 {"k":"scene","id":"3.1a","s":25,"note":"a sea of fire"}],
 "extras":[{"k":"berries","n":3},{"k":"stone","id":"fireunder"},{"k":"keepsake","id":"coal"}],
 "jobs":{"joshua":"the bird that will not hold still","daniel":"the candle","vanessa":"the breath on the window","michael":"the man under the stone"}}
@@ -96,7 +96,7 @@ Light in here comes from below. Faces are lit from under the chin until 3.7, whe
 
 **Look.** Rails over nothing, sparks, caverns opening and shutting: a timber hall, a cave of blue crystal, a bridge with a gap in it, and behind them the tunnel filling with light.
 
-**Route.** (1) The turntable yard. Three rotating rails, one good cart and a boiler. Line up the road out: each lever turns two of the three. (2) The brake comes off in Michael's hand. He shows it to Vanessa. (3) **The ride,** three stretches with a breath between. *Timber:* lean, duck, bump hounds off. *Fork:* crystal cave or furnace road, a real choice with its own berries and its own scare. *The gap:* full steam, every hand on the boiler, and Vanessa lays the last twenty meters of rail in ice as they are on it. All four have something to do: steer, spark the points, freeze, shove. Whoever nobody is playing does theirs when asked. (4) The wreck, upside down in the dark. Lamp-eyed clinkers and the first hounds that hunt by sound. One lantern under a cart. (5) Climbing out through the boiler pipe.
+**Route.** (1) The turntable yard. Three rotating rails, one good cart and a boiler. Line up the road out: each lever turns two of the three. (2) The brake comes off in Michael's hand. He shows it to Vanessa. (3) **The ride,** three stretches with a breath between. *Timber:* lean, duck, bump runners off. *Fork:* crystal cave or furnace road, a real choice with its own berries and its own scare. *The gap:* full steam, every hand on the boiler, and Vanessa lays the last twenty meters of rail in ice as they are on it. All four have something to do: steer, spark the points, freeze, shove. Whoever nobody is playing does theirs when asked. (4) The wreck, upside down in the dark. Lamp-eyed clinkers and the first runners that hunt by sound. One lantern under a cart. (5) Climbing out through the boiler pipe.
 
 **Hidden.** Four berries, two on each fork. The brake handle (keepsake, Michael).
 
@@ -108,7 +108,7 @@ Light in here comes from below. Faces are lit from under the chin until 3.7, whe
 {"k":"puzzle","kind":"gears","stage":"mix","steps":4,"needs":["lift","gale"],"who":["michael","joshua"],"note":"three turntables, each lever turns two","hints":["Every lever moves two of them. Which one do you want to leave alone?","Set the far rail first."]},
 {"k":"scene","id":"3.4a","s":18,"note":"the brake"},
 {"k":"ride","s":155,"m":1500,"note":"timber, fork, gap"},
-{"k":"fight","id":"3.4F1","foes":{"clinker":4,"hound":4},"twist":"upside down, one lantern, they hunt by sound"},
+{"k":"fight","id":"3.4F1","foes":{"clinker":4,"runner":4},"twist":"upside down, one lantern, they hunt by sound"},
 {"k":"climb","m":35,"note":"out through the boiler pipe"},
 {"k":"talk","id":"3.4b"},
 {"k":"walk","m":80}],

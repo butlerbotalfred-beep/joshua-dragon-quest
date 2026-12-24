@@ -48,7 +48,7 @@ VANESSA (Ice Block): Square, please, Michael. We're not animals.
 DANIEL (Comet, on Joshua's back): Faster. That's not faster.
 VANESSA (Cloud): Mind your eyebrows.
 MICHAEL (Forge): Hot. Hotter. There. Stand back.
-JOSHUA (Skate): Best. Mom. Ever.
+JOSHUA (Skate): Best. Mommy. Ever.
 
 ### b.caught · Caught by the Binding
 JOSHUA: It got my FEET!

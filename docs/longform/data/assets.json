@@ -1,5 +1,5 @@
 {
- "about": "Written by tools/make-assets.py. Credits are Meshy credits before second tries.",
+ "about": "Written by tools/make-assets.py. Credits are Meshy credits before second tries. Rows with made exist.",
  "rows": [
   {
    "id": "michael",
@@ -12,7 +12,12 @@
    "triangles": 60000,
    "fallback": "old model with new materials",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "michael/",
+    "spent": 49,
+    "state": "ready"
+   }
   },
   {
    "id": "renee",
@@ -25,7 +30,12 @@
    "triangles": 60000,
    "fallback": "Vanessa's old body, new clothes texture, silver hair and shawl made in code",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "renee/",
+    "spent": 49,
+    "state": "ready. The skirt stretches in very wide steps"
+   }
   },
   {
    "id": "joshua",
@@ -38,7 +48,8 @@
    "triangles": 60000,
    "fallback": "old model with new materials",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "note": "NOT MADE. Meshy's safety check declined the drawing twice. Michael has a card about it in the thread that made the cast: do as he answers, and do not ask any service for him before that. See 07-art.md"
   },
   {
    "id": "daniel",
@@ -51,7 +62,12 @@
    "triangles": 60000,
    "fallback": "old model with new materials",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "daniel/",
+    "spent": 49,
+    "state": "ready. Skin a little pale: warm it in the material"
+   }
   },
   {
    "id": "vanessa",
@@ -64,7 +80,12 @@
    "triangles": 60000,
    "fallback": "old model with new materials",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "vanessa/",
+    "spent": 49,
+    "state": "ready"
+   }
   },
   {
    "id": "keeper",
@@ -77,7 +98,12 @@
    "triangles": 60000,
    "fallback": "old model with new materials",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "keeper/",
+    "spent": 49,
+    "state": "ready. The robe stretches in very wide steps"
+   }
   },
   {
    "id": "dragon",
@@ -91,7 +117,12 @@
    "fallback": "old model, 29,348 triangles, with the skeleton already made in art/reference/rig",
    "batch": 1,
    "count": 1,
-   "note": "skeleton from our own code"
+   "note": "skeleton from our own code",
+   "made": {
+    "folder": "dragon/",
+    "spent": 53,
+    "state": "needs its skeleton from our own code, as art/reference/rig did for the old one"
+   }
   },
   {
    "id": "fifth",
@@ -104,7 +135,12 @@
    "triangles": 30000,
    "fallback": "Speedy's body in black with heart scales painted on",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "fifth/",
+    "spent": 9,
+    "state": "Frosty's body, recolored on our own machine, so one skeleton fits both. Make it smaller and thinner, with shorter horns, so that nobody takes one for the other"
+   }
   },
   {
    "id": "speedy",
@@ -118,7 +154,12 @@
    "fallback": "old model, posed to the shared stance in code",
    "batch": 1,
    "count": 1,
-   "note": "all five small dragons share one skeleton and one set of movements, made in code"
+   "note": "all five small dragons share one skeleton and one set of movements, made in code",
+   "made": {
+    "folder": "speedy/",
+    "spent": 44,
+    "state": "needs the shared skeleton"
+   }
   },
   {
    "id": "ember",
@@ -132,7 +173,12 @@
    "fallback": "old model, posed to the shared stance in code",
    "batch": 1,
    "count": 1,
-   "note": "all five small dragons share one skeleton and one set of movements, made in code"
+   "note": "all five small dragons share one skeleton and one set of movements, made in code",
+   "made": {
+    "folder": "ember/",
+    "spent": 44,
+    "state": "needs the shared skeleton. Flames on crest and tail are solid: hide them and use the fire effect"
+   }
   },
   {
    "id": "frosty",
@@ -146,7 +192,12 @@
    "fallback": "old model, posed to the shared stance in code",
    "batch": 1,
    "count": 1,
-   "note": "all five small dragons share one skeleton and one set of movements, made in code"
+   "note": "all five small dragons share one skeleton and one set of movements, made in code",
+   "made": {
+    "folder": "frosty/",
+    "spent": 44,
+    "state": "needs the shared skeleton. Wings are modeled raised, the other three have them lowered"
+   }
   },
   {
    "id": "samson",
@@ -160,7 +211,12 @@
    "fallback": "old model, posed to the shared stance in code",
    "batch": 1,
    "count": 1,
-   "note": "all five small dragons share one skeleton and one set of movements, made in code"
+   "note": "all five small dragons share one skeleton and one set of movements, made in code",
+   "made": {
+    "folder": "samson/",
+    "spent": 44,
+    "state": "needs the shared skeleton. Big head and short neck"
+   }
   },
   {
    "id": "bear",
@@ -173,7 +229,12 @@
    "triangles": 80000,
    "fallback": "old model with new materials",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "bear/",
+    "spent": 49,
+    "state": "ready, with a four-legged skeleton, walk and run"
+   }
   },
   {
    "id": "vine",
@@ -187,7 +248,12 @@
    "fallback": "old model with new materials",
    "batch": 1,
    "count": 1,
-   "note": "hundreds of meters of vine are made in code"
+   "note": "hundreds of meters of vine are made in code",
+   "made": {
+    "folder": "vine/",
+    "spent": 44,
+    "state": "needs a skeleton for head and arms from our own code"
+   }
   },
   {
    "id": "golem",
@@ -200,7 +266,12 @@
    "triangles": 80000,
    "fallback": "old model with new materials",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "golem/",
+    "spent": 49,
+    "state": "ready. The glow in the cracks is only painted: make it in the shader. No little fingers"
+   }
   },
   {
    "id": "yeti",
@@ -213,7 +284,12 @@
    "triangles": 80000,
    "fallback": "old model with new materials",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "yeti/",
+    "spent": 49,
+    "state": "ready"
+   }
   },
   {
    "id": "gargoyle",
@@ -226,7 +302,12 @@
    "triangles": 80000,
    "fallback": "old model with new materials",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "gargoyle/",
+    "spent": 58,
+    "state": "one wing follows the arm and tears: give the wings joints of their own. Glow in the eyes from the shader"
+   }
   },
   {
    "id": "wolf",
@@ -240,7 +321,12 @@
    "fallback": "old model",
    "batch": 1,
    "count": 1,
-   "note": "mother and pup are the same model at other sizes, with their own coat colors"
+   "note": "mother and pup are the same model at other sizes, with their own coat colors",
+   "made": {
+    "folder": "wolf/",
+    "spent": 49,
+    "state": "ready, with a four-legged skeleton, walk and run"
+   }
   },
   {
    "id": "library-1",
@@ -252,7 +338,12 @@
    "need": "A",
    "fallback": "8 CC0 clips by Quaternius, already proved on all four, and movements made in code",
    "batch": 1,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "motion/",
+    "spent": 120,
+    "state": "ready: motion/movements.glb. Multiply the position of the hips by hip height / 1.017"
+   }
   },
   {
    "id": "tickler",
@@ -322,7 +413,7 @@
   {
    "id": "deer",
    "kind": "creature",
-   "what": "Deer, and what the Riders ride",
+   "what": "Deer. Never a foe, and nothing the Binding copies",
    "first": "2.5",
    "from": "meshy",
    "credits": 49,
@@ -1079,9 +1170,9 @@
    "count": 1
   },
   {
-   "id": "fx-hound",
+   "id": "fx-runner",
    "kind": "effect",
-   "what": "Hound: the wolf, cut into facets in code",
+   "what": "Runner: the old wolf, cut into facets in code, with no face",
    "first": "0",
    "from": "code",
    "credits": 0,

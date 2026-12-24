@@ -17,7 +17,7 @@
 
 ## What Meshy allows
 
-API v2 only. Read tasks, create tasks, download files. No deleting, no balance, no usage. Ten tasks at once. Files last three days. The tally is kept by our own script. Pro plan, 1,680 credits on December 23, 2026, 1,000 of them gone on December 24 if unused. Whether the plan renews is not known: **look at what tasks still succeed, never assume.** Everything has a fallback without it.
+API v2 only. Read tasks, create tasks, download files. No deleting, no balance, no usage. Ten tasks at once. Files last three days. The tally is kept by our own script. Pro plan, 1,680 credits on December 23, 2026, 1,000 of them gone on December 24 if unused. The new cast used 901 of them, with Michael's key and inside the cap. Whether the plan renews is not known: **look at what tasks still succeed, never assume.** Everything has a fallback without it.
 
 The key works only in the cloud environment `joshua-dragon-quest`. A thread in another environment is refused by the network, not by Meshy.
 
@@ -30,6 +30,7 @@ A missing answer never stops the work. Do the next thing that does not need it, 
 | Michael's view of Milestone 1 | Milestone 2, with the look as it is |
 | Numbers from the mini and iPad | Limits in `09-tech.md`, "not measured" |
 | A play test | Bots, "model time" |
+| Michael's choice about Joshua | The old model with new materials. Ask no service for a new one |
 | Family voices | The stand-ins. Every line can be exchanged file by file |
 | Meshy | `data/assets.json`, the fallback column |
 | Fish Audio | Free library, old effects, captions |
@@ -40,7 +41,7 @@ A missing answer never stops the work. Do the next thing that does not need it, 
 
 ## Said plainly, so that nobody is surprised
 
-- **Speed on the family's machines has never been measured.** The two target pictures were drawn by software.
+- **Speed on the family's machines has never been measured.** The target pictures were drawn by software.
 - **Hours are arithmetic.** About 7 on Medium, perhaps 6. No person has been timed.
 - **Nobody has listened to the new sounds,** and a program cannot say whether they are beautiful.
 - **Faces that speak have not been tried yet** on these models.

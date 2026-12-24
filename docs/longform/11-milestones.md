@@ -40,7 +40,7 @@ A new branch `build/longform` from `origin/build/claude` (`9cb4ea8`), as `01-bas
 - 1,000 random closings lose nothing beyond the last checkpoint. The old games' saves are untouched.
 - Every action of every hero works in the lab from controller, keyboard and touch.
 - The other branches have not moved. The old game still starts from its own branch.
-- `npm run check`, `npm test` and `npm run matrix` exist and pass, and the matrix shows about 1,540 rows, nearly all open.
+- `npm run check`, `npm test` and `npm run matrix` exist and pass, and the matrix shows about 1,550 rows, nearly all open.
 
 ## Milestone 1. One finished scene
 
@@ -48,11 +48,11 @@ A new branch `build/longform` from `origin/build/claude` (`9cb4ea8`), as `01-bas
 
 **Accepted when**
 
-- Both views, seen next to `art/target-woods.jpg`, are at least as good (ten questions, a fresh reader).
+- Both views, seen next to `art/target-woods.jpg` and `art/target-family.jpg`, are at least as good (ten questions, a fresh reader).
 - It holds the limits for High and Medium in `09-tech.md`, and loads inside its size.
 - Measured on the Mac Studio through Remote Control, in Safari and Chrome: numbers written down for each setting.
 - Faces decided: close-ups allowed, or staged. With pictures.
-- The new cast compared with the old, one by one, and the better used.
+- The new cast is in the scene at its real sizes, made smaller by the script, with nobody floating. The Great Dragon has her new skeleton and folds her wings without tearing. Joshua is as Michael has chosen, or the old model for now, and the log says which.
 - One scene performed by Fish Audio's studio and checked word for word. The three trial notes made and kept or given up.
 - Every rung of the ladder has a measured saving.
 
@@ -62,7 +62,7 @@ A new branch `build/longform` from `origin/build/claude` (`9cb4ea8`), as `01-bas
 
 | | What | New things built for it | Also accepted when |
 | --- | --- | --- | --- |
-| **2. First evening** | Prologue, 1.1, 1.2, 1.3 | Title, slots, settings, first ten minutes, goal card, journal, camp, simple controls, two players, Little Helper, water, weight and path puzzles, hound, tickler, wolf | A new player who presses only what the screen shows gets through the prologue (a bot that can only do what has been taught). Everything in the accessibility table exists. **Ask Joshua to play it. Do not wait** |
+| **2. First evening** | Prologue, 1.1, 1.2, 1.3 | Title, slots, settings, first ten minutes, goal card, journal, camp, simple controls, two players, Little Helper, water, weight and path puzzles, runner, tickler, wolf | A new player who presses only what the screen shows gets through the prologue (a bot that can only do what has been taught). Everything in the accessibility table exists. **Ask Joshua to play it. Do not wait** |
 | **3. Great Woods** | 1.4 to 1.7 | Ice Block, Little Sun, Wind Run, the chase, the first guardian, All Together, the first hatchling, lessons, keepsakes, first letter and fireside | The whole place in one go on three settings with one and two players. **This becomes the standard** |
 | **4. Treetop Canopy** | 2.1 to 2.7 | Up You Go, Stay, Comet, Gale and gliding, rope bridges, height, Old Vine | Falling is never frightening twice: back on your feet within 2 seconds |
 | **5. Scorched Caverns** | 3.1 to 3.7 | Cloud, Forge, Great Flame, machines, cart, two keepsakes | No picture in it could be from the Woods. Fix the missing checkpoint in 3.7 |

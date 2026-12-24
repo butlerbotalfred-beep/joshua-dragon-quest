@@ -97,7 +97,7 @@ JOSHUA: No other fire is a toy.
 DANIEL: No other fire is a toy. Can I go now?
 
 ### 0s · play · The first Hollow
-> Thread gathers over the grass and pulls itself into the shape of a hound.
+> Thread gathers over the grass and pulls itself into something low and quick on four legs: a wolf, as drawn by somebody who has only ever seen one from the sky.
 MICHAEL: What is that?
 KEEPER: When the spell has nobody to hold, it makes somebody. There is no one inside. We call them Hollows.
 JOSHUA: I got it! (it closes up again) It got better!

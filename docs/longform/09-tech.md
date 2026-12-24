@@ -7,7 +7,7 @@
 | | Choice | Why |
 | --- | --- | --- |
 | Where it runs | A web page served by the Mac, opened in Safari or Chrome on the Mac, and in Safari on the iPad | It is how the family plays now. Nothing to install, nothing to buy, no store |
-| Drawing | three.js 0.188.0 (MIT), WebGL2 | Both target frames were made with it. WebGPU needs `https` or `localhost`, and the iPad has neither |
+| Drawing | three.js 0.188.0 (MIT), WebGL2 | All target frames were made with it. WebGPU needs `https` or `localhost`, and the iPad has neither |
 | After-effects | `postprocessing` 6.39.6 (Zlib), `n8ao` 2.1.2 (CC0) | Used in the target frames. Release 188 has no ambient occlusion pass that fits |
 | Physics | Our own small set of shapes and a capsule | The game needs exact, repeatable movement and nothing else. A physics engine would add weight and surprises |
 | Build step | None. ES modules, an import map, everything vendored in `vendor/` | Works offline. Same files in the game and in the tests |

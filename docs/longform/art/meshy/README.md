@@ -2,7 +2,9 @@
 
 The old models are the right people in the wrong style: toy proportions, plastic surfaces and about 8,000 triangles each. This folder makes the same characters again as storybook realism, one consistent cast, with 4K textures and 30,000 to 120,000 triangles. The old models stay where they are and remain the fallback.
 
-**Status on 2026-12-23: nothing here has been sent to Meshy yet.** `meshy.mjs` was tested only against a local stand-in for the service.
+**Status on 2026-12-24: done, except Joshua.** 17 characters and 40 movements for 901 credits. What came out, with everything that is wrong with it, is in `/mnt/project-files/longform-plan/cast/cast.md`. Joshua's drawing was declined twice by Meshy's safety check: Michael decides, and `../../07-art.md` says what to do until then.
+
+`meshy.mjs` and `cast.json` are the script and the job list as they really ran. `make-cast.py` wrote the first list, and a few jobs were changed by hand afterward, so do not run it again without carrying those changes over. For the next batch (creatures, townspeople, things to hold), start a new job list with the same settings, the same rules and its own cap. `tools/` has what the thread added: `clips.mjs` (all movements on one character in one picture), `face.mjs` (a close look at a face), `pack-clips.py` (Meshy's clip files turned upright and packed small), `make-fifth.py` with `glbtex.py` (the small black dragon, recolored from Frosty on our own machine).
 
 ## Rules
 

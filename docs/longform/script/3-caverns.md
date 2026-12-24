@@ -11,7 +11,7 @@ KEEPER: It is a very old door. I would not take it personally.
 DANIEL: It's so hot in here. Mommy, can you make it snow?
 VANESSA: Do you know, I think I can.
 > The descent begins. Things are stepping on from the ledges.
-MICHAEL: Going down. First floor, hounds, ladies' shoes, more hounds.
+MICHAEL: Going down. First floor, Hollows. Second floor, ladies' shoes. Third floor, more Hollows.
 
 ### 3.1a · scene · A sea of fire
 > The gate folds back. Orange to the horizon, and there should not be a horizon in here.
