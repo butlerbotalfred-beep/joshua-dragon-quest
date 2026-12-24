@@ -5,11 +5,12 @@ import { say } from '../sim/beats.js';
 import { yawTo, dist } from '../core/math.js';
 const FAMILY = ['michael', 'vanessa', 'daniel'];
 export default chapter('0', (c) => {
-  c.look('meadow'); c.ground = { path: 'earth', ground: 'meadow', steep: 'meadow', pathScale: .24, scale: .3, bare: 60 }; c.skyline = { h: 60, base: -30 }; c.world.fall = 7;
+  c.look('meadow'); c.ground = { path: 'earth', ground: 'meadow', steep: 'meadow', pathScale: .24, scale: .3, bare: 60, trail: 1.5 }; c.skyline = { h: 60, base: -30 }; c.world.fall = 7;
+  c.dress('meadow', { to: 178, flags: [4, 125], bushes: 150 }); c.dress('meadow', { from: 178, in: 10 }); c.dress('castle', { far: 175, up: -22, side: -14, size: 1.15 }); c.dress('picnic', { d: 206, side: -1 }); c.dress('motes', { kind: 'petals' });
   c.route([[0, 0, 0, 6], [5, 40, .6, 6], [0, 62, .2, 5], [-8, 100, 1.8, 6], [-14, 130, 2.6, 3], [-10, 160, 3.6, 3.2], [-2, 185, 5, 12], [4, 206, 6, 15], [8, 236, 6.4, 13], [10, 256, 6, 10]], { kind: 'hill', rise: 3.4, from: 1.5, to: 10 });
   const L = c.length, END = c.at(L), BROOK = [60, 64.5], rug = c.at(206), view = c.at(L - 5);
   // a brook across the road, and past the last wall the hill falls away to the valley
-  c.shape((x, z, n, y) => { if (n.d > L - 3) { const u = (x - END.x) * Math.sin(END.yaw) + (z - END.z) * Math.cos(END.yaw); if (u > -2) { const t = Math.min(1, (u + 2) / 26); y = y * (1 - t) + (n.y - 24) * t; } } if (n.d > BROOK[0] && n.d < BROOK[1]) return Math.min(y, n.y - 1.5 + Math.max(0, n.off - 14) * .5); return y; });
+  c.shape((x, z, n, y) => { if (n.d > L - 3) { const u = (x - END.x) * Math.sin(END.yaw) + (z - END.z) * Math.cos(END.yaw); if (u > -2) { const t = Math.min(1, (u + 2) / 26); y = y * (1 - t) + (n.y - 24) * t; } } if (n.d > BROOK[0] && n.d < BROOK[1]) { const e = Math.min(n.d - BROOK[0], BROOK[1] - n.d); return Math.min(y, n.y + .1 - Math.min(1.6, e * 1.15 + .15) + Math.max(0, n.off - 14) * .5); } return y; });
   const br = c.at((BROOK[0] + BROOK[1]) / 2); c.water(br, 24, 2.4, br.y - .35); [[60.9, -.5], [62.3, .55], [63.7, -.35]].forEach(([d, s], i) => { const p = c.at(d, s); c.cyl(p, .72, 1.5, { y: p.y - 1.4, see: 'stepstone', seed: i, surf: 'stone' }); });
   c.beat({ k: 'scene', d: 0, goal: 0, stage: { stay: 1 }, film: 'night' });
   // four baskets, four people
@@ -45,5 +46,5 @@ export default chapter('0', (c) => {
   c.trees(4, 158, { see: 'oak', step: 17, near: 6, far: 24, r: [.34, .6], gap: 6, h: 6, tall: 8, clear: [[84, 106]] });
   for (let i = -3; i <= 3; i++) { const p = c.at(L - 1.2, i * 3.6); c.box(p, 1.8, .85, .35, { see: 'lowwall' }); }
   c.box(c.at(L - .7), 40, 9, .3, { see: false, clear: 1 });   // nobody goes over the wall and down the hill
-  c.view('wide', { d: 196, back: 6, up: 2.2, look: [L, 2.2], fam: [203] }); c.view('play', { d: 60, back: 8, up: 2.2, look: [84, 1.2], fam: [62] });
+  c.view('wide', { d: 214, back: 0, up: 2.4, side: 2.5, look: [L, 1.6], fam: [228] }); c.view('play', { d: 58, back: 7, up: 2.3, look: [84, 1.2], fam: [55] });
 });

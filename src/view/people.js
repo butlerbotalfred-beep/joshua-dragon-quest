@@ -7,7 +7,7 @@ import { MeshoptDecoder } from '../../vendor/meshopt/meshopt_decoder.mjs';
 import { patch } from './air.js';
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), have = new Map(), HIP = 1.0171874;
 const url = (n) => new URL(`../../assets/models/${n}.glb`, import.meta.url).href;
-export const HEIGHT = { michael: 1.92, vanessa: 1.76, joshua: 1.32, daniel: 1.08, keeper: 1.8, renee: 1.66, guard: 2.05, archer: 1.8, baker: 1.74, fiddler: 1.8, townsman: 1.82, townswoman: 1.7, snowling: 1.0, clinker: .95, golem: 6.2, yeti: 5.4, gargoyle: 5.2, bear: 3.4, wolf: 1.0, tickler: .8, owl: .62, wheel: .72, lantern: .34 };
+export const HEIGHT = { michael: 1.92, vanessa: 1.76, joshua: 1.32, daniel: 1.08, keeper: 1.8, renee: 1.66, guard: 2.05, archer: 1.8, baker: 1.74, fiddler: 1.8, townsman: 1.82, townswoman: 1.7, snowling: 1.0, clinker: .95, golem: 6.2, yeti: 5.4, gargoyle: 5.2, bear: 4.4, horse: 2.05, wolf: 1.0, tickler: .8, owl: .62, wheel: .72, lantern: .34 };
 const UP = /^(Spine|neck|Head|head|Left(Shoulder|Arm|ForeArm|Hand)|Right(Shoulder|Arm|ForeArm|Hand))/;
 let library = null; export const movements = () => library || (library = loader.loadAsync(url('movements')).then((g) => { const m = {}; for (const c of g.animations) m[c.name] = c; return m; }));
 

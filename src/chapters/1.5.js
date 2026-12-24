@@ -31,12 +31,13 @@ export default chapter('1.5', (c) => {
   c.beat({ k: 'puzzle', d: Z(134), trig: 3, past: Z(184), steps });
   c.beat({ k: 'fight', d: Z(202), at: c.at(Z(206)), r: 9 });
   // past something the size of a barn, asleep, badly
-  const bear = c.at(Z(247), 6.2), marks = [236, 247, 258].map((z, i) => { const p = c.at(Z(z), -2.6); c.part('hush' + i, 'mark', p, { r: 2.6 }); return p; }); c.cyl(bear, 3.2, 3, { see: 'bearasleep', surf: 'earth' });
+  const bear = c.at(Z(247), 6.2), marks = [236, 247, 258].map((z, i) => { const p = c.at(Z(z), -2.6); c.part('hush' + i, 'mark', p, { r: 2.6 }); return p; }); c.cyl(bear, 3.2, 3, { see: false, surf: 'earth' });
   c.step((g, dt) => { const s = g.s, on = s.beat.i === 6 && s.beat.st === 'on'; s.vars.quiet = on ? 1 : 0; if (!on) { s.vars.noise = 0; return; } let up = 0; for (const h of g.heroes) { if (!g.isPlayer(h.id) || dist(h, bear) > 15) continue; const v = Math.hypot(h.vx, h.vz); up = Math.max(up, h.act && h.act.k !== 'hand' ? 1.6 : !h.on ? .8 : v > 2.5 ? v * .11 : 0); } const k = { easy: .5, medium: 1, hard: 1.5 }[s.diff], n = s.vars.noise = Math.max(0, (s.vars.noise || 0) + (up ? up * k : -.4) * dt); if (n >= 1) { s.vars.noise = 0; s.vars.stirs = (s.vars.stirs || 0) + 1; g.ev('stir', { x: bear.x, z: bear.z }); const i = marks.reduce((a, _, q) => (S(g, 'hush' + q) === 'done' ? q : a), -1), p = i < 0 ? c.at(Z(229)) : marks[i]; g.place(p.x, Y, p.z, c.at(Z(240)).yaw); for (const h of g.heroes) h.still = .8; } });
   const tip = (g, h, inp, bot, p) => { bot.go(g, h, p.x, p.z, inp, .1); const m = Math.hypot(inp.mx, inp.mz); if (m > .33) { inp.mx *= .33 / m; inp.mz *= .33 / m; } bot.stuck = 0; if (bot.press) bot.press = null; };
   c.beat({ k: 'puzzle', d: Z(229), trig: 2, goal: 2, steps: marks.map((p, i) => ({ act: 'reach', at: p, done: (g) => S(g, 'hush' + i) === 'done', skip: (g) => { g.s.parts['hush' + i].st = 'done'; }, bot: (g, h, inp, bot) => tip(g, h, inp, bot, p) })) });
   c.says.push({ d: Z(228), l: c.lines('1.5p', 5, 6) }, { d: Z(243), l: c.lines('1.5p', 7, 9) });
   c.beat({ k: 'rest', d: L - 9, goal: 3, stage: { at: c.at(L - 8) } });
   c.part('berry0', 'berry', c.at(40, 3.6), {}); c.part('berry1', 'berry', c.at(Z(96), -4), {}); c.part('berry2', 'berry', c.at(Z(214), 8), {}); c.part('door', 'stone', c.at(Z(112), 4.6), {}); c.part('thimble', 'treasure', c.at(Z(251), 2.7), { keepsake: 'thimble' });
-  c.view('wide', { d: Z(130), back: 3, up: 2, look: [Z(184), 0], fam: [Z(137)] }); c.view('play', { d: L - 16, back: 0, up: 1.8, look: [L - 4, 1.4], fam: [L - 9] });
+  c.creatures = ['bear']; c.beasts = (g) => (g.s.prog > 150 ? [{ id: 'bear', x: bear.x, y: Y, z: bear.z, f: bear.yaw + Math.PI + .5, pose: 'sleep', look: null, breath: 1 }] : []);
+  c.dress('hollow', {}); c.view('wide', { d: Z(130), back: 3, up: 2, look: [Z(184), 0], fam: [Z(137)] }); c.view('play', { d: Z(231), back: 0, up: 2.2, look: [Z(249), 1.3, 3], fam: [Z(240), -2.6] });
 });

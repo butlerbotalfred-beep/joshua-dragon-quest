@@ -28,8 +28,13 @@ const SKY = { park: [[.10, .24, .50], .55, 0], sky: [[.09, .22, .48], .5, 0], fo
 const MORE = { lane: { lantern: .5, sun: '#ffe3b4', sunPower: 5.6, sunHeight: 34, sunSide: -52, sky: 'park', skyPower: .75, fogDensity: .0052, fogColor: '#5f7f92', fogTowardSun: '#b98a50', high: .72, ground: '#4a4426', exposure: 1.02, bloom: .24, tintShadows: '#f3f4f2', tintLights: '#fff2d8', saturation: 1.1, clouds: .28 } };
 const PLAN = LOOKS.looks || LOOKS;
 // what the build changed in the plan's lights after looking at them
-const OVER = { 'woods-day': { ground: '#7a5a34', fill: '#d8c8a0', fillPower: .6, hemi: .42, fogColor: '#1f2f2c', saturation: 1.16, lantern: .45, fogDensity: (PLAN['woods-day'] || {}).fogDensity * .72 }, 'lane': {} };
+const OVER = { 'woods-day': { ground: '#7a5a34', fill: '#d8c8a0', fillPower: .6, hemi: .42, fogColor: '#1f2f2c', saturation: 1.16, lantern: .45, fogDensity: (PLAN['woods-day'] || {}).fogDensity * .72 }, 'lane': {}, meadow: { fogDensity: .0021, fogColor: '#6f9cc0', fogTowardSun: '#6a5a3c', fill: '#c8c6a8', fillPower: .7, high: .5, sunSide: -74, sunPower: 5.6, sunHeight: 34, ground: '#5a5a2c', clouds: .62, saturation: 1.2, zenith: '#1f56a4', bloom: .12, skyPower: .7 } };
 for (const k in OVER) if (PLAN[k]) PLAN[k] = { ...PLAN[k], ...OVER[k] };
+// the same light under the name of the place it is used in, with what that place needs on top
+const GOLD = { fogDensity: .0055, fogTowardSun: '#5a3f22', fogColor: '#43535c', sunSide: -34, sunHeight: 17 }, DAWN = { fogDensity: .0072, fogTowardSun: '#74452a', fogColor: '#39465a', sunHeight: 13, sunSide: -24, sunPower: 5.4, bloom: .24, saturation: 1.14 };
+const MOON = { sunPower: 2.7, sunHeight: 21, sunSide: 9, fogDensity: .0135, fogColor: '#12203a', fogTowardSun: '#2f4a78', skyPower: .42, exposure: 1.16, bloom: .4, fill: '#5a78b8', fillPower: .35, clouds: .3, tintLights: '#eaf0ff' };
+const AS = { oak: ['woods-day', { fogDensity: .019, fogColor: '#2c3a40', fogTowardSun: '#f2c890', sunHeight: 62, skyPower: .62, fillPower: .7, bloom: .4 }], creek: ['woods-fog', { fogDensity: .0165, fogColor: '#37494f', fogTowardSun: '#3a3f38', high: .8, sunPower: 4.6, sunHeight: 30, skyPower: .62, fogHeight: .12, clouds: .5 }], mill: ['woods-gold', GOLD], 'mill-gold': ['woods-gold', GOLD], hollow: ['woods-night', MOON], 'hollow-night': ['woods-night', MOON], dawn: ['woods-dawn', DAWN], stones: ['woods-dawn', DAWN], 'mist-morning': ['woods-dawn', { ...DAWN, sunHeight: 14, fogDensity: .0068 }], woods: ['woods-day', {}] };
+for (const k in AS) if (!PLAN[k]) MORE[k] = { ...PLAN[AS[k][0]], ...AS[k][1] };
 export const lookOf = (id) => PLAN[id] || MORE[id] || PLAN['woods-day'];
 export const addLook = (id, l) => { MORE[id] = l; };
 
@@ -47,6 +52,7 @@ export class Light {
       float fb(vec2 p){ float s=0.0,a=.5; for(int i=0;i<5;i++){ s+=a*n(p); p=p*2.03+7.1; a*=.5; } return s; }
       void main(){ vec3 r=normalize(d); vec3 c=fogTint(r); float up=smoothstep(-.02,.14,r.y)*sOpen; vec3 z=mix(aHigh*1.05,sZen*1.8,smoothstep(-.06,.34,r.y)); float s=max(dot(r,aSun),0.0); z+=aWarm*(pow(s,5.0)*.25+pow(s,60.0)*.8); 
         if(sStar>0.0&&r.y>0.0){ vec2 q=r.xz/(r.y+.35)*70.0; float k=h(floor(q)); vec2 f=fract(q)-.5; z+=vec3(.9,.95,1.1)*sStar*step(.965,k)*smoothstep(.16,.0,length(f))*(.6+.4*sin(aTime*1.7+k*90.0)); }
+        if(sStar>.5&&r.y>0.0){ float q=(1.0-s)*2600.0; z+=vec3(.95,1.0,1.12)*(smoothstep(1.0,.86,q)*(1.5-.5*fb(r.xy*46.0)-.35*fb(r.xy*19.0))+.22*exp(-q*.10)+.10*exp(-q*.012)); }
         if(sAur>0.0&&r.y>0.0){ vec2 q=r.xz/(r.y+.25); float b=fb(vec2(q.x*1.1+aTime*.012,q.y*.5)); float w=smoothstep(.09,.0,abs(b-.5+.12*sin(q.x*1.7+aTime*.05)))*smoothstep(.02,.35,r.y); z+=sAur*w*mix(vec3(.10,.75,.45),vec3(.35,.25,.85),smoothstep(.2,.8,r.y)); }
         if(sCloud>0.0&&r.y>0.0){ vec2 q=r.xz/(r.y+.18)*1.05; float cl=fb(q+aTime*.004); float m=smoothstep(.52,.78,cl)*sCloud*1.6; float lit=.5+.5*smoothstep(.45,.75,fb(q+aSun.xz*.22)); vec3 cc=mix(aHigh*1.7+aWarm*.35,aHigh*.75,lit*.8)+aWarm*pow(s,8.0)*.8; z=mix(z,cc,clamp(m,0.0,.92)); }
         c=mix(c,z,up); c=mix(c,vec3(dot(c,vec3(.3))),0.0); gl_FragColor=vec4(c,1.0); }` }));

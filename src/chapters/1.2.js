@@ -47,7 +47,7 @@ export default chapter('1.2', (c) => {
   c.beat({ k: 'climb', d: dStair - 4, to: dLand - 5 });
   c.beat({ k: 'fight', d: dLand - 4.5, at: { ...mid, y: Y2 }, r: 4.4, pit: 3, max: { easy: 2, medium: 2, hard: 3 }, exact: true, more: { hard: { runner: 1 } } });
   // the stair is broken again. In a knot-hole, where only Daniel fits, lies a barrel
-  const hole = { x: on(-3.0, 13.2)[0], z: on(-3.0, 13.2)[1], yaw: 0 }, foot = c.at(dUp - 1.55), lip = c.at(dUp + .2); c.part('barrel', 'log', hole, { y: Y2, who: ['daniel'], on: { up: { use: 'falling' } }, r: 1.7 }); c.box(lip, 1.75, 2.1, 1, { y: Y2, see: 'oldstair' }); c.box(foot, 1.1, 1.05, .75, { y: Y2, when: ['barrel', 'down'], see: 'barrel', surf: 'wood' });
+  const hole = { x: on(-3.0, 13.2)[0], z: on(-3.0, 13.2)[1], yaw: 0 }, foot = c.at(dUp - 1.55), lip = c.at(dUp + .2); c.part('barrel', 'log', hole, { see: 'barrel', y: Y2, who: ['daniel'], on: { up: { use: 'falling' } }, r: 1.7 }); c.box(lip, 1.75, 2.1, 1, { y: Y2, see: 'oldstair' }); c.box(foot, 1.1, 1.05, .75, { y: Y2, when: ['barrel', 'down'], see: 'barrel', surf: 'wood' });
   c.beat({ k: 'gate', d: dLand, part: 'barrel', at: hole, act: 'use', open: ['down'] });
   c.beat({ k: 'climb', d: dLand + 2, to: dTop - 1 });
   // the crown of the tree: a floor of old boughs with a hole in the middle where the noon comes in
@@ -67,5 +67,6 @@ export default chapter('1.2', (c) => {
   c.beat({ k: 'scene', d: dTop + 1, trig: 9, goal: 3, stage: { at: { ...at(0, -5.5), y: TOP, yaw: Math.PI } } });
   // hidden
   c.part('berry0', 'berry', c.at(34, 4.6), {}); c.part('berry1', 'berry', { ...at(10.5, 8), yaw: 0 }, { y: F2 }); c.part('berry2', 'berry', at(-8.5, -4), { y: TOP }); c.part('owlet', 'friend', at(-11, 5), { y: F2 }); c.part('cricket', 'treasure', { x: on(-3.0, 13.2)[0] + 1.2, z: on(-3.0, 13.2)[1] + .4, yaw: 0 }, { y: Y2, who: ['daniel'], keepsake: 'cricket' }); c.part('oldlady', 'friend', at(0, 0), { y: TOP, off: (g) => g.s.beat.i < 10, on: { lost: { use: 'found', reach: 'found' } }, r: 6 });
-  c.view('wide', { d: 74, back: 0, up: 1.9, look: [c.world.progress(1, 91.4).d, 9], fam: [78], fov: 60 }); c.view('play', { d: 30, back: 4, up: 1.7, look: [60, 2.6], fam: [34] });
+  c.creatures = ['oldlady', 'owlet']; c.beasts = (g) => { const i = g.s.beat.i, o = c.parts.owlet, q = g.s.parts.owlet.st, k = Math.min(1, g.s.parts.owlet.t / 3); return [{ id: 'owlet', x: o.x + (q === 'found' ? k * 6 : 0), y: o.y + (q === 'found' ? k * 9 : 1.1), z: o.z, f: 2, fly: q === 'found', hide: q === 'found' && k >= 1 }, i >= 10 && !g.s.boss && { id: 'oldlady', x: C.x, y: TOP, z: C.z, f: Math.PI, free: 1 }]; };
+  c.dress('oak', {}); c.view('wide', { d: 71, back: 0, up: 6.4, look: [c.world.progress(1, 91.4).d, 9], fam: [75], fov: 62 }); c.view('play', { d: 30, back: 4, up: 1.7, look: [60, 2.6], fam: [34] });
 });

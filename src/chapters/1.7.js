@@ -56,5 +56,6 @@ export default chapter('1.7', (c) => {
   c.beat({ k: 'scene', d: L - 10, stage: { stay: 1 }, film: 'castle' });
   c.part('berry0', 'berry', { x: 16.5, z: 58, yaw: 0 }, { y: Y });
   c.trees(0, Z(40), { step: 7 }); c.trees(Z(96), L - 26, { step: 8, near: 3 });
-  c.view('wide', { d: Z(48), back: 3, up: 1.25, look: [Z(74), 3], fam: [Z(52)] }); c.view('play', { d: Z(56), back: 0, up: 1.7, look: [Z(80), 2], fam: [Z(62)] });
+  c.creatures = ['bear']; c.beasts = (g) => { const i = g.s.beat.i; return [!g.s.boss && !g.s.mount && i < 7 && { id: 'bear', x: 0, y: Y, z: i > 4 ? 68 : 66, f: i > 4 ? 0 : Math.PI, pose: i > 4 ? 'lie' : 'sleep', free: i > 4, breath: 1 }]; };
+  c.dress('stones', {}); c.view('wide', { d: Z(41), back: 0, up: 2.1, side: 2, look: [Z(70), 3], fam: [Z(48), 1] }); c.view('play', { d: Z(52), back: 0, up: 1.7, look: [Z(80), 2.2], fam: [Z(58)] });
 });
