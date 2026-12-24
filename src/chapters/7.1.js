@@ -8,15 +8,15 @@ import { dist } from '../core/math.js';
 const PI = Math.PI, S = (g, id) => g.s.parts[id].st;
 export default chapter('7.1', (c) => {
   c.look('festival-dusk'); c.skyline = false; c.keeper = false; c.ground = 'cobble'; c.world.hide = () => true; c.world.fall = 6; c.world.voidY = -20; c.margin = 40;
-  c.cast = ['dragon', 'keeper', 'renee', 'speedy', 'ember', 'frosty', 'samson', 'fifth', 'baker', 'fiddler', 'townsman', 'townswoman', 'guard', 'archer', 'bear', 'golem', 'yeti', 'gargoyle', 'owl', 'horse', 'wolf', 'snowling', 'clinker'];
+  c.cast = ['dragon', 'keeper', 'renee', 'speedy', 'ember', 'frosty', 'samson', 'fifth', 'baker', 'fiddler', 'townsman', 'townswoman', 'guard', 'archer', 'bear', 'golem', 'yeti', 'gargoyle', 'owl', 'horse', 'wolf', 'vine', 'snowling', 'clinker'];
   // a road, a gate at 0, and behind it a yard as big as a village green with a wall all round it
   const HALF = 23, END = 84; c.yard = { half: HALF, end: END };
   c.route([[0, -34, 0, 8], [0, -9, 0, 8], [0, -1.5, 0, 6], [0, 3, 0, 6], [0, 7, 0, HALF], [0, END - 5, 0, HALF], [0, END, 0, 4], [0, END + 5, 1.2, 3.2]], { kind: 'wall', rise: 14, from: .3, to: 1.6 });
-  const P = c.places = { gate: { x: 0, z: 0 }, dance: { x: 0, z: 40 }, kitchen: { x: 20.4, z: 33 }, stall: { x: 13, z: 17 }, stage: { x: 5, z: 64 }, forge: { x: 20, z: 62 }, bear: { x: -17.5, z: 34 }, cart: { x: -13, z: 12 }, table: { x: 10.5, z: 47 }, rink: { x: 14.2, z: 54 }, snow: { x: -11, z: 74 }, her: { x: -11, z: 55, yaw: 2.2 }, bed: { x: 0, z: END - .6 }, stand: { x: 11, z: 25.5 }, basket: { x: 18, z: 25.5 } };
+  const P = c.places = { gate: { x: 0, z: 0 }, dance: { x: 0, z: 40 }, kitchen: { x: 21.6, z: 33 }, stall: { x: 13, z: 17 }, stage: { x: 5, z: 64 }, forge: { x: 20, z: 62 }, bear: { x: -17.5, z: 34 }, cart: { x: -13, z: 12 }, table: { x: 10.5, z: 47 }, rink: { x: 14.2, z: 54 }, snow: { x: -11, z: 74 }, her: { x: -11, z: 55, yaw: 2.2 }, bed: { x: 0, z: END - .6 }, stand: { x: 11, z: 25.5 }, basket: { x: 18, z: 25.5 } };
   c.begin({ x: 0, y: 0, z: -12, yaw: 0 }); const at = (p, yaw = 0, y = 0) => ({ x: p.x, z: p.z, yaw, fy: y });
 
   // ---- the gate. Michael is on the inside of it this time
-  const gate = c.gate('homegate', 'prop', c.world.progress(0, 0).d, { st: 'shut', on: {}, shut: ['shut', 'stuck'], wide: 8, high: 16, thick: .55, loose: true, y: 0, r: 0, see: 'homegate' }); const G = (g) => g.s.vars.lift || (g.s.vars.lift = { v: 0, st: 'lift', t: 0 });
+  const gate = c.gate('homegate', 'prop', c.world.progress(0, 0).d, { st: 'shut', on: {}, shut: ['shut', 'stuck'], wide: 8, high: 16, thick: .55, loose: true, y: 0, r: 0, see: 'homegate', keep: 0 }); const G = (g) => g.s.vars.lift || (g.s.vars.lift = { v: 0, st: 'lift', t: 0 });
   const first = (g) => g.s.beat.i === 0; c.only = first; c.still = first; c.unarmed = () => true;
   const put = (g, id, x, z, yaw) => { const h = g.s.heroes[id]; h.x = x; h.z = z; h.y = 0; h.vx = h.vz = h.vy = 0; h.face = yaw; h.safe = { x, y: 0, z }; h.ai = {}; };
   const outside = (g) => { [['joshua', -2.6, -4.6], ['daniel', -1.2, -5.4], ['vanessa', 2.8, -5]].forEach(([id, x, z]) => put(g, id, x, z, 0)); put(g, 'michael', 0, 1.15, PI); };
@@ -33,13 +33,21 @@ export default chapter('7.1', (c) => {
   c.camera = (g) => { if (!first(g)) return null; const L = G(g); return L.st === 'arm' ? { yaw: .5, pitch: .06, up: 1.5, dist: 8.5, fov: 50, through: 1 } : L.st === 'claw' ? { yaw: PI + .2, pitch: -.12, up: 2.2, dist: 12, fov: 62, through: 1 } : { yaw: PI + .16, pitch: .02, up: 1.5, dist: 6.4, side: 0, fov: 54, through: 1 }; };
 
   // ---- she comes in. Nobody breathes
-  c.beat({ k: 'scene', d: 4, trig: 99, goal: -1, music: 'none', lead: 8, stage: { at: { x: 0, z: 17, yaw: PI }, marks: { joshua: [2.6, .4], daniel: [3.4, -.6], vanessa: [-2.8, .2], michael: [-3.8, -.6] } }, start: (g) => { for (const p of g.s.players) if (g.s.players.length < 2) p.hero = 'joshua'; } });
+  c.beat({ k: 'scene', d: 4, trig: 99, goal: -1, music: 'none', lead: 8, stage: { at: { x: 0, z: 17, yaw: PI }, marks: { joshua: [2.6, .4], daniel: [3.4, -.6], vanessa: [-2.8, .2], michael: [-3.8, -.6] } }, rests: { '7.1a-01': 2.6, '7.1a-02': 2.4, '7.1a-03': 1.6, '7.1a-06': 1.4 },
+    shots: { open: { eye: [1.6, 2.1, -7.5], look: [0, 4, 16], fov: 46, push: .06, blur: 0, next: [4.2, { eye: [3.6, 1.1, 5.4], look: [-.4, 4.4, 14], fov: 58, blur: 0 }] }, 0: { eye: [-1.6, 1.35, 1.2], look: [.2, 4.6, 9], fov: 50, blur: 0 }, 1: { eye: [2.2, 1.4, -.9], look: [0, 2.7, 7], fov: 46, push: .06, blur: 0 }, 2: { eye: [7.6, 1.7, 1.3], look: [4.7, 2.05, -1.3], fov: 34 }, 3: { eye: [-4, 1.5, .8], look: [-6.3, 1.5, -2.6], fov: 32 }, 4: { eye: [.9, 1.4, 1.6], look: [0, 3.2, 8], fov: 42, blur: 0 }, 5: { eye: [-8.1, 1.75, -4.2], look: [-4.6, 1.5, -1], fov: 34, next: [2, 'close:michael'] } }, start: (g) => { for (const p of g.s.players) if (g.s.players.length < 2) p.hero = 'joshua'; } });
   // ---- two cups, at the side, not in the middle of anything
-  const K = P.kitchen; c.beat({ k: 'scene', d: 5, trig: 99, music: 'none', lead: 5.5, stage: { at: { x: 18.4, z: K.z, yaw: PI / 2 }, marks: { michael: [-9.4, 2.4], vanessa: [-8, 2.7], joshua: [-7.1, 2.9], daniel: [-6.2, 2.9] }, to: [-8, 12] } });
+  const K = P.kitchen; c.beat({ k: 'scene', d: 5, trig: 99, music: 'none', lead: 5.5, stage: { at: { x: 18.4, z: K.z, yaw: PI / 2 }, marks: { michael: [-9.4, 2.4], vanessa: [-8, 2.7], joshua: [-7.1, 2.9], daniel: [-6.2, 2.9] }, to: [-8, 12],
+      then: { '7.1b-06': { marks: { michael: [-5.2, -1.6], vanessa: [-3.9, -2.3], joshua: [-2.4, -2.7], daniel: [-1.2, -2.9] }, to: [0, 2] } } }, rests: { '7.1b-02': 2, '7.1b-04': 9, '7.1b-08': 1.6 },
+    shots: { open: { eye: [2.2, 1.5, -4.6], look: [-.1, 1.5, 2], fov: 42, blur: .4 }, 0: { eye: [1.75, 1.5, .5], look: [-.55, 1.5, 1.75], fov: 32 }, 1: { eye: [-1.7, 1.5, .4], look: [.55, 1.34, 1.72], fov: 30, next: [4.6, { eye: [.9, 1.2, -2], look: [-.2, 1.05, 2.2], fov: 38 }] }, 2: { eye: [-1.5, 1.45, .2], look: [.5, 1.36, 1.72], fov: 30, next: [3.8, { eye: [.5, 1.35, -1.7], look: [0, 1.25, 1.7], fov: 34 }] },
+      3: { eye: [.55, 1.45, -1.05], look: [-.02, 1.38, 1.7], fov: 34, push: .05, next: [6.4, { eye: [3.4, 1.35, -3.4], look: [-.3, 1.3, 2], fov: 32, push: .03, next: [2.6, { eye: [-6.6, 1.1, -3.2], look: [-7.8, 1.1, 2.7], fov: 40 }] }] }, 4: { eye: [2.6, 1.55, .5], look: [-3.4, 1.15, 2.2], fov: 34 }, 5: { eye: [.7, 1.5, -5.6], look: [-1, 1.3, 1], fov: 40, next: [4.2, { eye: [-.9, 1.4, -.6], look: [-.2, 1.42, 1.7], fov: 32 }] }, 6: 'close:joshua', 7: { eye: [-1.2, 1.4, -.5], look: [-.1, 1.4, 1.7], fov: 34 } } });
   // ---- a name. Nobody ever asked
-  c.beat({ k: 'scene', d: 6, trig: 99, music: 'none', lead: 3, choices: [[10, 11, 12, 13]], askLast: 1, keeps: 'name', asks: 'What is she called?', faces: ['joshua', 'daniel', 'vanessa', 'michael'], stage: { at: { x: 0, z: 25, yaw: 0 }, marks: { daniel: [.3, .4], joshua: [-1.1, -.5], vanessa: [1.7, -.5], michael: [-2.4, -1] }, to: [0, 12] } });
+  c.beat({ k: 'scene', d: 6, trig: 99, music: 'none', lead: 3, choices: [[10, 11, 12, 13]], askLast: 1, keeps: 'name', asks: 'What is she called?', faces: ['joshua', 'daniel', 'vanessa', 'michael'], stage: { at: { x: 0, z: 25, yaw: 0 }, marks: { daniel: [.3, .4], joshua: [-1.1, -.5], vanessa: [1.7, -.5], michael: [-2.4, -1] }, to: [0, 12] },
+    shots: { open: { eye: [2.6, 1.5, -4.6], look: [0, 3.2, 8], fov: 48, blur: 0 }, 0: 'close:daniel', 1: { eye: [-1.6, 1.3, .6], look: [.2, 3.6, 8], fov: 46, blur: 0 }, 2: 'close:daniel', 3: { eye: [1.8, 1.4, 1.6], look: [0, 3.4, 8], fov: 38, push: .06, blur: 0 }, 4: 'close:joshua', 5: 'close:daniel', 6: 'close:vanessa', 7: 'medium:michael', 8: { eye: [.2, 1.35, 4.4], look: [-.5, 1.15, -.6], fov: 44, blur: .3 }, 9: { eye: [-1.1, 1.3, 2.2], look: [0, 3.5, 8], fov: 36, push: .06, blur: 0 } } });
   // ---- her first pair: one for herself, and one for whoever is still out here
-  c.beat({ k: 'scene', d: 7, trig: 99, music: 'none', lead: 5, stage: { at: { x: 0, z: 15, yaw: PI }, marks: { vanessa: [-1.5, 1], joshua: [1.3, .9], daniel: [2.2, .3], michael: [-2.8, .2] }, to: [0, 15] } });
+  c.beat({ k: 'scene', d: 7, trig: 99, music: 'none', lead: 5, stage: { at: { x: 0, z: 15, yaw: PI }, marks: { vanessa: [-1.5, 1], joshua: [1.3, .9], daniel: [2.2, .3], michael: [-2.8, .2] }, to: [0, 15] }, rests: { '7.1d-01': 3.4, '7.1d-02': 1, '7.1d-03': 8.5, '7.1d-04': 1.6, '7.1d-05': 2.4 },
+    shots: { open: { eye: [3.4, 1.7, -4.4], look: [-.6, 3, 7], fov: 46, blur: 0 }, 0: { eye: [1.4, 1.5, 1.4], look: [-1.4, 2.3, 6], fov: 44, blur: 0, next: [4.9, { eye: [3.4, 2, 3], look: [6.4, 5.4, 10], fov: 44, blur: 0 }] }, 1: { eye: [-3, 1.5, -2.4], look: [0, 4.6, 8], fov: 50, blur: 0 }, 2: { eye: [-2.7, 1.5, 3], look: [-1.4, 1.5, .9], fov: 32, next: [2.4, { eye: [1.2, 1.9, -5.6], look: [0, 4.4, 14], fov: 46, blur: 0 }] }, 3: { eye: [6.4, 1.5, 27], look: [-3.4, 5.6, 18], fov: 52, blur: 0 }, 4: { eye: [-2.8, 1.5, 3], look: [-1.4, 1.5, .9], fov: 30, next: [3.8, { eye: [.6, 2.4, 12], look: [0, 4.6, -16], fov: 54, blur: 0 }] } } });
+
+  c.step((g) => { if (g.s.beat.i > 0 && S(g, 'homegate') !== 'open') setPart(g, 'homegate', 'open', 'dragon'); });
 
   // ---- the rest of the evening
   const here = (g) => g.s.beat.i === 5 && g.s.beat.st === 'on', away = (g) => !here(g), up = (g) => (g.s.vars.sky || 0) > 0;
@@ -67,7 +75,7 @@ export default chapter('7.1', (c) => {
   const ending = (g, k) => { const e = g.s.story.endings || (g.s.story.endings = []); if (!e.includes(k)) e.push(k); };
   // leave by going to bed. There is no hurry
   c.part('bed', 'talk', P.bed, { y: 0, r: 2.6, off: away, text: 'Go to bed', did: (g) => { g.s.vars.bed = 1; } });
-  c.lanterns = (g) => Math.max(1, foundOf(g, 'berry'));
+  c.lanterns = (g) => g.s.vars.allOf || Math.max(1, foundOf(g, 'berry'));
   // where the others are when nobody is asking anything of them
   const SPOTS = { joshua: [[P.table.x - 1.6, P.table.z - 1], [P.stand.x, P.stand.z + 1.4], [P.her.x + 6, P.her.z - 7.4], [-7, 23.6]], daniel: [[-6.6, 25.6], [P.her.x + 7.6, P.her.z - 5], [P.forge.x - 2.6, P.forge.z], [P.table.x - 1.8, P.table.z + 1]], vanessa: [[P.stage.x - 2.4, P.stage.z - 3.4], [K.x - 2.4, K.z - 2.4], [P.stall.x - 2, P.stall.z + 1.4], [2.4, 40]], michael: [[P.cart.x + 2.2, P.cart.z + .6], [P.stall.x - 2.2, P.stall.z], [2, 5], [.8, 40]] };
   function evening(g, h, inp, go) {
@@ -97,5 +105,7 @@ export default chapter('7.1', (c) => {
   c.cyl({ ...P.her, fy: 0 }, 5, 5, { see: false, when: ['her', 'lies'] }); c.part('her', 'prop', { ...P.her }, { y: 0, r: 0, st: 'about', off: () => false }); c.box({ x: P.cart.x, z: P.cart.z, yaw: .5, fy: 0 }, .9, 1.1, 1.6, { see: false });
   c.step((g) => { const want = here(g) && !up(g) ? 'lies' : 'about'; if (S(g, 'her') !== want) { if (want === 'lies') for (const h of g.heroes) if (dist(h, P.her) < 6) { h.x = P.her.x + 7; h.z = P.her.z - 7; } setPart(g, 'her', want); } });
   c.dress('festival', { half: HALF, end: END, places: P });
-  c.view('wide', { d: 8, look: [60, 3, 0], fam: [58, 0], eye: [15, 3.2, 14], aim: [-6, 4.4, 52], fov: 60, then: (g) => { g.jump(5); }, wait: 360 }); c.view('play', { d: 8, look: [60, 2, 0], fam: [70, .5], eye: [4, 2.2, 29], aim: [-4, 2.8, 48], fov: 55, then: (g) => { g.jump(5); }, wait: 360 });
+  const lit = (g) => { g.jump(5); g.s.vars.allOf = 88; };
+  c.view('wide', { d: 8, look: [60, 3, 0], fam: [58, 0], eye: [4.6, 2.7, 6.4], aim: [-3.4, 5.4, 46], fov: 58, then: lit, wait: 360, spots: { joshua: [1.5, 13.4, -.1], daniel: [.4, 12.6, .2], vanessa: [-.9, 13.7, .1], michael: [2.9, 13.9, -.3] } });
+  c.view('play', { d: 8, look: [60, 2, 0], fam: [70, .5], eye: [3.6, 1.9, 28.4], aim: [-3.6, 3.4, 48], fov: 54, then: lit, wait: 360, spots: { joshua: [2.3, 33.4, -.35], daniel: [1.05, 32.8, -.5], vanessa: [-.7, 34.4, -.2], michael: [3.7, 34.6, -.6] } });
 });

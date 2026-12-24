@@ -18,6 +18,7 @@ import './heart.js';
 import './her.js';
 import './herhall.js';
 import './homecastle.js';
+import './festival.js';
 import './flight.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
