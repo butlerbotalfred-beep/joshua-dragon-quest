@@ -61,7 +61,8 @@ export class Hero {
     b.update(dt, { speed: h.on && !glide && !(h.act && h.act.k === 'dodge') ? v : 0, lean: Math.min(.32, v / run * .2 * (h.id === 'joshua' ? 1.35 : 1)), turn: THREE.MathUtils.clamp(-dy / Math.max(dt, .001) * .12, -1, 1) }); r.updateMatrixWorld(true);
     this.face.update(dt, this); if (this.hang && this.grip) { this.grip.parent.updateWorldMatrix(true, false); Q1.setFromRotationMatrix(M1.extractRotation(this.grip.parent.matrixWorld)).invert(); Q2.setFromAxisAngle(V.set(0, 1, 0), this.face_); this.sw = (this.sw || 0) * .94 + Math.sin(g.s.t * 5) * v * .0016; Q2.multiply(Q1b.setFromAxisAngle(V.set(1, 0, 0), this.sw * 2)); this.grip.quaternion.copy(Q1.multiply(Q2)); }
     this.cape.floor = y + .03; this.cape.update(dt, 1); if (this.rope) { this.rope.mesh.visible = !b.playing('read'); b.bones.RightHand.getWorldPosition(V); this.rope.update(dt, V, y + .02); }
-    if (this.item && this.id === 'michael') this.item.visible = !g.s.shots.some((s) => s.k === 'wheel');
+    const waltz = (this.id === 'michael' || this.id === 'vanessa') && !!g.def.dance && !!g.def.dance(g); if (this.item) this.item.visible = !waltz && !(this.id === 'michael' && g.s.shots.some((s) => s.k === 'wheel'));
+    if (waltz !== !!this.waltz) { this.waltz = waltz; if (waltz) b.play('Joyful_Dance_with_Hand_Sway', { tag: 'waltz', from: this.id === 'michael' ? .9 : 2.1, to: this.id === 'michael' ? 3.4 : 4.6, speed: .55, loop: true, legs: 1, fade: .5 }); else b.stop('waltz', .4); }
   }
 }
 const M1 = new THREE.Matrix4(), Q1 = new THREE.Quaternion(), Q1b = new THREE.Quaternion(), Q2 = new THREE.Quaternion();

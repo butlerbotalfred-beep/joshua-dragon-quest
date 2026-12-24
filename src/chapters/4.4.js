@@ -6,7 +6,7 @@ import { by, pressed } from '../sim/frostpeak.js';
 import { dist } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st, PI = Math.PI;
 export default chapter('4.4', (c) => {
-  c.look('frost-hall'); c.skyline = false; c.world.fall = 9; c.world.voidY = -30; c.ground = 'parquet';
+  c.look('frost-hall'); c.skyline = false; c.world.fall = 9; c.world.voidY = -30; c.ground = 'snow'; c.world.hide = () => true; c.cast = ['townsman', 'townswoman'];
   // up a cellar stair, through a small door behind the musicians, round the painted wall, and out on to the floor
   const F = { x: 0, z: 74, yaw: 0, fy: 0 }, HALL = { x: 0, z0: 26, z1: 100, w: 14 }, BALC = 7;
   c.route([[0, 0, -5, 2.4], [0, 8, -5, 2.4], [0, 20, 0, 2], [0, 25, 0, 2], [0, 32, 0, 12], [0, 96, 0, 12], [0, 101, 0, 3], [0, 114, BALC, 2.6], [-8, 122, BALC, 4], [-16, 126, BALC, 5]], { kind: 'wall', rise: 12, from: 1.6, to: 3 });
@@ -24,11 +24,11 @@ export default chapter('4.4', (c) => {
 
   // ---- the dance. One step to a bar; the foot of light shows where; and a turn at the end of the line
   const BAR = { easy: 1.7, medium: 1.45, hard: 1.25 }, W = { r: [1, 0], l: [-1, 0], f: [0, 1], b: [0, -1], q: [.7, .7], w: [-.7, .7], z: [-.7, -.7], x: [.7, -.7], t: null }, LINE = ['rflbrflt', 'qrzlwfxt', 'rtqwtlbt'], NEED = { easy: 0, medium: 5, hard: 6 }, STRIDE = 1.5;
-  c.dance = (g) => { const v = g.s.vars.dance; if (!v || g.s.beat.i !== 3) return null; const k = LINE[v.line] && LINE[v.line][v.bar]; return k ? { ...v, key: k, dir: W[k], turn: k === 't', len: BAR[g.s.diff] } : null; };
+  c.dance = (g) => { const v = g.s.vars.dance; if (!v || g.s.beat.i !== 3) return null; const k = LINE[v.line] && LINE[v.line][v.bar]; const n = LINE[v.line] && LINE[v.line][v.bar + 1]; return k || v.bar < 0 && n ? { ...v, key: k, dir: W[k], next: v.bar >= 0 && n ? W[n] : v.bar < 0 ? W[n] : null, turn: k === 't', len: BAR[g.s.diff] } : null; };
   c.still = (g) => g.s.beat.i === 3 && g.s.beat.st === 'on'; c.only = (g) => g.s.beat.i === 3 && g.s.beat.st === 'on';
   const pair = (g) => { for (const p of g.s.players) if (g.s.players.length < 2 && p.hero !== 'vanessa' && p.hero !== 'michael') g.become('vanessa'); };
   c.step((g, dt) => { const s = g.s, v = s.vars; if (s.beat.i !== 3 || s.beat.st !== 'on') return; const d = v.dance || (v.dance = { line: 0, bar: -1, t: -2.2, good: 0, x: F.x, z: F.z, fx: F.x, fz: F.z, a: 0, ok: 0 }); if (d.line >= LINE.length) return; const len = BAR[s.diff]; d.t += dt; const V = s.heroes.vanessa, M = s.heroes.michael;
-    const key = LINE[d.line][d.bar], u = d.t / len; if (d.bar >= 0 && !d.ok && u > .12) for (const p of s.players) { const h = s.heroes[p.hero], q = W[key]; if (q ? Math.hypot(h.sx, h.sz) > .45 && (h.sx * q[0] + h.sz * q[1]) / Math.hypot(h.sx, h.sz) > .78 : pressed(h, 'a') || pressed(h, 'x') || pressed(h, 'rb')) { d.ok = 1; d.good++; g.ev('stepright', { turn: q ? 0 : 1, n: d.good, x: d.x, y: 0, z: d.z }); break; } }
+    const key = LINE[d.line][d.bar], u = d.t / len; s.teach = d.bar >= 0 && key === 't' && !d.ok ? { hero: '', act: 'a', text: 'Turn' } : null; if (d.bar >= 0 && !d.ok && u > .12) for (const p of s.players) { const h = s.heroes[p.hero], q = W[key]; if (q ? Math.hypot(h.sx, h.sz) > .45 && (h.sx * q[0] + h.sz * q[1]) / Math.hypot(h.sx, h.sz) > .78 : pressed(h, 'a') || pressed(h, 'x') || pressed(h, 'rb')) { d.ok = 1; d.good++; g.ev('stepright', { turn: q ? 0 : 1, n: d.good, x: d.x, y: 0, z: d.z }); break; } }
     if (d.t >= len || d.bar < 0 && d.t >= 0) { if (d.bar >= 0 && !d.ok) g.ev('stepmissed', { x: d.x, y: 0, z: d.z }); d.t = 0; d.bar++; d.ok = 0; d.fx = d.x; d.fz = d.z; if (d.bar >= LINE[d.line].length) { if (d.good >= NEED[s.diff]) { d.line++; g.ev('phrase', { n: d.line, good: d.good }); } else g.ev('danceagain', { good: d.good }); d.bar = -1; d.t = -1.4; d.good = 0; return; } const q = W[LINE[d.line][d.bar]]; if (q) { d.x += q[0] * STRIDE; d.z += q[1] * STRIDE; } g.ev('bar', { n: d.bar, x: d.x, y: 0, z: d.z, turn: q ? 0 : 1 }); }
     const e = d.bar < 0 ? 1 : Math.min(1, u * 1.15), k = e * e * (3 - 2 * e), X = d.fx + (d.x - d.fx) * k, Z = d.fz + (d.z - d.fz) * k; d.a += dt * (d.bar < 0 ? .3 : key === 't' && d.ok ? 4.2 : .9); d.px = X; d.pz = Z; const c1 = Math.cos(d.a) * .42, s1 = Math.sin(d.a) * .42; [[V, 1], [M, -1]].forEach(([h, q]) => { const nx = X + s1 * q, nz = Z + c1 * q; h.vx = h.vz = 0; h.x += (nx - h.x) * Math.min(1, dt * 6); h.z += (nz - h.z) * Math.min(1, dt * 6); h.face = d.a + (q > 0 ? PI : 0); h.still = .1; h.act = null; });
     const boys = [s.heroes.joshua, s.heroes.daniel]; boys.forEach((h, i) => { if (g.isPlayer(h.id)) h.still = .1; const nx = 8.4 + i * 1.1, nz = F.z - 2 + i * .8; if (Math.hypot(h.x - nx, h.z - nz) > 6) { h.x = nx; h.z = nz; h.y = 0; } }); });
@@ -45,6 +45,9 @@ export default chapter('4.4', (c) => {
   c.onHit = (g, f, dmg, kind, h) => { const w = c.waltz(g); if (g.s.beat.i !== 4 || !w || !g.isPlayer(h) || w.beat !== 2) return dmg; g.ev('onthree', { id: f.id, by: h }); return dmg * 1.6; };
   c.beat({ k: 'fight', d: D(72), trig: 200, at: F, r: 11, music: 'lantern-waltz', each }); c.beat({ k: 'talk', d: D(84) }); c.beat({ k: 'climb', d: D(98), goal: 2, to: L - 3 });
   c.part('dance', 'stone', { x: -10.6, z: 92, yaw: 0, fy: 0 }, {}); c.part('thumbharp', 'treasure', { x: -12.6, z: 124.5, yaw: 0, fy: BALC }, { keepsake: 'thumbharp' }); c.part('berry0', 'berry', { x: -11, z: 38, yaw: 0, fy: 0 }, {}); c.part('berry1', 'berry', { x: 11, z: 90, yaw: 0, fy: 0 }, {}); c.part('berry2', 'berry', { x: 1, z: 6, yaw: 0, fy: -5 }, {});
-  c.dress('icehall', { hall: HALL, floor: F, rays: RAY, stands: STAND, gets: GET, balcony: BALC }); c.lights = [[0, 'frost-cellar'], [D(26), 'frost-hall', 4]];
+  // people in crystal, stopped where the tune stopped; the middle of the floor and the paths of the light are clear
+  [[-8.6, 32.5], [-4.9, 36], [-11.6, 41.6], [-7, 41], [5.4, 33], [9.6, 35.5], [6.6, 39.4], [-11, 45.8], [3.9, 45.6]].forEach(([x, z], i) => c.cyl({ x, z, yaw: 0, fy: 0 }, .75, 2, { see: 'dancepair', seed: i }));
+  c.camera = (g) => (c.still(g) ? { yaw: 0, dist: 6.4, pitch: .4, up: .75, side: 0 } : null);
+  c.dress('icehall', { hall: HALL, floor: F, rays: RAY, stands: STAND, gets: GET, balcony: BALC }); c.lights = [[0, 'frost-cellar'], [D(26), 'frost-hall', 4], [D(113, 7), 'frost-balcony', 3]];
   c.view('wide', { d: D(34), back: 0, up: 2.2, side: 3, look: [D(80), 4.4], fam: [D(41), -1], fov: 60 }); c.view('play', { d: D(56), back: 0, up: 2.4, side: 1, look: [D(80), 1.6], fam: [D(62)] });
 });
