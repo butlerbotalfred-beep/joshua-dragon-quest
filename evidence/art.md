@@ -17,3 +17,18 @@ A view passes with no "no" on questions 1, 4, 6, 7 and 10 of `docs/longform/07-a
 6. **Flat planes of fog, cloud or water:** 1.3, 1.4-wide, 2.2-play, 2.7.
 7. **Repeated or plastic shapes:** castle and grass in 0-wide, pillars in 1.5-wide and 1.7-wide, hedge blocks and weavers in 2.5-play, honey pots in 1.6-play, pillars in 4.3-wide, ice walls in 4.2.
 8. **Light through people:** beams in 4.4-play.
+
+## The Craglands, reading of 610d865 (18 views, 1 passes: 5.6-play)
+
+- 5.1-wide: flat pink haze, no light with a direction; rows of one copied soldier; the arches at the sides are whole, not broken
+- 5.1-play: copied soldiers; a sheet of water with no source or bed; no causeway in the picture
+- 5.2-wide: gargoyles and mirrors repeat; Frosty cut by the right edge. 5.2-play: Speedy's wing goes through the lens ring; no mirrors, floors or stone figures in it
+- 5.3-wide: ledges at the left without supports; the pendulum reads as a short pole. 5.3-play: nothing dominant; bells cut by both edges; no gears or clock face
+- 5.35-wide: hardly any light at work; walls mauve, not dark plaster in lamplight. 5.35-play: no family member to be recognized; crowd is one scribble repeated
+- 5.4-wide: the beam reads as a thin pole, the pans as platforms. 5.4-play: no drop, no light from below
+- 5.5-wide: window bays repeat; no black water. 5.5-play: niches repeat; one lamp, not three
+- 5.55-wide: copied soldiers; Keeper cut by the bottom edge; no storm at one end, two lanterns, not three. 5.55-play: riders hidden; the Gargoyle cut by the edge; no square
+- 5.6-wide: the family is a few specks
+- 5.7-wide: firs and peaks are repeated cut-outs; Samson cut by the left edge; not the vault. 5.7-play: the iron ring is cut by the top edge, no fixing to be seen
+
+Many of these are the bookmark, not the place: the play view of a chapter has to show what its *Look* line names.

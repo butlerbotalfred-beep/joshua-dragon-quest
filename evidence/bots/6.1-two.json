@@ -1,0 +1,271 @@
+{
+ "at": "2026-12-24T15:56:00.948Z",
+ "commit": "610d865+",
+ "runs": [
+  {
+   "id": "6.1",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.52,
+   "wall": 0.9,
+   "speed": 303,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 78.1,
+    "1": 8.7,
+    "2": 71.5,
+    "3": 10.8,
+    "4": 17,
+    "5": 28.5,
+    "6": 23.2,
+    "7": 28.4
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 82,
+   "hash": 2267855685,
+   "cps": [
+    [
+     1,
+     79.1
+    ],
+    [
+     3,
+     161.6
+    ],
+    [
+     4,
+     174.1
+    ],
+    [
+     6,
+     219.5
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "placed": 7,
+    "scene": 3,
+    "line": 58,
+    "sceneEnd": 3,
+    "beatdone": 8,
+    "checkpoint": 4,
+    "swap": 1,
+    "part": 30,
+    "use": 11,
+    "solved": 2,
+    "goal": 3,
+    "traytaken": 1,
+    "step": 5,
+    "folklook": 7,
+    "caughtup": 3,
+    "bows": 2,
+    "bowwait": 1,
+    "tablesit": 2,
+    "chair": 6,
+    "tablegood": 4,
+    "tablerise": 2,
+    "hint": 1,
+    "climbup": 2,
+    "land": 1,
+    "traydown": 1,
+    "jump": 13,
+    "found": 1,
+    "righttune": 1,
+    "sitsby": 3,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "6.1",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.33,
+   "wall": 0.75,
+   "speed": 347,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 78.1,
+    "1": 5.1,
+    "2": 67.4,
+    "3": 12,
+    "4": 16.2,
+    "5": 28.5,
+    "6": 23.2,
+    "7": 25.6
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 79,
+   "hash": 3122533932,
+   "cps": [
+    [
+     1,
+     79
+    ],
+    [
+     3,
+     152.8
+    ],
+    [
+     4,
+     166.5
+    ],
+    [
+     6,
+     211.2
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "placed": 6,
+    "scene": 3,
+    "line": 56,
+    "sceneEnd": 3,
+    "beatdone": 8,
+    "checkpoint": 4,
+    "swap": 1,
+    "part": 33,
+    "use": 13,
+    "solved": 2,
+    "goal": 3,
+    "traytaken": 1,
+    "step": 5,
+    "climbup": 2,
+    "jump": 18,
+    "bows": 4,
+    "bowwait": 1,
+    "tablesit": 2,
+    "chair": 8,
+    "tablegood": 4,
+    "tablerise": 2,
+    "traydown": 1,
+    "land": 1,
+    "caughtup": 1,
+    "found": 2,
+    "righttune": 1,
+    "sitsby": 3,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "6.1",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.77,
+   "wall": 0.81,
+   "speed": 280,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 78.1,
+    "1": 3.1,
+    "2": 62,
+    "3": 9.9,
+    "4": 14.8,
+    "5": 28.5,
+    "6": 23.2,
+    "7": 2.7
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 79,
+   "hash": 30260620,
+   "cps": [
+    [
+     1,
+     78.9
+    ],
+    [
+     3,
+     145.3
+    ],
+    [
+     4,
+     156.9
+    ],
+    [
+     6,
+     200.1
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "placed": 6,
+    "scene": 3,
+    "line": 50,
+    "sceneEnd": 3,
+    "beatdone": 8,
+    "checkpoint": 4,
+    "swap": 1,
+    "part": 35,
+    "use": 16,
+    "solved": 2,
+    "goal": 3,
+    "traytaken": 1,
+    "step": 5,
+    "climbup": 2,
+    "folklook": 1,
+    "jump": 21,
+    "bows": 6,
+    "bowwait": 1,
+    "tablesit": 3,
+    "chair": 12,
+    "tablegood": 6,
+    "tablerise": 3,
+    "traydown": 1,
+    "land": 1,
+    "caughtup": 1,
+    "righttune": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

@@ -23,7 +23,7 @@ function finish(g, b) { const s = g.s; if (b.k === 'boss') { s.boss = null; s.fo
 export function checkpoint(g, n) { const s = g.s, l = g.leader(); s.cp = { n, x: l.safe.x, y: l.safe.y, z: l.safe.z, yaw: l.face }; for (const h of g.heroes) h.vigor = Math.min(T.heroes[h.id].vigor, h.vigor + T.heroes[h.id].vigor * .5); g.ev('checkpoint', { n }); }
 
 const START = {
-  scene: (g, b) => playScene(g, b), rest: (g, b) => playScene(g, b),
+  scene: (g, b) => playScene(g, b), rest: (g, b) => { if (!b.sits) playScene(g, b); },
   talk: (g, b) => { const c = sceneOf(b.id); if (c) say(g, c.lines.filter((l) => l.text).map((l) => l.id)); },
   fight: (g, b) => startFight(g, b),
 };
@@ -32,7 +32,8 @@ const RUN = {
   explore: (g, b, t, dt) => t.t > 1 && (b.done ? b.done(g, t) : g.s.prog >= (b.to ?? b.d + 10)),
   gate: (g, b, t, dt) => { hints(g, b, dt); return b.done ? b.done(g, t) : (b.open || OPEN).includes(g.s.parts[b.part].st); },
   puzzle: (g, b, t, dt) => { hints(g, b, dt); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('step', { i: b.i, n, of: b.steps.length }); } if (b.past && g.leader().on && g.s.prog >= b.past) { for (const q of b.steps) if (!q.done(g) && q.skip) q.skip(g); return true; } return (b.solved ? b.solved(g, t) : n === b.steps.length); },   // past: whoever got to the other side in a way of their own has solved it
-  scene: (g) => !g.s.scene, rest: (g) => !g.s.scene,
+  scene: (g) => !g.s.scene, rest: (g, b, t) => (b.sits ? b.done(g, t) : !g.s.scene),   // a rest with b.sits has no order: people sit about, and the player goes and sits by whom they like
+ 
   set: (g, b, t) => b.done ? b.done(g, t) : t.t >= (b.s || 5),
   fight: (g, b, t, dt) => stepFight(g, b, dt), boss: (g, b, t, dt) => { if (b.steps) { hints(g, b, dt, true); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('knot', { n, of: b.steps.length }); } if (g.s.boss) g.s.boss.left = 1 - n / b.steps.length; } return b.done ? b.done(g, t) : t.n === b.steps.length; }, ride: (g, b, t) => b.done(g, t),
 };
@@ -40,8 +41,10 @@ const OPEN = ['open', 'frozen', 'fallen', 'down', 'lit', 'on', 'done', 'roped'];
 export function hints(g, b, dt, even) { const s = g.s, H = s.hint, at = dv(s, 'hintSeconds'); if (g.fighting() && !even || s.scene) return; H.t += dt; if (H.n < 4 && at[H.n] && H.t > at[H.n]) { H.n++; const txt = (b.hints || [])[H.n - 2]; g.ev('hint', { n: H.n, i: b.i, text: H.n === 2 || H.n === 3 ? txt || '' : '', at: b.steps ? stepAt(g, b) : b.part ? g.def.parts[b.part] : null }); s.count.hints++; if (H.n === 4) s.showing = 1; } }
 export const stepAt = (g, b) => { const q = b.steps.find((x) => !x.done(g)); return q ? q.at : null; };
 
+// some lines answer what the family wrote in the letter: "if Joshua A". Without a letter it was the first of each pair
+const chosen = (g, l) => { const m = /^if (\w+) ([AB])$/.exec(l.choice || ''); if (!m) return true; const who = m[1].toUpperCase(), L = (g.s.story.letter || []).map(lineText).find((q) => q && q.who === who); return (L ? L.choice : 'A') === m[2]; };
 // ---- scenes: lines one after another; skipping leaves the world as if it had been watched
-export function playScene(g, b) { const c = sceneOf(b.id), L = (c ? c.lines : []).filter((l) => l.text), lead = b.lead ?? LEAD[b.id] ?? 1.2; g.s.queue = []; g.s.saying = null; const secs = L.map((l) => secondsOf(g, l.id)), sum = secs.reduce((a, q) => a + q, 0), len = Math.max(b.s || 0, sum + lead + 1), pause = L.length ? (len - lead - 1 - sum) / L.length : 0; if (b.choices) return askScene(g, b, c, lead); g.s.scene = { id: b.id, t: 0, n: -1, lock: b.lock !== false, len, at: [], lines: L.map((l) => l.id) }; if (b.film) { g.s.scene.film = b.film; if (HANDS[b.id]) g.s.scene.hands = HANDS[b.id].map((q) => ({ ...q })); } if (g.s.scene.lock) stage(g, b); let t = lead; for (let i = 0; i < L.length; i++) { g.s.scene.at.push(t); t += secs[i] + Math.min(pause, 6); } g.ev('scene', { id: b.id, len }); }
+export function playScene(g, b) { const c = sceneOf(b.id), L = (c ? c.lines : []).filter((l) => l.text && chosen(g, l)), lead = b.lead ?? LEAD[b.id] ?? 1.2; g.s.queue = []; g.s.saying = null; const secs = L.map((l) => secondsOf(g, l.id)), sum = secs.reduce((a, q) => a + q, 0), len = Math.max(b.s || 0, sum + lead + 1), pause = L.length ? (len - lead - 1 - sum) / L.length : 0; if (b.choices) return askScene(g, b, c, lead); g.s.scene = { id: b.id, t: 0, n: -1, lock: b.lock !== false, len, at: [], lines: L.map((l) => l.id) }; if (b.film) { g.s.scene.film = b.film; if (HANDS[b.id]) g.s.scene.hands = HANDS[b.id].map((q) => ({ ...q })); } if (g.s.scene.lock) stage(g, b); let t = lead; for (let i = 0; i < L.length; i++) { g.s.scene.at.push(t); t += secs[i] + Math.min(pause, 6); } g.ev('scene', { id: b.id, len }); }
 // a scene in which the player picks who says what: b.choices are pairs of line numbers. What was picked is kept in state.story[b.keeps]
 function askScene(g, b, c, lead) { const s = g.s, id = (n) => c.lines[n - 1].id, used = b.choices.flat(); s.story[b.keeps] = []; s.scene = { id: b.id, t: 0, n: -1, lock: true, len: 999, at: [], lines: [], ask: b.choices.map((q) => q.map(id)), rest: c.lines.filter((l, i) => l.text && !used.includes(i + 1)).map((l) => l.id), keeps: b.keeps, pend: null, due: lead }; stage(g, b); g.ev('scene', { id: b.id, len: 60 }); }
 function stepAsk(g, c, dt, skip, next, choose) {
