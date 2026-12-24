@@ -56,5 +56,5 @@ export default chapter('1.1', (c) => {
   c.part('berry0', 'berry', c.at(14.5, 2.4), { y: undefined }); c.part('berry1', 'berry', c.at(232, 8.4)); c.part('berry2', 'berry', c.at(402, -4.6)); const hol = c.at(163, 8.6); c.part('stone-lantern', 'stone', hol, { stone: 'lantern' });
   for (const [d, s, yaw] of [[226, -9.6, 1.57], [234, 10.4, -1.57], [240, -11, 1.57], [246, 12.4, -1.57], [251, -10.6, 1.57], [259, 13, -1.57]]) { const p = c.at(d, s); p.yaw += yaw; c.area(p, 4.6, { y: p.y + .1, soft: 5 }); c.box(p, 2.6, 4, 2.4, { see: 'cottage', seed: d }); }
   const wg = c.at(447, 4.5); wg.yaw += .5; c.box(wg, 1.1, 1.4, 2, { see: 'wagon' });
-  c.view('wide', { d: 330, back: 7, up: 1.7, look: [352, 3.2] }); c.view('play', { d: 398, back: 5.6, up: 2.2, look: [412, 1.6] });
+  c.view('wide', { d: 330, back: 7, up: 1.7, look: [352, 3.2], fam: [333] }); c.view('play', { d: 402.5, back: -.4, side: -1.5, up: 1.25, fov: 40, look: [396, 1.15, .1], fam: [392] });
 });

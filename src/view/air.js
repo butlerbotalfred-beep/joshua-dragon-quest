@@ -12,6 +12,9 @@ C.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vFW;\n#endif';
 C.fog_vertex = `#ifdef USE_FOG\n{ vec4 fw=vec4(transformed,1.0);\n#ifdef USE_BATCHING\nfw=batchingMatrix*fw;\n#endif\n#ifdef USE_INSTANCING\nfw=instanceMatrix*fw;\n#endif\nvFW=(modelMatrix*fw).xyz; }\n#endif`;
 C.fog_pars_fragment = `#ifdef USE_FOG\nvarying vec3 vFW;\n${AIR_PARS}\n#endif`;
 C.fog_fragment = `#ifdef USE_FOG\n{ vec3 v=vFW-cameraPosition; float L=length(v); vec3 dir=v/max(L,1e-4); float f=fogAmount(vFW,L);\n#ifdef FOG_ADD\ngl_FragColor.rgb*=1.0-f;\n#else\ngl_FragColor.rgb=mix(gl_FragColor.rgb,fogTint(dir),f);\n#endif\n}\n#endif`;
+// beyond the square that the shadow map covers a wood is not suddenly sunny: the shadow runs out softly into a middle value.
+// That value travels in the third decimal place of the shadow's softness, which costs no further uniform.
+{ const a = C.shadowmap_pars_fragment, i = a.indexOf('float getShadow('), j = a.indexOf('return mix( 1.0, shadow, shadowIntensity );', i), f = `float farS=clamp((shadowRadius-3.0)*10.0,0.0,1.0); vec2 eq=min(shadowCoord.xy,1.0-shadowCoord.xy); shadow=mix(farS,shadow,frustumTest?smoothstep(0.0,.09,min(eq.x,eq.y)):0.0); `; if (i < 0 || j < 0) console.warn('the shadow code of the library has changed'); else C.shadowmap_pars_fragment = a.slice(0, j) + f + a.slice(j); }
 export const share = (s) => { Object.assign(s.uniforms, AIR); };
 // materials that say nothing else still get the shared air
 THREE.Material.prototype.onBeforeCompile = function (s) { share(s); };
@@ -22,8 +25,11 @@ const raw = (hex, k = 1) => { const n = parseInt(hex.slice(1), 16); return [(n >
 // how the sky looks over each place, where one can see it: zenith color, clouds, stars
 const SKY = { park: [[.10, .24, .50], .55, 0], sky: [[.09, .22, .48], .5, 0], forest: [[.20, .30, .30], .1, 0], dawn: [[.16, .22, .42], .45, .15], sunrise: [[.17, .22, .44], .5, .1], sunset: [[.14, .15, .34], .5, .1], night: [[.012, .02, .055], .22, 1], none: [[.01, .01, .02], 0, 0] };
 // further kinds of light that the build needed beside those of the plan
-const MORE = { lane: { sun: '#ffe3b4', sunPower: 5.6, sunHeight: 34, sunSide: -52, sky: 'park', skyPower: .75, fogDensity: .0052, fogColor: '#5f7f92', fogTowardSun: '#b98a50', high: .72, ground: '#4a4426', exposure: 1.02, bloom: .24, tintShadows: '#f3f4f2', tintLights: '#fff2d8', saturation: 1.1, clouds: .28 } };
+const MORE = { lane: { lantern: .5, sun: '#ffe3b4', sunPower: 5.6, sunHeight: 34, sunSide: -52, sky: 'park', skyPower: .75, fogDensity: .0052, fogColor: '#5f7f92', fogTowardSun: '#b98a50', high: .72, ground: '#4a4426', exposure: 1.02, bloom: .24, tintShadows: '#f3f4f2', tintLights: '#fff2d8', saturation: 1.1, clouds: .28 } };
 const PLAN = LOOKS.looks || LOOKS;
+// what the build changed in the plan's lights after looking at them
+const OVER = { 'woods-day': { ground: '#7a5a34', fill: '#d8c8a0', fillPower: .6, hemi: .42, fogColor: '#1f2f2c', saturation: 1.16, lantern: .6 }, 'lane': {} };
+for (const k in OVER) if (PLAN[k]) PLAN[k] = { ...PLAN[k], ...OVER[k] };
 export const lookOf = (id) => PLAN[id] || MORE[id] || PLAN['woods-day'];
 export const addLook = (id, l) => { MORE[id] = l; };
 
@@ -57,6 +63,7 @@ export class Light {
   // partly one light and partly another
   mix(a, b, k, ya, yb) { const A = lookOf(a), B = lookOf(b), L = { ...(k < .5 ? A : B) }; for (const f of ['sunPower', 'skyPower', 'fogDensity', 'exposure', 'bloom', 'saturation', 'fogHeight', 'hemi', 'fillPower', 'clouds', 'stars', 'open', 'aurora', 'lantern', 'high']) if (A[f] !== undefined || B[f] !== undefined) { const x = A[f] ?? DEF[f] ?? B[f], y = B[f] ?? DEF[f] ?? A[f]; L[f] = x + (y - x) * k; } for (const f of ['sun', 'fill', 'fogColor', 'fogTowardSun', 'tintShadows', 'tintLights', 'zenith', 'ground']) { const x = A[f] || B[f], y = B[f] || A[f]; if (x && y) L[f] = '#' + C1.set(x).lerp(C2.set(y), k).getHexString(); } const d = sunDir(A, ya).lerp(sunDir(B, yb), k).normalize(); this.put(L, d); const e = this.envs[(k < .5 ? A : B).sky]; if (e) this.scene.environment = e; if (this.onLook) this.onLook(L); }
   put(L, d) {
+    this.sun.shadow.radius = 3 + .1 * (L.shade ?? { forest: .45, night: .55, dawn: .5 }[L.sky] ?? 1);
     this.look = L; this.dir = d; AIR.aSun.value.copy(d);
     const lightDir = this.lightDir = d.clone(); if (lightDir.y < .22) { lightDir.y = .22; lightDir.normalize(); }
     this.sun.color.set(L.sun); this.sun.intensity = L.sunPower; this.fill.color.set(L.fill || '#9cc4ff'); this.fill.intensity = L.fillPower ?? .55; this.fogD = L.fogDensity;
