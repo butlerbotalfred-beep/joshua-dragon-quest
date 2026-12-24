@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { groundMaterial } from './surface.js';
 import { noise2 } from '../core/math.js';
-const CELL = .5, SIDE = 48;                                    // half meters: a square is 24 m
+const CELL = .5, SIDE = 80;                                    // half meters: a square is 40 m
 export function buildGround(world, look) {
   const g = new THREE.Group(), { nx, nz, H, over } = world, mat = groundMaterial(look), h = (c, r) => H[Math.min(nz - 1, Math.max(0, r)) * nx + Math.min(nx - 1, Math.max(0, c))], open = look.bare || 1e9; g.name = 'ground';
   for (let r0 = 0; r0 < nz - 1; r0 += SIDE) for (let c0 = 0; c0 < nx - 1; c0 += SIDE) {
