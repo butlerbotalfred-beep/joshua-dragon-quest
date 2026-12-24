@@ -28,7 +28,7 @@ const SKY = { park: [[.10, .24, .50], .55, 0], sky: [[.09, .22, .48], .5, 0], fo
 const MORE = { lane: { lantern: .5, sun: '#ffe3b4', sunPower: 5.6, sunHeight: 34, sunSide: -52, sky: 'park', skyPower: .75, fogDensity: .0052, fogColor: '#5f7f92', fogTowardSun: '#b98a50', high: .72, ground: '#4a4426', exposure: 1.02, bloom: .24, tintShadows: '#f3f4f2', tintLights: '#fff2d8', saturation: 1.1, clouds: .28 } };
 const PLAN = LOOKS.looks || LOOKS;
 // what the build changed in the plan's lights after looking at them
-const OVER = { 'woods-day': { ground: '#7a5a34', fill: '#d8c8a0', fillPower: .6, hemi: .42, fogColor: '#1f2f2c', saturation: 1.16, lantern: .6 }, 'lane': {} };
+const OVER = { 'woods-day': { ground: '#7a5a34', fill: '#d8c8a0', fillPower: .6, hemi: .42, fogColor: '#1f2f2c', saturation: 1.16, lantern: .45, fogDensity: (PLAN['woods-day'] || {}).fogDensity * .72 }, 'lane': {} };
 for (const k in OVER) if (PLAN[k]) PLAN[k] = { ...PLAN[k], ...OVER[k] };
 export const lookOf = (id) => PLAN[id] || MORE[id] || PLAN['woods-day'];
 export const addLook = (id, l) => { MORE[id] = l; };
