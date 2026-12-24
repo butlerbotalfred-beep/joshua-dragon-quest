@@ -5,7 +5,7 @@ import { blank } from '../sim/botkeys.js';
 import { clamp } from '../core/math.js';
 const PI = Math.PI, HER = 'joshua';
 export default chapter('5.35', (c) => {
-  c.look('crag-behind'); c.skyline = false; c.world.fall = 400; c.world.voidY = -60; c.ground = 'plaster'; c.world.hide = () => true; c.cast = [];
+  c.look('crag-behind'); c.skyline = false; c.world.fall = 400; c.world.voidY = -60; c.ground = 'plaster'; c.world.hide = (d, x, z) => z < 60; c.cast = ['fifth'];
   // the tower room first; and, a long way off in the same world, the mountain as she knew it
   const ROOM = 46, TOP = 118, WOOD = 400, ROAD = 640, WIND = [668, 758], EDGE = 794, GATE = 806;
   const pts = [[0, 0, 0, 3.4], [0, 14, 0, 3.4], [1.5, 28, 0, 3.6], [0, 40, 0, 4.4], [0, ROOM, 0, 4], [0, 70, 30, 4], [0, 100, 84, 5], [0, TOP - 6, 86, 6], [0, TOP + 6, 86, 6]]; for (let z = TOP + 18; z < WOOD; z += 12) { const u = (z - TOP) / (WOOD - TOP); pts.push([13 * Math.sin(z / 31) * Math.min(1, u * 6) * Math.min(1, (1 - u) * 6), z, 86 - 82 * Math.pow(u, .92), 4.4]); }
@@ -49,5 +49,5 @@ export default chapter('5.35', (c) => {
   c.beat({ k: 'scene', d: D(40), trig: 999, music: 'none', ready: (g) => { leave(g); return true; }, stage: { at: { x: 0, z: 42, yaw: 0 } }, shots: { open: 'close:daniel', 0: 'close:vanessa', 1: 'group', 2: 'close:daniel', 3: 'close:michael' } });
   c.part('smalldragon', 'stone', { x: -2.6, z: 20, yaw: PI / 2, fy: 0 }, {}); c.dress('behindclock', { ROOM, TOP, WOOD, ROAD, WIND, EDGE, GATE, WOLF, OWL }); c.lights = [[0, 'crag-behind']]; c.moreLooks = ['crag-drawn']; c.lookFor = (g, n) => (mem(g) ? 'crag-drawn' : n);
   c.camera = (g) => { if (!mem(g)) return null; const q = G(g); return g.s.beat.i === 5 && q && q.k !== 'come' && q.k !== 'run' ? { yaw: 0, dist: 7.5, pitch: .02, up: .6 } : { dist: 6, pitch: .16, up: .9 }; };
-  c.view('wide', { d: 22, back: 0, up: 1.7, side: 1.4, look: [D(43), -2], fam: [29, 0], cast: {} }); c.view('play', { d: D(EDGE) - 12, back: 0, up: 1.5, side: 2.2, look: [D(GATE), 2.4], then: (g) => { g.jump(5); g.s.beat.st = 'on'; g.def.beats[5].start(g, g.s.beat); const h = her(g); h.x = 0; h.z = EDGE; h.y = 0; g.s.vars.gate = { k: 'higher', t: 0, up: .6 }; }, wait: 60 });
+  c.view('wide', { d: 22, back: 0, up: 1.7, side: 1.4, look: [D(43), -2], fam: [29, 0], cast: {} }); c.view('play', { fam: [29, 0], d: D(EDGE) - 12, back: 0, up: 1.5, side: 2.2, look: [D(GATE), 2.4], then: (g) => { g.jump(5); g.s.beat.st = 'on'; g.def.beats[5].start(g, g.s.beat); const h = her(g); h.x = 0; h.z = EDGE; h.y = 0; g.s.vars.gate = { k: 'higher', t: 0, up: .6 }; }, wait: 60 });
 });

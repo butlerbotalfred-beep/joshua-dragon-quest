@@ -26,7 +26,7 @@ export class Hud {
   put(k, v, f) { if (this.was[k] !== v) { this.was[k] = v; f(v); } }
   show(on) { this.put('on', on, (v) => this.e.classList.toggle('off', !v)); }
   update(g, dt, view) {
-    const s = g.s, me = s.players[0].hero, h = s.heroes[me], quiet = !!(s.scene && s.scene.lock), dev = this.input ? this.input.last : 'pad'; this.put('quiet', quiet, (v) => this.e.classList.toggle('scene', v));
+    const s = g.s, me = s.players[0].hero, h = s.heroes[me], quiet = !!(s.scene && s.scene.lock) || !!(g.def.bare && g.def.bare(g)), dev = this.input ? this.input.last : 'pad'; this.put('quiet', quiet, (v) => this.e.classList.toggle('scene', v));
     for (const id of ORDER) { const o = s.heroes[id], p = this.p[id], n = s.players.findIndex((q) => q.hero === id), v = Math.max(0, Math.min(1, o.vigor / T.heroes[id].vigor)); this.put('v' + id, Math.round(v * 40), () => { p.v.style.strokeDashoffset = C * (1 - v); p.e.classList.toggle('low', v < .34); }); this.put('n' + id, n, () => { p.e.classList.toggle('me', n >= 0); p.tag.textContent = n >= 0 && s.players.length > 1 ? n + 1 : ''; }); this.put('c' + id, (o.caught && !o.busy) ? 1 : 0, (c) => p.e.classList.toggle('caught', !!c)); }
     const [a, b] = giftOf[me], wait = (k) => Math.max(0, Math.min(1, (h.cd[k] || 0) / ((T.gifts[k] && T.gifts[k].cooldown) || 1))), known = (k) => s.known.includes(k), d = dragonOf[me];
     this.put('g', me + known(a) + known(b) + known(d) + dev, () => { this.g1.innerHTML = known(a) ? icon(a) + button(this.input, 'y') : ''; this.g2.innerHTML = known(b) ? icon(b) + `<small>hold</small>` : ''; this.g3.innerHTML = known(d) ? icon(d) + button(this.input, 'rt') : ''; this.g1.hidden = !known(a); this.g2.hidden = !known(b); this.g3.hidden = !known(d); });
