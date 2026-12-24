@@ -23,12 +23,15 @@ for i in range(4):
     c,n=cluster(512,150,10+i,(.10,.17),.34,pal,.40); atlas.paste(c,((i%2)*512,(i//2)*512)); na.paste(n,((i%2)*512,(i//2)*512))
 atlas.save('tex/leaf.png'); na.save('tex/leaf_n.png')
 r=np.random.default_rng(3); W,H=256*S,1024*S; im=Image.new('RGBA',(W,H),(60,90,28,0)); d=ImageDraw.Draw(im)
-for i in range(46):
-    t=i/46; y=H*(.985-t*.95); L=W*.47*np.sin(np.pi*(t*.86+.12))**.7*(1-.25*t)
+# a frond: narrow leaflets with air between them, each cut into small lobes, darker toward the stem
+for i in range(27):
+    t=i/27; y=H*(.975-t*.95); L=W*.475*np.sin(np.pi*(t*.84+.14))**.75*(1-.22*t)
     for s in (-1,1):
-        ang=-.45-.25*t; P=leaf_poly(L,L*.17+3,12); col=np.array([88+40*t,126+26*t,36])*r.uniform(.82,1.12)
-        Q=[(W/2+s*(px*np.cos(ang)-py*np.sin(ang)),y+(px*np.sin(ang)+py*np.cos(ang))) for px,py in P]; d.polygon(Q,fill=tuple(int(min(255,v)) for v in col)+(255,))
-        d.line([(W/2,y),(W/2+s*L*np.cos(ang),y+L*np.sin(ang))],fill=(168,186,92,255),width=2)
-d.line([(W/2,H),(W/2,H*.04)],fill=(120,104,52,255),width=7)
-im=im.resize((256,1024),Image.LANCZOS); A=np.asarray(im).copy(); m=A[...,3]<200; A[...,:3][m]=(74,104,32); Image.fromarray(A).save('tex/fern.png')
+        ang=-.30-.32*t+r.uniform(-.05,.05); k=r.uniform(.82,1.12); n=13; up=[]; dn=[]
+        for j in range(n*4+1):
+            q=j/(n*4); wide=(L*.105+5)*(1-q)**.55*(.35+.65*min(1,q*9)); lobe=.62+.38*abs(np.sin(q*n*np.pi)); up.append((q*L,-wide*lobe)); dn.append((q*L,wide*lobe+.10*L*q*q))
+        up=[(x,yy+.10*L*(x/L)**2) for x,yy in up]; Q=[(W/2+s*(px*np.cos(ang)-py*np.sin(ang)),y+(px*np.sin(ang)+py*np.cos(ang))) for px,py in up+dn[::-1]]; col=np.array([62+34*t,104+26*t,34])*k; d.polygon(Q,fill=tuple(int(min(255,v)) for v in col)+(255,))
+        m=[(W/2+s*(x*np.cos(ang)-.10*L*(x/L)**2*np.sin(ang)),y+x*np.sin(ang)+.10*L*(x/L)**2*np.cos(ang)) for x in np.linspace(0,L*.95,8)]; d.line(m,fill=tuple(int(v) for v in col*1.35)+(255,),width=5)
+d.line([(W/2,H),(W/2,H*.03)],fill=(84,72,38,255),width=9)
+im=im.resize((256,1024),Image.LANCZOS); A=np.asarray(im).copy(); m=A[...,3]<200; A[...,:3][m]=(64,100,34); Image.fromarray(A).save('tex/fern.png')
 print('leaf ok')

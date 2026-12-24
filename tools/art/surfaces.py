@@ -35,7 +35,7 @@ e,idn=bricks(14,9,4,41,.12); lay=(yy/N*14)%1; h=e*(.4+.5*(1-lay))+.12*fine; col=
 # round cobbles
 a,b,i,_=worley(N,170,51); e=ss(.0,.03,b-a); dome=np.clip(1-a/.055,0,1)**.5; rr=np.random.default_rng(8).random(170).astype(np.float32); h=e*(.35+.65*dome)+.08*fine; col=mix(flat((62,54,44)),C(148,142,132),e*(.4+.6*dome)); col*=(.72+.42*rr[i])[...,None]; col*=(.8+.35*fine)[...,None]; put('cobble',col,h,.8,14)
 # earth road, worn, with small stones
-a,b,i,_=worley(N,420,61); peb=ss(.012,.006,a)*(np.random.default_rng(9).random(420)[i]>.55); h=.5*mid+.3*fine+.5*peb; col=mix(flat((92,72,52)),C(158,130,98),ss(.3,.75,.6*mid+.4*fine)); col=mix(col,C(170,162,150),peb*.8); put('earth',col,h,.94,9)
+a,b,i,_=worley(N,900,61); rs=np.random.default_rng(9).random(900).astype(np.float32); size=.004+.009*rs[i]**3; dome=np.clip(1-a/size,0,1)**.5*(np.random.default_rng(10).random(900)[i]>.62); h=.55*mid+.4*fine+.35*dome; col=mix(flat((74,57,40)),C(142,114,82),ss(.28,.78,.6*mid+.4*fine)); col=mix(col,flat((112,100,86))*(.7+.5*rs[i])[...,None],ss(.05,.5,dome)*.85); col*=(.9+.2*fbm(N,6,6,4,612))[...,None]; put('earth',col,h,.94,9)
 # meadow ground: short grass and clover from above
 gr=fbm(N,110,110,4,760,.7); h=.6*gr+.4*mid; col=mix(flat((44,62,22)),C(118,146,54),ss(.3,.72,h)); col=mix(col,C(160,156,82),ss(.6,.78,fbm(N,24,24,4,770))*.4); put('meadow',col,h,.95,9)
 # bronze with verdigris

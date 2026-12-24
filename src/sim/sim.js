@@ -20,6 +20,8 @@ const ORDER = PLAN.map((c) => c.id);
 export function learnedBefore(id) { const out = ['crawl', 'rescue']; for (const c of PLAN) { if (c.id === id) break; if (/^s/.test(c.id)) continue; for (const k of c.learn || []) if (!out.includes(k)) out.push(k); } return out; }
 const DRAGON = { '2.7': 'gale', '3.7': 'greatFlame', '4.7': 'greatFreeze', '5.7': 'mightyPush' };
 
+// how a family stands when it has just arrived: one in front, the others close behind and to the sides
+const STAND = [[0, .5], [.85, -.1], [-.95, -.35], [1.75, -.75]];
 export class Game {
   constructor(chapter, o = {}) {
     this.def = chapter.make(); this.world = this.def.world; this.events = []; this.durations = o.durations || null; this.opt = o; this.near = { parts: [] };
@@ -54,7 +56,7 @@ export class Game {
   // what the family button would do right now, for the picture on the screen
   prompt(h) { const c = this.heroes.find((o) => o.caught && dist(o, h) < 2.2); if (c) return { k: 'hand', who: c.id }; if (h.carry) return { k: 'putdown' }; const u = this.usable(h); if (u) return { k: 'use', part: u.id, what: u.k }; const o = offer(this, h); return o ? { k: o.k, who: o.who } : null; }
   refreshNear() { const l = this.s.players.map((p) => this.s.heroes[p.hero]); this.near.parts = Object.values(this.def.parts).filter((d) => l.some((h) => (d.x - h.x) ** 2 + (d.z - h.z) ** 2 < 900)); }
-  place(x, y, z, yaw = 0) { HEROES.forEach((id, i) => { const h = this.s.heroes[id]; h.x = x + (i - 1.5) * .7 * Math.cos(yaw); h.z = z - (i - 1.5) * .7 * Math.sin(yaw); h.y = groundAt(this.world, this.s, h.x, h.z, y + 1.2).y; if (Math.abs(h.y - y) > 1.3) { h.x = x; h.z = z; h.y = y; } h.vx = h.vy = h.vz = 0; h.face = yaw; h.safe = { x, y, z }; h.run = 0; h.carry = 0; h.act = null; }); this.s.trail = [[x, y, z]]; this.s.prog = this.world.progress(x, z, -1, y).d; this.refreshNear(); }
+  place(x, y, z, yaw = 0) { const first = this.s.players[0] ? this.s.players[0].hero : HEROES[0]; [first, ...HEROES.filter((q) => q !== first)].forEach((id, i) => { const h = this.s.heroes[id], [a, b] = STAND[i], c = Math.cos(yaw), q = Math.sin(yaw); h.x = x + a * c + b * q; h.z = z - a * q + b * c; h.y = groundAt(this.world, this.s, h.x, h.z, y + 1.2).y; if (Math.abs(h.y - y) > 1.3) { h.x = x; h.z = z; h.y = y; } h.vx = h.vy = h.vz = 0; h.face = yaw; h.safe = { x, y, z }; h.run = 0; h.carry = 0; h.act = null; }); this.s.trail = [[x, y, z]]; this.s.prog = this.world.progress(x, z, -1, y).d; this.refreshNear(); }
   // start over at beat n, as a lantern or the debug address does
   jump(n) { const b = this.def.beats[n]; this.s.beat = { i: n, st: 'before', t: 0 }; const back = b.d - 9, p = this.world.at(Math.max(0, back)); for (const q of this.def.beats.slice(0, n)) { if (q.skipTo) q.skipTo(this); if (q.part) this.s.parts[q.part].st = (q.open || ['open'])[0]; if (q.steps) for (const st of q.steps) if (st.skip) st.skip(this); } const y = groundAt(this.world, this.s, p.x, p.z, p.y + 2.5).y; this.place(p.x, y, p.z, p.yaw); this.s.cp = { n, x: p.x, y, z: p.z, yaw: p.yaw }; }
 

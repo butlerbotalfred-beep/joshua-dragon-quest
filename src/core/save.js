@@ -31,7 +31,7 @@ export class Saves {
     return { data: best, damaged, newer, empty: !seen };
   }
   async list() { const out = []; for (let i = 0; i < SLOTS; i++) out.push({ slot: i, ...(await this.read(i)) }); return out; }
-  async latest() { const l = (await this.list()).filter((s) => s.data); return l.sort((a, b) => b.data.played - a.data.played)[0] || null; }
+  async latest() { const l = (await this.list()).filter((s) => s.data); return l.sort((a, b) => (b.data.n || 0) - (a.data.n || 0))[0] || null; }
   // one after another, so two quick saves can't cross
   write(slot, data) { const job = this.busy.then(() => this.writeNow(slot, data)); this.busy = job.catch(() => {}); return job; }
   async writeNow(slot, data) {

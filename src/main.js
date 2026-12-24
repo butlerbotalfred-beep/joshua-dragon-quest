@@ -11,7 +11,7 @@ async function debug() {
   const bot = Q.has('bot') ? new Bot(Q.get('bot'), 1, 0) : null, secs = +(Q.get('t') || 0), stop = Q.get('until'); const run = (n) => { for (let i = 0; i < n; i++) { v.before(); g.step(bot ? [bot.think(g)] : []); const ev = g.take(); v.events(ev); if (stop && ev.some((e) => e.e === stop)) return true; if (i % 3 === 2) v.update(DT * 3, 1, false); } return false; };
   if (Q.has('look')) { v.zones.length = 1; await v.light.set(Q.get('look'), v.yawOf(0)); }
   if (Q.has('at')) { const [d, side = 0] = Q.get('at').split(',').map(Number), p = g.world.at(d, side); g.place(p.x, g.world.height(p.x, p.z), p.z, p.yaw); g.s.prog = d; v.snap(); v.cam.cut(); run(40); }
-  run(Math.round(secs * 60)); if (Q.has('more')) run(+Q.get('more')); if (Q.has('view')) v.still(g.def.views[Q.get('view')]); if (Q.has('eye')) { const n = Q.get('eye').split(',').map(Number); v.still({ d: n[0], side: n[1], up: n[2], back: 0, look: [n[3], n[4], n[5] || 0], fov: n[6] || 46 }); }
+  run(Math.round(secs * 60)); if (Q.has('more')) run(+Q.get('more')); if (Q.has('view')) { const w = g.def.views[Q.get('view')]; g.s.prog = w.d; v.still(w); v.update(0, 1, false); } if (Q.has('eye')) { const n = Q.get('eye').split(',').map(Number); g.s.prog = n[0]; v.still({ d: n[0], side: n[1], up: n[2], back: 0, look: [n[3], n[4], n[5] || 0], fov: n[6] || 46 }); }
   const t1 = performance.now(); v.update(1 / 60, 1, true); v.screen.r.getContext().finish(); window.info = { load: Math.round(tl), draw: Math.round(performance.now() - t1), ...v.info(), prog: +g.s.prog.toFixed(1), beat: g.s.beat.i, foes: g.s.foes.length }; window.done = true;
 }
 // an address with a chapter in it is a workbench; without one it is the game

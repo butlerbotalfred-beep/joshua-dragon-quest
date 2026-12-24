@@ -1,0 +1,32 @@
+// The game in a real browser, driven by keys, as a person would: title, new game, half a minute of play, save, reload, go on.
+//   npm run browser -- 1.1            one chapter
+//   npm run browser -- 1.1 --shots d  also keep the pictures in a folder
+// Software drawing is slow, so most of the half minute is played without drawing every frame. It says nothing about speed.
+import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { serve } from './serve.mjs';
+const require = createRequire(import.meta.url); let pw; try { pw = require('playwright'); } catch { pw = require(process.execPath.replace(/bin\/node$/, 'lib/node_modules/playwright')); }
+export const ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl', '--mute-audio'];
+export async function open({ w = 640, h = 360, settings = {}, args = [], touch = false } = {}) {
+  const server = await serve({ port: 0, host: '127.0.0.1' }), port = server.port;
+  const browser = await pw.chromium.launch({ args: [...ARGS, ...args] }), ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch }), errors = [];
+  await ctx.addInitScript((s) => { if (!localStorage.getItem('rdr-longform-v1:settings')) localStorage.setItem('rdr-longform-v1:settings', JSON.stringify(s)); }, { quality: 'low', ...settings });
+  const page = await ctx.newPage(); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); }); page.on('pageerror', (e) => errors.push(e.message + ' ' + (e.stack || '').split('\n')[1])); page.on('response', (r) => { if (r.status() >= 400) errors.push(r.status() + ' ' + new URL(r.url()).pathname); });
+  return { page, ctx, errors, url: `http://127.0.0.1:${port}/`, close: async () => { await browser.close(); server.close(); } };
+}
+export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+export const tap = async (page, key, ms = 90) => { await page.keyboard.down(key); await page.waitForTimeout(ms); await page.keyboard.up(key); await page.waitForTimeout(ms); };
+export const until = (page, f, s = 60, arg) => page.waitForFunction(f, arg, { timeout: s * 1000, polling: 100 });
+const main = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
+if (main) {
+  const id = process.argv.slice(2).find((a) => /^(\d|s\d)/.test(a)) || '1.1', i = process.argv.indexOf('--shots'), dir = i > 0 ? process.argv[i + 1] : ''; if (dir) fs.mkdirSync(dir, { recursive: true });
+  const T = await open(), { page } = T, out = []; const ok = (n, v, note = '') => { out.push([n, !!v, note]); console.log((v ? 'ok    ' : 'FAILS ') + n + (note !== '' ? '  ' + note : '')); }; const shot = async (n) => { if (dir) await page.screenshot({ path: path.join(dir, n + '.png'), timeout: 90000 }); };
+  try {
+    await page.goto(T.url); await until(page, () => window.app && app.menus.open); await shot('title'); ok('title opens', true); await tap(page, 'Enter'); await until(page, () => app.menus.top && app.menus.top.els.length > 1 && !app.menus.top.any); ok('any button opens the menu', true); await shot('menu');
+    await tap(page, 'Enter'); await until(page, () => app.menus.top.list === 'cards'); await shot('slots'); await tap(page, 'Enter'); await until(page, () => app.menus.top.els.length === 3 && app.menus.top.now[0].t === 'Easy'); await shot('level'); ok('medium is offered first', await page.evaluate(() => app.menus.top.at === 1));
+    if (id === '1.1') await tap(page, 'Enter'); else await page.evaluate((c) => { app.me = app.fresh('medium'); app.play(c); }, id); await until(page, () => app.playing, 120); await wait(800); await shot('play'); ok('the chapter starts', await page.evaluate((c) => app.game.def.id === c, id));
+    await page.evaluate(() => { app.draw = false; }); const a = await page.evaluate(() => { const h = app.game.s.heroes[app.game.s.players[0].hero]; return [h.x, h.z]; }); await page.keyboard.down('KeyW'); await wait(1800); await page.keyboard.up('KeyW'); const m = await page.evaluate((q) => { const h = app.game.s.heroes[app.game.s.players[0].hero]; return Math.hypot(h.x - q[0], h.z - q[1]); }, a); ok('the keys move a hero', m > 1.5, m.toFixed(1) + ' m');
+    await tap(page, 'Escape'); await until(page, () => app.menus.open, 5); await shot('pause'); ok('pause opens', true); await tap(page, 'Escape'); await until(page, () => !app.menus.open, 5); ok('and closes', true);
+    await page.evaluate(async () => { const { Bot } = await import('/src/sim/bot.js'); const b = new Bot('family', 1, 0); app.robot = (g) => b.think(g); app.heard = []; const v = app.sound.voice.bind(app.sound); app.sound.voice = (l, p) => { app.heard.push(l); v(l, p); }; }); const t0 = await page.evaluate(() => app.game.s.t); await until(page, (t) => app.game.s.t - t > 30, 150, t0); await page.evaluate(() => { app.draw = true; }); await wait(1500); await shot('later'); const st = await page.evaluate(() => ({ prog: app.game.s.prog, cp: app.game.s.cp.n, heard: app.heard.length, audio: app.sound.mix.ctx && app.sound.mix.ctx.state, music: app.sound.now && app.sound.now.name, beds: app.sound.beds.length })); ok('half a minute of play', st.prog > 5, JSON.stringify(st));
+    if (st.cp < 1) { await page.evaluate(() => { app.draw = false; }); await until(page, () => app.game.s.cp.n > 0 || !app.playing, 200); } const cp = await page.evaluate(() => app.game.s.cp.n); await wait(700); await page.reload(); await until(page, () => window.app && app.menus.open); await tap(page, 'Enter'); await until(page, () => app.menus.top.now && app.menus.top.now[0] && /Continue/.test(app.menus.top.now[0].t)); ok('after a reload the save is offered', true); await tap(page, 'Enter'); await until(page, () => app.playing, 120); const back = await page.evaluate(() => [app.game.def.id, app.game.s.cp.n]); ok('and goes on at the same lantern', back[0] === id && back[1] === cp, back.join(' lantern '));
+  } catch (e) { ok('finished', false, String(e.message).split('\n')[0] + ' ' + JSON.stringify(await page.evaluate(() => ({ menu: app.menus.top && (app.menus.top.title || '').slice(0, 40), playing: app.playing, prog: app.game && app.game.s.prog })).catch(() => 0))); await shot('stuck').catch(() => 0); }
+  const bad = [...new Set(T.errors)]; ok('no errors in the browser', !bad.length, bad.slice(0, 6).join(' | ')); await T.close(); process.exit(out.every((o) => o[1]) ? 0 : 1);
+}
