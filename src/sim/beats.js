@@ -1,0 +1,60 @@
+// A chapter is a row of beats: walk, talk, gate, puzzle, fight, set piece, scene. This walks through them in order.
+import { T, dv, HEROES } from './tune.js';
+import { dist, yawTo, clamp } from '../core/math.js';
+import { sceneOf, lineText } from './chapter.js';
+import { makeFoe } from './foes.js';
+import { groundAt } from './world.js';
+export const secondsOf = (g, id) => { const d = g.durations && g.durations[id]; if (d) return d + .25; const l = lineText(id); return l && l.text ? Math.max(1.3, .55 + l.text.split(/\s+/).length * .34) : 1; };
+
+export function stepBeats(g, dt) {
+  const s = g.s, B = g.def.beats; if (s.over) return; const l = g.leader(), pr = g.world.progress(l.x, l.z, s.prog, l.y); s.prog = pr.d; s.off = pr.off; if (pr.d > s.far) s.far = pr.d;
+  const b = B[s.beat.i], t = s.beat; t.t += dt;
+  if (t.st === 'before') { if (s.prog >= b.d - (b.trig ?? TRIG[b.k] ?? 4) && (!b.ready || b.ready(g))) begin(g, b); }
+  else { const R = RUN[b.k]; if (b.step) b.step(g, t, dt); if (R && R(g, b, t, dt)) finish(g, b); }
+  for (const y of g.def.says) if (!s.said.includes(y.l[0]) && s.prog >= y.d) { s.said.push(y.l[0]); say(g, y.l); }
+  talkStep(g, dt);
+}
+const TRIG = { walk: 0, climb: 0, talk: 1, scene: 3, gate: 9, puzzle: 9, fight: 2, set: 2, explore: 4, boss: 3, ride: 2, rest: 3 };
+function begin(g, b) { const s = g.s; s.beat = { i: b.i, st: 'on', t: 0 }; s.fired.push(b.i); g.ev('beat', { i: b.i, k: b.k }); if (b.goal !== undefined && b.goal !== s.goal) { s.goal = b.goal; g.ev('goal', { n: b.goal }); } s.hint = { n: 0, t: 0 }; if (b.say) say(g, b.say); if (START[b.k]) START[b.k](g, b); if (b.start) b.start(g, s.beat); }
+function finish(g, b) { const s = g.s; if (b.end) b.end(g, s.beat); if (b.after) say(g, b.after); g.ev('beatdone', { i: b.i, k: b.k, t: s.beat.t }); s.times[b.i] = Math.round(s.beat.t * 10) / 10; if (b.k === 'puzzle' || b.k === 'gate') g.ev('solved', { i: b.i }); const n = b.i + 1; if (n >= g.def.beats.length) { s.over = 1; g.ev('chapterEnd', {}); return; } s.beat = { i: n, st: 'before', t: 0 }; if (g.def.checkpoints.includes(n)) checkpoint(g, n); const nx = g.def.beats[n]; if (nx.goal !== undefined && nx.goal !== s.goal) { s.goal = nx.goal; g.ev('goal', { n: nx.goal }); } }
+export function checkpoint(g, n) { const s = g.s, l = g.leader(); s.cp = { n, x: l.safe.x, y: l.safe.y, z: l.safe.z, yaw: l.face }; for (const h of g.heroes) h.vigor = Math.min(T.heroes[h.id].vigor, h.vigor + T.heroes[h.id].vigor * .5); g.ev('checkpoint', { n }); }
+
+const START = {
+  scene: (g, b) => playScene(g, b), rest: (g, b) => playScene(g, b),
+  talk: (g, b) => { const c = sceneOf(b.id); if (c) say(g, c.lines.filter((l) => l.text).map((l) => l.id)); },
+  fight: (g, b) => startFight(g, b),
+};
+const RUN = {
+  walk: (g, b) => g.s.prog >= b.to, climb: (g, b) => g.s.prog >= b.to, talk: () => true,
+  explore: (g, b, t, dt) => t.t > 1 && (b.done ? b.done(g, t) : g.s.prog >= (b.to ?? b.d + 10)),
+  gate: (g, b, t, dt) => { hints(g, b, dt); return b.done ? b.done(g, t) : (b.open || OPEN).includes(g.s.parts[b.part].st); },
+  puzzle: (g, b, t, dt) => { hints(g, b, dt); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('step', { i: b.i, n, of: b.steps.length }); } return b.solved ? b.solved(g, t) : n === b.steps.length; },
+  scene: (g) => !g.s.scene, rest: (g) => !g.s.scene,
+  set: (g, b, t) => b.done ? b.done(g, t) : t.t >= (b.s || 5),
+  fight: (g, b, t, dt) => stepFight(g, b, dt), boss: (g, b, t) => b.done(g, t), ride: (g, b, t) => b.done(g, t),
+};
+const OPEN = ['open', 'frozen', 'fallen', 'down', 'lit', 'on', 'done', 'roped'];
+export function hints(g, b, dt) { const s = g.s, H = s.hint, at = dv(s, 'hintSeconds'); if (g.fighting() || s.scene) return; H.t += dt; if (H.n < 4 && at[H.n] && H.t > at[H.n]) { H.n++; const txt = (b.hints || [])[H.n - 2]; g.ev('hint', { n: H.n, i: b.i, text: H.n === 2 || H.n === 3 ? txt || '' : '', at: b.steps ? stepAt(g, b) : b.part ? g.def.parts[b.part] : null }); s.count.hints++; if (H.n === 4) s.showing = 1; } }
+export const stepAt = (g, b) => { const q = b.steps.find((x) => !x.done(g)); return q ? q.at : null; };
+
+// ---- scenes: lines one after another; skipping leaves the world as if it had been watched
+export function playScene(g, b) { const c = sceneOf(b.id), L = (c ? c.lines : []).filter((l) => l.text), lead = b.lead ?? 1.2; g.s.queue = []; g.s.saying = null; const secs = L.map((l) => secondsOf(g, l.id)), sum = secs.reduce((a, q) => a + q, 0), len = Math.max(b.s || 0, sum + lead + 1), pause = L.length ? (len - lead - 1 - sum) / L.length : 0; g.s.scene = { id: b.id, t: 0, n: -1, lock: b.lock !== false, len, at: [], lines: L.map((l) => l.id) }; let t = lead; for (let i = 0; i < L.length; i++) { g.s.scene.at.push(t); t += secs[i] + Math.min(pause, 6); } g.ev('scene', { id: b.id, len }); }
+export function stepScene(g, dt, skip) { const s = g.s, c = s.scene; if (!c) return; c.t += dt; while (c.n + 1 < c.lines.length && c.t >= c.at[c.n + 1]) { c.n++; g.ev('line', { id: c.lines[c.n], scene: c.id, len: secondsOf(g, c.lines[c.n]) }); s.heard.push(c.lines[c.n]); } const last = c.at.length ? c.at[c.at.length - 1] + secondsOf(g, c.lines[c.at.length - 1]) + .8 : c.len; if (skip) { g.ev('skipped', { id: c.id }); s.scene = null; } else if (c.t >= Math.max(last, Math.min(c.len, last + 6))) { s.scene = null; g.ev('sceneEnd', { id: c.id }); } }
+export function say(g, list) { for (const id of list) g.s.queue.push(id); if (g.s.queue.length > 24) g.s.queue.splice(0, g.s.queue.length - 24); }
+function talkStep(g, dt) { const s = g.s; if (s.scene) return; if (s.saying) { s.saying.t += dt; if (s.saying.t < s.saying.len) return; s.saying = null; } if (!s.queue.length || g.fighting() && !s.fight.said) return; const id = s.queue.shift(); s.saying = { id, t: 0, len: secondsOf(g, id) }; s.heard.push(id); g.ev('line', { id, len: s.saying.len }); }
+
+// ---- fights
+export function startFight(g, b) {
+  const s = g.s, at = b.at || g.world.at(b.d + (b.ahead ?? 7)), foes = { ...b.foes }; if (b.more && b.more[s.diff]) for (const [k, n] of Object.entries(b.more[s.diff])) foes[k] = (foes[k] || 0) + n; const list = []; const kinds = Object.keys(foes); let any = true; while (any) { any = false; for (const k of kinds) if (foes[k] > 0) { foes[k]--; list.push(k); any = true; } }
+  s.fight = { id: b.id || String(b.i), t: 0, list, arena: { x: at.x, y: groundAt(g.world, s, at.x, at.z, at.y + 2).y, z: at.z, r: b.r || 9 }, dp: 0, dc: 0, combos: 0, caught: 0, tries: (s.fight && s.fight.tries) || 0, want: b.want || '', called: 0, next: .4, calm: 0 }; s.stats[s.fight.id] = s.stats[s.fight.id] || { tries: 0 }; g.ev('fight', { id: s.fight.id });
+}
+function stepFight(g, b, dt) {
+  const s = g.s, F = s.fight; if (!F) return true; F.t += dt; F.next -= dt; const alive = s.foes.filter((f) => !f.gone && !f.hidden).length, max = b.max || { easy: 2, medium: 4, hard: 5 }[s.diff];
+  if (F.list.length && alive < max && F.next <= 0) { const k = F.list.shift(), A = F.arena, l = g.leader(), a = b.from !== undefined ? b.from + (g.rnd('f') - .5) : yawTo(l.x, l.z, A.x, A.z) + (g.rnd('f') - .5) * 2.6, r = A.r * (.55 + .4 * g.rnd('f')), x = A.x + Math.sin(a) * r, z = A.z + Math.cos(a) * r; makeFoe(g, k, { x, z, y: groundAt(g.world, s, x, z, A.y + 3).y, yaw: a + Math.PI }); F.next = b.gap ?? { easy: 2.2, medium: 1.3, hard: .8 }[s.diff]; }
+  if (b.each) b.each(g, F, dt); for (const h of g.heroes) { const A = F.arena, e = dist(h, A), R = A.r + 4; if (e > R && !b.loose) { h.x = A.x + (h.x - A.x) / e * R; h.z = A.z + (h.z - A.z) / e * R; } }
+  if (!F.list.length && !alive) { F.calm += dt; if (F.calm > .8) { const q = s.stats[F.id]; Object.assign(q, { t: Math.round(F.t * 10) / 10, dp: Math.round(F.dp), dc: Math.round(F.dc), combos: F.combos, caught: F.caught, tries: F.tries }); g.ev('fightWon', { id: F.id, ...q }); s.fight = null; s.kindness = 0; for (const h of g.heroes) if (h.caught) { h.caught = 0; h.vigor = T.heroes[h.id].vigor * .6; } return true; } }
+  return false;
+}
+// all four caught: the fight starts again, kinder, with everything found kept
+export function again(g) { const s = g.s, b = g.def.beats[s.beat.i]; s.allCaught = 0; s.count.restarts++; const tries = ((s.fight && s.fight.tries) || (s.beat.tries || 0)) + 1; const from = { easy: 1, medium: 2, hard: 99 }[s.diff]; s.kindness = clamp(tries - from + 1, 0, 3); s.foes = []; s.shots = []; s.clouds = []; s.suns = []; const p = s.cp; g.place(p.x, p.y, p.z, p.yaw); for (const h of g.heroes) { h.caught = 0; h.vigor = T.heroes[h.id].vigor; h.act = null; h.invuln = 2; h.ai = {}; } g.ev('again', { tries, kind: s.kindness }); if (b.k === 'fight') { s.fight = { tries }; const q = s.prog; s.beat = { i: b.i, st: 'on', t: 0 }; startFight(g, b); s.fight.tries = tries; s.fight.next = 2; } else { if (s.fight) s.fight = null; s.beat = { i: b.i, st: 'on', t: 0, tries }; if (b.start) b.start(g, s.beat); } }
+export { HEROES };

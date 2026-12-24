@@ -1,0 +1,29 @@
+// How people and creatures move through the world: walking, jumping, falling, and never getting lost.
+import { groundAt, pushOut, waterAt } from './world.js';
+import { T } from './tune.js';
+const W = T.world;
+export function moveBody(g, b, dt, opt = {}) {
+  const w = g.world, st = g.s, step = opt.step ?? W.stepUp, wasOn = b.on;
+  const sp = Math.hypot(b.vx, b.vz) * dt, n = Math.max(1, Math.ceil(sp / .25)), sx = b.vx * dt / n, sz = b.vz * dt / n; b.hitWall = null;
+  for (let i = 0; i < n; i++) { const ox = b.x, oz = b.z; b.x += sx; b.z += sz;
+    if (!opt.ghost) { const hit = pushOut(w, st, b, step); if (hit) b.hitWall = hit; }
+    // steep hillsides stop the way up, never the way along
+    const h1 = w.height(b.x, b.z); if (h1 > w.height(ox, oz) && b.y < h1 + .6) { const m = Math.hypot(sx, sz) || 1, q = .45, up = w.height(b.x + sx / m * q, b.z + sz / m * q) - Math.max(b.y, h1 - .1); if (up > q * 1.12 || h1 - b.y > step) { const g_ = w.slope(b.x, b.z), l = Math.hypot(g_[0], g_[1]) || 1, ux = g_[0] / l, uz = g_[1] / l, into = (b.x - ox) * ux + (b.z - oz) * uz; if (into > 0 && !groundAt(w, st, b.x, b.z, b.y + step).solid) { b.x -= ux * into * 1.02; b.z -= uz * into * 1.02; b.hitWall = b.hitWall || HILL; } } } }
+  if (opt.fly) { b.y += b.vy * dt; const gr = groundAt(w, st, b.x, b.z, b.y + 1).y; if (b.y < gr) { b.y = gr; b.vy = 0; } b.on = b.y <= gr + .02; return; }
+  if (b.run > 0) { b.vy = 0; b.on = false; return; }                       // Wind Run: along walls, over water
+  b.vy -= W.gravity * dt * (b.glide ? 0 : 1); if (b.glide) b.vy = Math.max(b.vy - 9 * dt, -T.dragons.gale.sink); if (b.vy < -28) b.vy = -28;
+  const y0 = b.y; b.y += b.vy * dt; const lim = Math.max(y0, b.y) + step, gr = groundAt(w, st, b.x, b.z, lim, opt.grow ?? .12);
+  if (b.y <= gr.y || (wasOn && b.vy <= 0 && b.y - gr.y < .45)) { if (!wasOn && b.vy < -6) g.ev('land', { id: b.id, v: -b.vy, surf: gr.surf }); b.y = gr.y; b.vy = 0; b.on = true; b.surf = gr.surf; b.onSolid = gr.solid && gr.solid.mover ? gr.solid.mover : ''; }
+  else b.on = false;
+  // carried by whatever moves underneath
+  if (b.on && b.onSolid) { const p = st.parts[b.onSolid]; if (p && p.vx !== undefined) { b.x += p.vx * dt; b.z += (p.vz || 0) * dt; if (p.vy > 0) b.y += p.vy * dt; } }
+  b.wet = waterAt(w, st, b.x, b.z) - b.y;
+}
+const HILL = { hill: true };
+// back to the last safe place, with a hand up
+export function rescueFall(g, h) { const p = h.safe; h.x = p.x; h.z = p.z; h.y = p.y + .05; h.vx = h.vy = h.vz = 0; h.act = null; h.run = 0; h.glide = false; h.still = .5; h.invuln = 1.2; g.ev('fell', { id: h.id }); if (g.isPlayer(h.id)) g.s.count.falls++; }
+export function noteSafe(g, h, dt) {
+  if (h.on && h.wet < .35 && !h.run) { h.safeT = (h.safeT || 0) + dt; if (h.safeT > .35) { h.safeT = 0; const e = 1.1; let ok = true; for (const [a, c] of [[e, 0], [-e, 0], [0, e], [0, -e]]) { const q = groundAt(g.world, g.s, h.x + a, h.z + c, h.y + .4); if (h.y - q.y > 1.4 || waterAt(g.world, g.s, h.x + a, h.z + c) > q.y + .4) { ok = false; break; } } if (ok && !h.onSolid) h.safe = { x: h.x, y: h.y, z: h.z }; } }
+  if (h.wet > .75 && !h.run) { g.ev('splash', { id: h.id, x: h.x, y: h.y, z: h.z }); rescueFall(g, h); }
+  else if (h.y < h.safe.y - g.world.fall || h.y < g.world.voidY) rescueFall(g, h);
+}

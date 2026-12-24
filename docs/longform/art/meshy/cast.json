@@ -1,0 +1,683 @@
+{
+ "about": "Job list for meshy.mjs. Written by make-cast.py. Costs from docs.meshy.ai/en/api/pricing: sheet 9, model 30 plus 5 for 2K geometry, rig 5, clip 3.",
+ "cap": 1000,
+ "words": {
+  "style": "Character sheet for a high-end cinematic fantasy adventure game. The look is storybook realism, like the cover painting of a much-loved fantasy novel brought to life: believable anatomy, natural proportions, eyes of normal size, and fine real materials such as woven wool, worn leather, hammered metal, single hairs and single scales. Small signs of wear. Rich but quiet colors. Soft, even studio light with no strong shadows. Not a cartoon, not a toy, no plastic shine, no outlines, no text, no base.",
+  "person": "One full figure from the top of the head to the boots, the same in every view, in a relaxed A-pose: arms straight and well away from the body, open empty hands with the fingers slightly apart, feet apart. Mouth closed, calm face, looking straight ahead. No cape, no cloak, no weapon and nothing in the hands: those are made separately.",
+  "giant": "One full figure from head to feet, the same in every view, in a relaxed A-pose: arms well away from the body, open empty hands, legs apart. Mouth closed, looking straight ahead. Nothing in the hands.",
+  "four": "One full figure, the same in every view, standing square on all four legs on level ground, the four legs clearly apart, head up and looking straight ahead, mouth closed, tail held clear of the body.",
+  "wings": "One full figure, the same in every view, standing square on all four legs on level ground, the four legs clearly apart, head up and looking straight ahead, mouth closed, tail held clear of the body. Both wings are half open to the sides, the same on each side and clear of the body.",
+  "keep": "The first three pictures show an older model of this character from the front, the side and the back. Keep who it is: {keep}. Redraw it from scratch with far more detail and a more grown-up design.",
+  "look": "The last picture is a finished sheet from the same game. Match its rendering, materials and light exactly. Do not copy its person, clothes or body."
+ },
+ "defaults": {
+  "sheet": {
+   "ai_model": "nano-banana-pro",
+   "generate_multi_view": true
+  },
+  "model": {
+   "ai_model": "meshy-7.5",
+   "geometry_resolution": "2k",
+   "should_remesh": true,
+   "topology": "triangle",
+   "target_polycount": 60000,
+   "should_texture": true,
+   "texture_model": "meshy-7",
+   "texture_resolution": "4k",
+   "enable_pbr": true,
+   "target_formats": [
+    "glb"
+   ],
+   "multi_view_thumbnails": true,
+   "thumbnail_resolution": 1024
+  },
+  "rig": {
+   "two": {
+    "animation_type": "biped",
+    "skeleton_template": "meshyrig",
+    "include_fingers": true
+   },
+   "four": {
+    "animation_type": "quadruped"
+   }
+  }
+ },
+ "jobs": [
+  {
+   "name": "sheet-michael",
+   "who": "michael",
+   "stage": "sheet",
+   "tier": 1,
+   "rules": "person",
+   "refs": [
+    "michael"
+   ],
+   "keep": "the full brown beard, the gold crown, the steel and gold armor with purple and red",
+   "is": "King Michael: a tall, broad, warm man of about forty who looks as if he mends his own cart. Thick brown hair to the collar, a full brown beard with a little gray in it, kind tired eyes with laugh lines. A plain, slightly dented gold crown. A worn steel breastplate with gilt edges over a padded tunic of dark plum wool with rust-red trim, a broad leather belt, leather bracers, dark trousers, tall scuffed boots, purple wool at the collar."
+  },
+  {
+   "name": "sheet-renee",
+   "who": "renee",
+   "stage": "sheet",
+   "tier": 1,
+   "rules": "person",
+   "refs": [
+    "look:keeper"
+   ],
+   "keep": "",
+   "is": "Renee: a small, upright, kindly woman of about seventy, tutor to two princes. Silver hair pinned up with a pencil through it, round wire spectacles, brown eyes that miss nothing, deep laugh lines. A plum wool dress to the ankle with the sleeves rolled up, a cream apron with ink on one pocket, a ring of iron keys at the belt, a soft gray shawl pinned close at the front with a small bronze leaf, stout brown shoes."
+  },
+  {
+   "name": "sheet-joshua",
+   "who": "joshua",
+   "stage": "sheet",
+   "tier": 1,
+   "rules": "person",
+   "refs": [
+    "joshua",
+    "look:michael"
+   ],
+   "keep": "the tousled dark brown hair, the emerald green tunic with a gold badge, the tan trousers, the tall brown boots",
+   "is": "Prince Joshua, a young storybook hero of about seven, fully dressed for a long journey. Tousled dark brown hair that will not lie down, bright hazel eyes, freckles. A long-sleeved emerald green wool tunic to the knee, with a small gold leaf badge and darned elbows, over a high-necked linen shirt, a brown belt with an empty loop for a wooden sword, leather wrist guards, long loose tan wool trousers tucked into tall brown boots."
+  },
+  {
+   "name": "sheet-daniel",
+   "who": "daniel",
+   "stage": "sheet",
+   "tier": 1,
+   "rules": "person",
+   "refs": [
+    "daniel",
+    "look:michael"
+   ],
+   "keep": "the messy fair hair with a tiny crown pin, and the colors crimson, dark green and ocher",
+   "is": "Prince Daniel: a small, sturdy boy of about four with the natural proportions of a real four-year-old: large head, short legs, round cheeks. Messy fair hair with a tiny gold crown pin in it, very serious gray-blue eyes. A quilted crimson wool coat with one button done up wrong, over a dark green tunic, ocher leggings, small brown boots."
+  },
+  {
+   "name": "sheet-vanessa",
+   "who": "vanessa",
+   "stage": "sheet",
+   "tier": 1,
+   "rules": "person",
+   "refs": [
+    "vanessa",
+    "look:michael"
+   ],
+   "keep": "the blond hair, the silver crown, the sapphire blue with white fur, the brown belt and boots",
+   "is": "Queen Vanessa: a tall, calm woman of about thirty-five with a dry, intelligent look. Blond hair to the shoulders, loosely tied back. A slim silver crown with points like frost. A high-necked, knee-length riding coat of sapphire blue wool with silver stitching, a short white fur collar and cuffs and a worn brown belt, over dark trousers, with tall brown boots. Dressed for weather and for work."
+  },
+  {
+   "name": "sheet-keeper",
+   "who": "keeper",
+   "stage": "sheet",
+   "tier": 1,
+   "rules": "person",
+   "refs": [
+    "keeper",
+    "look:michael"
+   ],
+   "keep": "the very long white beard, the moss green robe and hood, the leather pouch, the sandals",
+   "is": "The Keeper of the Forest: a very old, lean, upright man with deep-set, dry, gentle eyes, a weathered face and a long white beard combed straight. A layered robe of moss green and bark brown wool to the ankle, the hood lying back on his shoulders so that the whole face can be seen, the hem worn to threads and patched with real leaves, a cord belt with a small leather pouch and a bronze leaf. Sleeves to the elbow, sandals."
+  },
+  {
+   "name": "sheet-dragon",
+   "who": "dragon",
+   "stage": "sheet",
+   "tier": 2,
+   "rules": "wings",
+   "refs": [
+    "dragon",
+    "look:michael"
+   ],
+   "keep": "the black scales, the long curved horns, the great leathery wings, the spined tail, and above all the red scales down the throat and chest, several of them shaped like small hearts",
+   "is": "The Great Black Dragon: a female dragon as big as a house, beautiful and frightening. A long muscular neck, a narrow, intelligent head with sad amber eyes, long swept-back horns, blue-black scales each clearly drawn, scarred wings like sails, heavy claws, a long spined tail. The heart-shaped red scales on the throat and chest are easy to see. Proud, and alone for a long time."
+  },
+  {
+   "name": "sheet-fifth",
+   "who": "fifth",
+   "stage": "sheet",
+   "tier": 2,
+   "rules": "wings",
+   "refs": [
+    "look:speedy"
+   ],
+   "keep": "the black scales, the red throat scales shaped like small hearts, the amber eyes",
+   "is": "A newly hatched black baby dragon, no bigger than a cat, clearly a baby animal: large head, short muzzle, short neck, thin legs, slightly oversized paws, small wings. Black scales with a blue sheen, tiny stubs of horns, a few separate small red scales on the throat, each clearly shaped like a heart, big amber eyes that try to look brave. Thin, careful, a little hunched. Not glowing, not an adult."
+  },
+  {
+   "name": "sheet-speedy",
+   "who": "speedy",
+   "stage": "sheet",
+   "tier": 2,
+   "rules": "wings",
+   "refs": [
+    "speedy",
+    "look:michael"
+   ],
+   "keep": "the green scales, the amber horns, the pale gold belly",
+   "is": "Speedy: a baby dragon the size of a cat, built like a greyhound puppy with light bones, long legs and a deep chest. Leaf green scales that shade to gold on the belly, two short amber horns swept back, wings veined like new leaves, a thin whip of a tail with a leaf shape at the tip. Bright eyed, about to run."
+  },
+  {
+   "name": "sheet-ember",
+   "who": "ember",
+   "stage": "sheet",
+   "tier": 2,
+   "rules": "wings",
+   "refs": [
+    "ember",
+    "look:michael"
+   ],
+   "keep": "the red scales, the cream belly, the amber horns, the tail that ends in a flame shape",
+   "is": "Ember: a baby dragon the size of a cat, compact and curious like a fox cub. Warm red scales, darker along the back, a cream belly, small amber horns, a ragged crest like a low flame, a tail tip shaped like a flame, a faint glow between the chest scales."
+  },
+  {
+   "name": "sheet-frosty",
+   "who": "frosty",
+   "stage": "sheet",
+   "tier": 2,
+   "rules": "wings",
+   "refs": [
+    "frosty",
+    "look:michael"
+   ],
+   "keep": "the pale blue scales, the white belly, the crest, the dark blue horns",
+   "is": "Frosty: a baby dragon the size of a cat, fine boned and neat like a young deer. Pale blue scales with frost along their edges, a white belly, a small crest of clear ice, short dark blue horns, thin wings patterned like window frost, a slim tail. Shy and tidy."
+  },
+  {
+   "name": "sheet-samson",
+   "who": "samson",
+   "stage": "sheet",
+   "tier": 2,
+   "rules": "wings",
+   "refs": [
+    "samson",
+    "look:michael"
+   ],
+   "keep": "the violet scales and the cream belly",
+   "is": "Samson: a baby dragon already as big as a sheepdog, heavy and gentle like a mastiff puppy. Thick legs, a broad chest, a blunt wide head, two short thick horns the color of old bronze, deep violet scales like rough slate, heavier plates along the spine, small sturdy wings, a thick tail, sleepy eyelids. An original design that does not look like a character from any existing game."
+  },
+  {
+   "name": "sheet-bear",
+   "who": "bear",
+   "stage": "sheet",
+   "tier": 3,
+   "rules": "four",
+   "refs": [
+    "bear",
+    "look:michael"
+   ],
+   "keep": "the dark brown fur, the tan muzzle and the bronze medal",
+   "is": "The Great Bear: an enormous, very old brown bear. Shoulders like a hillside, with moss, small ferns and a few pale mushrooms growing in the fur of its back. A tan muzzle gone gray, one notched ear, calm dark eyes. A bronze medal shaped like a leaf on a plain leather cord around the neck. No belt, no clothes, no armor."
+  },
+  {
+   "name": "sheet-vine",
+   "who": "vine",
+   "stage": "sheet",
+   "tier": 3,
+   "rules": "giant",
+   "refs": [
+    "vine",
+    "look:michael"
+   ],
+   "keep": "the green vines and the purple blossoms",
+   "is": "Old Vine: an ancient gardener grown out of the vines he tended. Head, shoulders, chest and two long arms of twisted green and brown vine and old bark, hands with many root fingers, and below the waist a trunk of thick roots that spreads into the ground instead of legs. The face of a patient old man formed by the knots in the wood, moss eyebrows, a beard of fine roots, eyes like dark wet stones, a crown of late purple blossoms. A bronze medal shaped like a leaf. Not a monster: tired, kind, enormous."
+  },
+  {
+   "name": "sheet-golem",
+   "who": "golem",
+   "stage": "sheet",
+   "tier": 3,
+   "rules": "giant",
+   "refs": [
+    "golem",
+    "look:michael"
+   ],
+   "keep": "the black rock and the orange light in the cracks",
+   "is": "The Ember Golem: a giant smith made of cracked black basalt. Heavy sloping shoulders, long arms, very big careful hands with four thick fingers, short strong legs, a small plain head with a worried brow and two ember eyes. Molten orange light only in the cracks between the stones. A bronze collar with a medal shaped like a leaf. Real stone, with weight, grain and chipped edges, not smooth plates."
+  },
+  {
+   "name": "sheet-yeti",
+   "who": "yeti",
+   "stage": "sheet",
+   "tier": 3,
+   "rules": "giant",
+   "refs": [
+    "yeti",
+    "look:michael"
+   ],
+   "keep": "the white fur, the blue-gray face and the pale blue horns",
+   "is": "The Yeti: a huge, gentle, white-furred mountain creature who wants peace and quiet. Long heavy arms, sloping shoulders, short legs, thick fur in long combed layers, a broad blue-gray face with a tired, kind look, two curved horns of pale blue ice, a bronze medal shaped like a leaf on a cord."
+  },
+  {
+   "name": "sheet-gargoyle",
+   "who": "gargoyle",
+   "stage": "sheet",
+   "tier": 3,
+   "rules": "giant",
+   "refs": [
+    "gargoyle",
+    "look:michael"
+   ],
+   "keep": "the gray stone, the horns, the wings and the violet eyes",
+   "is": "The Long Watch: a winged stone sentinel, two hundred years on duty. It stands upright like a guard, tall and lean, carved from gray granite with a violet grain, with the remains of a carved officer's coat, large stone wings half open to the sides and clear of the body, two horns, one side of the face worn smooth by the wind, lichen on the shoulders, faint violet light in the eyes. A bronze medal shaped like a leaf."
+  },
+  {
+   "name": "sheet-wolf",
+   "who": "wolf",
+   "stage": "sheet",
+   "tier": 6,
+   "rules": "four",
+   "refs": [
+    "wolf",
+    "look:michael"
+   ],
+   "keep": "the gray coat and the amber eyes",
+   "is": "A lean gray forest wolf in its winter coat, entirely natural, as in a fine wildlife painting: long legs, narrow chest, thick neck fur, amber eyes, tail down."
+  },
+  {
+   "name": "model-michael",
+   "who": "michael",
+   "stage": "model",
+   "tier": 1,
+   "from": "sheet-michael",
+   "set": {
+    "pose_mode": "a-pose"
+   }
+  },
+  {
+   "name": "model-renee",
+   "who": "renee",
+   "stage": "model",
+   "tier": 1,
+   "from": "sheet-renee",
+   "set": {
+    "pose_mode": "a-pose"
+   }
+  },
+  {
+   "name": "model-joshua",
+   "who": "joshua",
+   "stage": "model",
+   "tier": 1,
+   "from": "sheet-joshua",
+   "set": {
+    "pose_mode": "a-pose"
+   }
+  },
+  {
+   "name": "model-daniel",
+   "who": "daniel",
+   "stage": "model",
+   "tier": 1,
+   "from": "sheet-daniel",
+   "set": {
+    "pose_mode": "a-pose"
+   }
+  },
+  {
+   "name": "model-vanessa",
+   "who": "vanessa",
+   "stage": "model",
+   "tier": 1,
+   "from": "sheet-vanessa",
+   "set": {
+    "pose_mode": "a-pose"
+   }
+  },
+  {
+   "name": "model-keeper",
+   "who": "keeper",
+   "stage": "model",
+   "tier": 1,
+   "from": "sheet-keeper",
+   "set": {
+    "pose_mode": "a-pose"
+   }
+  },
+  {
+   "name": "model-dragon",
+   "who": "dragon",
+   "stage": "model",
+   "tier": 2,
+   "from": "sheet-dragon",
+   "set": {
+    "target_polycount": 120000
+   }
+  },
+  {
+   "name": "model-fifth",
+   "who": "fifth",
+   "stage": "model",
+   "tier": 2,
+   "from": "sheet-fifth",
+   "set": {
+    "target_polycount": 30000
+   }
+  },
+  {
+   "name": "model-speedy",
+   "who": "speedy",
+   "stage": "model",
+   "tier": 2,
+   "from": "sheet-speedy",
+   "set": {
+    "target_polycount": 30000
+   }
+  },
+  {
+   "name": "model-ember",
+   "who": "ember",
+   "stage": "model",
+   "tier": 2,
+   "from": "sheet-ember",
+   "set": {
+    "target_polycount": 30000
+   }
+  },
+  {
+   "name": "model-frosty",
+   "who": "frosty",
+   "stage": "model",
+   "tier": 2,
+   "from": "sheet-frosty",
+   "set": {
+    "target_polycount": 30000
+   }
+  },
+  {
+   "name": "model-samson",
+   "who": "samson",
+   "stage": "model",
+   "tier": 2,
+   "from": "sheet-samson",
+   "set": {
+    "target_polycount": 30000
+   }
+  },
+  {
+   "name": "model-bear",
+   "who": "bear",
+   "stage": "model",
+   "tier": 3,
+   "from": "sheet-bear",
+   "set": {
+    "target_polycount": 80000
+   }
+  },
+  {
+   "name": "model-vine",
+   "who": "vine",
+   "stage": "model",
+   "tier": 3,
+   "from": "sheet-vine",
+   "set": {
+    "target_polycount": 80000
+   }
+  },
+  {
+   "name": "model-golem",
+   "who": "golem",
+   "stage": "model",
+   "tier": 3,
+   "from": "sheet-golem",
+   "set": {
+    "pose_mode": "a-pose",
+    "target_polycount": 80000
+   }
+  },
+  {
+   "name": "model-yeti",
+   "who": "yeti",
+   "stage": "model",
+   "tier": 3,
+   "from": "sheet-yeti",
+   "set": {
+    "pose_mode": "a-pose",
+    "target_polycount": 80000
+   }
+  },
+  {
+   "name": "model-gargoyle",
+   "who": "gargoyle",
+   "stage": "model",
+   "tier": 3,
+   "set": {
+    "pose_mode": "a-pose",
+    "target_polycount": 80000
+   },
+   "pictures": [
+    "gargoyle-clean-1.png",
+    "gargoyle-clean-0.png",
+    "gargoyle-clean-2.png"
+   ]
+  },
+  {
+   "name": "model-wolf",
+   "who": "wolf",
+   "stage": "model",
+   "tier": 6,
+   "from": "sheet-wolf",
+   "set": {
+    "target_polycount": 30000
+   }
+  },
+  {
+   "name": "rig-michael",
+   "who": "michael",
+   "stage": "rig",
+   "tier": 4,
+   "legs": 2,
+   "from": "model-michael",
+   "height": 1.86
+  },
+  {
+   "name": "rig-renee",
+   "who": "renee",
+   "stage": "rig",
+   "tier": 4,
+   "legs": 2,
+   "from": "model-renee",
+   "height": 1.6
+  },
+  {
+   "name": "rig-joshua",
+   "who": "joshua",
+   "stage": "rig",
+   "tier": 4,
+   "legs": 2,
+   "from": "model-joshua",
+   "height": 1.2
+  },
+  {
+   "name": "rig-daniel",
+   "who": "daniel",
+   "stage": "rig",
+   "tier": 4,
+   "legs": 2,
+   "from": "model-daniel",
+   "height": 1.04
+  },
+  {
+   "name": "rig-vanessa",
+   "who": "vanessa",
+   "stage": "rig",
+   "tier": 4,
+   "legs": 2,
+   "from": "model-vanessa",
+   "height": 1.7
+  },
+  {
+   "name": "rig-keeper",
+   "who": "keeper",
+   "stage": "rig",
+   "tier": 4,
+   "legs": 2,
+   "from": "model-keeper",
+   "height": 1.8
+  },
+  {
+   "name": "rig-bear",
+   "who": "bear",
+   "stage": "rig",
+   "tier": 4,
+   "legs": 4,
+   "from": "model-bear"
+  },
+  {
+   "name": "rig-golem",
+   "who": "golem",
+   "stage": "rig",
+   "tier": 4,
+   "legs": 2,
+   "from": "model-golem"
+  },
+  {
+   "name": "rig-yeti",
+   "who": "yeti",
+   "stage": "rig",
+   "tier": 4,
+   "legs": 2,
+   "from": "model-yeti"
+  },
+  {
+   "name": "rig-gargoyle",
+   "who": "gargoyle",
+   "stage": "rig",
+   "tier": 4,
+   "legs": 2,
+   "from": "model-gargoyle"
+  },
+  {
+   "name": "rig-wolf",
+   "who": "wolf",
+   "stage": "rig",
+   "tier": 6,
+   "legs": 4,
+   "from": "model-wolf"
+  },
+  {
+   "name": "clips-move",
+   "who": "motion",
+   "stage": "clips",
+   "tier": 5,
+   "from": "rig-michael",
+   "actions": [
+    0,
+    12,
+    106,
+    16,
+    341,
+    119,
+    86,
+    402,
+    158,
+    156
+   ],
+   "called": [
+    "Idle",
+    "Idle_03",
+    "Confident_Walk",
+    "RunFast",
+    "Walk_Slowly_and_Look_Around",
+    "Slow_Orc_Walk",
+    "Basic_Jump",
+    "Run_and_Leap",
+    "Roll_Dodge",
+    "Stand_Dodge"
+   ]
+  },
+  {
+   "name": "clips-fight",
+   "who": "motion",
+   "stage": "clips",
+   "tier": 5,
+   "from": "rig-michael",
+   "actions": [
+    138,
+    220,
+    147,
+    219,
+    92,
+    382,
+    125,
+    129,
+    239,
+    178
+   ],
+   "called": [
+    "Block1",
+    "Shield_Push_Left",
+    "Sword_Parry",
+    "Right_Hand_Sword_Slash",
+    "Double_Combo_Attack",
+    "Jump_and_Slam_Back_Down",
+    "Charged_Spell_Cast",
+    "mage_soell_cast",
+    "Crouch_Pull_and_Throw",
+    "Hit_Reaction"
+   ]
+  },
+  {
+   "name": "clips-world",
+   "who": "motion",
+   "stage": "clips",
+   "tier": 5,
+   "from": "rig-michael",
+   "actions": [
+    187,
+    344,
+    261,
+    283,
+    434,
+    435,
+    448,
+    390,
+    365,
+    231
+   ],
+   "called": [
+    "Knock_Down",
+    "Stand_Up1",
+    "Push_and_Walk_Forward",
+    "Pull_Radish",
+    "Fast_Ladder_Climb",
+    "Ladder_Climb_Finish",
+    "Jump_and_Grab_Wall",
+    "Stand_on_Pole_and_Balance",
+    "Kneel_on_One_Knee_and_Stand",
+    "Archery_Aim_with_Lateral_Scan"
+   ]
+  },
+  {
+   "name": "clips-heart",
+   "who": "motion",
+   "stage": "clips",
+   "tier": 5,
+   "from": "rig-michael",
+   "actions": [
+    362,
+    267,
+    271,
+    28,
+    47,
+    308,
+    313,
+    59,
+    405,
+    391
+   ],
+   "called": [
+    "Sit_Cross_Legged",
+    "Sleep_Normally",
+    "Wake_Up_and_Look_Up",
+    "Big_Wave_Hello",
+    "Listening_Gesture",
+    "Talk_Passionately",
+    "Talk_with_Hands_Open",
+    "Victory_Cheer",
+    "Joyful_Dance_with_Hand_Sway",
+    "Head_Hold_in_Pain"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1056 @@
+{
+ "name": "rdr place4",
+ "cast": [
+  {
+   "role": "JOSHUA",
+   "voice_id": "4fcb3a423c61415fb35604eba567d95f"
+  },
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  },
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  },
+  {
+   "role": "VANESSA",
+   "voice_id": "e3cd384158934cc9a01029cd7d278634"
+  },
+  {
+   "role": "KEEPER",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  },
+  {
+   "role": "DRAGON",
+   "voice_id": "6e294c216f1e4b4c94449341a5db5da9"
+  },
+  {
+   "role": "RENEE",
+   "voice_id": "fb4f0464f53e4f939d00a7c20d17d143"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "4.1p First Snow",
+   "scene_note": "White. It takes a moment to be anything else. A snowball hits Michael in the ear.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "It's so BRIGHT."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[slowly] Who did that."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Joshua."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I did NOT!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "It's a very accurate mountain."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I'd like to stop. I'd like it known that I could go on."
+    },
+    {
+     "role": "VANESSA",
+     "text": "I have ice powers, darling. I've been waiting for this since Tuesday."
+    }
+   ],
+   "ids": [
+    "4.1p-01",
+    "4.1p-02",
+    "4.1p-03",
+    "4.1p-04",
+    "4.1p-05",
+    "4.1p-06",
+    "4.1p-07"
+   ]
+  },
+  {
+   "title": "4.1a The cloud comes down",
+   "scene_note": "The black cap on the summit slides. In twenty seconds there is nothing past arm's length.",
+   "roles": [
+    "MICHAEL",
+    "JOSHUA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Hands. Everybody, hands."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "There were flags. I saw flags."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I know that one. That's the pup's mommy."
+    }
+   ],
+   "ids": [
+    "4.1a-01",
+    "4.1a-02",
+    "4.1a-03"
+   ]
+  },
+  {
+   "title": "4.1q Chimney Street",
+   "scene_note": "A tunnel dug from one front door to the next.",
+   "roles": [
+    "MICHAEL",
+    "VANESSA",
+    "JOSHUA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "They dug it so they could go next door."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[over a cradle] Two dolls. Tucked in properly."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Red was losing. Red was losing SO bad."
+    },
+    {
+     "role": "DANIEL",
+     "text": "They'll need those."
+    }
+   ],
+   "ids": [
+    "4.1q-01",
+    "4.1q-02",
+    "4.1q-03",
+    "4.1q-04"
+   ]
+  },
+  {
+   "title": "4.1b The shepherd's house",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "He crossed something out on his map."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[reading] \"The quiet field. Do not go there. He is not himself.\""
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Everybody seems to know somebody who's not himself."
+    },
+    {
+     "role": "DANIEL",
+     "text": "His stove's cold."
+    },
+    {
+     "role": "VANESSA",
+     "text": "He can't feel it, sweetheart."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Ember can do it anyway."
+    }
+   ],
+   "ids": [
+    "4.1b-01",
+    "4.1b-02",
+    "4.1b-03",
+    "4.1b-04",
+    "4.1b-05",
+    "4.1b-06"
+   ]
+  },
+  {
+   "title": "4.2p The Skating River",
+   "scene_note": "",
+   "roles": [
+    "VANESSA",
+    "JOSHUA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "Hold on to me. I'll lay it down, you pull. Don't look at your feet."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "What do I look at?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Where you want to be."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Mommy! You went UPSIDE DOWN!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "On your toes. That's it. Like when you're stealing cookies."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "You KNOW about that?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I taught you that."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Speedy. No. Speedy."
+    }
+   ],
+   "ids": [
+    "4.2p-01",
+    "4.2p-02",
+    "4.2p-03",
+    "4.2p-04",
+    "4.2p-05",
+    "4.2p-06",
+    "4.2p-07",
+    "4.2p-08"
+   ]
+  },
+  {
+   "title": "4.2a Vanessa's river",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "How come you're good at skating?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "I grew up on a frozen lake. I was faster than all of my brothers."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "You never said."
+    },
+    {
+     "role": "VANESSA",
+     "text": "You never asked. You thought I came with the house."
+    }
+   ],
+   "ids": [
+    "4.2a-01",
+    "4.2a-02",
+    "4.2a-03",
+    "4.2a-04"
+   ]
+  },
+  {
+   "title": "4.3p Keep the Flame",
+   "scene_note": "",
+   "roles": [
+    "KEEPER",
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "[in pieces, on the wind] ...cannot come up... roots are thin... keep the flame..."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Keeper? You're all crackly."
+    },
+    {
+     "role": "KEEPER",
+     "text": "...hold on to each..."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "He'll be back. Right. Josh, find me the next light, and come and tell me."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "And come BACK and tell you."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "That's the one."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Don't look at them. They only want you to look at them. Look at the outside."
+    }
+   ],
+   "ids": [
+    "4.3p-01",
+    "4.3p-02",
+    "4.3p-03",
+    "4.3p-04",
+    "4.3p-05",
+    "4.3p-06",
+    "4.3p-07"
+   ]
+  },
+  {
+   "title": "4.3a She takes him",
+   "scene_note": "Between the third light and the fourth. He is carrying Daniel, and the pack, and the wheel, and he goes down on one hand. He gets up. He goes on. He goes down again.",
+   "roles": [
+    "MICHAEL",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "I've got it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I've got it, I've got it."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[into her shoulder] He didn't have it."
+    },
+    {
+     "role": "VANESSA",
+     "text": "No, love. Don't tell him."
+    }
+   ],
+   "ids": [
+    "4.3a-01",
+    "4.3a-02",
+    "4.3a-03",
+    "4.3a-04"
+   ]
+  },
+  {
+   "title": "4.3q The organ pass",
+   "scene_note": "Stone pipes, taller than a house. The wind leans on them. A note, very low, and the lantern goes down to a blue bead.",
+   "roles": [
+    "DANIEL",
+    "VANESSA",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "It's that one. The big sad one."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Then let's give it something to think about."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Go go go go go!"
+    }
+   ],
+   "ids": [
+    "4.3q-01",
+    "4.3q-02",
+    "4.3q-03"
+   ]
+  },
+  {
+   "title": "4.3b The beacons answer",
+   "scene_note": "One. Then, along the ridge, another. Another. Another. All the way up.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Do it, Ember! Do it as big as you can!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I've read about those. I thought it was a story."
+    }
+   ],
+   "ids": [
+    "4.3b-01",
+    "4.3b-02"
+   ]
+  },
+  {
+   "title": "4.35p The visitor",
+   "scene_note": "In out of the storm, all talking at once. Outside, along the ridge, five fires. One of them winks. The one beside it winks.",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Did you SEE that? They went all the way UP! Everybody in the whole world could see that!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Michael."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[no joke in it at all] Lantern, Dan. Cover it. Now."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[no voice, only breath] Speedy. Sh. Sh sh sh sh."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[the same] When I touch the glass. Go."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "DON'T LOOK BACK! Everybody look at ME!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "You're looking back!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I'm ALLOWED!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "[barely] She's not grabbing."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[barely] What's she doing, then?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Looking."
+    }
+   ],
+   "ids": [
+    "4.35p-01",
+    "4.35p-02",
+    "4.35p-03",
+    "4.35p-04",
+    "4.35p-05",
+    "4.35p-06",
+    "4.35p-07",
+    "4.35p-08",
+    "4.35p-09",
+    "4.35p-10",
+    "4.35p-11"
+   ]
+  },
+  {
+   "title": "4.35a Good evening",
+   "scene_note": "The far end of the gallery. The door is frozen shut. She is three meters away, on the other side of the glass, and she is looking straight past them, into the ballroom, at a hundred people in the middle of a waltz. She clears her throat. Snow falls off the roof. Nobody dances any differently.",
+   "roles": [
+    "DRAGON"
+   ],
+   "lines": [
+    {
+     "role": "DRAGON",
+     "text": "Good evening."
+    },
+    {
+     "role": "DRAGON",
+     "text": "[a little smaller] Good evening. I saw your lights."
+    },
+    {
+     "role": "DRAGON",
+     "text": "No. Quite right. You are busy."
+    },
+    {
+     "role": "DRAGON",
+     "text": "[the size of the sky] WHO IS THERE?"
+    }
+   ],
+   "ids": [
+    "4.35a-01",
+    "4.35a-02",
+    "4.35a-03",
+    "4.35a-04"
+   ]
+  },
+  {
+   "title": "4.35b The mitten",
+   "scene_note": "The claw stops. It has found something. It draws back out through the hole, with one very small mitten on the end of it. Nothing. For a long time. Then wind, and wings, going away. Michael goes up first. There are marks in the snow as long as boats. The mitten is on the windowsill, by itself, the right way up.",
+   "roles": [
+    "MICHAEL",
+    "JOSHUA",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Why would she leave that?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "She was going to EAT us."
+    },
+    {
+     "role": "VANESSA",
+     "text": "She said good evening."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "She was being scary."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Before that."
+    },
+    {
+     "role": "DANIEL",
+     "text": "She waited for them to say it back."
+    }
+   ],
+   "ids": [
+    "4.35b-01",
+    "4.35b-02",
+    "4.35b-03",
+    "4.35b-04",
+    "4.35b-05",
+    "4.35b-06"
+   ]
+  },
+  {
+   "title": "4.4a Every festival there ever was",
+   "scene_note": "A small door behind the musicians. No wind. A hundred people in a waltz, asleep in crystal, their shadows long on the floor. The frieze. Year after year of painted lanterns. In each the gate stands open.",
+   "roles": [
+    "VANESSA",
+    "DANIEL",
+    "JOSHUA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "[a whisper] My mother danced here."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Why's it shut in that one?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "What's that, somebody's campfire?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Michael?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Nothing. [pause] That was the year I turned six."
+    }
+   ],
+   "ids": [
+    "4.4a-01",
+    "4.4a-02",
+    "4.4a-03",
+    "4.4a-04",
+    "4.4a-05"
+   ]
+  },
+  {
+   "title": "4.4p The dance",
+   "scene_note": "Footprints of light, two pairs.",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Oh no."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Are they going to do kissing?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "[holding out a hand] You used to know this."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I used to be twenty-three."
+    },
+    {
+     "role": "KEEPER",
+     "text": "[faint, amused] I met my wife's mother in this room. I trod on her. I would keep left."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[through his fingers] Is it over?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "[who is watching] No. It's nice."
+    }
+   ],
+   "ids": [
+    "4.4p-01",
+    "4.4p-02",
+    "4.4p-03",
+    "4.4p-04",
+    "4.4p-05",
+    "4.4p-06",
+    "4.4p-07"
+   ]
+  },
+  {
+   "title": "4.4b After the waltz",
+   "scene_note": "",
+   "roles": [
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "They kept time."
+    },
+    {
+     "role": "VANESSA",
+     "text": "What?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "The Hollows. They were dancing before they were fighting. She made them, and she made them dance."
+    }
+   ],
+   "ids": [
+    "4.4b-01",
+    "4.4b-02",
+    "4.4b-03"
+   ]
+  },
+  {
+   "title": "4.5q A hundred years of sledges",
+   "scene_note": "A swan. A harp. One shaped, for reasons nobody wrote down, like a shoe.",
+   "roles": [
+    "MICHAEL",
+    "JOSHUA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Six sledges and one good one. We just have to find it in there."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Can we take the shoe?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "The shoe has no runners."
+    },
+    {
+     "role": "DANIEL",
+     "text": "That's why it's sad."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[testing a lever, twice, and then once more] This one stays ON."
+    }
+   ],
+   "ids": [
+    "4.5q-01",
+    "4.5q-02",
+    "4.5q-03",
+    "4.5q-04",
+    "4.5q-05"
+   ]
+  },
+  {
+   "title": "4.5p The Great Sledge",
+   "scene_note": "Behind the hall, a long soft sound, like somebody drawing a curtain across the sky.",
+   "roles": [
+    "MICHAEL",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Now. This one has brakes. I've checked."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Michael. We don't want brakes."
+    },
+    {
+     "role": "DANIEL",
+     "text": "There's a man. There's a man with a stick. There's TWO men with sticks!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Hold on tight!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Not TOO tight!"
+    }
+   ],
+   "ids": [
+    "4.5p-01",
+    "4.5p-02",
+    "4.5p-03",
+    "4.5p-04",
+    "4.5p-05"
+   ]
+  },
+  {
+   "title": "4.5a Very quiet",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Do you hear that?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "No."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Me neither."
+    }
+   ],
+   "ids": [
+    "4.5a-01",
+    "4.5a-02",
+    "4.5a-03"
+   ]
+  },
+  {
+   "title": "4.6a Hands over his ears",
+   "scene_note": "A bowl of snow raked into rings. In the middle, something white and enormous, crouched, with both hands over its ears. A bronze bell the size of a cottage is tied to its back. It breathes in. The bell rings. It flinches. The bell rings.",
+   "roles": [
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "[without sound, only her lips] Oh, no."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[whispering] Every time he moves."
+    }
+   ],
+   "ids": [
+    "4.6a-01",
+    "4.6a-02"
+   ]
+  },
+  {
+   "title": "4.6q The listening wood",
+   "scene_note": "Chimes in every tree. Tall things stand among them with their heads on one side.",
+   "roles": [
+    "VANESSA",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "[whispering] Hands."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[whispering] It's not dark."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[whispering] It isn't only for the dark."
+    }
+   ],
+   "ids": [
+    "4.6q-01",
+    "4.6q-02",
+    "4.6q-03"
+   ]
+  },
+  {
+   "title": "4.6p The Yeti",
+   "scene_note": "Act one. Joshua is about to sneeze. Everybody looks at him. He does not. Act two, the last chain. The bell goes over the edge. It takes a very long time to stop. Act three. No music. No prompt. The storm is still going round him.",
+   "roles": [
+    "MICHAEL",
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "[whispering] Whatever you do, don't sn"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[whispering] What do we do now?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "[whispering] Nothing. We sit down."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "But what do we DO?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "That's it. That's the thing we do."
+    }
+   ],
+   "ids": [
+    "4.6p-01",
+    "4.6p-02",
+    "4.6p-03",
+    "4.6p-04",
+    "4.6p-05"
+   ]
+  },
+  {
+   "title": "4.6b The rake",
+   "scene_note": "Thirty seconds of breathing. The wind sets the snow down. He takes one hand from one ear. Vanessa is sitting near him. Not very near. He takes the other hand away. A long time later, he holds something out to Daniel. It is a rake.",
+   "roles": [
+    "VANESSA",
+    "DANIEL",
+    "KEEPER",
+    "MICHAEL",
+    "RENEE"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "[hardly more than breath] One light for the window. One light for the stair."
+    },
+    {
+     "role": "DANIEL",
+     "text": "He wants me to do some."
+    },
+    {
+     "role": "KEEPER",
+     "text": "[barely there] That is... a very great honor. He has never let me."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[quietly] I kept thinking of something to say to him."
+    },
+    {
+     "role": "VANESSA",
+     "text": "I know. I'm proud of you."
+    },
+    {
+     "role": "RENEE",
+     "text": "[her letter, whispered] My dears. The storm has stopped and one can hear the clocks. The dragon asked me what I do when it is as quiet as this. I said that I sit in it."
+    },
+    {
+     "role": "RENEE",
+     "text": "She tried. She managed nearly four minutes. Renee."
+    }
+   ],
+   "ids": [
+    "4.6b-01",
+    "4.6b-02",
+    "4.6b-03",
+    "4.6b-04",
+    "4.6b-05",
+    "4.6b-06",
+    "4.6b-07"
+   ]
+  },
+  {
+   "title": "4.7p The ring of wind",
+   "scene_note": "",
+   "roles": [
+    "MICHAEL",
+    "VANESSA",
+    "JOSHUA",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "I can walk in front of you."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Not in this one."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Dad, she's not even holding on to anything."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "No. She doesn't, you know. She only makes it look as if we're helping."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[raising her voice, for the first time] NO. Not this one!"
+    },
+    {
+     "role": "KEEPER",
+     "text": "[astonished] She was not alone in there."
+    }
+   ],
+   "ids": [
+    "4.7p-01",
+    "4.7p-02",
+    "4.7p-03",
+    "4.7p-04",
+    "4.7p-05",
+    "4.7p-06"
+   ]
+  },
+  {
+   "title": "4.7a Frosty",
+   "scene_note": "The wind has gone. An egg, blue as a vein in ice, in the crook of a fur sleeve. A tap from inside. Another. She taps back.",
+   "roles": [
+    "VANESSA",
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "[out of breath, laughing a little] Well. That was a lot of noise. I'm sorry about that."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Hello, little one. I'm Vanessa. You're safe with us."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[arriving at a run] Mommy has a dragon! MOMMY HAS A DRAGON!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Sh. She's only little."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[a tremendous whisper] Mommy has a dragon."
+    }
+   ],
+   "ids": [
+    "4.7a-01",
+    "4.7a-02",
+    "4.7a-03",
+    "4.7a-04",
+    "4.7a-05"
+   ]
+  },
+  {
+   "title": "4.7b Six sentences",
+   "scene_note": "The summit, much later. A heap of sleeping people and small dragons. One of them is not asleep.",
+   "roles": [
+    "JOSHUA",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "[whispering] Keeper? Are you there?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "[at the very edge of hearing] Only just."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It's another night."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Yes. So it is."
+    },
+    {
+     "role": "KEEPER",
+     "text": "There were five."
+    },
+    {
+     "role": "KEEPER",
+     "text": "There was a storm, and I had two hands, and I took four and went back for one. I ran as fast as I have ever run. When I got there it had hatched. The nest was still warm."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Where was it?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "Gone. It had looked for somebody, and there was nobody, and it had gone to find them. I have been looking for thirty years, and I have told no one. Not even my wife."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "But you went back."
+    },
+    {
+     "role": "KEEPER",
+     "text": "I was late, Joshua."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Yeah. But you went BACK. That's what fast is for."
+    }
+   ],
+   "ids": [
+    "4.7b-01",
+    "4.7b-02",
+    "4.7b-03",
+    "4.7b-04",
+    "4.7b-05",
+    "4.7b-06",
+    "4.7b-07",
+    "4.7b-08",
+    "4.7b-09",
+    "4.7b-10",
+    "4.7b-11"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+// People made of rules, for testing. They press the same buttons as a person and see only what is on the screen.
+// A bot that finishes proves that a chapter can be finished. It does not prove that it is fun, clear or the right length.
+import { maker } from '../core/rng.js';
+import { dist, yawTo } from '../core/math.js';
+import { blank, giftKeys } from './botkeys.js';
+import { giftOf } from './tune.js';
+export const BOTS = {
+  child:  { react: .65, miss: .30, wait: 6, wander: .15, gifts: 2, swap: false, dodge: .15, pace: .78 },
+  family: { react: .40, miss: .12, wait: 3, wander: 0, gifts: 9, swap: true, dodge: .5, pace: .92, explore: true },
+  teen:   { react: .24, miss: .04, wait: 1.2, wander: 0, gifts: 9, swap: true, dodge: .85, pace: 1, together: true },
+  masher: { react: .3, miss: .1, wait: 3, wander: 0, gifts: 0, swap: false, dodge: 0, pace: 1 },
+  nuisance: { react: .1, miss: .5, wait: 0, wander: 1, gifts: 9, swap: true, dodge: .5, pace: 1, mad: true },
+};
+export class Bot {
+  constructor(kind, seed = 1, player = 0) { this.o = BOTS[kind]; this.kind = kind; this.r = maker(seed * 7919 + kind.length * 31 + player); this.p = player; this.t = 0; this.next = 0; this.press = null; this.log = []; this.wait = this.o.wait; this.idle = 0; this.step = null; }
+  think(g) {
+    const s = g.s, inp = blank(), dt = 1 / 60; this.t += dt; if (s.over) return inp; const h = s.heroes[s.players[this.p].hero]; if (this.o.mad) return this.mad(g, h, inp);
+    if (s.scene && s.scene.lock) { inp.skip = this.skips ? 1 : 0; return inp; }
+    if (this.press) { const q = this.press; q.t -= dt; if (q.t > 0) { if (q.b) inp[q.b] = 1; if (q.face !== undefined && q.t > q.len - .05) { inp.mx = Math.sin(q.face) * .16; inp.mz = Math.cos(q.face) * .16; } if (q.go) { inp.mx = q.go[0]; inp.mz = q.go[1]; } return inp; } this.press = null; }
+    if (this.idle > 0) { this.idle -= dt; return inp; }
+    const c = g.heroes.find((o) => o.caught && dist(o, h) < 9); if (c && !h.caught) { if (dist(c, h) < 1.9) inp.rb = 1; else this.go(g, h, c.x, c.z, inp); return inp; }
+    if (g.fighting()) { this.wait = this.o.wait; const b = g.def.beats[s.beat.i]; if (b.bot) { const r = b.bot(g, h, inp, this); if (r) return inp; } return this.fight(g, h, inp); }
+    const b = g.def.beats[s.beat.i]; if (s.beat.st === 'on') { if (b.bot && b.bot(g, h, inp, this)) return inp; if (b.k === 'gate' || b.k === 'puzzle') return this.solve(g, h, b, inp); if (b.k === 'set' && !b.free) return inp; }
+    return this.walk(g, h, b, inp);
+  }
+  hit(b, len = .07, face) { this.press = { b, t: len, len, face }; }
+  go(g, h, x, z, inp, near = .35) { const dx = x - h.x, dz = z - h.z, d = Math.hypot(dx, dz); if (d < near) return true; const k = Math.min(1, d) * this.o.pace; inp.mx = dx / d * k; inp.mz = dz / d * k; const sp = Math.hypot(h.vx, h.vz); this.stuck = sp < .8 && h.on ? (this.stuck || 0) + 1 / 60 : 0; if (this.stuck > .4) { inp.a = 1; if (this.stuck > .7) { this.stuck = 0; this.press = { t: .35, len: .35, go: [Math.cos(this.r() * 6.28), Math.sin(this.r() * 6.28)] }; } } return false; }
+  walk(g, h, b, inp) { const s = g.s; if (this.o.wander && this.t > (this.wAt || 4)) { this.wAt = this.t + 9 + this.r() * 10; this.idle = this.o.wander * 14 * this.r(); } let d = s.prog + 2.6; const w = b.st === 'on' || b.to === undefined ? b.d + 3 : b.to + 4; const p = g.world.at(Math.min(g.world.length, d)); if (b.ways) { const q = b.ways(g, h); if (q) { this.go(g, h, q.x, q.z, inp); if (q.jump && h.on) inp.a = 1; return inp; } } const gap = g.world.gaps && g.world.gaps.find((q) => s.prog > q[0] - 1.1 && s.prog < q[1]); if (gap) inp.a = 1; this.go(g, h, p.x, p.z, inp, .1); return inp; }
+  solve(g, h, b, inp) {
+    const s = g.s; let q = b.k === 'gate' ? { who: b.who[0], act: b.act || b.needs[0], at: b.at || g.def.parts[b.part], from: b.from, bot: b.botStep, to: b.botTo } : b.steps.find((x) => !x.done(g)); if (!q) return this.walk(g, h, b, inp);
+    if (this.step !== q) { if (!this.step || b.k !== 'gate') { this.step = q; this.wait = this.o.wait * (.6 + .8 * this.r()); this.tries = 0; } this.step = q; } if (this.gateOf !== b.i) { this.gateOf = b.i; this.wait = this.o.wait; } if (b.k === 'gate') this.step = q = this.gateStep && this.gateStep.i === b.i ? this.gateStep : (this.gateStep = { ...q, i: b.i }); if (this.wait > 0) { this.wait -= 1 / 60; return inp; }
+    if (q.bot) { q.bot(g, h, inp, this); return inp; }
+    const who = q.who || h.id; if (h.id !== who && !s.heroes[who].caught) { inp.pick = who; return inp; }
+    if (q.path) return this.follow(g, h, q, inp);
+    const at = typeof q.at === 'function' ? q.at(g) : q.at, from = q.from ? (typeof q.from === 'function' ? q.from(g) : q.from) : null; if (from) { if (dist(h, from) > .7) { this.go(g, h, from.x, from.z, inp); return inp; } } else if (at && dist(h, at) > (REACH[q.act] || 1.4)) { this.go(g, h, at.x, at.z, inp); return inp; }
+    if (q.act === 'go') { if (at) this.go(g, h, at.x, at.z, inp, .1); return inp; } if (q.act === 'wait') return inp; if (h.act && !h.act.free) return inp;
+    const face = at ? yawTo(h.x, h.z, at.x, at.z) : h.face, k = giftKeys[q.act] || ['y', .07]; if (Math.abs(((face - h.face + 9.42477) % 6.28318) - 3.14159) > .12) { inp.mx = Math.sin(face) * .2; inp.mz = Math.cos(face) * .2; return inp; }
+    this.hit(k[0], q.len || k[1]); this.idle = 0; this.after = .5; this.tries++; if (this.tries > 3) { this.tries = 0; this.press = { t: .4, len: .4, go: [Math.sin(this.r() * 6.28), Math.cos(this.r() * 6.28)] }; } return inp;
+  }
+  // a way with jumps in it: up = hop onto it, leap = jump and use Joshua's dash in the air, run = hold Wind Run
+  follow(g, h, q, inp) { if (this.on !== q) { this.on = q; this.pi = 0; this.pt = 0; } this.pt += 1 / 60; const P = q.path; if (this.pt > 14 || h.still > .3) { this.pi = 0; this.pt = 0; return inp; } const w = P[Math.min(this.pi, P.length - 1)], d = Math.hypot(w.x - h.x, w.z - h.z); if (d < (w.near || .55) && h.on) { if (this.pi < P.length - 1) this.pi++; this.pt = 0; return inp; } const k = Math.min(1, d); inp.mx = (w.x - h.x) / d * k; inp.mz = (w.z - h.z) / d * k; if (w.up && h.on && d < 1.9) this.press = { b: 'a', t: .3, len: .3, go: [inp.mx, inp.mz] }; if (w.leap) { if (h.on && d < (w.leap === 1 ? 7.6 : w.leap)) { this.press = { b: 'a', t: .22, len: .22, go: [inp.mx, inp.mz] }; this.leapt = 1; } else if (!h.on && this.leapt && h.vy < 4 && !(h.cd.dash > 0)) { this.leapt = 0; this.press = { b: 'y', t: .07, len: .02, go: [inp.mx, inp.mz] }; } } if (w.act && d < 3) this.hit(giftKeys[w.act][0], giftKeys[w.act][1]); return inp; }
+  fight(g, h, inp) {
+    const o = this.o, s = g.s, foes = s.foes.filter((f) => !f.gone && !f.hidden && !f.noHit && !f.stone); if (!foes.length) { const A = s.fight && s.fight.arena; if (A && dist(h, A) > 3) this.go(g, h, A.x, A.z, inp); return inp; }
+    if (o.swap && this.t > (this.swapAt || 0)) { this.swapAt = this.t + 2.5 + 4 * this.r(); const mine = foes.find((f) => f.cracked && f.cracked.by === h.id); if (mine || this.r() < .3) { inp.lb = 1; return inp; } }
+    for (const f of foes) if (f.st === 'wind' && f.tgt === h.id && f.windK > .6 && dist(f, h) < 9 && this.dodged !== f.id + ':' + f.mv) { this.dodged = f.id + ':' + f.mv; if (this.r() < o.dodge) { this.hit('b', h.id === 'michael' ? .5 : .06, h.id === 'michael' ? yawTo(h.x, h.z, f.x, f.z) : f.face + 1.5 * f.side); return inp; } }
+    const f = foes.sort((a, b) => score(a, h) - score(b, h))[0], D = dist(f, h) - f.r, reach = { joshua: 1.3, daniel: 1.9, vanessa: 2.7, michael: 1.7 }[h.id];
+    if (this.t < this.next) { if (D > reach) this.go(g, h, f.x, f.z, inp); return inp; }
+    const face = yawTo(h.x, h.z, f.x, f.z), miss = this.r() < o.miss ? (this.r() - .5) * 2 : 0;
+    if (o.together && s.known.length > 12 && this.r() < .3) { this.hit('rb', .06, face); this.next = this.t + .5; return inp; }
+    const [tap] = giftOf[h.id]; if (o.gifts && !(h.cd[tap] > 0) && D < { dash: 4.5, spark: 10, frost: 4.5, slam: 2.8 }[tap]) { this.hit('y', .07, face + miss); this.next = this.t + o.react * (.8 + .6 * this.r()); return inp; }
+    if (D <= reach) { this.hit('x', .06, face + miss); this.next = this.t + Math.max(.2, o.react * (.6 + .8 * this.r())); return inp; } this.go(g, h, f.x, f.z, inp); return inp;
+  }
+  mad(g, h, inp) { if (this.t > this.next) { this.next = this.t + .1 + this.r() * .7; const a = this.r() * 6.28, m = this.r() < .8 ? 1 : 0; this.m = { ...blank(), mx: Math.sin(a) * m, mz: Math.cos(a) * m }; const p = g.world.at(g.s.prog + 4); if (this.r() < .45) { const y = yawTo(h.x, h.z, p.x, p.z); this.m.mx = Math.sin(y); this.m.mz = Math.cos(y); } for (const b of ['a', 'b', 'x', 'y', 'rb', 'rt', 'lt']) if (this.r() < .22) this.m[b] = 1; if (this.r() < .1) this.m.lb = 1; if (this.r() < .02) this.m.skip = 1; } return { ...this.m }; }
+}
+const score = (f, h) => dist(f, h) + (f.cracked ? (f.cracked.by === h.id ? 5 : -5) : 0) - (f.st === 'wind' ? 1 : 0);
+const REACH = { spark: 9, frost: 3.6, slam: 2.4, dash: 4, use: 1.6, littleSun: 3, strike: 1.8, iceBlock: 5, icePath: 2.2, upYouGo: 6, reach: .3, comet: 7, lift: 1.8, throw: 6 };

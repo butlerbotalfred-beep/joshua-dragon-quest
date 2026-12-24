@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8><style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const Q=new URLSearchParams(location.search), S=640; const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(S*2,S); document.body.append(r.domElement); r.setScissorTest(true);
+const s=new THREE.Scene(); s.background=new THREE.Color(0x3a3f45); s.add(new THREE.HemisphereLight(0xffffff,0x888888,2.4)); const d=new THREE.DirectionalLight(0xffffff,2); d.position.set(2,3,4); s.add(d);
+const g=await new GLTFLoader().loadAsync(Q.get('m')); s.add(g.scene); g.scene.updateMatrixWorld(true); const b=new THREE.Box3().setFromObject(g.scene,true), sz=b.getSize(new THREE.Vector3()), c=b.getCenter(new THREE.Vector3()); const R=Math.max(sz.x,sz.y,sz.z)*.54;
+console.log('box',JSON.stringify([b.min.toArray().map(v=>+v.toFixed(3)),b.max.toArray().map(v=>+v.toFixed(3))]),'R',R.toFixed(3));
+const line=(a,bb,col)=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,bb]),new THREE.LineBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.35})); s.add(l);};
+const st=Math.pow(10,Math.floor(Math.log10(R)))*(R/Math.pow(10,Math.floor(Math.log10(R)))>4?1:R/Math.pow(10,Math.floor(Math.log10(R)))>1.6?.5:.2);
+for(let k=-20;k<=20;k++){const v=k*st; for(const f of [1,-1]){ line(new THREE.Vector3(v,c.y-R*1.2,c.z+f*R),new THREE.Vector3(v,c.y+R*1.2,c.z+f*R),k==0?0xff4444:0xffffff); line(new THREE.Vector3(c.x+f*R,c.y-R*1.2,v),new THREE.Vector3(c.x+f*R,c.y+R*1.2,v),k==0?0x44aaff:0xffffff);} line(new THREE.Vector3(-R*2,v,-R*2),new THREE.Vector3(R*2,v,-R*2),0xffff66); line(new THREE.Vector3(-R*2,v,-R*2),new THREE.Vector3(-R*2,v,R*2),0xffff66);}
+console.log('grid step',st);
+const cam=(px,py,pz,u)=>{const o=new THREE.OrthographicCamera(-R,R,R,-R,.001,R*20); o.position.set(c.x+px*R*5,c.y+py*R*5,c.z+pz*R*5); if(u)o.up.set(...u); o.lookAt(c); return o;};
+const V=(Q.get('v')||'front,side').split(','), M={front:[0,0,1],side:[1,0,0],top:[0,1,0,[0,0,-1]],back:[0,0,-1]};
+V.forEach((v,i)=>{r.setViewport(i*S,0,S,S); r.setScissor(i*S,0,S,S); r.render(s,cam(...M[v]));}); window.done=true; window.info={views:V};
+</script>

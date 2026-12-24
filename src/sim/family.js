@@ -1,0 +1,44 @@
+// The family's own minds. They press the same buttons as a player: they follow, look after each other, and set things up.
+import { T, F, dv, giftOf } from './tune.js';
+import { dist, yawTo } from '../core/math.js';
+import { blank, knows } from './heroes.js';
+import { moveOf, windOf } from './foes.js';
+const SLOT = { joshua: 1.6, daniel: 2.4, vanessa: 3.2, michael: 4 };
+export function stepTrail(g) { const s = g.s, l = g.leader(), tr = s.trail, q = tr[tr.length - 1]; if (!q || Math.hypot(q[0] - l.x, q[2] - l.z) > .6 || Math.abs(q[1] - l.y) > 1) { if (l.on || !q) { tr.push([l.x, l.y, l.z]); if (tr.length > 44) tr.shift(); } } }
+export function mind(g, h, dt) {
+  const s = g.s, A = h.ai, inp = blank(), l = g.leader(); A.t = (A.t || 0) - dt; A.wait = Math.max(0, (A.wait || 0) - dt); if (A.q) { const q = A.q; q[1] -= dt; inp[q[0]] = q[1] > 0 ? 1 : 0; if (q[1] <= -.05) A.q = null; }
+  const go = (x, z, near = .5, fast = 1) => { const dx = x - h.x, dz = z - h.z, d = Math.hypot(dx, dz); if (d < near) return d; const k = Math.min(1, d / 1.2) * fast; inp.mx = dx / d * k; inp.mz = dz / d * k; return d; };
+  if (h.caught || s.scene && s.scene.lock) return inp;
+  if (A.asked) { const a = A.asked; if (a.x !== undefined) { if (go(a.x, a.z, .35) < .5) inp.mx = inp.mz = 0; } h.ai.hop = 0; return unstick(g, h, inp, dt, a); }
+  // somebody is caught: nothing matters more
+  const c = g.heroes.find((o) => o.caught && !(o.ai.saver && o.ai.saver !== h.id && s.heroes[o.ai.saver] && !s.heroes[o.ai.saver].caught && !g.isPlayer(o.ai.saver))); if (c) { if (!c.ai.saver || g.isPlayer(c.ai.saver) || s.heroes[c.ai.saver].caught) { const free = g.heroes.filter((o) => !o.caught && !g.isPlayer(o.id)).sort((a, b) => dist(a, c) - (a.id === 'joshua' ? 6 : 0) - dist(b, c) + (b.id === 'joshua' ? 6 : 0)); c.ai.saver = free[0] ? free[0].id : ''; } if (c.ai.saver === h.id) { if (go(c.x, c.z, 1.6) < 1.9) { inp.mx = inp.mz = 0; inp.rb = 1; } return inp; } }
+  if (g.fighting()) return fight(g, h, dt, inp, go, l);
+  // follow where the leader has really walked, so that every jump is one that worked
+  const tr = s.trail, want = SLOT[h.id] * (s.hold && s.hold.on ? .35 : 1); h.ai.hop = 1; const D = dist(h, l);
+  if (D > want) { let k = tr.length - 1, acc = 0; while (k > 0) { acc += Math.hypot(tr[k][0] - tr[k - 1][0], tr[k][2] - tr[k - 1][2]); if (acc >= want) break; k--; } let bi = -1, bd = 1e9; for (let i = 0; i <= k; i++) { const e = Math.hypot(tr[i][0] - h.x, tr[i][2] - h.z) + Math.abs(tr[i][1] - h.y) * .6; if (e <= bd) { bd = e; bi = i; } } const to = tr[Math.min(k, bi + (bd < 1.4 ? 2 : 0))] || [l.x, l.y, l.z]; const side = h.id === 'daniel' ? -.8 : h.id === 'michael' ? .8 : h.id === 'vanessa' ? .3 : -.2; const a = Math.atan2(l.x - h.x, l.z - h.z), narrow = g.narrow(h) ? 0 : 1; go(to[0] + Math.cos(a) * side * narrow, to[2] - Math.sin(a) * side * narrow, .3, D > want + 2.5 ? 1 : .8); if (to[1] > h.y + .5 && h.on) inp.a = 1; }
+  return unstick(g, h, inp, dt, null, l, D);
+}
+function unstick(g, h, inp, dt, ask, l, D) {
+  const A = h.ai, moving = Math.hypot(inp.mx, inp.mz) > .3; if (moving && Math.hypot(h.vx, h.vz) < 1 && h.on) A.stuck = (A.stuck || 0) + dt; else A.stuck = Math.max(0, (A.stuck || 0) - dt * 2);
+  if (A.stuck > .5 && A.stuck < .8 && h.on) inp.a = 1;
+  const far = l && (D > T.family.teleportBehind || Math.abs(l.y - h.y) > 5 && D > 5); if (A.stuck > 2.2 || far && l.on) { A.stuck = 0; if (ask) { h.x = ask.x; h.z = ask.z; h.y = ask.y ?? g.world.height(ask.x, ask.z); } else if (l) { const p = g.s.trail[Math.max(0, g.s.trail.length - 5 - { joshua: 0, daniel: 1, vanessa: 2, michael: 3 }[h.id])]; h.x = p[0]; h.y = p[1] + .05; h.z = p[2]; } h.vx = h.vz = h.vy = 0; h.safe = { x: h.x, y: h.y, z: h.z }; g.ev('caughtup', { id: h.id }); }
+  return inp;
+}
+const press = (A, b, t = .06) => { if (!A.q) A.q = [b, t]; };
+function fight(g, h, dt, inp, go, l) {
+  const s = g.s, A = h.ai, foes = s.foes.filter((f) => !f.gone && !f.hidden && !f.noHit); h.ai.hop = 0; if (!foes.length) { if (dist(h, l) > 4) go(l.x, l.z, 3); return inp; }
+  // danger first: step out of the way of whatever is about to land
+  for (const f of foes) { const mv = !f.boss && moveOf(f); if (f.st === 'wind' && mv) { const left = windOf(g, f, mv) - f.t, D = dist(f, h), aimed = f.tgt === h.id || mv.shape === 'ring' && D < mv.reach + 1; if (aimed && D < (mv.range || 4) + 1.5 && left < .16 && left > 0 && !A.dodged) { A.dodged = .8; if (g.rnd('f') < dv(s, 'familyThink')) { if (h.id === 'michael') { h.face = yawTo(h.x, h.z, f.x, f.z); press(A, 'b', .5); } else { inp.mx = Math.cos(f.face) * f.side; inp.mz = -Math.sin(f.face) * f.side; press(A, 'b'); } return inp; } } } }
+  if (A.dodged) A.dodged = Math.max(0, A.dodged - dt);
+  if (A.t <= 0 || !foes.some((f) => f.id === A.foe)) { A.t = .35 + .3 * g.rnd('f'); A.foe = choose(g, h, foes, l); }
+  const f = foes.find((q) => q.id === A.foe) || foes[0], D = dist(f, h) - f.r, keep = h.id === 'daniel' ? 6.5 : h.id === 'vanessa' ? 4 : h.id === 'joshua' ? 1.1 : 1.5;
+  const far = s.stance === 'protect' && dist(h, l) > T.family.protectRadius; if (s.stance === 'stay') { inp.mx = inp.mz = 0; } else if (far) go(l.x, l.z, 2); else if (A.wait > .35 && h.id !== 'michael') { const a = yawTo(f.x, f.z, h.x, h.z) + .5 * f.side; go(f.x + Math.sin(a) * (keep + 2.4), f.z + Math.cos(a) * (keep + 2.4), .8, .8); } else if (D > keep + .4) go(f.x, f.z, .3); else if (D < keep - 2 && h.id !== 'joshua') { const a = yawTo(f.x, f.z, h.x, h.z); go(h.x + Math.sin(a) * 2, h.z + Math.cos(a) * 2, .2); }
+  if (A.wait <= 0 && !h.act && !A.q) { const face = yawTo(h.x, h.z, f.x, f.z), pace = 1.9 - dv(s, 'familyThink'), ready = (k) => knows(g, k) && !(h.cd[k] > 0), [tap] = giftOf[h.id]; const finish = f.cracked && f.cracked.by !== h.id && f.cracked.t > 1.4;
+    if (D < 13 && h.id === 'daniel') { h.face = face; if (ready('spark')) { press(A, 'y'); A.wait = pace * .8; } else if (D < 2) { press(A, 'x'); A.wait = pace; } }
+    else if (h.id === 'vanessa' && D < 5.6 && ready('frost') && (f.st === 'wind' || f.mark || finish || g.rnd('f') < .05)) { h.face = face; press(A, 'y'); A.wait = pace; }
+    else if (h.id === 'joshua' && D < 5.5 && D > 2 && ready('dash') && (f.mark || finish)) { h.face = face; press(A, 'y'); A.wait = pace * .7; }
+    else if (h.id === 'michael' && D < 3 && ready('slam')) { h.face = face; press(A, 'y'); A.wait = pace; }
+    else if (D < T.strikes[h.id].reach) { h.face = face; press(A, 'x'); A.wait = pace * (h.id === 'joshua' ? .5 : .9); } }
+  return inp;
+}
+function choose(g, h, foes, l) { let b = foes[0], bs = 1e9; for (const f of foes) { let v = dist(f, h); if (f.cracked) v += f.cracked.by === h.id ? 9 : f.cracked.t > 1.4 ? -7 : 4; if (h.id === 'michael' && f.st === 'wind' && f.tgt !== 'michael') v -= 6; if (h.id === 'vanessa' && f.st === 'wind') v -= 5; if (h.id === 'joshua' && (f.kind === 'archer' || f.kind === 'weaver' || f.kind === 'bellman')) v -= 6; if (h.id === 'daniel' && f.mark) v -= 3; if (h.id === 'daniel') v *= .5; if (F[f.kind] && f.tgt === l.id) v -= 1.5; if (v < bs) { bs = v; b = f; } } return b.id; }

@@ -1,13 +1,19 @@
 {
-  "name": "royal-dragon-rescue",
-  "version": "1.0.0",
+  "name": "royal-dragon-rescue-longform",
+  "version": "2.0.0",
   "private": true,
-  "description": "The Royal Dragon Rescue. A static three.js game with no build step. The only dependency is the test harness.",
+  "type": "module",
+  "description": "The Royal Dragon Rescue. A static three.js game with no build step.",
   "scripts": {
-    "start": "node tests/harness/serve.js",
-    "test": "node tests/harness/run.js"
-  },
-  "devDependencies": {
-    "playwright": "^1.63.0"
+    "start": "node tools/serve.mjs",
+    "data": "node tools/data.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node --test tests/sim/",
+    "bots": "node tools/bots.mjs",
+    "balance": "node tools/balance.mjs",
+    "browser": "node tools/browser.mjs",
+    "frames": "node tools/frames.mjs",
+    "watch": "node tools/watch.mjs",
+    "matrix": "node tools/record.mjs"
   }
 }

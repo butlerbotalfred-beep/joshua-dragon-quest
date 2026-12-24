@@ -1,0 +1,39 @@
+// How a chapter is written down. src/chapters/<id>.js says where things are; data/chapters.json says what happens.
+import { World } from './world.js';
+import { KINDS } from './parts.js';
+import { chapters as DATA, script as SCRIPT, lines as LINES } from '../../data/all.js';
+import { maker, seedOf } from '../core/rng.js';
+export const planOf = (id) => DATA.find((c) => c.id === id);
+export const sceneOf = (id) => SCRIPT.find((s) => s.id === id);
+export const lineText = (id) => { const s = sceneOf(id.slice(0, id.lastIndexOf('-'))); return s && s.lines.find((l) => l.id === id); };
+
+export function chapter(id, write, plan = null) {
+  return { id, make() {
+    const data = plan || planOf(id); if (!data) throw Error('no plan for chapter ' + id);
+    const w = new World(), later = []; w.fall = 14;
+    const c = {
+      id, data, world: w, parts: {}, plates: [], beats: [], extras: [], says: [], dressing: [], views: {}, sets: [], lookId: '', start: null, hooks: [], goals: (LINES.goals[id] || { why: '', steps: [] }), rnd: maker(seedOf(id)),
+      route: (pts, opt) => { w.setRoute(pts, opt); return c; }, at: (d, side = 0, up = 0) => { const p = w.at(d, side); p.y += up; return p; }, get length() { return w.length; },
+      area: (at, r, o = {}) => { w.area(at.x, at.z, r, o.y ?? at.y, o.soft); return c; }, shape: (f) => { c.shapeFn = f; }, floor: (f) => { w.floorOf = f; },
+      solid: (o) => { const s = { k: 'box', yaw: 0, h: 1, surf: 'stone', ...o }; later.push(s); return s; },
+      box: (at, hx, h, hz, o = {}) => c.solid({ x: at.x, z: at.z, y: o.y ?? at.fy, yaw: at.yaw || 0, hx, hz, h, ...o }),
+      cyl: (at, r, h, o = {}) => c.solid({ k: 'cyl', x: at.x, z: at.z, y: o.y ?? at.fy, r, h, ...o }),
+      ramp: (at, hx, h, hz, o = {}) => c.solid({ k: 'ramp', x: at.x, z: at.z, y: o.y ?? at.fy, yaw: at.yaw || 0, hx, hz, h, ...o }),
+      water: (at, hx, hz, y, o = {}) => { w.waters.push({ x: at.x, z: at.z, yaw: at.yaw || 0, hx, hz, y, ...o }); },
+      climb: (at, y, top, o = {}) => w.volumes.push({ k: 'climb', x: at.x, z: at.z, yaw: at.yaw || 0, y, top, r: 1, ...o }),
+      part: (pid, k, at, o = {}) => { if (c.parts[pid]) throw Error('part twice: ' + pid); const p = { id: pid, k, x: at.x, y: o.y ?? at.fy, z: at.z, yaw: at.yaw || 0, ...o }; if (!KINDS[k]) throw Error('no such part ' + k); c.parts[pid] = p; if (k === 'plate') c.plates.push(p); return p; },
+      // a gate stands right across the way: a part, and a wall that is there until it opens
+      gate: (pid, k, d, o = {}) => { const at = w.at(d, o.side || 0); const p = c.part(pid, k, at, o); const shut = o.shut || ['shut', 'burning', 'breaking', 'flowing', 'wet', 'whole', 'up']; later.push({ k: 'box', x: at.x, z: at.z, yaw: at.yaw, hx: o.wide || at.w + 5, hz: o.thick || .7, h: o.high || 6, when: [pid, ...shut], see: false, surf: 'wood' }); return p; },
+      beat: (o) => { c.beats.push(o); return c; },
+      say: (d, scene, a = 1, b = a) => { const l = []; for (let i = a; i <= b; i++) l.push(`${scene}-${String(i).padStart(2, '0')}`); c.says.push({ d, l }); }, lines: (scene, a = 1, b = a) => { const l = []; for (let i = a; i <= b; i++) l.push(`${scene}-${String(i).padStart(2, '0')}`); return l; },
+      dress: (k, o = {}) => { c.dressing.push({ k, ...o }); }, look: (x) => { c.lookId = x; }, view: (n, o) => { c.views[n] = o; }, step: (f) => c.hooks.push(f), begin: (at) => { c.start = at; },
+    };
+    write(c);
+    w.build(c.shapeFn, c.margin || 34, seedOf(id) & 255);
+    for (const s of later) { if (s.y === undefined) s.y = w.height(s.x, s.z) - (s.sink ?? .4); w.solid(s); }
+    for (const p of Object.values(c.parts)) if (p.y === undefined) p.y = w.height(p.x, p.z);
+    c.beats = data.beats.map((b, i) => { const o = c.beats[i] || {}; if (o.k && o.k !== b.k) throw Error(`${id}: beat ${i} is ${b.k} in the plan and ${o.k} in the chapter`); return { ...b, note: b.note || '', i, ...o }; });
+    let d = 0; for (const b of c.beats) { if (b.d === undefined) b.d = d; d = Math.max(d, b.d); } c.beats.forEach((b, i) => { if ((b.k === 'walk' || b.k === 'climb') && b.to === undefined) b.to = c.beats[i + 1] ? Math.max(b.d, c.beats[i + 1].d - (c.beats[i + 1].trig ?? 6)) : w.length - 1; });
+    if (!c.start) c.start = w.at(1); c.start.y = c.start.y ?? w.height(c.start.x, c.start.z);
+    c.checkpoints = data.checkpoints || [0]; return c; } };
+}
