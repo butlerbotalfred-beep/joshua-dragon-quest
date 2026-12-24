@@ -78,7 +78,7 @@ export class Game {
     for (const k in s.cdT) if (s.cdT[k] > 0) s.cdT[k] -= dt; if (s.royal > 0) s.royal -= dt; if (s.allCaught > 0) { s.allCaught -= dt; if (s.allCaught <= 0) again(this); }
     // something is being shown: nobody has to do anything until it is over, or until somebody has seen enough
     if (s.watch > 0) { s.watch = inputs.some((i) => i && (i.skip || i.next)) && s.watchT > 1 ? 0 : s.watch - dt; s.watchT += dt; if (s.watch <= 0) { s.watch = 0; this.ev('watched', {}); } inputs = inputs.map(() => blank()); }
-    const first = inputs[0] || blank(); stepScene(this, dt, !!first.skip && (!inputs[1] || !!inputs[1].skip || s.players.length < 2), inputs.some((i) => i && i.next), (inputs.find((i) => i && i.choose) || first).choose || 0);
+    const first = inputs[0] || blank(); stepScene(this, dt, !!first.skip && (!inputs[1] || !!inputs[1].skip || s.players.length < 2), inputs.some((i) => i && i.next), (inputs.find((i) => i && i.choose) || first).choose || 0, Math.max(0, ...inputs.map((i) => (i ? Math.hypot(i.mx || 0, i.mz || 0) : 0))));
     const holding = !!(first.rb && s.known.includes('holdHands') && this.leader().held.rb > .3 && !this.fighting()); if (holding !== !!s.hold.on) { s.hold.on = holding ? 1 : 0; this.ev('hands', { on: s.hold.on }); }
     s.players.forEach((p, i) => { const inp = inputs[i] || blank(); this.choose(p, inp); });
     stepTrail(this);

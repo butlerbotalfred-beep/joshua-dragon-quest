@@ -7,8 +7,8 @@ const HERO = ['joshua', 'daniel', 'vanessa', 'michael'];
 export class Director {
   constructor(view) { this.v = view; this.on = false; this.talk = null; this.t = 0; this.last = ''; this.shot = null; this.side = 1; this.run = 0; }
   // ---- who is there
-  who(id) { const v = this.v; return v.heroes[id] || (v.extras && v.extras.p.get(id)) || (v.nest && v.nest.get(id)) || (v.kit && v.kit.actors && v.kit.actors[id]) || null; }
-  cast() { const v = this.v, l = HERO.filter((h) => !v.g.s.heroes[h].caught).map((h) => v.heroes[h]); if (v.extras) for (const p of v.extras.p.values()) if (p.show > .3) l.push(p); return l; }
+  who(id) { const v = this.v, C = v.castle; if (C && C.on) return C.by[id] || null; return v.heroes[id] || (v.extras && v.extras.p.get(id)) || (v.nest && v.nest.get(id)) || (v.kit && v.kit.actors && v.kit.actors[id]) || null; }
+  cast() { const v = this.v; if (v.castle && v.castle.on) return v.castle.all; const l = HERO.filter((h) => !v.g.s.heroes[h].caught).map((h) => v.heroes[h]); if (v.extras) for (const p of v.extras.p.values()) if (p.show > .3) l.push(p); return l; }
   // ---- what is said
   events(list) {
     const v = this.v; for (const e of list) {
@@ -33,7 +33,7 @@ export class Director {
   moving(p) { const h = this.v.g.s.heroes[p.id]; return h && Math.hypot(h.vx, h.vz) > 2.2; }
   // ---- the camera
   start(e) {
-    const s = this.v.g.s.scene; this.on = true; this.n = -1; this.run = 0; this.kind = ''; this.plan = (this.v.g.def.beats[this.v.g.s.beat.i] || {}).shots || {}; this.axis = s.spot[3]; this.focus = new THREE.Vector3(s.spot[0], s.spot[1] + 1.2, s.spot[2]); this.lines = s.lines; this.t = 0; this.v.cam.shot = { update: (cam, dt) => this.frame(cam, dt) }; this.pending = this.plan.open || 'open'; { const q = this.v.screen.bloom; if (q) { this.bl = q.strength; q.strength *= .5; } } this.v.screen.blurOk !== false && this.v.screen.focus && (this.v.screen.focus.enabled = true);
+    const s = this.v.g.s.scene, C = this.v.castle && this.v.castle.on ? this.v.castle : null; this.on = true; this.n = -1; this.run = 0; this.kind = ''; this.plan = (this.v.g.def.beats[this.v.g.s.beat.i] || {}).shots || {}; this.axis = s.spot[3]; this.focus = new THREE.Vector3(s.spot[0], s.spot[1] + 1.2, s.spot[2]); this.lines = s.lines; this.t = 0; if (C) { this.plan = C.o.shots; this.axis = 0; this.focus.set(0, 1.2, 0); } this.v.cam.shot = { update: (cam, dt) => this.frame(cam, dt) }; this.pending = this.plan.open || 'open'; { const q = this.v.screen.bloom; if (q) { this.bl = q.strength; q.strength *= .5; } } this.v.screen.blurOk !== false && this.v.screen.focus && (this.v.screen.focus.enabled = true);
   }
   stop() { if (!this.on) return; this.on = false; this.v.cam.shot = null; this.v.cam.cut(); if (this.v.screen.focus) this.v.screen.focus.enabled = false; if (this.v.screen.bloom && this.bl) this.v.screen.bloom.strength = this.bl; }
   // which picture this line wants
@@ -43,8 +43,8 @@ export class Director {
   sees(p) { if (!this.shot || !p) return false; p.head(A); const c = this.v.cam3; A.project(c); return Math.abs(A.x) < .8 && Math.abs(A.y) < .8 && A.z < 1; }
   set(k) {
     // a shot of its own: eye and look as [to the side, up, forward] from the middle of the scene
-    if (typeof k === 'object') { const F = this.focus, c = Math.cos(this.axis), q = Math.sin(this.axis), P = ([a, u, f]) => new THREE.Vector3(F.x + a * c + f * q, F.y - 1.2 + u, F.z - a * q + f * c), pos = P(k.eye), look = P(k.look); this.shot = { pos, look, fov: k.fov || 36, push: k.push ?? .035, mark: k.mark ? P(k.mark) : look, cost: 0 }; this.kind = 'own'; this.st = 0; this.run = 0; this.drift = [Math.random() * 6, Math.random() * 6]; if (this.v.screen.focus) { const u = this.v.screen.focus.uniforms; u.focus.value = pos.distanceTo(this.shot.mark); u.aperture.value = .0004; u.maxblur.value = .0045; } return; }
-    const [kind, name] = k.split(':'), all = this.cast(), P = (id) => this.who(id), sp = P(name) || P(this.target), F = this.focus; let s = null;
+    if (typeof k === 'object') { this.track = k.track || null; const F = this.focus, c = Math.cos(this.axis), q = Math.sin(this.axis), P = ([a, u, f]) => new THREE.Vector3(F.x + a * c + f * q, F.y - 1.2 + u, F.z - a * q + f * c), pos = P(k.eye), look = P(k.look || k.eye); this.shot = { pos, look, fov: k.fov || 36, push: k.push ?? .035, mark: k.mark ? P(k.mark) : look, cost: 0, off: k.off }; this.kind = 'own'; this.st = 0; this.run = 0; this.drift = [Math.random() * 6, Math.random() * 6]; if (this.v.screen.focus) { const u = this.v.screen.focus.uniforms; u.focus.value = pos.distanceTo(this.shot.mark); u.aperture.value = .0004 * (k.blur ?? 1); u.maxblur.value = .0045; } return; }
+    this.track = null; const [kind, name] = k.split(':'), all = this.cast(), P = (id) => this.who(id), sp = P(name) || P(this.target), F = this.focus; let s = null;
     if (kind === 'owl' && this.v.extras.post) { const r = this.v.extras.owl.root, H = this.v.extras.post.to.clone(); H.y += .42; s = this.single(H, Math.atan2(this.focus.x - H.x, this.focus.z - H.z) || r.rotation.y, 30, .95, null); } else if (kind === 'open' || kind === 'wide') s = this.fit(all, this.axis + Math.PI + this.side * .62, 40, .55, 1.5, F); else if (kind === 'group' || !sp) s = this.fit(all, this.axis - this.side * .42, 34, .25, 1.25, null);
     else if (kind === 'two') s = this.fit(this.pair(sp, all), this.axis - this.side * .5, 32, .3, 1.1, null);
     else { sp.head(A); const L = this.pair(sp, all)[1]; if (L) L.head(B); else B.copy(F); let f = Math.atan2(B.x - A.x, B.z - A.z); { const own = sp.b ? sp.b.root.rotation.y : f; f = own + Math.max(-.9, Math.min(.9, wrap(f - own))) * (sp.id === this.target ? 1 : 0); } const close = kind === 'close', H = sp.b ? sp.b.height : .6; if (kind === 'over' && L) { const s2 = this.over(A.clone(), B.clone()); if (s2) s = s2; } if (!s) s = this.single(A.clone(), f, close ? 27 : 31, (close ? .5 : .98) * (.62 + .22 * H), sp); }
@@ -72,6 +72,6 @@ export class Director {
   // called while a scene has the camera
   frame(cam, dt) {
     this.t += dt; this.lineT = (this.lineT || 0) + dt; if (this.half && this.lineT > this.half) { this.half = 0; const sp = this.who(this.target), L = sp && this.pair(sp, this.cast())[1]; if (L) { this.target = L.id; this.pending = 'medium'; } } if (this.pending) { this.set(this.pending); this.pending = ''; }
-    const s = this.shot; if (!s) return false; this.st += dt; const k = 1 - Math.min(.14, s.push * this.st * .55), n = this.st, w = .006 * s.pos.distanceTo(s.look) * .5, c = this.v.cam3; c.position.lerpVectors(s.look, s.pos, k); c.position.x += Math.sin(n * .7 + this.drift[0]) * w; c.position.y += Math.sin(n * .9 + this.drift[1]) * w; if (this.follow) s.look.lerp(this.follow, Math.min(1, dt * 4)); c.lookAt(s.look); cam.fov = s.fov; return true;
+    const s = this.shot; if (!s) return false; this.st += dt; const k = 1 - Math.min(.14, s.push * this.st * .55), n = this.st, w = .006 * s.pos.distanceTo(s.look) * .5, c = this.v.cam3; c.position.lerpVectors(s.look, s.pos, k); c.position.x += Math.sin(n * .7 + this.drift[0]) * w; c.position.y += Math.sin(n * .9 + this.drift[1]) * w; if (this.track) { const p = this.who(this.track); if (p) { p.head(A).add(D.set(...(s.off || [0, 0, 0]))); if (s.st0) s.look.lerp(A, Math.min(1, dt * 3)); else { s.st0 = 1; s.look.copy(A); } if (this.v.screen.focus) this.v.screen.focus.uniforms.focus.value = s.pos.distanceTo(s.look); } } c.lookAt(s.look); cam.fov = s.fov; return true;
   }
 }

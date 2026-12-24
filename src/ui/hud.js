@@ -46,7 +46,7 @@ export class Hud {
   goalNow(t = 5) { this.goalT = t; }
   // a button is shown when the thing it does is wanted now and has not been done for a while
   lesson(g, dt, h, quiet) {
-    const s = g.s, b = g.def.beats[s.beat.i]; let t = null; if (!quiet) { t = s.teach || null; if (!t && b && b.steps && s.beat.st === 'on' && !g.fighting() && (s.hint.n >= 1 || s.beat.t < 14 && b.stage === 'learn')) { const q = b.steps.find((x) => !x.done(g)); if (q && q.act && ACT[q.act]) t = { hero: q.who, act: ACT[q.act][0], hold: ACT[q.act][1], text: NAMES[q.act] || q.text || '' }; } }
+    const s = g.s, b = g.def.beats[s.beat.i]; let t = null; const hd = s.scene && s.scene.hand; if (hd && hd.text) t = { act: hd.act, text: hd.text }; if (!quiet) { t = s.teach || null; if (!t && b && b.steps && s.beat.st === 'on' && !g.fighting() && (s.hint.n >= 1 || s.beat.t < 14 && b.stage === 'learn')) { const q = b.steps.find((x) => !x.done(g)); if (q && q.act && ACT[q.act]) t = { hero: q.who, act: ACT[q.act][0], hold: ACT[q.act][1], text: NAMES[q.act] || q.text || '' }; } }
     const me = s.players[0].hero, sw = t && t.hero && t.hero !== me && !g.isPlayer(t.hero), key = t ? [t.hero, t.act, t.text, sw, this.input && this.input.last].join() : ''; this.put('teach', key, () => { this.teachE.classList.toggle('on', !!t); if (!t) return; this.teachE.innerHTML = sw ? `<span class="mini">${face(t.hero)}</span>${button(this.input, 'lb')}<span>${HERO[t.hero]}</span>` : `${button(this.input, t.act)}${t.icon ? icon(t.icon) : ''}<span>${t.hold ? 'Hold: ' : ''}${t.text}</span>`; }); this.put('glow', sw ? t.hero : '', (v) => { for (const id of ORDER) this.p[id].e.classList.toggle('glow', id === v); });
   }
   compass(g, view, quiet) {

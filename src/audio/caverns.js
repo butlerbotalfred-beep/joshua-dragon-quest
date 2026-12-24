@@ -40,6 +40,6 @@ export const CAVERN_PART = {
 // the heart of the mountain. It is under everything, slower than the player's own, and slower still when he is asleep
 const REST = { 3.5: 5, 3.7: 7.5 }, LOUD = { 3.1: -17, 3.2: -17, 3.3: -15, 3.4: -19, 3.5: -16, 3.6: -11, 3.7: -24 };
 export function heart(s, g, dt) {
-  const id = g.def.id; if (id[0] !== '3' || g.s.film) return; const T = s.beat3 = s.beat3 && s.beat3.g === g ? s.beat3 : { g, t: 2 }; if ((T.t -= dt) > 0) return; const b = g.s.boss, calm = b && b.breaths ? b.breaths * .5 : 0; T.t = (REST[id] || (id === '3.6' ? 2.3 : 3.6)) + calm;
+  const id = g.def.id; if (id[0] !== '3' || g.s.scene && g.s.scene.film) return; const T = s.beat3 = s.beat3 && s.beat3.g === g ? s.beat3 : { g, t: 2 }; if ((T.t -= dt) > 0) return; const b = g.s.boss, calm = b && b.breaths ? b.breaths * .5 : 0; T.t = (REST[id] || (id === '3.6' ? 2.3 : 3.6)) + calm;
   const v = LOUD[id] ?? -17, p = b ? b : { x: s.mix.at.x, y: s.mix.at.y - 6, z: s.mix.at.z + 4 }; s.at('heart', p, v, 1); s.at('heart', p, v - 5, .92, 'world', .34);
 }
