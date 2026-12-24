@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { Input, HANDS, ACTIONS } from '../../src/core/input.js'; import { Game } from '../../src/sim/sim.js'; import { Bot } from '../../src/sim/bot.js'; import { load } from '../../src/chapters/index.js'; import { dv } from '../../src/sim/tune.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { Input, HANDS, ACTIONS } from '../../src/core/input.js'; import { Game } from '../../src/sim/sim.js'; import { Bot } from '../../src/sim/bot.js'; import { load } from '../../src/chapters/index.js'; import { dv, T } from '../../src/sim/tune.js'; import { newLab } from './help.js';
 const pad = () => ({ index: 0, connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) });
 // what can be reached without letting go of the stick's side: left stick, bumper, trigger, cross, view; or right stick, bumper, trigger, four buttons, menu
 const REACH = { left: [4, 6, 8, 10, 12, 13, 14, 15], right: [0, 1, 2, 3, 5, 7, 9, 11] };
@@ -12,3 +12,4 @@ test('longer clocks last longer, and nothing else changes', () => { const s = { 
 test('Gentler shadows: the visit can be finished, and is shorter', async () => {
   const c = await load('4.35'), time = (gentle) => { const g = new Game(c, { seed: 3, diff: 'easy' }), b = new Bot('family', 1); g.s.gentle = gentle; let n = 0; while (!g.s.over && n < 60 * 60 * 20) { g.step([b.think(g)]); g.take(); n++; } assert.ok(g.s.over, 'finished'); return n / 60; }; const a = time(0), b = time(1); console.log(`4.35 on Easy: ${a.toFixed(0)} s, gentler ${b.toFixed(0)} s (model time)`); assert.ok(b < a - 10);
 });
+test('every number, word and list of the three settings arrives as it is written', () => { const g = newLab({ diff: 'hard' }); for (const [d, o] of Object.entries(T.difficulty)) if (typeof o === 'object') for (const k of Object.keys(o)) if (['easy', 'medium', 'hard'].includes(d)) { g.s.diff = d; assert.deepEqual(dv(g.s, k), o[k], `${d} ${k}`); } }); // numbers, words or lists

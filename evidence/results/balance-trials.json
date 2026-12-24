@@ -1,0 +1,137 @@
+[
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/bear-1",
+  "status": "pass",
+  "by": "bot",
+  "value": 2
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/bear-2",
+  "status": "pass",
+  "by": "bot",
+  "value": 4
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/bear-3",
+  "status": "pass",
+  "by": "bot",
+  "value": 3
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/vine-1",
+  "status": "pass",
+  "by": "bot",
+  "value": 1
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/vine-2",
+  "status": "pass",
+  "by": "bot",
+  "value": 1
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/vine-3",
+  "status": "pass",
+  "by": "bot",
+  "value": 1
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/golem-1",
+  "status": "pass",
+  "by": "bot",
+  "value": 3
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/golem-2",
+  "status": "pass",
+  "by": "bot",
+  "value": 1
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/golem-3",
+  "status": "pass",
+  "by": "bot",
+  "value": 1
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/yeti-1",
+  "status": "pass",
+  "by": "bot",
+  "value": 2
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/yeti-2",
+  "status": "pass",
+  "by": "bot",
+  "value": 1
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/yeti-3",
+  "status": "pass",
+  "by": "bot",
+  "value": 4
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/gargoyle-1",
+  "status": "pass",
+  "by": "bot",
+  "value": 1
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/gargoyle-2",
+  "status": "pass",
+  "by": "bot",
+  "value": 1
+ },
+ {
+  "evidence": "evidence/balance/trials.json",
+  "commit": "166b0d3",
+  "at": "2026-12-24T23:22:18.493Z",
+  "row": "trial/gargoyle-3",
+  "status": "pass",
+  "by": "bot",
+  "value": 2
+ }
+]

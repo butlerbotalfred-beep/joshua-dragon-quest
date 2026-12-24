@@ -15,6 +15,8 @@ const AFTER = [...new Set(LESSONS.map((l) => l.after))];
 export const lessonsAfter = (id) => LESSONS.filter((l) => l.after === id);
 export const suggested = (after) => Object.fromEntries(lessonsAfter(after).map((l) => [l.hero, l.suggest]));
 export const lessonPlaces = (done) => AFTER.filter((id) => done.includes(id));
+// what a family has learned that has played as far as this chapter and took the Keeper's advice each time
+export const taughtBy = (id, order) => Object.fromEntries(lessonPlaces(order.slice(0, Math.max(0, order.indexOf(id)))).map((a) => [a, suggested(a)]));
 export const slotsFor = (done) => (done.some((id) => parseFloat(id) >= 3.7) ? 2 : 1);
 // what has been found, for one hero or for all: `found` holds 'chapter/part': 'treasure'
 export const ownedOf = (found, hero) => KEEPSAKES.filter((k) => (!hero || k.hero === hero) && found[k.in + '/' + k.id]);

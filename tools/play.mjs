@@ -1,7 +1,7 @@
 // One bot through one chapter, without pictures. Used by bots, balance and the tests.
-import { Game } from '../src/sim/sim.js'; import { Bot } from '../src/sim/bot.js'; import { load } from '../src/chapters/index.js';
-export async function play(id, { bot = 'family', diff = 'medium', seed = 1, limit = 2400, players = 1, reload = false, state = null, from = 0, on = null, nonsense = 0 } = {}) {
-  const ch = await load(id); let g = new Game(ch, { diff, seed, players, state }); if (from) g.jump(from); const bots = Array.from({ length: players }, (_, i) => new Bot(bot, seed, i)); let mess = nonsense ? 600 : 0; const t0 = performance.now(), log = { cps: [], ev: {}, errors: [], heard: 0, reloads: 0 }; let last = 0, lastBeat = -1, gap = 0, lastCp = 0;
+import { Game, ORDER } from '../src/sim/sim.js'; import { Bot } from '../src/sim/bot.js'; import { load } from '../src/chapters/index.js'; import { taughtBy } from '../src/sim/boons.js';
+export async function play(id, { bot = 'family', diff = 'medium', seed = 1, limit = 2400, players = 1, reload = false, state = null, from = 0, on = null, nonsense = 0, lessons = taughtBy(id, ORDER) } = {}) {
+  const ch = await load(id); let g = new Game(ch, { diff, seed, players, state, lessons }); if (from) g.jump(from); const bots = Array.from({ length: players }, (_, i) => new Bot(bot, seed, i)); let mess = nonsense ? 600 : 0; const t0 = performance.now(), log = { cps: [], ev: {}, errors: [], heard: 0, reloads: 0 }; let last = 0, lastBeat = -1, gap = 0, lastCp = 0;
   while (!g.s.over && g.s.t < limit) { if (mess && g.s.t > mess) { mess = 0; last = g.s.t; log.left = g.s.beat.i; bots.forEach((b, i) => { bots[i] = new Bot('family', seed, i); }); }   // after ten minutes of nonsense somebody sensible must still be able to finish
     g.step(bots.map((b) => b.think(g))); if (g.s.beat.i !== lastBeat) { lastBeat = g.s.beat.i; last = g.s.t; }
     let cp = false; for (const e of g.take()) { log.ev[e.e] = (log.ev[e.e] || 0) + 1; if (on) on(e, g); if (e.e === 'checkpoint') { log.cps.push([e.n, +g.s.t.toFixed(1)]); gap = Math.max(gap, g.s.t - lastCp); lastCp = g.s.t; cp = true; } }

@@ -11,6 +11,7 @@ export const BOTS = {
   family: { react: .40, miss: .12, wait: 3, wander: 0, gifts: 9, swap: true, dodge: .5, pace: .92, explore: true },
   teen:   { react: .24, miss: .04, wait: 1.2, wander: 0, gifts: 9, swap: true, dodge: .85, pace: 1, together: true },
   masher: { react: .3, miss: .1, wait: 3, wander: 0, gifts: 0, swap: false, dodge: 0, pace: 1 },
+  single: { react: .3, miss: .08, wait: 2, wander: 0, gifts: 9, swap: false, dodge: .6, pace: 1 },
   nuisance: { react: .1, miss: .5, wait: 0, wander: 1, gifts: 9, swap: true, dodge: .5, pace: 1, mad: true },
 };
 // nobody walks off a ledge on purpose: where the straight way goes over an edge and does not come back within a jump, turn until the ground goes on

@@ -1,0 +1,1029 @@
+{
+ "at": "2026-12-24T23:22:18.493Z",
+ "commit": "166b0d3+",
+ "runs": [
+  {
+   "id": "bear-1",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 58.6,
+     "hits": 13,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "t": 46,
+     "hits": 6,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bear-1",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 49.1,
+     "hits": 10,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bear-2",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 57.4,
+     "hits": 19,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 135.7,
+     "hits": 51,
+     "caught": 2,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 44.2,
+     "hits": 18,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 43.2,
+     "hits": 15,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bear-2",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 66.9,
+     "hits": 24,
+     "caught": 1,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 48.2,
+     "hits": 21,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bear-3",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 21.3,
+     "hits": 7,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "t": 17.7,
+     "hits": 6,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "t": 19.6,
+     "hits": 1,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bear-3",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 16.7,
+     "hits": 4,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "t": 15.4,
+     "hits": 2,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vine-1",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 28.5,
+     "hits": 1,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vine-1",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 28.5,
+     "hits": 0,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vine-2",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 23.4,
+     "hits": 3,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vine-2",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 36.3,
+     "hits": 5,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 27,
+     "hits": 0,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vine-3",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 20.4,
+     "hits": 3,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vine-3",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 25.7,
+     "hits": 7,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "golem-1",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 23,
+     "hits": 16,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 20.3,
+     "hits": 15,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 19.3,
+     "hits": 13,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "golem-1",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 17.7,
+     "hits": 16,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 21.5,
+     "hits": 15,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 35.4,
+     "hits": 15,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 29.3,
+     "hits": 13,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "golem-2",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 116,
+     "hits": 26,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "golem-2",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 136.8,
+     "hits": 31,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "golem-3",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 44.5,
+     "hits": 8,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "golem-3",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 61.8,
+     "hits": 17,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yeti-1",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 37.3,
+     "hits": 5,
+     "caught": 0,
+     "tries": 3,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 43.8,
+     "hits": 4,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yeti-1",
+   "bot": "family",
+   "got": [
+    1,
+    0,
+    1
+   ],
+   "runs": [
+    {
+     "t": 36.9,
+     "hits": 5,
+     "caught": 0,
+     "tries": 6,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 26.8,
+     "hits": 3,
+     "caught": 0,
+     "tries": 12,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 33.1,
+     "hits": 3,
+     "caught": 0,
+     "tries": 5,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 29.7,
+     "hits": 7,
+     "caught": 0,
+     "tries": 5,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 41.7,
+     "hits": 6,
+     "caught": 0,
+     "tries": 1,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yeti-2",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 44.6,
+     "hits": 5,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yeti-2",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 79.3,
+     "hits": 11,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yeti-3",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 76.6,
+     "hits": 28,
+     "caught": 7,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 58.4,
+     "hits": 16,
+     "caught": 3,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 44,
+     "hits": 13,
+     "caught": 2,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 36.9,
+     "hits": 8,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yeti-3",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 42,
+     "hits": 16,
+     "caught": 2,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 42.6,
+     "hits": 19,
+     "caught": 3,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 29.1,
+     "hits": 7,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gargoyle-1",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 51,
+     "hits": 6,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gargoyle-1",
+   "bot": "family",
+   "got": [
+    1,
+    0,
+    1
+   ],
+   "runs": [
+    {
+     "t": 82.8,
+     "hits": 9,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 94.5,
+     "hits": 19,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 70,
+     "hits": 11,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "t": 148.5,
+     "hits": 29,
+     "caught": 3,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 64.6,
+     "hits": 17,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gargoyle-2",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 25.2,
+     "hits": 3,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gargoyle-2",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 50.1,
+     "hits": 8,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gargoyle-3",
+   "bot": "teen",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "runs": [
+    {
+     "t": 180,
+     "hits": 23,
+     "caught": 1,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "t": 180,
+     "hits": 18,
+     "caught": 0,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gargoyle-3",
+   "bot": "family",
+   "got": [
+    1,
+    1,
+    0
+   ],
+   "runs": [
+    {
+     "t": 180,
+     "hits": 28,
+     "caught": 1,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "t": 180,
+     "hits": 41,
+     "caught": 3,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 180,
+     "hits": 31,
+     "caught": 1,
+     "tries": 0,
+     "got": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "t": 180,
+     "hits": 45,
+     "caught": 3,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 180,
+     "hits": 36,
+     "caught": 3,
+     "tries": 0,
+     "got": [
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}
