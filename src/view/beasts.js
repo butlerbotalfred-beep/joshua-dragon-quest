@@ -39,6 +39,8 @@ class Beast {
 const Q3 = new THREE.Quaternion();
 
 export class Beasts {
+  // the guardian of this fight, for whoever wants a line drawn round it
+  big() { const B = this.v.g.s.boss, b = B && this.m.get(B.id); return b && b.root; }
   constructor(view) { this.v = view; this.m = new Map(); this.eyes = view.g.def.eyes ? new Eyes(view) : null; }
   static models(c) { return [...new Set((c.creatures || []).map(beastModel))]; }
   list(g) {

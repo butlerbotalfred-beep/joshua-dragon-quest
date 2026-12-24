@@ -18,18 +18,18 @@ export function pages(text, max = 76) {
 export class Hud {
   constructor(root, { input = null, settings = {} } = {}) {
     this.root = root; this.input = input; this.set = settings; this.was = {}; this.goalT = 0; this.capT = 0; this.cap = null; this.idle = 0; this.cards = []; this.toastT = 0;
-    const h = this.e = el('hud'); h.innerHTML = `<div class="goal"><i>${icon('goal')}</i><div><b></b><small></small><span class="dots"></span></div></div><div class="who"></div><div class="gifts"></div><div class="fam"></div><div class="royal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="v" cx="50" cy="50" r="46"/></svg>${icon('allTogether')}<span></span></div><div class="boss"><b></b><i></i><i></i><i></i></div><div class="strip"></div><div class="teach"></div><div class="cap"><span class="pic"></span><p><b></b><em></em></p></div><div class="letter"></div><div class="toast"></div><div class="save">${icon('leaf')}</div><div class="sting"></div>`;
+    const h = this.e = el('hud'); h.innerHTML = `<div class="goal"><i>${icon('goal')}</i><div><b></b><small></small><span class="dots"></span></div></div><div class="who"></div><div class="gifts"></div><div class="fam"></div><div class="royal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="v" cx="50" cy="50" r="46"/></svg>${icon('allTogether')}<span></span></div><div class="boss"><b></b><i></i><i></i><i></i></div><div class="strip"></div><div class="teach"></div><div class="cap"><span class="pic"></span><p><b></b><em></em></p></div><div class="letter"></div><div class="toast"></div><div class="save">${icon('leaf')}</div><div class="sting"></div><div class="steady"></div>`;
     root.append(h); const $ = (s) => h.querySelector(s); Object.assign(this, { goal: $('.goal'), who: $('.who'), gifts: $('.gifts'), fam: $('.fam'), royal: $('.royal'), boss: $('.boss'), strip: $('.strip'), teachE: $('.teach'), capE: $('.cap'), letterE: $('.letter'), toastE: $('.toast'), saveE: $('.save'), stingE: $('.sting') });
     this.p = {}; for (const id of ORDER) { const d = el('por ' + id, `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="v" cx="50" cy="50" r="46" stroke-dasharray="${C}"/></svg><span>${face(id)}</span><u></u><s></s>`); d.dataset.hero = id; this.who.append(d); this.p[id] = { e: d, v: d.querySelector('.v'), tag: d.querySelector('u') }; }
     this.gifts.innerHTML = '<div class="g one"></div><div class="g two"></div><div class="g egg"></div>'; this.g1 = this.gifts.children[0]; this.g2 = this.gifts.children[1]; this.g3 = this.gifts.children[2]; this.apply();
   }
-  apply() { const s = this.set, r = this.root.style; r.setProperty('--ui', s.ui || 1); r.setProperty('--cap', s.captionSize || 1); r.setProperty('--back', s.captionBack ?? .55); this.root.classList.toggle('contrast', !!s.contrast); }
+  apply() { const s = this.set, r = this.root.style; r.setProperty('--ui', s.ui || 1); r.setProperty('--cap', s.captionSize || 1); r.setProperty('--back', s.captionBack ?? .55); for (const k of ['contrast', 'calm']) this.root.classList.toggle(k, !!s[k]); }
   // write only what has changed
   put(k, v, f) { if (this.was[k] !== v) { this.was[k] = v; f(v); } }
   show(on) { this.put('on', on, (v) => this.e.classList.toggle('off', !v)); }
   update(g, dt, view) {
     this.view_ = view; const s = g.s, me = s.players[0].hero, h = s.heroes[me], quiet = !!(s.scene && s.scene.lock) || !!(g.def.bare && g.def.bare(g)), dev = this.input ? this.input.last : 'pad'; this.put('quiet', quiet, (v) => this.e.classList.toggle('scene', v)); this.put('guise', !!g.def.guise, (v) => this.e.classList.toggle('guise', v));
-    this.put('little', !!g.def.little, () => { for (const id of ORDER) this.p[id].e.querySelector('span').innerHTML = face(as(g, id)); });
+    this.put('steady', !!(this.set.steady && s.mount && !quiet), (v) => this.e.classList.toggle('held', v)); this.put('little', !!g.def.little, () => { for (const id of ORDER) this.p[id].e.querySelector('span').innerHTML = face(as(g, id)); });
     for (const id of ORDER) { const o = s.heroes[id], p = this.p[id], n = s.players.findIndex((q) => q.hero === id), v = Math.max(0, Math.min(1, o.vigor / T.heroes[id].vigor)); this.put('v' + id, Math.round(v * 40), () => { p.v.style.strokeDashoffset = C * (1 - v); p.e.classList.toggle('low', v < .34); }); this.put('n' + id, n, () => { p.e.classList.toggle('me', n >= 0); p.tag.textContent = n >= 0 && s.players.length > 1 ? n + 1 : ''; }); this.put('c' + id, (o.caught && !o.busy) ? 1 : 0, (c) => p.e.classList.toggle('caught', !!c)); }
     const [a, b] = giftOf[me], wait = (k) => Math.max(0, Math.min(1, (h.cd[k] || 0) / ((T.gifts[k] && T.gifts[k].cooldown) || 1))), known = (k) => s.known.includes(k), d = dragonOf[me];
     this.put('g', me + known(a) + known(b) + known(d) + dev, () => { this.g1.innerHTML = known(a) ? icon(a) + button(this.input, 'y') : ''; this.g2.innerHTML = known(b) ? icon(b) + `<small>hold</small>` : ''; this.g3.innerHTML = known(d) ? icon(d) + button(this.input, 'rt') : ''; this.g1.hidden = !known(a); this.g2.hidden = !known(b); this.g3.hidden = !known(d); });
@@ -67,7 +67,7 @@ export class Hud {
   caption(dt) { if (this.cap && (this.cap.t -= dt) <= 0) this.turn(); }
   hush() { this.cap = null; this.capE.classList.remove('on'); }
   // a sound that matters, written
-  sound(text) { if (this.set.captions && !this.cap) this.words('', `[ ${text} ]`, 2.4); }
+  sound(text, way = '') { if (this.set.captions && !this.cap) this.words('', `${way === 'left' ? '← ' : ''}[ ${text} ]${way === 'right' ? ' →' : way === 'behind' ? ' ↓' : ''}`, 2.4); }
   toast(html, t = 3.4) { this.toastE.innerHTML = html; this.toastE.classList.add('on'); this.toastT = t; }
   saving() { this.saveE.classList.add('on'); this.saveT = 1.6; }
   sting() { this.stingE.classList.remove('on'); void this.stingE.offsetWidth; this.stingE.classList.add('on'); }

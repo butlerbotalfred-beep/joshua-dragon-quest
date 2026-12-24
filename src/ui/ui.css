@@ -96,3 +96,8 @@ html, body { margin: 0; height: 100%; background: #0b1013; overflow: hidden; tou
 .credits .window { position: absolute; inset: 0; background: #06090b url(../../assets/ui/candles.webp) 60% 50%/cover; opacity: 0; transition: opacity 4s; pointer-events: none; } .credits.closing .window { opacity: 1; animation: lamp 5.3s infinite; } .credits.closing .names, .credits.closing .snaps { opacity: 0; transition: opacity 2s; } .credits .foot { position: absolute; left: 0; bottom: 0; opacity: .5; } .credits.closing .foot { opacity: 0; }
 /* ---- a page for grown-ups */
 .list .head { margin: .9em 0 .1em .2em; color: var(--gold); display: flex; gap: .8em; align-items: baseline; } .list .head:first-child { margin-top: 0; } .list .head b { font-size: 1.12em; } .item.plain { cursor: default; max-width: 40em; opacity: .85 !important; }
+
+/* what makes it easier to look at */
+.lanterns { display: flex; justify-content: center; gap: 2em; background: #000; border-radius: .5em; padding: .5em 1em; margin: 0 auto .4em; width: max-content; } .lanterns svg { height: calc(9 * var(--u)); }
+.steady { position: absolute; left: 50%; top: 50%; width: calc(2.6 * var(--u)); height: calc(2.6 * var(--u)); margin: calc(-1.3 * var(--u)); border-radius: 50%; border: calc(.3 * var(--u)) solid #fff; box-shadow: 0 0 0 calc(.18 * var(--u)) #000a, inset 0 0 0 calc(.18 * var(--u)) #000a; opacity: 0; transition: opacity .5s; } .held .steady { opacity: .75; }
+.calm .royal.full, .calm .por::after, .calm .press, .calm .pins .item.new, .calm .stage { animation: none !important; }

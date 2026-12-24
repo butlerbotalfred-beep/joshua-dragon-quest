@@ -5,7 +5,8 @@ export const HEROES = ['joshua', 'daniel', 'vanessa', 'michael'];
 export const LEVELS = ['easy', 'medium', 'hard'];
 // which numbers belong to which of the five sliders in "Fine tune"
 export const SLIDER = { damageTaken: 'fights', foeShell: 'fights', foeCount: 'fights', windUp: 'fights', tokens: 'fights', attackGap: 'fights', foeSpeed: 'fights', sameHeroFinish: 'fights', crackHeals: 'fights', dodgeSafe: 'fights', perfectWindow: 'fights', handTime: 'fights', lastStands: 'fights', vigorBack: 'fights', bossActSeconds: 'fights', bossMoves: 'fights', aimHelp: 'fights', marksLife: 'fights', hintSeconds: 'puzzles', puzzleSteps: 'puzzles', jumpHelp: 'jumping', timers: 'clocks', rideHelp: 'clocks', familyShare: 'family', familyThink: 'family', simpleControls: 'fights' };
-export const dv = (s, key) => T.difficulty[s.sliders[SLIDER[key]] || s.diff][key];
+// s.clocks: how much longer this family likes its clocks to run
+export const dv = (s, key) => T.difficulty[s.sliders[SLIDER[key]] || s.diff][key] * (key === 'timers' ? s.clocks || 1 : 1);
 export const giftOf = { joshua: ['dash', 'windRun'], daniel: ['spark', 'littleSun'], vanessa: ['frost', 'icePath'], michael: ['slam', 'lift'] };
 export const dragonOf = { joshua: 'gale', daniel: 'greatFlame', vanessa: 'greatFreeze', michael: 'mightyPush' };
 export const pairMove = (a, b) => Object.keys(T.together).find((k) => { const p = T.together[k].pair; return p && p.includes(a) && p.includes(b); });

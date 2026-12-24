@@ -7,6 +7,7 @@ import { N8AOPass } from 'n8ao';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Contrast } from './contrast.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 export const LEVEL = {
   high:   { pixels: 2.1e6, dpr: 2, low: .70, shadow: 2048, reach: 34, ao: 'Medium', aoHalf: true, bloom: true, focus: true, grass: 1, leaves: 1, far: 130, parts: 2000, tris: 0, tex: 1 },
@@ -34,12 +35,12 @@ export class Screen {
     const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }), c = this.comp = new EffectComposer(r, rt); c.setPixelRatio(1); c.setSize(w, h);
     this.ao = null; if (L.ao && !this.cut.aoOff) { const ao = this.ao = new N8AOPass(scene, camera, w, h); Object.assign(ao.configuration, { aoRadius: 1.1, distanceFalloff: 1, intensity: 3, gammaCorrection: false, halfRes: L.aoHalf }); ao.setQualityMode(L.ao); c.addPass(ao); } else c.addPass(new RenderPass(scene, camera));
     this.focus = null; if (L.focus && this.ao) { const first = this.ao; this.focus = new ShaderPass(BLUR); this.focus.material.uniforms.tDepth = { get value() { return first.beautyRenderTarget.depthTexture; } }; this.focus.uniforms = this.focus.material.uniforms; this.focus.enabled = false; c.addPass(this.focus); }
-    this.bloom = null; if (L.bloom && !this.cut.bloomOff) { this.bloom = new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), .32, .8, .82); c.addPass(this.bloom); } c.addPass(new OutputPass()); this.grade = new ShaderPass(GRADE); c.addPass(this.grade); this.fxaa = new ShaderPass(FXAAShader); this.fxaa.uniforms.resolution.value.set(1 / w, 1 / h); c.addPass(this.fxaa); if (this.look) this.setLook(this.look);
+    this.bloom = null; if (L.bloom && !this.cut.bloomOff) { this.bloom = new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), .32, .8, .82); c.addPass(this.bloom); } c.addPass(new OutputPass()); this.grade = new ShaderPass(GRADE); c.addPass(this.grade); this.clear = null; if (this.sharp && this.view) { this.clear = new Contrast(this.view); c.addPass(this.clear); } this.fxaa = new ShaderPass(FXAAShader); this.fxaa.uniforms.resolution.value.set(1 / w, 1 / h); c.addPass(this.fxaa); if (this.look) this.setLook(this.look);
   }
   pixels() { const L = this.level, d = Math.min(globalThis.devicePixelRatio || 1, L.dpr); let w = this.w * d, h = this.h * d; const k = Math.min(1, Math.sqrt(L.pixels / (w * h))) * this.scale; return [Math.max(320, Math.round(w * k / 2) * 2), Math.max(180, Math.round(h * k / 2) * 2)]; }
   size(w, h) { this.w = w; this.h = h; this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); const [a, b] = this.pixels(); if (a !== this.pw || b !== this.ph) this.build(); }
   setLook(L) { this.look = L; const v = (h) => { const n = parseInt(h.slice(1), 16); return new THREE.Vector3((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); }, g = this.grade.uniforms, bal = (x) => { const m = (x.x + x.y + x.z) / 3; return x.divideScalar(m || 1); }; this.r.toneMappingExposure = L.exposure; if (this.bloom) this.bloom.strength = L.bloom; g.sat.value = L.saturation; g.sh.value.copy(bal(v(L.tintShadows))).multiply(new THREE.Vector3(.97, 1, 1.03)); g.hi.value.copy(bal(v(L.tintLights))).multiply(new THREE.Vector3(1.03, 1, .96)); }
-  comfort(s) { const g = this.grade.uniforms; g.grain.value = s.grain ? .014 : 0; g.bright.value = s.bright || 1; this.blurOk = s.blur; }
+  comfort(s) { const g = this.grade.uniforms; g.grain.value = s.grain ? .014 : 0; g.bright.value = s.bright || 1; this.blurOk = s.blur; if (!!s.contrast !== !!this.sharp) { this.sharp = !!s.contrast; this.build(); } }
   // slow for a while: give up one rung. Returns its name.
   stepDown() { if (this.rung >= LADDER.length) return ''; const [k, v] = LADDER[this.rung++]; if (k === 'scale') this.scale = v; else this.cut[k] = v; this.build(); return k; }
   render(dt) { if (this.focus && this.focus.enabled) { const u = this.focus.uniforms, C = this.camera; u.near.value = C.near; u.far.value = C.far; u.aspect.value = this.pw / this.ph; } this.grade.uniforms.t.value = (this.grade.uniforms.t.value + dt) % 10; this.r.info.reset(); this.r.shadowMap.needsUpdate = true; this.comp.render(dt); }

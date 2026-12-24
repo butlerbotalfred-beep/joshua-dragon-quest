@@ -40,6 +40,8 @@ const PART = {
   bramble: { burning: ['fire', -9], open: ['step-leaves', -16] }, web: { burning: ['fire', -13, 1.3], open: ['web', -16] }, boulder: { breaking: ['slam', -8], open: ['rumble', -12] }, falls: { freezing: ['ice', -7, .8], frozen: ['crack', -12, 1.3] }, pool: { freezing: ['ice', -9, .9], frozen: ['crack', -13, 1.2] }, drip: { freezing: ['ice', -13, 1.2] }, span: { frozen: ['ice', -12, 1.1] }, lever: { on: ['lever', -11], off: ['lever', -13, .9] }, lamp: { lit: ['flame', -10] }, knot: { loose: ['thread', -11], done: ['thread-snap', -9] },
   crate: { open: ['knock', -9, .8] }, plate: { down: ['latch', -11, .8], up: ['latch', -15] }, culvert: { falling: ['creak', -8, .8], fallen: ['body', -7, .8] }, log: { falling: ['creak', -9], down: ['body', -7, .7] }, basket: { taken: ['berry', -14] }, stone: { up: ['rumble', -15, 1.3] }, treasure: { taken: ['gold', -11], open: ['latch', -10] },
 };
+// the sounds that tell something, in words
+const WRITTEN = { bigbell: 'a great bell', smithbell: 'a small bell, far off', howl: 'a long howl', 'howl-low': 'a deep howl', 'pup-howl': 'a small howl', pup: 'a small whimper', 'great-breath': 'something enormous breathes', 'great-roar': 'she roars', roar: 'a roar', rumble: 'a deep rumble', rockfall: 'stones come down', snowslide: 'snow slides', stonecrack: 'stone cracks', splinter: 'wood splits', thunder: 'thunder', 'golem-step': 'heavy steps of stone', 'golem-breath': 'slow breath, like bellows', 'bear-groan': 'a very big groan', 'bear-huff': 'a very big sigh', 'bear-roar': 'a very big roar', 'yeti-hum': 'a deep hum', 'yeti-moan': 'a low, sad call', heart: 'a slow heartbeat', chick: 'a small voice', 'chick-squeak': 'a small squeak', 'chick-sneeze': 'a very small sneeze', owl: 'an owl', 'owl-short': 'an owl', owls: 'many owls', whinny: 'a horse calls', gears: 'gears turn', creak: 'wood creaks', geyser: 'water bursts up', wingbeat: 'great wings', screech: 'iron on stone', laughter: 'laughter', claps: 'clapping', anvil: 'a hammer rings', 'vine-groan': 'the vines groan', gust: 'a gust of wind', bird: 'a bird' };
 export class Sound {
   constructor(set = {}) {
     this.set = set; set.volume = { voice: 1, music: .7, world: .85, sudden: .8, ...(set.volume || {}) }; const m = this.mix = new Mix(set); this.score = new Score(m); this.durations = {}; this.clock = 0; this.crackAt = -99; this.beds = []; this.places = []; this.saying = null; this.g = null; this.barks = new Barks(set); this.feet = {}; this.state = 'calm'; this.after = 0; this.berry = 0; this.heard = [];
@@ -54,7 +56,9 @@ export class Sound {
   duck(on) { this.mix.hold(on); }
   ui(name) { const k = { move: ['tick', -24], ok: ['menu_ok', -20], back: ['menu_back', -20], no: ['tick', -19] }[name]; if (k) this.mix.play(k[0], { v: k[1], bus: 'ui', rate: name === 'no' ? .7 : 1, exact: name !== 'move' }); }
   clear() { const m = this.mix, t = m.now(); for (const l of m.live) if (l.end > t && !l.voice) l.gain.gain.setTargetAtTime(0, t, .03); m.live = []; }
-  at(name, p, v = -12, rate = 1, bus = 'world', after = 0) { return this.mix.play(name, { p, v, rate, bus, after, ref: BIG.test(name) ? 18 : 7 }); }
+  // what matters is written as well, with an arrow when it comes from where nobody is looking
+  caption(text, p, rest = 9) { if (!this.set.captions || !this.onCaption) return; const t = this.clock, T = this.told = this.told || {}; if (t - (T[text] ?? -99) < rest || t - (T.last ?? -99) < 2.6) return; let way = ''; if (p && p.x !== undefined && !this.seen(p)) { const a = this.mix.at, c = this.fwd || { x: 0, z: 1 }, x = p.x - a.x, z = p.z - a.z, side = z * c.x - x * c.z, on = x * c.x + z * c.z; way = Math.hypot(x, z) < 3 ? '' : Math.abs(side) > Math.abs(on) ? (side > 0 ? 'right' : 'left') : 'behind'; } T[text] = T.last = t; this.onCaption(text, way); }
+  at(name, p, v = -12, rate = 1, bus = 'world', after = 0) { const w = WRITTEN[name]; if (w && v > -21) this.caption(w, p); return this.mix.play(name, { p, v, rate, bus, after, ref: BIG.test(name) ? 18 : 7 }); }
   // ---- the long pieces: they are played from the file as they come, not unpacked into memory
   music(name) { this.where = 'menu'; this.track(name); }
   track(name, o = {}) {
@@ -70,6 +74,8 @@ export class Sound {
   voice(id, p = null) {
     const m = this.mix; if (!m.ctx || m.voices && !m.voices[id]) return; const tk = (this.sayN = (this.sayN || 0) + 1); this.hush(); m.get('voice/' + id).then((b) => { if (!b || tk !== this.sayN || !m.ctx) return; const c = m.ctx, s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.connect(g); let out = g; const h = p ? m.hear(p, 16) : null; if (h && Math.abs(h.pan) > .05) { const q = c.createStereoPanner(); q.pan.value = h.pan * .55; g.connect(q); out = q; } if (h) g.gain.value = Math.max(.6, h.g); out.connect(m.b.voice); if (m.conv) { const w = c.createGain(); w.gain.value = .16; out.connect(w); w.connect(m.echoIn); } const v = this.saying = { id, s, g, t0: c.currentTime, len: b.duration }; m.talk(1); s.onended = () => { m.talk(0); if (this.saying === v) this.saying = null; }; s.start(); });
   }
+  // take back one line, also when its file is still on the way
+  unsay(id) { if (this.saying) { if (this.saying.id === id) this.hush(); } else this.sayN = (this.sayN || 0) + 1; }
   hush() { const v = this.saying; if (!v) return; this.saying = null; const t = this.mix.now(); v.g.gain.setTargetAtTime(0, t, .03); try { v.s.stop(t + .15); } catch { /* it had ended */ } }
   // how far the mouth is open now, for the one who speaks
   jaw() { const v = this.saying; if (!v) return 0; const l = this.mix.voices[v.id]; if (!l || !l.j) return 0; const x = (this.mix.now() - v.t0) * 20, i = Math.floor(x), q = (n) => (parseInt(l.j[n] || '0', 36) || 0) / 35; return q(i) + (q(i + 1) - q(i)) * (x - i); }
@@ -83,7 +89,7 @@ export class Sound {
     this.score.with = P.score; this.where = 'play';
   }
   warn(e, p) {
-    const f = this.g.s.foes.find((q) => q.id === e.id), k = f ? f.kind : ''; const r = BODY[k] || 1, w = Math.max(.25, e.time || .6), put = (n, v, rate, after) => this.at(n, p, v, rate, 'world', after); if (this.set.captions && this.onCaption && f && !this.seen(f)) this.onCaption('Something gathers behind you');
+    const f = this.g.s.foes.find((q) => q.id === e.id), k = f ? f.kind : ''; const r = BODY[k] || 1, w = Math.max(.25, e.time || .6), put = (n, v, rate, after) => this.at(n, p, v, rate, 'world', after); if (this.set.captions && this.onCaption && f && !this.seen(f)) this.caption('something gathers', f, 4);
     if (k === 'archer') { put('thread', -12, .8, 0); put('thread', -11, 1, w * .33); put('thread', -10, 1.25, w * .66); } else if (k === 'guard' || f && f.h > 1.9) { put('ward', -10, r * .8, 0); put('creak', -15, r, w * .3); } else if (e.shape === 'link' || e.shape === 'call') put('chime', -13, .7, 0); else { put('tick', -9, r, 0); put('tick', -8, r * 1.12, Math.min(.16, w * .3)); }
   }
   seen(f) { const a = this.mix.at, c = this.fwd || { x: 0, z: 1 }, x = f.x - a.x, z = f.z - a.z; return (x * c.x + z * c.z) / (Math.hypot(x, z) || 1) > .35; }

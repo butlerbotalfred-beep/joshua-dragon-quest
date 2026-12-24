@@ -62,4 +62,4 @@ def main():
     if bad: print('Nothing was changed. These differ:'); [print(' ', b) for b in bad]; sys.exit(1)
     with ThreadPoolExecutor(4) as ex: done = list(ex.map(one, jobs))
     keep(done)
-main()
+if __name__ == "__main__": main()
