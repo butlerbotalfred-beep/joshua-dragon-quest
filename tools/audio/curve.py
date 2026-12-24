@@ -6,7 +6,7 @@ import json, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 src, out, ids = sys.argv[1], sys.argv[2], sys.argv[3:]; W, H = 1900, 230; im = Image.new('RGB', (W, H * len(ids)), '#14161c'); d = ImageDraw.Draw(im); F = ImageFont.load_default(12)
-BIG = {'boss', 'bossact', 'charge', 'crash', 'roar', 'dragonpass', 'binding', 'wave', 'thorn', 'fightWon', 'allTogether', 'learned', 'gatebroken', 'lightout', 'hush', 'birds', 'howl', 'tumble', 'heaved', 'wheel', 'streaks', 'hung', 'logdown', 'unbound', 'checkpoint'}
+BIG = {'boss', 'bossact', 'charge', 'crash', 'roar', 'dragonpass', 'binding', 'wave', 'thorn', 'lands', 'spotted', 'paneburst', 'phrase', 'waltz', 'avalanche', 'capsize', 'bellfalls', 'greatbell', 'threadbreaks', 'whiteout', 'cloudtears', 'fightWon', 'allTogether', 'learned', 'gatebroken', 'lightout', 'hush', 'birds', 'howl', 'tumble', 'heaved', 'wheel', 'streaks', 'hung', 'logdown', 'unbound', 'checkpoint'}
 for k, i in enumerate(ids):
     J = json.load(open(f'{src}/{i}.json')); raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{src}/{i}.mp3', '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True).stdout; a = np.frombuffer(raw, np.int16) / 32768; T = len(a) / 8000; w = 4000
     e = np.array([10 * np.log10((a[j:j + w] ** 2).mean() + 1e-9) for j in range(0, len(a) - w, 800)]); y0 = k * H; X = lambda t: int(t / T * (W - 10)) + 5; Y = lambda v: y0 + 22 + int(np.clip(-v, 0, 60) / 60 * 130)

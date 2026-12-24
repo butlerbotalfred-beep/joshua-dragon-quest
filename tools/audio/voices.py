@@ -11,7 +11,7 @@ import csv, io, json, os, re, subprocess, sys, zipfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); OUT = ROOT + '/assets/audio/voice'; SR = 44100
-plain = lambda t: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>|\[[^\]]*\]', ' ', t.lstrip("'"))).strip()
+plain = lambda t: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>|\[[^\]]*\]', ' ', t.lstrip("'"))).strip().strip('"')
 
 def read(raw):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-ac', '1', '-ar', str(SR), '-af', 'highpass=f=70', '-f', 'f32le', '-'], input=raw, capture_output=True)
@@ -36,14 +36,28 @@ def keep(done):
     p = OUT + '/lines.json'; all_ = json.load(open(p)) if os.path.exists(p) else {}; all_.update({i: d for i, d, _ in done}); json.dump(dict(sorted(all_.items())), open(p, 'w'), separators=(',', ':'))
     off = [(i, l) for i, _, l in done if abs(l + 18) > 1.5]; print(f'{len(done)} lines, {sum(d["t"] for _, d, _ in done) / 60:.1f} minutes; outside -18 +- 1.5 LUFS: {off}')
 
+def joined(rows, want):
+    """The studio cuts a line in two at a [pause]. Its halves belong to one line again."""
+    out = []; k = 0
+    for _, t, who in want:
+        if k >= len(rows): break
+        r = {**rows[k], 'files': [rows[k]['file']]}; k += 1
+        while plain(r['text']) != plain(t) and k < len(rows) and rows[k]['role'] == who and plain(t).startswith(plain(r['text'] + ' ' + rows[k]['text'])): r['text'] += ' ' + rows[k]['text']; r['files'].append(rows[k]['file']); k += 1
+        out.append(r)
+    return out + [{**r, 'files': [r['file']]} for r in rows[k:]]
+
+def spliced(raws, gap=.55):
+    parts = [read(r) for r in raws]; x = np.concatenate([q for p in parts for q in (p, np.zeros(int(gap * SR), np.float32))][:-1])
+    return subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-f', 'wav', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+
 def main():
     if sys.argv[1] == '--take': return keep([one((sys.argv[2], subprocess.run(['curl', '-sS', '-f', sys.argv[3]], capture_output=True, check=True).stdout if '://' in sys.argv[3] else open(sys.argv[3], 'rb').read()))])
     z = zipfile.ZipFile(sys.argv[1]); plan = json.load(open(f'{ROOT}/docs/longform/data/voice/{sys.argv[2]}.json')); want = [(i, l['text'], l['role']) for s in plan['scenes'] for i, l in zip(s['ids'], s['lines'])]
-    rows = list(csv.DictReader(io.StringIO(z.read('manifest.csv').decode('utf-8-sig')))); bad = []; jobs = []
+    rows = joined(list(csv.DictReader(io.StringIO(z.read('manifest.csv').decode('utf-8-sig')))), want); bad = []; jobs = []
     if len(rows) != len(want): sys.exit(f'{len(rows)} lines in the export, {len(want)} in the script')
     for r, (i, t, who) in zip(rows, want):
         if plain(r['text']) != plain(t) or r['role'] != who: bad.append((i, t, r['role'], r['text']))
-        elif r['status'] == 'ok': jobs.append((i, z.read(r['file'])))
+        elif r['status'] == 'ok': jobs.append((i, z.read(r['file']) if len(r['files']) == 1 else spliced([z.read(f) for f in r['files']])))
         elif re.search(r'\w', plain(t)): bad.append((i, t, r['status'], ''))
     if bad: print('Nothing was changed. These differ:'); [print(' ', b) for b in bad]; sys.exit(1)
     with ThreadPoolExecutor(4) as ex: done = list(ex.map(one, jobs))
