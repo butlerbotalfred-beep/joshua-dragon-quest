@@ -26,7 +26,7 @@ export function clearLane(B, h, late = 9) { if (!B || B.st !== 'wind' && B.st !=
 
 // ---- being chased along the road: never fair, always possible. He keeps his distance while somebody runs, and closes when they do not
 export function stepChase(g, dt, o) {
-  const s = g.s, l = g.leader(), C = s.chase || (s.chase = { d: s.prog - (o.gap || 15), t: 0, falls: 0, sp: 0, calm: 1.5 }); C.t += dt; C.calm -= dt; const gap = s.prog - C.d, easy = s.diff === 'easy', want = gap > 17 ? 11 : gap > 9 ? 7.4 : easy ? Math.min(5, Math.hypot(l.vx, l.vz)) : 5.6; C.sp += (want - C.sp) * Math.min(1, 2.5 * dt); if (C.calm > 0) C.sp = Math.min(C.sp, 2); C.d = Math.min(C.d + C.sp * dt, s.prog - .5);
+  const s = g.s, l = g.leader(), C = s.chase || (s.chase = { d: s.prog - (o.gap || 15), t: 0, falls: 0, sp: 0, calm: 1.5 }); C.t += dt; C.calm -= dt; const gap = s.prog - C.d, easy = s.diff === 'easy', want = gap > 17 ? 11 : gap > 9 ? 7.4 : easy ? Math.min(5, Math.hypot(l.vx, l.vz)) : s.diff === 'hard' ? 5.8 : Math.hypot(l.vx, l.vz) > 3.5 ? Math.min(5.6, Math.hypot(l.vx, l.vz) * .97) : 5.2; C.sp += (want - C.sp) * Math.min(1, 2.5 * dt); if (C.calm > 0) C.sp = Math.min(C.sp, 2); C.d = Math.min(C.d + C.sp * dt, s.prog - .5);
   const p = g.world.at(Math.max(0, C.d)); C.x += ((p.x) - C.x) * .2 || 0; C.x = p.x; C.z = p.z; C.y = groundAt(g.world, s, p.x, p.z, p.y + 3).y; C.yaw = p.yaw; C.gap = gap;
   if (gap < 2.6 && C.calm <= 0 && !easy) { C.falls++; C.calm = 2.6; C.d = s.prog - 12; hurtHero(g, l, o.dmg ?? 10, { x: C.x, z: C.z }); l.vx = Math.sin(p.yaw) * 9; l.vz = Math.cos(p.yaw) * 9; l.vy = 4; g.ev('tumble', { id: l.id }); }
   // the others are ahead, and shouting
