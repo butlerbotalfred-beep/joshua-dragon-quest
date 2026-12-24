@@ -60,5 +60,5 @@ export default chapter('4.3', (c) => {
     bot: (g, h, inp, bot) => { if (S(g, 'beacon') === 'lit') return true; if (h.id !== 'daniel') { inp.pick = 'daniel'; return true; } const p = { x: TOP.x, z: TOP.z - 4.2 }; if (dist(h, p) > .7) { bot.go(g, h, p.x, p.z, inp, .4); return true; } if (!(h.cd.greatFlame > 0)) bot.hit('rt', .07, 0); return true; } });
   c.box({ ...on(98, 5.4), fy: 2 }, 1.6, .5, 1.4, { see: 'snowhole', surf: 'snow' }); c.part('flask', 'treasure', { ...on(98.4, 5.2), fy: 2.5 }, { keepsake: 'flask' });
   c.part('berry0', 'berry', on(66, -2.6), {}); c.part('berry1', 'berry', on(228, 2.8), {}); c.lights = [[0, 'frost-storm']]; c.dress('pass', { gap: GAP, organ: O, pipes: PX, fires: FIRE, top: TOP });
-  c.view('wide', { d: D(63), back: 0, up: 3.1, side: 1.5, look: [D(102), 1.2, -.6], fam: [D(75.5)], fov: 60 }); c.view('play', { d: D(262), back: 0, up: 2.3, side: 2.1, look: [D(290), 3.2, 0], fam: [D(268)] });
+  c.view('wide', { d: D(63), back: 0, up: 3.1, side: 1.5, look: [D(102), 1.2, -.6], fam: [D(69.5), .6], cast: {}, fov: 60 }); c.view('play', { d: D(262), back: 0, up: 2.3, side: 2.1, look: [D(290), 3.2, 0], fam: [D(268), .4], cast: {}, pace: 2.6 });
 });

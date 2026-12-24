@@ -49,5 +49,5 @@ export default chapter('4.4', (c) => {
   [[-8.6, 32.5], [-4.9, 36], [-11.6, 41.6], [-7, 41], [5.4, 33], [9.6, 35.5], [6.6, 39.4], [-11, 45.8], [3.9, 45.6]].forEach(([x, z], i) => c.cyl({ x, z, yaw: 0, fy: 0 }, .75, 2, { see: 'dancepair', seed: i }));
   c.camera = (g) => (c.still(g) ? { yaw: 0, dist: 6.4, pitch: .4, up: .75, side: 0 } : null);
   c.dress('icehall', { hall: HALL, floor: F, rays: RAY, stands: STAND, gets: GET, balcony: BALC }); c.lights = [[0, 'frost-cellar'], [D(26), 'frost-hall', 4], [D(113, 7), 'frost-balcony', 3]];
-  c.view('wide', { d: D(34), back: 0, up: 2.2, side: 3, look: [D(80), 4.4], fam: [D(41), -1], fov: 60 }); c.view('play', { d: D(56), back: 0, up: 2.4, side: 1, look: [D(80), 1.6], fam: [D(62)] });
+  c.view('wide', { d: D(34), back: 0, up: 2.2, side: 3, look: [D(80), 4.4], fam: [D(39.4), .4], cast: {}, fov: 60 }); c.view('play', { d: D(50.5), back: 0, up: 2.1, side: 1, look: [D(80), 2.6], fam: [D(56.6)], cast: {}, pace: 2.4 });
 });

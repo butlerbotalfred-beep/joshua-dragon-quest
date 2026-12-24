@@ -25,13 +25,13 @@ const sword = () => { const m = new THREE.Mesh(grain(join([at(block(.055, .62, .
 
 export class Hero {
   constructor(id, m, group, props) {
-    this.id = id; const mat = m.mat; if (!mat.userData.edge) { mat.userData.edge = 1; warmEdge(mat, .3); } this.b = new Body(m, { idle: 'Listening_Gesture', height: T.heroes[id].height, seed: T.heroes[id].height * 7 }); group.add(this.b.root); this.g = group; this.px = null; const b = this.b, H = b.height;
-    this.cape = new Cape(b, CAPES[id]); group.add(this.cape.mesh); this.face = new Face(b, id);
+    this.id = id; const mat = m.mat; if (!mat.userData.edge) { mat.userData.edge = 1; warmEdge(mat, .3, .75); } this.b = new Body(m, { idle: 'Listening_Gesture', height: T.heroes[id].height, seed: T.heroes[id].height * 7 }); group.add(this.b.root); this.g = group; this.px = null; const b = this.b, H = b.height;
+    this.cape = new Cape(b, CAPES[id]); group.add(this.cape.mesh); warmEdge(this.cape.mesh.material, .3, .75); this.face = new Face(b, id);
     if (id === 'joshua') { this.item = sword(); this.item.scale.setScalar(1); this.grip = b.hold(this.item, 'RightHand', [0, .07, .02], [Math.PI / 2, 0, 0]); }
-    // his arm goes through the wheel as through the straps of a shield
-    if (id === 'michael' && props.wheel) { this.item = props.wheel; this.grip = b.hold(this.item, 'LeftForeArm', [-.05, .15, -.085], [0, 2.1, 0]); }
+    // in a fight his arm goes through the wheel as through the straps of a shield; on the road he wears it on his back
+    if (id === 'michael' && props.wheel) { this.item = props.wheel; group.add(this.item); this.slung = 1; this.carry = [b.hold(new THREE.Group(), 'LeftForeArm', [-.05, .15, -.085], [0, 2.1, 0]), b.hold(new THREE.Group(), 'Spine02', [0, .06, -.235], [-.12, Math.PI, .3])]; }
     if (id === 'daniel' && props.lantern) { this.item = props.lantern; this.grip = b.hold(this.item, 'LeftHand', [0, .06, 0], [0, 0, 0]); this.hang = true; }
-    if (id === 'vanessa') { this.rope = new Ribbon({ n: 24, len: 1.5, flat: .017, tint: 0x7fa6d6 }); this.rope.rest = .34; this.rope.curl = .026; this.coil = b.hold(coil(), 'RightHand', [0, .075, .03], [0, 0, 0]); group.add(this.rope.mesh); }
+    if (id === 'vanessa') { this.rope = new Ribbon({ n: 24, len: 1.5, flat: .017, tint: 0x4a7cc0 }); this.rope.rest = .34; this.rope.curl = .026; this.coil = b.hold(coil(), 'RightHand', [0, .075, .03], [0, 0, 0]); group.add(this.rope.mesh); }
     this.shell = null; this.blink = 0; this.face_ = 0; this.air = 0; this.idleT = 4 + H; this.hurt = 0;
   }
   // events that start a movement
@@ -53,14 +53,18 @@ export class Hero {
     if (e.e === 'lift') b.play('Jump_and_Grab_Wall', { tag: 'carry', from: .5, to: .55, hold: true, legs: 0, fade: .25 }); if (e.e === 'throw' || e.e === 'putdown') { b.stop('carry', .1); if (e.e === 'throw') P('Shield_Push_Left', { from: .7, to: 1.4, speed: 1.8 }); }
     if (e.e === 'use') P('Push_and_Walk_Forward', { from: .5, to: 1.3, speed: 1.2 });
     if (e.e === 'cheer') P(this.id === 'daniel' ? 'Joyful_Dance_with_Hand_Sway' : 'Victory_Cheer', { from: 1, to: 3.2, fade: .25, out: .4 });
-    if (e.e === 'line') P(this.id === 'michael' ? 'Talk_with_Hands_Open' : 'Talk_Passionately', { from: this.id === 'michael' ? .4 : 1 + (e.len * 7 % 5), to: this.id === 'michael' ? Math.min(3.8, .6 + e.len) : 1.2 + (e.len * 7 % 5) + Math.min(3.6, e.len), speed: .9, fade: .35, out: .5, weight: .7 });
+    if (e.e === 'line') this.talk = e.len + 1; if (e.e === 'line') P(this.id === 'michael' ? 'Talk_with_Hands_Open' : 'Talk_Passionately', { from: this.id === 'michael' ? .4 : 1 + (e.len * 7 % 5), to: this.id === 'michael' ? Math.min(3.8, .6 + e.len) : 1.2 + (e.len * 7 % 5) + Math.min(3.6, e.len), speed: .9, fade: .35, out: .5, weight: .7 });
+  }
+  sling(g, h, dt) {
+    const s = g.s, use = g.fighting() || s.boss || h.act || h.brace || this.b.playing('do') && !s.scene && !(this.talk > 0); this.talk = Math.max(0, (this.talk || 0) - dt); this.armed = use ? 1.2 : Math.max(0, (this.armed || 0) - dt); this.slung += ((this.armed ? 0 : 1) - this.slung) * Math.min(1, dt * 9); const [a, b] = this.carry, k = this.slung;
+    a.matrixWorld.decompose(V, Q1, W1); b.matrixWorld.decompose(W2, Q2, W1); this.item.position.lerpVectors(V, W2, k); this.item.position.addScaledVector(W1.set(Math.cos(this.face_), .15, -Math.sin(this.face_)), .5 * Math.sin(k * Math.PI)); this.item.quaternion.slerpQuaternions(Q1, Q2, k);
   }
   head(o) { return this.b.bones.Head.getWorldPosition(o).setY(o.y + this.b.height * .035); }
   update(g, h, k, dt, player) {
     const b = this.b, r = b.root; if (!this.px) this.px = [h.x, h.y, h.z]; const q = this.prev || h, x = lerp(q.x, h.x, k), y = lerp(q.y, h.y, k), z = lerp(q.z, h.z, k); r.position.set(x, y, z); let d = h.face - this.face_; while (d > Math.PI) d -= 6.28319; while (d < -Math.PI) d += 6.28319; const dy = d * Math.min(1, dt * 16); this.face_ += dy; const M = g.s.mount, glide = M && M.kind === 'skate' && h.ride > 0 || h.swift > 0 && h.on && !h.act; r.rotation.set(h.pitch || 0, this.face_, -(h.roll || 0) + (glide ? .11 * Math.sin(g.s.t * 4.2 + this.b.height * 3) : 0), 'YXZ'); if (glide && !b.playing('skate')) b.play('RunFast', { tag: 'skate', loop: true, legs: 1, speed: .46, hold: true, fade: .25 }); if (!glide) b.stop('skate', .2); const seat = M && h.ride > 0 && ABOARD[M.kind] && ABOARD[M.kind][this.id]; if (seat && !b.playing('aboard')) b.play(seat[0], { tag: 'aboard', from: seat[1], to: seat[2], speed: .12, hold: true, legs: 1, fade: .25 }); if (!seat) b.stop('aboard', .3);
     const v = Math.hypot(h.vx, h.vz), run = T.heroes[h.id].run; if (!h.on && !b.playing('air') && (h.vy < -4 || h.glide)) this.up = b.play('Run_and_Leap', { tag: 'air', from: 1.9, to: 2.05, hold: true, legs: 1, fade: .22, weight: .8 }); if (h.on && b.playing('air')) b.stop('air', .14); if (!(h.run > 0) && b.playing('do') && b.shots.some((s) => s.loop && s.name === 'RunFast' && !s.end)) b.stop('do'); if (h.act === null && b.shots.some((s) => s.tag === 'do' && s.hold && !s.end && s.t >= s.to)) b.stop('do'); if (h.climbing > 0 && !b.playing('climb')) b.play('Fast_Ladder_Climb', { tag: 'climb', loop: true, speed: .8, legs: 1, hold: true }); if (!(h.climbing > 0)) b.stop('climb', .15); if (!h.caught) b.stop('caught', .3);
     b.update(dt, { speed: h.on && !glide && !(h.act && h.act.k === 'dodge') ? v : 0, lean: Math.min(.32, v / run * .2 * (h.id === 'joshua' ? 1.35 : 1)), turn: THREE.MathUtils.clamp(-dy / Math.max(dt, .001) * .12, -1, 1) }); r.updateMatrixWorld(true);
-    this.face.update(dt, this); if (this.hang && this.grip) { this.grip.parent.updateWorldMatrix(true, false); Q1.setFromRotationMatrix(M1.extractRotation(this.grip.parent.matrixWorld)).invert(); Q2.setFromAxisAngle(V.set(0, 1, 0), this.face_); this.sw = (this.sw || 0) * .94 + Math.sin(g.s.t * 5) * v * .0016; Q2.multiply(Q1b.setFromAxisAngle(V.set(1, 0, 0), this.sw * 2)); this.grip.quaternion.copy(Q1.multiply(Q2)); }
+    this.face.update(dt, this); if (this.carry) this.sling(g, h, dt); if (this.hang && this.grip) { this.grip.parent.updateWorldMatrix(true, false); Q1.setFromRotationMatrix(M1.extractRotation(this.grip.parent.matrixWorld)).invert(); Q2.setFromAxisAngle(V.set(0, 1, 0), this.face_); this.sw = (this.sw || 0) * .94 + Math.sin(g.s.t * 5) * v * .0016; Q2.multiply(Q1b.setFromAxisAngle(V.set(1, 0, 0), this.sw * 2)); this.grip.quaternion.copy(Q1.multiply(Q2)); }
     const sit = g.def.sits && Math.hypot(h.vx, h.vz) < .4 && !h.act ? g.def.sits(g, this.id) || '' : ''; if (sit !== (this.sit || '')) { this.sit = sit; if (sit === 'sleep') b.play('Sleep_Normally', { tag: 'sit', from: 1, to: 4, speed: .5, loop: true, legs: 1, fade: .05 }); else if (sit) b.play('Sit_Cross_Legged', { tag: 'sit', from: .4, to: 2.6, speed: .8, hold: true, legs: 1, fade: .5 }); else b.stop('sit', .4); } this.low = (this.low || 0) + ((sit === 'sleep' ? b.height * .03 : sit ? b.height * .2 : 0) - (this.low || 0)) * Math.min(1, dt * 2.6); if (this.low > .003) r.position.y -= this.low;
     this.cape.floor = y + .03; this.cape.update(dt, 1); if (this.rope) { this.rope.mesh.visible = !b.playing('read'); b.bones.RightHand.getWorldPosition(V); this.rope.update(dt, V, y + .02); }
     const waltz = (this.id === 'michael' || this.id === 'vanessa') && !!g.def.dance && !!g.def.dance(g); if (this.item) this.item.visible = !waltz && !(this.id === 'michael' && g.s.shots.some((s) => s.k === 'wheel'));
@@ -69,7 +73,7 @@ export class Hero {
 }
 // how each of us rides: who kneels at the prow, who sits, who stands on the runners behind
 const ABOARD = { sledge: { joshua: ['Kneel_on_One_Knee_and_Stand', .6, .66], daniel: ['Sit_Cross_Legged', 2, 2.6], vanessa: ['Sit_Cross_Legged', 2.4, 3], michael: ['Push_and_Walk_Forward', .5, .56] } };
-const M1 = new THREE.Matrix4(), Q1 = new THREE.Quaternion(), Q1b = new THREE.Quaternion(), Q2 = new THREE.Quaternion();
+const W1 = new THREE.Vector3(), W2 = new THREE.Vector3(), M1 = new THREE.Matrix4(), Q1 = new THREE.Quaternion(), Q1b = new THREE.Quaternion(), Q2 = new THREE.Quaternion();
 
 // ---- foes
 const BODY = { runner: ['wolf', 1.02, 'hollow'], wolf: ['wolf', 1.1, 'bound'], tickler: ['tickler', .95, 'bound'], guard: ['guard', 2.1, 'hollow'], archer: ['archer', 1.9, 'hollow'], clinker: ['clinker', 1.05, 'bound'], snowling: ['snowling', 1.08, 'bound'], ledgeling: ['gargoyle', 1.3, 'bound'], rider: ['guard', 2.1, 'hollow'], giant: ['golem', 6.2, 'hollow'], bellman: ['guard', 2.4, 'hollow'], twin: ['joshua', 1.4, 'hollow'], choir: ['archer', 2, 'hollow'] };

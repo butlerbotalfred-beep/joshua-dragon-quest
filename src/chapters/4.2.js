@@ -59,5 +59,5 @@ export default chapter('4.2', (c) => {
   c.part('berry2', 'berry', { x: POOL.x + 3, z: POOL.z + PR + 1.4, yaw: 0, fy: undefined }, {}); c.part('berry3', 'berry', { x: X - 3.6, z: RZ - 9, yaw: 0, fy: 0 }, {});
   c.minds = (g, h, inp, go) => { const l = g.leader(), i = IDS.indexOf(h.id); if (g.s.beat.i === 1 && g.s.beat.st === 'on' && (onPool(l) || dist(l, POOL) < PR + 2)) { go(shore.x - 1.4, shore.z + (i - 1.5) * 1.2, .4); return inp; } if (g.s.beat.i === 3 && g.s.beat.st === 'on') { go(RINK.x + (i - 1.5) * 1.5, RINK.z - 4.6, .4); return inp; } return null; };
   c.camera = (g) => (g.s.mount ? { pitch: .24, up: 1.7, dist: 7.6 } : null); c.lights = [[0, 'frost-river']];
-  c.view('wide', { d: D(R0) + 300, back: 0, up: 4.4, side: 1.4, look: [D(R0) + 332, 2], ride: 305, fov: 58 }); c.view('play', { d: R2 + 20, back: 0, up: 2.6, look: [R2 + 40, 2], fam: [R2 + 26] });
+  c.view('wide', { d: D(R0) + 308, back: 0, up: 2.8, side: 1.4, look: [D(R0) + 336, 2], ride: 305, fov: 56 }); c.view('play', { d: R2 + 20, back: 0, up: 2.6, look: [R2 + 40, 2], fam: [R2 + 26.4], cast: {}, pace: 2.6 });
 });

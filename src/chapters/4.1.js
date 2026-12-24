@@ -75,5 +75,5 @@ export default chapter('4.1', (c) => {
   c.lights = [[0, 'frost-noon'], [D(1, 53), 'frost-white', 5], [D(6, 170), 'frost-room', 3], [D(6, 183, UP), 'frost-white', 3], [D(2, 199), 'frost-room', 3], [D(1.5, 228, UP), 'frost-white', 3], [D(10, 262, UP + 4), 'frost-ridge', 14]];
   c.minds = (g, h, inp, go) => (g.s.beat.i === 0 && g.s.beat.st === 'on' ? c.snowMind(g, h, inp, go) : null);
   c.dress('snowvillage', { rooms: ROOM, dug: DUG, UP, bowl: BOWL, hollow: F });
-  c.view('wide', { d: 9, back: 3, up: 3, side: 2, look: [D(0, 44), 6], fam: [13] }); c.view('play', { d: D(1.5, 226), back: 0, up: 2.3, side: 2.6, look: [D(1.5, 217), 1.1], fam: [D(1.5, 220)] });
+  c.view('wide', { d: 9, back: 3, up: 3, side: 2, look: [D(0, 44), 4.6], fam: [15, 1.2], cast: {} }); c.view('play', { d: D(1.5, 226), back: 0, up: 2.3, side: 2.6, look: [D(1.5, 217), 1.1], fam: [D(1.5, 220.4), .6], cast: { michael: [-.6, -1.9, .35], vanessa: [-.4, 1.5, -.1], joshua: [.7, .5, .1], daniel: [1, -.8, .3] } });
 });

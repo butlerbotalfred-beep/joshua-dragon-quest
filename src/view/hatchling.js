@@ -1,10 +1,11 @@
 // The five eggs and who was in them. A hatchling has no skeleton: neck, wings, tail and legs are bent in the shader.
 import * as THREE from 'three';
 import { patch } from './air.js';
+import { warmEdge } from './people.js';
 import { groundAt } from '../sim/world.js';
 import { learnedBefore } from '../sim/sim.js';
 import { fbm2 } from '../core/math.js';
-const V = new THREE.Vector3(), W = new THREE.Vector3(), TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), wrap = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
+const V = new THREE.Vector3(), W = new THREE.Vector3(), TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), near = (a, b, k) => a + (b - a) * Math.min(1, k), wrap = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
 // who loves whom, how tall, how they fly, and the color of the light in the egg
 export const NESTLING = {
   speedy: { of: 'joshua', gift: 'gale', tall: .98, beat: 9, glow: [.5, 1.9, .5], shell: ['#1d5a34', '#7fce6a', '#d8c878'] },
@@ -39,7 +40,7 @@ export class Hatchling {
   constructor(id, m, group) {
     const N = NESTLING[id], B = BUILD[id]; this.id = id; this.of = N.of; this.height = N.tall; this.k = N.tall / m.tall; this.low = -m.low * this.k; this.root = new THREE.Group(); this.in = new THREE.Group(); this.root.add(this.in); group.add(this.root); const v4 = (...a) => ({ value: new THREE.Vector4(...a) });
     const u = this.u = { hHead: v4(0, 0, 0, 0), hWing: v4(0, 0, 0, 0), hTail: v4(0, 0, 0, 0), hStep: v4(0, 0, 0, 0), hTuck: { value: 0 }, hA: v4(...B.neck, ...B.head), hB: v4(...B.wing, B.over), hC: v4(...B.from, ...B.wrist), hD: v4(...B.leg), hE: { value: new THREE.Vector3(...B.tail, B.up) }, hGlow: { value: 0 } }, mat = this.mat = m.mat.clone(); mat.userData = {}; mat.envMapIntensity = 1.3;
-    patch(mat, (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + BEND).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nvec3 lP=position; little(lP,objectNormal);').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed=lP;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float hGlow;').replace('#include <opaque_fragment>', `{ float e=1.-abs(dot(normalize(normal),normalize(vViewPosition))); outgoingLight+=vec3(${N.glow.join(',')})*(pow(e,2.5)*.3*hGlow); }\n#include <opaque_fragment>`); }, 'little' + id);
+    patch(mat, (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + BEND).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nvec3 lP=position; little(lP,objectNormal);').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed=lP;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float hGlow;').replace('#include <opaque_fragment>', `{ float e=1.-abs(dot(normalize(normal),normalize(vViewPosition))); outgoingLight+=vec3(${N.glow.join(',')})*(pow(e,2.5)*.3*hGlow); }\n#include <opaque_fragment>`); }, 'little' + id); warmEdge(mat, .3, .6);
     const dep = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); dep.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + BEND).replace('#include <begin_vertex>', '#include <begin_vertex>\nvec3 lN=vec3(0.,1.,0.); little(transformed,lN);'); }; dep.customProgramCacheKey = () => 'littledepth';
     this.lod = []; m.scene.updateMatrixWorld(true); m.scene.traverse((o) => { if (!o.isMesh) return; const g = new THREE.BufferGeometry(), P = o.geometry.attributes.position, Q = o.geometry.attributes.normal, U = o.geometry.attributes.uv, n = P.count, p = new Float32Array(n * 3), q = new Float32Array(n * 3), t = new Float32Array(n * 2), nm = new THREE.Matrix3().getNormalMatrix(o.matrixWorld); for (let i = 0; i < n; i++) { V.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld).toArray(p, i * 3); V.fromBufferAttribute(Q, i).applyMatrix3(nm).normalize().toArray(q, i * 3); t[i * 2] = U.getX(i); t[i * 2 + 1] = U.getY(i); }
       g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(q, 3)); g.setAttribute('uv', new THREE.BufferAttribute(t, 2)); g.setIndex(o.geometry.index.clone()); const e = new THREE.Mesh(g, mat); e.customDepthMaterial = dep; e.scale.setScalar(this.k); e.frustumCulled = false; e.castShadow = e.receiveShadow = true; e.name = id; this.lod.push(e); this.in.add(e); }); this.lod.sort((a, b) => b.geometry.index.count - a.geometry.index.count).forEach((o, i) => { o.visible = i === 0; });
@@ -77,6 +78,8 @@ export function eggMesh(id, tall = .78) {
 }
 
 // ---- where they are: in the egg, in the scene in which they hatch, and ever after behind whoever they chose
+// where one may sit down: to the right or the left, how far on
+const SPOTS = [[1.05, -.35], [-1.05, -.35], [1.05, .7], [-1.05, .7], [1.7, .2], [-1.7, .2], [0, 1.3], [.8, 1.5], [-.8, 1.5]];
 export class Nestlings {
   static ids(c) { const have = learnedBefore(c.id).concat(c.data && c.data.knownAtStart || []), l = Object.keys(NESTLING).filter((k) => NESTLING[k].gift && have.includes(NESTLING[k].gift)); for (const b of c.beats) if (b.egg && !l.includes(b.egg.who)) l.push(b.egg.who); return c.nestlings === false ? [] : c.nestlings ? c.nestlings(l) : l; }
   static models(c) { return Nestlings.ids(c); }
@@ -95,9 +98,15 @@ export class Nestlings {
   follow(d, h, hv, dt) {
     const g = this.v.g, s = g.s, H = hv.b.root.position, sp = Math.hypot(h.vx, h.vz), side = d.of === 'daniel' || d.of === 'vanessa' ? -1 : 1, busy = g.fighting() || s.boss || h.ride || !h.on || h.climbing; d.idle = sp < .6 && !busy ? (d.idle || 0) + dt : 0; const c = Math.cos(h.face), q = Math.sin(h.face); let air = 1, tx, ty, tz, k = 5; d.look = null;
     if (d.dash) { const D = d.dash, u = D.t / .9; D.t += dt; const a = D.f + 1.2 * Math.sin(u * 6.28), r = 1 + 4.5 * Math.sin(Math.min(1, u) * Math.PI); tx = D.x + Math.sin(a) * r; tz = D.z + Math.cos(a) * r; ty = D.y + 1.3; k = 14; d.u.hGlow.value = 2; if (u >= 1) d.dash = null; }
-    else if (d.idle > 1.6) { const w = g.world, a = 1.05 * side, f = -.35, x = H.x + c * a + q * f, z = H.z - q * a + c * f, G = groundAt(w, s, x, z, H.y + 1).y; tx = x; tz = z; ty = Math.abs(G - H.y) < .7 ? G : H.y + 1.3; air = ty === G && d.p.y < G + .12 ? 0 : ty === G ? .7 : 1; k = 3.4; hv.head(d.eye = d.eye || new THREE.Vector3()); if (d.idle > 3) d.look = d.eye; }
-    else { const o = 1.5 * side, b = .35 - Math.min(.5, sp * .06); tx = H.x + c * o + q * b; tz = H.z - q * o + c * b; ty = H.y + 1.55 * Math.min(1.2, h.h / 1.3) + .14 * Math.sin(d.t * 1.7); }
+    else if (d.idle > 1.6) { const w = g.world; d.pick = (d.pick || 0) - dt; if (d.pick <= 0) { d.pick = 4; d.spot = SPOTS.map(([a, f]) => [a * side, f]).find(([a, f]) => !this.clear(d, H.x + c * a + q * f, H.y, H.z - q * a + c * f, .3)) || [1.05 * side, -.35]; } const [a, f] = d.spot, x = H.x + c * a + q * f, z = H.z - q * a + c * f, G = groundAt(w, s, x, z, H.y + 1).y; tx = x; tz = z; ty = Math.abs(G - H.y) < .7 ? G : H.y + 1.3; air = ty === G && d.p.y < G + .12 ? 0 : ty === G ? .7 : 1; k = 3.4; hv.head(d.eye = d.eye || new THREE.Vector3()); if (d.idle > 3) d.look = d.eye; }
+    else { const o = 1.5 * side, b = .35 - Math.min(.5, sp * .06); tx = H.x + c * o + q * b; tz = H.z - q * o + c * b; ty = H.y + 1.55 * Math.min(1.2, h.h / 1.3) + .14 * Math.sin(d.t * 1.7); ty += (d.up = near(d.up || 0, this.clear(d, tx, ty, tz), dt * 3)); }
     const dx = tx - d.p.x, dy = ty - d.p.y, dz = tz - d.p.z, far = Math.hypot(dx, dy, dz); if (far > 16) { d.put(tx, ty, tz, h.face); return d.update(dt, { air }); } const e = Math.min(1, dt * 4.5); d.v.x += (dx * k - d.v.x) * e; d.v.y += (dy * k - d.v.y) * e; d.v.z += (dz * k - d.v.z) * e; d.p.addScaledVector(d.v, dt); const vs = Math.hypot(d.v.x, d.v.z), want = vs > .8 ? Math.atan2(d.v.x, d.v.z) : d.idle > 2 ? h.face - side * .5 : h.face, turn = wrap(want - d.yaw); d.yaw += turn * Math.min(1, dt * 6); const G = g.world.height(d.p.x, d.p.z); if (d.p.y < G && G - d.p.y < 1) d.p.y = G; d.update(dt, { air, bank: clamp(-turn, -.7, .7) * d.air });
+  }
+  // how much higher it has to fly so that it is never between the camera and somebody
+  clear(d, x, y, z, low = .55) {
+    const C = this.v.cam3.position, dx = x - C.x, dz = z - C.z, D = Math.hypot(dx, dz); let up = 0; if (D < 1.5) return 0;
+    for (const id in this.v.heroes) { const h = this.v.g.s.heroes[id]; if (!h) continue; const a = h.x - C.x, b = h.z - C.z, L = Math.hypot(a, b); if (L < 2) continue; const off = Math.abs(dx * b - dz * a) / L, along = (dx * a + dz * b) / L; if (off > .95 || along > L + (low < .5 ? 2.5 : .4)) continue; const top = C.y + (h.y + h.h + .12 - C.y) * along / L + d.height * low; up = Math.max(up, (top - y) * Math.min(1, (.95 - off) * 4)); }
+    return Math.min(up, 2.2);
   }
   // told line by line: it cracks, there is a nose, and then there is no holding it
   hatch(E, dt) {

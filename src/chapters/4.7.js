@@ -54,5 +54,5 @@ export default chapter('4.7', (c) => {
   c.beat({ k: 'scene', d: L - 20, trig: 90, stage: { stay: 1 }, film: 'castle' });
   c.part('nightoffive', 'stone', { x: 4.4, z: 232, yaw: 0, fy: Y2 }, {}); c.dress('summit', { nest: NEST, rents: [G1, G2], wind: WIND, falls: [[C1, YN, Y1], [C2, Y1, Y2]], from: FROM, len: LEN, things: T3 }); c.lights = [[0, 'frost-summit'], [FROM - 14, 'frost-dawn', 20]];
   c.camera = (g) => (g.s.mount ? { pitch: .22, up: 1.9, dist: 8.2 } : null);
-  c.view('wide', { d: D(82), back: 0, up: 3, side: 2, look: [D(150), 6], fam: [D(90)] }); c.view('play', { d: FROM + 297, back: 0, up: 3.3, side: 1.6, look: [FROM + 330, .6], ride: 304, fov: 56, road: 1 });
+  c.view('wide', { d: D(82), back: 0, up: 3, side: 2, look: [D(150), 6], fam: [D(87.4), .3], cast: {} }); c.view('play', { d: FROM + 306, back: 0, up: 2.6, side: 1.2, look: [FROM + 330, 1.4], ride: 304, fov: 56, road: 1 });
 });

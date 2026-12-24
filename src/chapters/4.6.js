@@ -9,7 +9,7 @@ import { by, IDS, noise, off, look } from '../sim/frostpeak.js';
 import { dist, yawTo, wrap, turn, clamp } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st, PI = Math.PI;
 export default chapter('4.6', (c) => {
-  c.look('frost-wood'); c.skyline = false; c.cast = ['yeti', 'guard']; c.world.fall = 9; c.world.voidY = -30; c.ground = 'garden';
+  c.look('frost-wood'); c.skyline = false; c.cast = ['yeti', 'guard']; c.world.fall = 9; c.world.voidY = -30; c.ground = 'snowgarden';
   const O = { x: 0, z: 164, yaw: 0, fy: 0 }, R = 21, at = (a, r, y = 0) => ({ x: O.x + Math.sin(a) * r, z: O.z + Math.cos(a) * r, yaw: a, fy: y, y });
   c.route([[0, 0, 3, 3.4], [3, 16, 2, 3.4], [0, 34, 0, 4], [0, 46, 0, 6], [0, 112, 0, 6], [0, 122, 0, 4], [0, 136, 0, 5], [0, 146, 0, 16], [0, 164, 0, 21], [0, 182, 0, 14], [0, 194, 1, 4], [0, 204, 1, 4]], { kind: 'hill', rise: 7, from: 1.4, to: 12 }); c.area(O, R, { y: 0, soft: 5 });
   // a gap in the rim on one side: the bell will find it
@@ -74,5 +74,5 @@ export default chapter('4.6', (c) => {
   // in the last act, and afterwards, people sit down
   c.sits = (g, id) => (g.s.beat.i === 5 ? (g.s.vars.hush || 0) > { vanessa: 1.5, joshua: 5, daniel: 4, michael: 6.5 }[id] : g.s.beat.i === 6 && !!g.s.scene && id === 'vanessa');
   c.camera = (g) => (g.s.beat.i === 5 ? { dist: 10.5, pitch: .13, up: 2.6 } : g.s.boss && g.s.beat.i < 5 ? { dist: g.leader().y > 2 ? 9 : 11.6, pitch: .17, up: 2.2 } : null);
-  c.view('wide', { d: D(141), back: 0, up: 3.1, side: 5.4, look: [D(163), 3.3], fam: [D(149), 1], fov: 42, then: (g) => { const p = c.world.at(D(149), 1.2), P = g.s.parts; g.jump(3); for (const i of [0, 1, 2]) { P['chain' + i].st = P['knot' + i].st = 'tight'; } P.clapper.st = 'free'; P.iceshell.st = 'none'; g.s.beat.st = 'on'; g.def.beats[3].start(g); g.place(p.x, 0, p.z, 0); }, wait: 130 }); c.view('play', { d: D(66), back: 0, up: 2.1, side: 2.7, look: [D(84), 1.7], fam: [D(73), -.6] });
+  c.view('wide', { d: D(141), back: 0, up: 3.1, side: 5.4, look: [D(163), 3.3], fam: [D(149), 1], fov: 42, then: (g) => { const p = c.world.at(D(149), 1.2), P = g.s.parts; g.jump(3); for (const i of [0, 1, 2]) { P['chain' + i].st = P['knot' + i].st = 'tight'; } P.clapper.st = 'free'; P.iceshell.st = 'none'; g.s.beat.st = 'on'; g.def.beats[3].start(g); g.place(p.x, 0, p.z, 0); }, wait: 130 }); c.view('play', { d: D(66), back: 0, up: 2.1, side: 2.7, look: [D(84), 1.7], fam: [D(71.4), -.8], cast: {} });
 });

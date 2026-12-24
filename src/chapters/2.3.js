@@ -59,5 +59,5 @@ export default chapter('2.3', (c) => {
   c.beat({ k: 'walk', d: Z(232), goal: 3, to: L - 6 }); c.part('telescope', 'prop', { x: 1.6, z: 271.5, yaw: 0 }, { y: 15, r: 0, see: 'telescope' });
   c.beat({ k: 'talk', d: L - 5, lookout: true, start: (g) => g.show(9.5, [[-1.6, 17.4, 262, 3, 12, 390, 50], [0, 17.6, 268, 5, 13, 390, 34], [1.4, 17.6, 273, 5, 14, 390, 13], [1.5, 17.6, 273.4, 1, 13.4, 390, 10]]) });
   c.part('berry0', 'berry', c.at(30, -1.8), {}); c.part('berry1', 'berry', { x: -5.6, z: 88, yaw: 0 }, { y: 1.8 }); c.part('berry2', 'berry', { x: 5.4, z: 163, yaw: 0 }, { y: T1 });
-  c.box({ x: -5.2, z: 206.5, yaw: 0 }, 2.4, 1.6, .55, { y: Y2, see: false, surf: 'wood' }); c.dress('owlvillage', {}); c.view('wide', { d: Z(185), back: 0, up: 2.4, side: 3.4, look: [Z(214), 2.6, -1], fam: [Z(193.6)] }); c.view('play', { d: Z(82), back: 0, up: 2.1, side: 2, look: [Z(128, -7), 3], fam: [Z(91)] });
+  c.box({ x: -5.2, z: 206.5, yaw: 0 }, 2.4, 1.6, .55, { y: Y2, see: false, surf: 'wood' }); c.dress('owlvillage', {}); c.view('wide', { d: Z(185), back: 0, up: 2.4, side: 3.4, look: [Z(214), 2.6, -1], fam: [Z(185) + 6.8, 1.54], cast: {} }); c.view('play', { d: Z(82), back: 0, up: 2.1, side: 2, look: [Z(128, -7), 3], fam: [Z(82) + 6.8, 0.7], cast: {}, pace: 2.6 });
 });

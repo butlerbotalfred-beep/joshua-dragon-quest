@@ -9,7 +9,7 @@ import { turnTo } from '../sim/canopy.js';
 import { dist, yawTo, clamp } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st;
 export default chapter('3.2', (c) => {
-  c.look('cavern-ash'); c.lights = [[0, 'cavern-ash']]; c.skyline = false; c.world.fall = 7; c.world.voidY = -30; c.ground = 'ash';
+  c.look('cavern-ash'); c.lights = [[0, 'cavern-ash']]; c.skyline = false; c.world.fall = 7; c.world.voidY = -30; c.ground = 'ashslope';
   // over the flats, up a slope, past three geysers to a shelf, along it, up the hill that lets go, and out along the top
   const G0 = 104, SH = 10, R0 = [6, 204], hill = []; let hx = 6, hz = 204, a = .05; for (let i = 0; i <= 38; i++) { const u = i / 38; a = .85 * Math.sin(u * 9.2) * (.5 + .5 * u); hx += Math.sin(a) * 7; hz += Math.cos(a) * 7; hill.push([hx, hz, SH + 1 + 62 * u + 1.6 * Math.sin(u * 21), 5.4 + 1.6 * Math.sin(u * 17) ** 2]); }
   const top = hill[hill.length - 1], TY = top[2];
@@ -59,5 +59,5 @@ export default chapter('3.2', (c) => {
   c.beat({ k: 'walk', d: END + 34, to: L - 3 });
   c.part('berry0', 'berry', { x: -5.2, z: 17, yaw: 0, fy: 0 }, {}); c.part('berry1', 'berry', c.at(Z(140, 4), -3.2), {});
   c.dress('ashslope', { road: ROAD, hill: from, z: Z, shelf: SHELF, edge: FE }); c.cast = ['clinker'];
-  c.view('wide', { d: 1, back: 0, up: 2, side: 1, look: [Z(40), 3], fam: [4] }); c.view('play', { d: Z(90), back: 0, up: 2.2, side: 1.6, look: [Z(110), 4], fam: [Z(96)] });
+  c.view('wide', { d: 1, back: 0, up: 2, side: 1, look: [Z(40), 3], fam: [7.8, 0.1], cast: {} }); c.view('play', { d: Z(90), back: 0, up: 2.2, side: 1.6, look: [Z(110), 4], fam: [Z(90) + 6.8, 0.46], cast: {}, pace: 2.6 });
 });

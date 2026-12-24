@@ -9,15 +9,16 @@ import { crystal, thread } from './glass.js';
 import { buildRide } from './rides.js';
 import { maker, seedOf } from '../core/rng.js';
 import { block, join } from './shapes.js';
+import { names } from './names.js';
 import { live } from '../sim/world.js';
-export const SEE = {}, PART = {}, DRESS = {}, GROUND = {}, SHAPE = {};      // filled by the kits of each place
+export const SEE = names('shape'), PART = names('part'), DRESS = names('dress'), GROUND = names('ground'), SHAPE = names('loose block');      // filled by the kits of each place
 const MATS = {
   stone: () => surface('blocks', { scale: .42, top: 'moss', lo: .55, hi: .95, topK: .8 }), drystone: () => surface('cobble', { scale: .5, top: 'moss', lo: .5, hi: .9 }), rock: () => surface('rock', { scale: .33, top: 'moss', lo: .28, hi: .62 }), barerock: () => surface('rock', { scale: .33 }), bark: () => surface('bark', { scale: .36, top: 'moss', lo: .5, hi: .95, bump: 1.5 }), log: () => surface('bark', { scale: .5, top: 'moss', lo: .35, hi: .75 }),
   needles: () => leafy(leafTex('bough'), { cut: .36, thru: .75, still: true }),
-  wood: () => surface('planks', { scale: .55 }), beam: () => surface('planks', { scale: .8, color: 0x8a6a50 }), plaster: () => surface('plaster', { scale: .35, color: 0xf2e6cf }), thatch: () => surface('thatch', { scale: .5, top: 'moss', lo: .75, hi: 1.25, topK: .7 }), slate: () => surface('slate', { scale: .45 }), tile: () => surface('tile', { scale: .45 }), iron: () => surface('iron', { scale: .7, metal: .8 }), bronze: () => surface('bronze', { scale: .5, metal: .85, rough: .8 }), basalt: () => surface('basalt', { scale: .3 }), ice: () => { const m = surface('ice', { scale: .3, color: 0xe2f4ff, rough: .3 }); m.envMapIntensity = 1.8; m.emissive.set(0x3f7f9c); m.emissiveIntensity = .35; return m; }, snow: () => surface('snow', { scale: .3 }), cloth: () => surface('cloth', { scale: 1.6, side: THREE.DoubleSide }), hedge: () => surface('moss', { scale: .5, color: 0x52683a }), dark: () => new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 1 }),
+  wood: () => surface('planks', { scale: .55 }), beam: () => surface('planks', { scale: .8, color: 0x8a6a50 }), plaster: () => surface('plaster', { scale: .35, color: 0xf2e6cf }), thatch: () => surface('thatch', { scale: .5, top: 'moss', lo: .75, hi: 1.25, topK: .7 }), slate: () => surface('slate', { scale: .45 }), tile: () => surface('tile', { scale: .45 }), iron: () => surface('iron', { scale: .7, metal: .8 }), bronze: () => surface('bronze', { scale: .5, metal: .85, rough: .8 }), basalt: () => surface('basalt', { scale: .3 }), cloth: () => surface('cloth', { scale: 1.6, side: THREE.DoubleSide }), hedge: () => surface('moss', { scale: .5, color: 0x52683a }), dark: () => new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 1 }),
   glow: () => { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 1.9, .8) }); return m; }, crystal: () => crystal({ alpha: .62 }), thread: () => thread(1),
 };
-export const addMaterial = (n, f) => { MATS[n] = f; };
+export const addMaterial = (n, f) => { if (MATS[n]) throw new Error(`two kits both make a material called ${n}`); MATS[n] = f; };
 export class Kit {
   constructor(chapter, scene, { level } = {}) { this.c = chapter; this.w = chapter.world; this.level = level; this.root = new THREE.Group(); this.plants = new THREE.Group(); this.root.add(this.plants); scene.add(this.root); this.mats = {}; this.batches = {}; this.moving = []; this.parts = {}; this.ticks = []; this.r = maker(seedOf(chapter.id + 'kit')); this.garden = new Garden(chapter, this.plants); this.shapes = new Map(); this.lights = []; this.hears = {}; }
   // a piece of the scenery that answers when something happens in the rules

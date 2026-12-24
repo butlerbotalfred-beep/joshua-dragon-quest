@@ -75,5 +75,5 @@ export default chapter('2.2', (c) => {
   const hop = (g, h, inp, s) => { if (!h.on) { inp.a = 1; return; } const e = [397, 405.9, 414.9, 423.9]; if (s > 0 && e.some((z) => h.z > z - 1.3 && h.z < z + .1) || s < 0 && [397.3, 406.3, 415.3].some((z) => h.z < z + 1.2 && h.z > z - .1)) inp.a = 1; };
   c.beat({ k: 'walk', d: Z(424.6), bot: (g, h, inp, bot) => { if (h.z > 425) return false; const i = h.z < 397.2 ? 0 : P.findIndex((z) => h.z < z + 3), z = i < 0 ? 427 : P[i], x = i < 0 ? 0 : g.s.parts['swing' + i].ox; if (h.on || !bot.air) bot.go(g, h, x, z + (h.z > z - 3.4 ? 4 : 0), inp, .3); hop(g, h, inp, 1); return true; } });
   c.part('berry0', 'berry', c.at(Z(43), -2.6), {}); c.part('berry1', 'berry', { x: 3.6, z: 187, yaw: 0 }, { y: .6 }); c.part('berry2', 'berry', c.at(Z(390), -2.8), {}); c.part('carabiner', 'treasure', c.at(Z(308), -3.4), { keepsake: 'carabiner' });
-  c.dress('bridges', {}); c.view('wide', { d: 5, back: 0, up: 3, side: -2.5, look: [45, -1], fam: [11.5] }); c.view('play', { d: 405, back: 0, up: 2.4, side: -2, look: [440, 1], fam: [412, .4] });
+  c.dress('bridges', {}); c.view('wide', { d: 5, back: 0, up: 3, side: -2.5, look: [45, -1], fam: [11.8, -2], cast: {} }); c.view('play', { d: 405, back: 0, up: 2.4, side: -2, look: [440, 1], fam: [411.8, -1.7], cast: {}, pace: 2.6 });
 });

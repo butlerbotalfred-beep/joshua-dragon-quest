@@ -24,7 +24,7 @@ const raked = (m) => patch(m, (s) => {
     .replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\ngRake=rake(vWP.xz); diffuseColor.rgb*=1.0-.20*(.5-.5*gRake.z)*step(.001,abs(gRake.z))-.10*gRake.w*mn(vWP.xz*2.6);')
     .replace('#include <lights_physical_fragment>', '{ vec2 q=vWP.xz*1.35; float e=.12, h0=mn(q), hx=mn(q+vec2(e,0.0)), hz=mn(q+vec2(0.0,e)); vec2 f=vec2(hx-h0,hz-h0)/e*1.1*gRake.w; normal=normalize(normal-(viewMatrix*vec4(gRake.x*.75+f.x,0.0,gRake.y*.75+f.y,0.0)).xyz); }\n#include <lights_physical_fragment>');
 }, 'raked');
-GROUND.garden = { ...GROUND.deepsnow, then2: (m) => raked(GROUND.deepsnow.then2(m)) };
+GROUND.snowgarden = { ...GROUND.deepsnow, then2: (m) => raked(GROUND.deepsnow.then2(m)) };
 addMaterial('crustice', () => deepIce({ tint: [.34, .62, .76], deep: [.05, .20, .32], snow: .26, scale: .55, crack: 1.5, rough: .13, glow: .1 })); addMaterial('shellice', () => deepIce({ tint: [.40, .72, .88], deep: [.08, .30, .46], snow: .1, scale: .3, rough: .1, glow: .3, alpha: .72 }));
 addMaterial('chimeglass', () => new THREE.MeshPhysicalMaterial({ color: 0xbfe4f4, roughness: .06, metalness: 0, envMapIntensity: 2.4, transparent: true, opacity: .74, emissive: 0x16324a }));
 const BLIND = lookOf('frost-garden'); addLook('frost-blind', { ...BLIND, sunPower: 1.5, skyPower: .3, fogDensity: .034, fogHeight: .004, fogColor: '#3a4f78', fogTowardSun: '#566c98', high: .7, stars: 0, aurora: 0, clouds: 0, open: 0, exposure: 1.12, lantern: 2.4 });

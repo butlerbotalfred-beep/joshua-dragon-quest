@@ -1,5 +1,6 @@
 // What stands in the prologue's meadow and in the deep woods: baskets, levers, webs, the hollow oak, the mill, the roots, the standing stones.
 import * as THREE from 'three';
+import { names } from './names.js';
 import { SEE, PART, DRESS, GROUND, addMaterial } from './kit.js';
 import { block, tube, ball, ring, cord, lathe, at, join, plate } from './shapes.js';
 import { trunkShape, rockShape } from './scatter.js';
@@ -76,7 +77,7 @@ const KEEP = { cricket: () => join([at(ball(.09, 10), 0, .1, 0, 0, 0, 0, [.7, .7
 PART.treasure = (k, p, g) => { const st = mesh(k.own('stump', () => join([at(tube(.34, .27, .46, 16, 2), 0, -.06, 0), ...[0, 1, 2, 3, 4].map((i) => cord([[Math.sin(i * 1.3) * .24, .18, Math.cos(i * 1.3) * .24], [Math.sin(i * 1.3) * .42, .02, Math.cos(i * 1.3) * .42], [Math.sin(i * 1.3) * .62, -.1, Math.cos(i * 1.3) * .62]], .07, 8, 6, (t) => 1.2 - .8 * t))])), k.mat('log')), key = KEEP[p.keepsake] ? p.keepsake : 'any', it = mesh(k.own('keep' + key, KEEP[key]), k.mat(key === 'thimble' ? 'bronze' : key === 'apron' ? 'cloth' : 'wood'), 0, .4, 0), au = mesh(k.own('keepglow', () => at(ring(.3, .012, 30, 5), 0, 0, 0, 0, Math.PI / 2)), k.mat('gold'), 0, .42, 0); au.castShadow = false; g.add(st, it, au); return { set: (s) => { it.visible = au.visible = s === 'here'; }, tick: (s, dt, G) => { g.visible = !(p.off && p.off(G)); it.rotation.y = G.s.t * .5; au.scale.setScalar(.9 + .15 * Math.sin(G.s.t * 2.4)); } }; };
 PART.friend = () => ({});                                       // friends are living things: see beasts.js
 // ---- one of a kind, by the name the chapter gave it
-export const PROP = {}; PART.prop = (k, p, g, r) => (PROP[p.id] || PROP[p.id.replace(/[-]?(\d+|[a-z])$/, '')] || (() => ({})))(k, p, g, r);
+export const PROP = names('prop'); PART.prop = (k, p, g, r) => (PROP[p.id] || PROP[p.id.replace(/[-]?(\d+|[a-z])$/, '')] || (() => ({})))(k, p, g, r);
 
 // ---- the meadow and the festival road
 const loaded = (k) => join([...[0, 1, 2, 3, 4].map((i) => at(barrel(), (i % 2 - .5) * .9, .8, (i - 2) * .72, i, 0, 0, .8))]);

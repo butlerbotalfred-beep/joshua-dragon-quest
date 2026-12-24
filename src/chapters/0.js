@@ -47,5 +47,5 @@ export default chapter('0', (c) => {
   c.trees(4, 158, { see: 'oak', step: 17, near: 6, far: 24, r: [.34, .6], gap: 6, h: 6, tall: 8, clear: [[84, 106]] });
   for (let i = -3; i <= 3; i++) { const p = c.at(L - 1.2, i * 3.6); c.box(p, 1.8, .85, .35, { see: 'lowwall' }); }
   c.box(c.at(L - .7), 40, 9, .3, { see: false, clear: 1 });   // nobody goes over the wall and down the hill
-  c.view('wide', { d: 208, back: 0, up: 2.3, side: 2.2, look: [L, 1.9], fam: [222, .6] }); c.view('play', { d: 58, back: 7, up: 2.3, look: [84, 1.2], fam: [55] });
+  c.view('wide', { d: 208, back: 0, up: 2.3, side: 2.2, look: [L, 1.9], fam: [214.8, 0.82], cast: {} }); c.view('play', { d: 58, back: 7, up: 2.3, look: [84, 1.2], fam: [57.8, -0.5], cast: {}, pace: 2.6 });
 });

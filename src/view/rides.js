@@ -1,11 +1,12 @@
 // What a ride looks like: the thing that carries the family, the water or rail under it, and whatever stands in its way.
 import * as THREE from 'three';
+import { names } from './names.js';
 import { block, tube, ball, ring, cord, at, join } from './shapes.js';
 import { AIR, AIR_PARS } from './air.js';
 import { limb } from './bough.js';
 import { maker } from '../core/rng.js';
 import { noise2 } from '../core/math.js';
-export const CRAFT = {}, THING = {};                         // filled here and by the kits of the places
+export const CRAFT = names('craft'), THING = names('thing');                         // filled here and by the kits of the places
 const mesh = (g, m, x = 0, y = 0, z = 0) => { const q = new THREE.Mesh(g, m); q.position.set(x, y, z); q.castShadow = !m.transparent; q.receiveShadow = true; return q; };
 // running water along a road: clear in the middle, white where it is quick and along its edges
 export const streamMat = (o = {}) => new THREE.ShaderMaterial({ transparent: true, uniforms: { ...AIR, sp: { value: o.speed ?? 7 }, tint: { value: new THREE.Color(o.color ?? 0x2f8f8a) }, deep: { value: new THREE.Color(o.deep ?? 0x0c3238) } }, vertexShader: 'varying vec2 u; varying vec3 p,n; void main(){ u=uv; vec4 w=modelMatrix*vec4(position,1.0); p=w.xyz; n=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }',

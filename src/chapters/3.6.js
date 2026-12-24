@@ -18,7 +18,7 @@ export default chapter('3.6', (c) => {
 
   // ---- Shade. The light comes straight down the hall from a furnace door. Behind a fin of stone it is cool, and behind a block of ice, for as long as there is a block of ice
   const HOT = [46, 97], FIN = [58, 70, 82].map((z, i) => ({ z, x: i % 2 ? 3.5 : -3.5, hx: 2.2 })), back = (i) => (i < 0 ? { x: 1, z: 44.4 } : { x: FIN[i].x * .72, z: FIN[i].z - 1.9 });
-  FIN.forEach((f, i) => c.box({ x: f.x, z: f.z, yaw: 0, fy: 0 }, f.hx, 4.6, .55, { see: 'fin', seed: i }));
+  FIN.forEach((f, i) => c.box({ x: f.x, z: f.z, yaw: 0, fy: 0 }, f.hx, 4.6, .55, { see: 'hallfin', seed: i }));
   const melt = (g) => by(g, { easy: 13, medium: 8.6, hard: 7 }), lane = (g) => g.s.blocks.filter((b) => b.lane && b.life > 0).sort((a, b) => b.z - a.z)[0];
   const shade = (g, x, z) => { if (z < HOT[0] || z > HOT[1]) return true; for (const f of FIN) if (z < f.z && z > f.z - 5.2 && Math.abs(x - f.x) < f.hx + .45) return true; for (const b of g.s.blocks) if (b.k === 'ice' && z < b.z + .2 && z > b.z - 1.8 - 4.2 * b.life / (b.full || 90) && Math.abs(x - b.x) < b.r + .5) return true; return S(g, 'shutter') === 'on'; };
   c.shade = shade; c.part('shutter', 'lever', { x: 3.2, z: 99, yaw: 0, fy: 0 }, { on: { off: { use: 'on' } }, r: 1.7, stand: false });
@@ -68,9 +68,9 @@ export default chapter('3.6', (c) => {
   const RR = 13.5, RAFT = 4.2, VENT = [2.12, -2.12, .3], DIR = [-1, 1, 1], TOP = 5.4; c.cyl({ x: O.x, z: O.z, fy: -14 }, 3.9, 23, { see: false });
   c.part('raft', 'prop', O, { y: 0, st: 'in', r: 0, see: false }); c.cyl({ x: O.x, z: O.z, fy: -1.3 }, RAFT, 1.3, { mover: 'raft', when: ['raft', 'out'], see: 'raft' });
   VENT.forEach((a, i) => c.part('vent' + i, 'prop', at(a, 20.2, 1.4), { st: 'shut', on: { shut: { cloud: 'cold' } }, r: 4.6, see: 'vent', n: i, off: (g) => g.s.beat.i !== 4 }));
-  const plate = VENT.map((a, i) => [0, 1, 2, 3, 4, 5].slice(0, i === 2 ? 6 : 5).map((n) => at(a + DIR[i] * n * (i === 2 ? .165 : .19), 8.3 - n * .16, .9 * (n + 1)))); plate.forEach((P, i) => P.forEach((p, n) => c.cyl({ ...p, fy: p.y - .7 }, 1.15, .7, { when: ['vent' + i, 'cold'], see: 'plate', seed: i * 7 + n, side: i })));
-  const hump = at(-.35, 5.7, 3.6); c.cyl({ ...hump, fy: 2.8 }, 1.5, .8, { when: ['vent2', 'cold'], see: 'plate', seed: 40, side: 2 });
-  [0, 1].forEach((i) => c.cyl({ ...at(VENT[i] + DIR[i] * .96, 6.7), fy: 3.75 }, 2.1, .8, { when: ['vent' + i, 'cold'], see: 'plate', seed: 50 + i, side: i }));   // his shoulders: room for two
+  const plate = VENT.map((a, i) => [0, 1, 2, 3, 4, 5].slice(0, i === 2 ? 6 : 5).map((n) => at(a + DIR[i] * n * (i === 2 ? .165 : .19), 8.3 - n * .16, .9 * (n + 1)))); plate.forEach((P, i) => P.forEach((p, n) => c.cyl({ ...p, fy: p.y - .7 }, 1.15, .7, { when: ['vent' + i, 'cold'], see: 'hallplate', seed: i * 7 + n, side: i })));
+  const hump = at(-.35, 5.7, 3.6); c.cyl({ ...hump, fy: 2.8 }, 1.5, .8, { when: ['vent2', 'cold'], see: 'hallplate', seed: 40, side: 2 });
+  [0, 1].forEach((i) => c.cyl({ ...at(VENT[i] + DIR[i] * .96, 6.7), fy: 3.75 }, 2.1, .8, { when: ['vent' + i, 'cold'], see: 'hallplate', seed: 50 + i, side: i }));   // his shoulders: room for two
   const knots = [at(VENT[0] - 1, 5.2, 4.6), at(VENT[1] + 1, 5.2, 4.6), at(-.35, 4.5, 3.8)]; knots.forEach((p, i) => c.part('knot' + i, i < 2 ? 'bond' : 'knot', p, { r: 1.9, tall: 2.2, see: 'bond', ...(i < 2 ? {} : { on: { tight: { any: 'open' } } }), off: (g) => g.s.beat.i !== 4 || S(g, 'vent' + i) !== 'cold' }));
   const raftAt = (g) => { const p = g.s.parts.raft; return { x: O.x + p.ox, y: 0, z: O.z + p.oz }; }, onRaft = (g, h) => dist(h, raftAt(g)) < RAFT + .3 && h.y < .6;
   c.raft = raftAt;
@@ -114,5 +114,5 @@ export default chapter('3.6', (c) => {
     if (B.act === 3) { if (sits(g, h.id)) { go(SEAT[h.id].x, SEAT[h.id].z, .3, .45); } return inp; } return null; };
   c.part('berry0', 'berry', { x: 5.2, z: 74, yaw: 0, fy: 0 }, {});
   c.world.keep = (x, z) => Math.hypot(x - O.x, z - O.z) < 23.4; c.dress('golemhall', { O });
-  c.view('wide', { d: Z(101), back: 0, up: 2.7, side: 2.2, look: [Z(123), 17.2], fam: [Z(109), 0] }); c.view('play', { d: Z(48), back: 0, up: 2.2, side: 1.4, look: [Z(70), 2], fam: [Z(53)] });
+  c.view('wide', { d: Z(101), back: 0, up: 2.7, side: 2.2, look: [Z(123), 17.2], fam: [Z(101) + 6.8, 0.82], cast: {} }); c.view('play', { d: Z(48), back: 0, up: 2.2, side: 1.4, look: [Z(70), 2], fam: [Z(48) + 6.8, 0.34], cast: {}, pace: 2.6 });
 });

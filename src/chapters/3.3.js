@@ -51,7 +51,7 @@ export default chapter('3.3', (c) => {
   c.part('whistle', 'treasure', { x: A.x - 1.6, z: 95.6, yaw: 0, fy: U + 3.4 }, { keepsake: 'whistle' }); c.box({ x: A.x - 1.6, z: 95.4, yaw: 0, fy: U }, 1.6, 3.4, 1, { see: 'boilershelf', surf: 'metal' });
 
   // ---- the Watcher: a furnace with an eye. The draft down the hall takes a cloud along, and whoever keeps inside it
-  const EYE = { x: 0, z: 160, y: U + 3.4 }, HALL = [127, 155], NICHE = 141.4, cover = (h) => Math.abs(h.x) > 2.4 && h.z > NICHE - 2.6 && h.z < NICHE + .2; for (const x of [-4, 4]) c.box({ x, z: NICHE + .8, yaw: 0, fy: U }, 1.9, 3.6, .6, { see: 'fin' });
+  const EYE = { x: 0, z: 160, y: U + 3.4 }, HALL = [127, 155], NICHE = 141.4, cover = (h) => Math.abs(h.x) > 2.4 && h.z > NICHE - 2.6 && h.z < NICHE + .2; for (const x of [-4, 4]) c.box({ x, z: NICHE + .8, yaw: 0, fy: U }, 1.9, 3.6, .6, { see: 'hallfin' });
   const seen = (g, h) => h.z > HALL[0] && h.z < HALL[1] && !cover(h) && !inCloud(g, h); c.eye = EYE;
   c.step((g, dt) => { const s = g.s, v = s.vars; if (s.beat.i !== 3 || s.beat.st !== 'on') return; for (const q of s.clouds) if (q.z > HALL[0] - 5 && q.z < HALL[1]) { q.z += 2.7 * dt; if (!q.long) { q.long = 1; q.life = 10; } } const shutEye = s.diff === 'easy' && s.t % 7 > 4.4; if (!!v.lid !== shutEye) { v.lid = shutEye ? 1 : 0; g.ev('eyelid', { on: v.lid }); }
     const h = s.players.map((p) => s.heroes[p.hero]).find((q) => !q.caught && seen(g, q)); v.gaze = clamp((v.gaze || 0) + (h && !shutEye ? dt / { easy: 1.6, medium: 1.05, hard: .8 }[s.diff] : -dt * 1.5), 0, 1); if (h && v.gaze > .15 && !v.told) { v.told = 1; g.ev('eyesees', { id: h.id }); } if (!h) v.told = 0;
@@ -73,5 +73,5 @@ export default chapter('3.3', (c) => {
     if (t.seen !== undefined && t.seen < WAKE.length - 1 && !(g.s.watch > 0) && t.t < WAKE[t.seen + 1][0] - .4) t.t = 40; const i = Math.min(WAKE.length - 1, WAKE.filter((q) => t.t >= q[0]).length - 1);
     if (i !== t.seen && t.t < 39) { t.seen = i; g.show(WAKE[i][1], WAKE[i][2]); } const n = t.t >= 39 ? 5 : t.t > WAKE[i][0] + 1.2 ? WAKE[i][3] : t.w || 0; if (n > (t.w || 0)) { t.w = n; g.ev('fan', { n }); if (n === 5) say(g, c.lines('3.3p', 7)); } } });
   c.part('berry0', 'berry', c.at(Z(34), -3.6), {}); c.part('berry1', 'berry', { x: B.x + 5, z: 92.4, yaw: 0, fy: U }, {}); c.part('berry2', 'berry', { x: -4, z: 139.6, yaw: 0, fy: U }, {});
-  c.dress('works', { U, A, B, C, eye: EYE, floor: [164.5, 187.5], pressure: part3 }); c.view('wide', { d: Z(72), back: 0, up: 4.6, side: 1.2, look: [Z(100), 5.6], fam: [Z(81)] }); c.view('play', { d: Z(47), back: 0, up: 2, side: 1.4, look: [Z(60), 4.4], fam: [Z(52)] });
+  c.dress('works', { U, A, B, C, eye: EYE, floor: [164.5, 187.5], pressure: part3 }); c.view('wide', { d: Z(72), back: 0, up: 4.6, side: 1.2, look: [Z(100), 5.6], fam: [Z(72) + 6.8, 0.22], cast: {} }); c.view('play', { d: Z(47), back: 0, up: 2, side: 1.4, look: [Z(60), 4.4], fam: [Z(47) + 6.8, 0.34], cast: {}, pace: 2.6 });
 });

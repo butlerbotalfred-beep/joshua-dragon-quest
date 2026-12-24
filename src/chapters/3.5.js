@@ -94,5 +94,5 @@ export default chapter('3.5', (c) => {
   c.part('berry0', 'berry', c.at(Z(30), -3.4), {}); c.part('berry1', 'berry', { x: 7.4, z: 107, yaw: 0, fy: F }, {}); c.part('berry2', 'berry', { x: -7.6, z: 133, yaw: 0, fy: F }, {});
   c.part('firstbell', 'stone', { x: 7.6, z: 115, yaw: 0, fy: F }, {}); c.part('glove', 'treasure', { x: -7.6, z: 114.5, yaw: 0, fy: F }, { keepsake: 'glove' });
   c.dress('oldforge', { F, O }); c.dress('nest', { ...c.nest, z: 168.1, beat: 4 });
-  c.view('wide', { d: Z(179), back: 0, up: 3.2, side: -4.6, look: [Z(222), 4.2, .5], fam: [Z(186), -.6] }); c.view('play', { d: Z(57), back: 0, up: 2, side: 1.2, look: [Z(76), .6], fam: [Z(63)] });
+  c.view('wide', { d: Z(179), back: 0, up: 3.2, side: -4.6, look: [Z(222), 4.2, .5], fam: [Z(179) + 6.8, -3.26], cast: {} }); c.view('play', { d: Z(57), back: 0, up: 2, side: 1.2, look: [Z(76), .6], fam: [Z(57) + 6.8, 0.22], cast: {}, pace: 2.6 });
 });
