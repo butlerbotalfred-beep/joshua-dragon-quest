@@ -5,7 +5,8 @@ export class Menus {
   constructor(root, { input, settings, sound = null }) { this.root = root; this.input = input; this.set = settings; this.stack = []; this.sound = sound; this.fadeE = el('fade'); root.append(this.fadeE); }
   get open() { return this.stack.length > 0; }
   get top() { return this.stack[this.stack.length - 1]; }
-  // s: { cls, bg, title, text, items or tabs, back, foot, any }
+  // s: { cls, bg, title, text, items or tabs, back, foot, any, on }; with `on` the screen reads the buttons itself
+  // an item may have a picture (im: a file, pic: ready html), a heading before it (head), a class and a style of its own
   push(s) { if (this.top) this.top.e.style.display = 'none'; this.stack.push(s); this.draw(s); return s; }
   swap(s) { this.pop(true); return this.push(s); }
   pop(quiet) { const s = this.stack.pop(); if (!s) return; s.e.remove(); if (s.closed) s.closed(); if (this.top && !quiet) { this.top.e.style.display = ''; this.redraw(); } }
@@ -16,11 +17,11 @@ export class Menus {
     e.innerHTML = `${bg}<div class="in">${s.title ? `<h${s.big ? 1 : 2}>${s.title}</h${s.big ? 1 : 2}>` : ''}${s.text ? `<p>${s.text}</p>` : ''}</div>`; const box = e.querySelector('.in'); let i = 0; s.els = [];
     if (s.tabs) { const t = el('tabs'); s.tabs.forEach((name, n) => { const b = this.item({ t: name, do: () => { s.tab = n; s.at = 0; this.redraw(); } }, i++, s); if (n === (s.tab || 0)) b.classList.add('on'); t.append(b); }); box.append(t); }
     if (s.html) box.append(el('body', typeof s.html === 'function' ? s.html() : s.html));
-    const l = el(s.list || 'list'); for (const it of items) if (!it.gone) l.append(this.item(it, i++, s)); box.append(l); s.noteE = el('note'); if (!s.any) box.append(s.noteE);
+    const l = el(s.list || 'list'); for (const it of items) if (!it.gone) { if (it.head) l.append(el('head', it.head)); l.append(this.item(it, i++, s)); } box.append(l); s.noteE = el('note'); if (!s.any) box.append(s.noteE);
     if (s.foot !== false) e.append(el('foot', s.any ? '' : `<span>${button(this.input, 'a')} Choose</span>${s.back !== false ? `<span>${button(this.input, 'b')} Back</span>` : ''}`)); this.root.insertBefore(e, this.fadeE); const first = (s.tabs ? s.tabs.length : 0) + (s.first || 0); this.go(s, Math.min(s.els.length - 1, at ?? first), true); this.dev = this.input.last;
   }
   item(it, i, s) {
-    const b = el('item', '', 'button'); b.type = 'button'; const v = it.get ? it.get() : undefined; b.innerHTML = `${it.im !== undefined ? `<span class="im" style="${it.im ? `background-image:url(${it.im})` : ''}"></span>` : ''}${it.ic ? icon(it.ic) : ''}${it.sub ? `<b>${it.t}</b><small>${it.sub}</small>` : `<span>${it.t}</span>`}${it.bar ? `<span class="bar"><i style="width:${Math.round(v * 100)}%"></i></span>` : it.get ? `<span class="v">${it.say ? it.say(v) : v}</span>` : ''}`; if (it.off) b.disabled = true;
+    const b = el('item ' + (it.cls || ''), '', 'button'); if (it.style) b.style.cssText = it.style; b.type = 'button'; const v = it.get ? it.get() : undefined; b.innerHTML = `${it.im !== undefined ? `<span class="im" style="${it.im ? `background-image:url(${it.im})` : ''}"></span>` : ''}${it.pic || ''}${it.ic ? icon(it.ic) : ''}${it.sub ? `<b>${it.t}</b><small>${it.sub}</small>` : `<span>${it.t}</span>`}${it.bar ? `<span class="bar"><i style="width:${Math.round(v * 100)}%"></i></span>` : it.get ? `<span class="v">${it.say ? it.say(v) : v}</span>` : ''}`; if (it.off) b.disabled = true;
     b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') this.go(s, i, true); }); b.addEventListener('click', () => { this.go(s, i, true); if (it.hold) return; this.press(s, 1); }); if (it.hold) { const up = () => { it.t0 = 0; }; b.addEventListener('pointerdown', () => { it.t0 = performance.now(); }); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); } b._it = it; s.els[i] = b; return b;
   }
   go(s, i, quiet) { if (i < 0 || !s.els[i]) return; if (s.els[s.at]) s.els[s.at].classList.remove('at'); const same = s.at === i; s.at = i; const b = s.els[i]; b.classList.add('at'); if (b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (s.noteE) s.noteE.textContent = b._it.note || ''; if (!quiet && !same && this.sound) this.sound.ui('move'); if (b._it.see) b._it.see(); }
@@ -28,7 +29,7 @@ export class Menus {
   // nearest thing in that direction, whatever the layout
   seek(s, dx, dy) { const a = s.els[s.at]; if (!a) return; const r = a.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let best = -1, bd = 1e9; s.els.forEach((e, i) => { if (i === s.at) return; const q = e.getBoundingClientRect(), x = q.left + q.width / 2 - cx, y = q.top + q.height / 2 - cy, f = x * dx + y * dy; const gap = dx ? (dx > 0 ? q.left - r.right : r.left - q.right) : dy > 0 ? q.top - r.bottom : r.top - q.bottom; if (f <= 4 || gap < -8) return; const d = f + Math.abs(dx ? y : x) * (dx ? 3 : .35); if (d < bd) { bd = d; best = i; } }); if (best >= 0) this.go(s, best); }
   update(m, dt) {
-    const s = this.top; if (!s) return; if (this.dev !== this.input.last) this.redraw(); if (s.any) { if (m.ok || m.pause || m.x || m.y || s.touched) s.any(); return; } const cur = s.els[s.at], it = cur && cur._it;
+    const s = this.top; if (!s) return; if (s.on) { s.on(m, dt); return; } if (this.dev !== this.input.last) this.redraw(); if (s.any) { if (m.ok || m.pause || m.x || m.y || s.touched) s.any(); return; } const cur = s.els[s.at], it = cur && cur._it;
     if (it && it.hold) { const down = m.okHeld || it.t0; it.h = down ? (it.h || 0) + dt : 0; cur.style.backgroundImage = it.h ? `linear-gradient(90deg,#e9c78470 ${it.h / it.hold * 100}%,#0000 0)` : ''; if (it.h >= it.hold) { it.h = 0; it.t0 = 0; it.do(); return; } }
     if (m.up) this.seek(s, 0, -1); else if (m.down) this.seek(s, 0, 1); else if (m.left) it && it.set ? this.press(s, -1) : this.seek(s, -1, 0); else if (m.right) it && it.set ? this.press(s, 1) : this.seek(s, 1, 0); else if (m.ok && !(it && it.hold)) this.press(s, 1); else if ((m.back || m.pause) && s.back !== false) { if (this.sound) this.sound.ui('back'); s.back ? s.back() : this.pop(); } else if (s.tabs && (m.lb || m.rb)) { s.tab = ((s.tab || 0) + (m.rb ? 1 : s.tabs.length - 1)) % s.tabs.length; this.redraw(); }
   }

@@ -25,6 +25,7 @@ for (const id of READY) { const w0 = bad.length, ch = (await load(id)).make(), p
 // 6. licenses beside what is not ours; files that are too large to read
 for (const d of fs.readdirSync(path.join(root, 'vendor'))) if (!walk('vendor/' + d).some((f) => /licen[cs]e|OFL|NOTICE/i.test(f))) say(`vendor/${d} has no license beside it`);
 for (const f of walk('src')) { const n = read(f).split('\n').length; if (n > 500) say(`${f} has ${n} lines`); }
+{ const { secrets, file } = await import('./secrets.mjs'); if (fs.readFileSync(file, 'utf8') !== await secrets()) say('data/secrets.js is out of date: npm run secrets'); }
 if (process.argv.includes('--json')) console.log(JSON.stringify({ bad, results }));
 else console.log(bad.length ? bad.map((b) => '  x ' + b).join('\n') + `\n${bad.length} to put right` : `check passed: ${READY.length} chapters, ${script.length} scenes, nothing to put right`);
 process.exitCode = bad.length ? 1 : 0;
