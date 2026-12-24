@@ -94,7 +94,7 @@ No new things. Three rounds over the whole game, each from the title to the cred
 
 - The whole suite, on one commit, from nothing.
 - The game opens on the Mac by a double-click on **a new launcher in a new folder** beside the old one. The old launcher and the old game stay as they are.
-- `docs/longform/build/REPORT.md`: what was built, what was checked and how, what only people can judge and has not been judged, what changed from the plan and why, what it cost in credits, what could come next.
+- A new `docs/longform/build/REPORT.md`: what was built, what was checked and how, what only people can judge and has not been judged, what changed from the plan and why, what it cost in credits, what could come next.
 - **It is not merged into `main` and not published.** That is Michael's to decide.
 
 **The plan is satisfied** when every row that needs only the cloud has passed on that commit, and every row that needs a device or a person is either passed by one or named in the report as not tested. Until then, or until something outside stops all remaining work, go on.

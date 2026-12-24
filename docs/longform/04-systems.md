@@ -94,7 +94,7 @@ Used with RT when their person is the one being played.
 No levels, no experience points, no grinding. The family grows in four ways, all of them authored.
 
 1. **New ways to move and act**, one in almost every chapter up to 5.7 (table in `03-structure.md`).
-2. **The Keeper's lessons.** After each guardian every hero chooses one of two improvements. Ten choices each across the game would be too many for a child, so the pair is shown as two short pictures, and on Easy the Keeper suggests one. All can be changed at any camp.
+2. **The Keeper's lessons.** After each guardian every hero chooses one of two improvements: five choices each, twenty in all. The pair is shown as two short pictures, and on Easy the Keeper suggests one. All can be changed at any camp.
 3. **Keepsakes.** Twenty-four small treasures, six to a hero, found by exploring. Each hero wears one, and two from 3.7. They change how a hero plays, not only how hard they hit.
 4. **The player.** Reactions, perfect defense and the pair rule have real depth. Hard asks for it and Easy never does.
 

@@ -18,13 +18,13 @@ In `assets/audio` on `build/claude`: 107 files. 11 tracks (24 MB), 79 lines of v
 
 `data/voices.json` holds the voice id and a note on how each person speaks. The Keeper, Renee and the Dragon have voices the family has already heard. Joshua, Daniel, Vanessa and Michael have stand-ins, **and those four are the ones to replace with the family's own recordings** (`docs/recording-script.md` on `build/claude` explains how; `12-test-matrix.md` lists it as something only they can do). Never copy a real person's voice without their recording and their yes. The baker, the fiddler, the girl, her father and the painter need voices: search by the note, pick once, write the id in the file.
 
-**How 1,335 lines get recorded.** One tool call a line would take days. Fish Audio's Story Studio does a scene at a time, performs each line knowing what was said before it, and hands back one file for each line:
+**How 1,335 recordings get made.** (1,330 written lines. A line that several people say together is recorded by each of them.) One tool call a line would take days. Fish Audio's Story Studio does a scene at a time, performs each line knowing what was said before it, and hands back one file for each line:
 
 1. `node tools/make-voice-scenes.mjs` writes `data/voice/*.json` and `*.txt`, 14 projects of up to 190 lines. Stage business in round brackets inside a line is taken out. **It must never be spoken or shown as a caption,** and the game's own caption code must drop it too.
 2. `get_upload_url`, then put the `.txt` file there, then `studio_import_script` with its `storage_key`. This is free. **Checked on December 23 with three scenes:** all 15 lines, speakers and directions came through word for word. It guesses the voices wrongly, and it took Michael and Vanessa for children.
 3. `studio_create_project(kind="voice-acting", import_job_id, cast=…)` with the whole cast from the `.json`. Then set each scene's note from the `.json` with `studio_update_chapter`, because the import rewrites them.
 4. `studio_perform` for each scene, first for the free quote, then with the confirmed number.
-5. `studio_export` with clips and mix, download the zip, match `manifest.csv` to the script **by the text and the order,** never by file name. Refuse the whole import if any line's text differs.
+5. `studio_export` with clips and mix, download the zip, match the `manifest.csv` inside it to the script **by the text and the order,** never by file name. Refuse the whole import if any line's text differs.
 6. Check (below). For a bad line, `studio_retake` with one short note such as a director would give. Three takes at the most, then change the words.
 
 A project's share link is public. **Do not create one without asking Michael.**
@@ -48,7 +48,7 @@ Everything else grows out of it. The family theme is its first eight bars turned
 
 ### Two kinds of music
 
-**Recorded tracks** carry the big things: opening, each place, guardians, hatching, the festival. The 11 that exist are mapped below. Each is measured once for loudness, tempo and good places to loop, and those numbers go in `data/music.json`.
+**Recorded tracks** carry the big things: opening, each place, guardians, hatching, the festival. The 11 that exist are mapped below. Each is measured once for loudness, tempo and good places to loop, and those numbers go in `data/music.json`, which the build makes.
 
 **A small score played by the game** carries the near things: one instrument, close by. It plays notes from single recorded notes (music box, plucked harp, low strings, wooden flute, soft drum, glass, bell, bowed metal), pitched in code, with small differences in time and strength so that it never sounds like a machine. It is how the music can follow what happens: adding a heartbeat when a Hollow is near, dropping to one note at a cliff edge, or answering a lantern tap with the next note of the song.
 
@@ -101,7 +101,7 @@ Balance on December 23, 2026: 250,000. It was 170,154 on November 24, so it seem
 
 | | Credits |
 | --- | ---: |
-| One take of all 1,335 lines | 54,000 |
+| One take of all 1,335 recordings | 54,000 |
 | Second and third takes, about 40% | 22,000 |
 | Reading every scene back to check the words, about 85 minutes with the cheap model | 43,000 |
 | Up to 10 single notes | 50,000 |

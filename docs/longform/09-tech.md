@@ -181,5 +181,5 @@ A bot that finishes proves that a chapter can be finished. **It does not prove t
 | Faces do not hold up close | Staging instead, `07-art.md` |
 | Small score sounds poor | Recorded tracks alone, `08-audio.md` |
 | Safari differs from the Chromium used in tests | Playwright's WebKit is not installed here, so nothing in the cloud proves Safari. The Mac Studio has Safari: run `npm run browser` pages there through Remote Control at Milestones 1, 3, 8 and 10 |
-| The code grows beyond one head | Files under 500 lines, one idea each, `docs/longform/build/NOTES.md` kept short and true |
+| The code grows beyond one head | Files under 500 lines, one idea each, the build's own `docs/longform/build/NOTES.md` kept short and true |
 | A long build loses its thread | Everything needed to go on is in the repo: this plan, `evidence/matrix.json`, `docs/longform/build/LOG.md` |

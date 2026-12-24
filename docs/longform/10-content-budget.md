@@ -18,9 +18,9 @@ Counted from the plan's own data by `node tools/make-budget.mjs` and `tools/chec
 | Anywhere: letters, fireside, barks, recaps | | | | | | | | 280 |
 | **All** | **53** | **45** | **100** | **25** | **26** | **100** | **299** | **1,335** |
 
-Besides: 100 gold berries, 18 memory stones, 24 keepsakes, 9 friends to find, 22 ways to move or act, 6 reactions, 6 Together Moves, 4 kinds of Royal Magic, 16 kinds of foe, 5 guardians and the Dragon, 20 lessons to choose from, 6 letters played as other people, one main ending with three things that add to it, 15 Guardian Trials that are not counted in the hours.
+Besides: 100 gold berries, 18 memory stones, 24 keepsakes, 9 friends to find, 22 ways to move or act (8 gifts of the heroes, 4 of the hatchlings, 6 Together Moves, All Together, holding hands, *Stay* and Daniel's crawl), 6 reactions, 16 kinds of foe, 5 guardians and the Dragon, 20 lessons (five for each hero, each a choice of two), 6 letters played as other people, one main ending with three things that add to it, 15 Guardian Trials that are not counted in the hours.
 
-(The checker's report counts 84 puzzles and 20 rides in the main story and 16 and 6 in the side adventures. A long puzzle in two halves counts twice in both.)
+(The checker's report counts the main story by itself: 84 puzzles, 20 rides, 90 scenes and talks. The side adventures have the other 16, 6 and 10. A long puzzle in two halves counts twice in both. The spoken lines here are recordings. 1,330 lines are written, and five more recordings come from lines that several people say together.)
 
 **Nothing on this page may be made smaller without saying so.** If something is cut or merged, it goes in `docs/longform/build/LOG.md` under "Changed from the plan", with the reason and what took its place, and into the next report to Michael.
 
@@ -86,7 +86,7 @@ Twelve pieces, designed now so that nobody pads later. Each has an idea that is 
 
 | | Has | Needs | If it runs out |
 | --- | --- | --- | --- |
-| Meshy credits | 1,680 on December 23, of which 901 went into the new cast and up to 99 may have lapsed on December 24. So 680 to 780 are left | About 1,220 for everything still marked A, and 1,060 beyond that for the rest, both with second tries | The free fallback in each row of `data/assets.json` |
+| Meshy credits | 1,680 on December 23, of which 901 went into the new cast and up to 99 may have lapsed on December 24. So 680 to 780 are left | About 1,220 for everything still marked A, and 1,060 more for everything marked B or C, both with second tries | The free fallback in each row of `data/assets.json` |
 | Fish Audio credits | 250,000, and it seems to refill each month | 229,000 | Free library, fewer second takes |
 | Suno downloads | 0 | 0 | |
 | Anything else | | Nothing | **Nothing may be bought without asking** |

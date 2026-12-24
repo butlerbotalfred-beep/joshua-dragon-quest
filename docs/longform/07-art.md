@@ -92,7 +92,7 @@ The game is about this one material, so it is made first and made well.
 
 ### Where they come from
 
-**The new cast exists, except Joshua.** On December 24 a separate thread made 17 of the 18 characters and 40 movements with Meshy, for 901 credits, and looked at each from all sides. They are in `/mnt/project-files/longform-plan/cast/`: `cast.jpg` shows everybody, `cast.md` says what is good and what is not, and the `made` part of each row in `data/assets.json` says what is still to be done to it. Michael, Vanessa, Daniel, the Keeper and the Bear have been drawn in the woods straight from those files, the people in the middle of their own walk (`art/target-family.jpg`). They hold up. The other twelve have only been looked at on a plain background.
+**The main cast exists, except Joshua:** five people, six dragons, five guardians and the wolf. On December 24 a separate thread made those 17 characters and 40 movements with Meshy, for 901 credits, and looked at each from all sides. They are in `/mnt/project-files/longform-plan/cast/`: `cast.jpg` shows everybody, `cast.md` says what is good and what is not, and the `made` part of each row in `data/assets.json` says what is still to be done to it. Michael, Vanessa, Daniel, the Keeper and the Bear have been drawn in the woods straight from those files, the people in the middle of their own walk (`art/target-family.jpg`). They hold up. The other twelve have only been looked at on a plain background. **Townspeople, small creatures, Hollows and things to hold do not exist yet** (every row of `data/assets.json` without `made`).
 
 | Who | Still to do before they can act |
 | --- | --- |
@@ -160,7 +160,7 @@ The story is played on faces, and the models have painted ones. So each speaking
 
 ## Scenes
 
-93 scenes and talks, all played by the real characters in the real place. Most are talks that happen while walking. The rules for the ones that take the camera:
+100 scenes and talks (90 of them in the main story), all played by the real characters in the real place. Most are talks that happen while walking. The rules for the ones that take the camera:
 
 - Written in data: who stands where, looks where, does what, and when; which lens, from where, moving how. `script/` has the stage directions.
 - **A shot has a reason.** Wide to say where we are. Medium for two people. Close only for a change of mind. Cut on movement or on a look.

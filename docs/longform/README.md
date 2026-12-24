@@ -40,7 +40,7 @@ Written on December 23, 2026 for a builder who has seen none of the conversation
 1. **Check yourself.** The model is Opus 5.6 and the effort is High. If not, say so and stop: Michael asked for exactly that. Check that the cloud environment is `joshua-dragon-quest`. If it is another, everything except Meshy still works.
 2. **Read,** in this order: this page, `13-limits.md`, `01-baseline.md`, `11-milestones.md`, `09-tech.md`, `07-art.md`, `02-story-bible.md`, `04-systems.md`. Then the rest as each milestone needs it. Look at the three pictures in `art/`, and at `cast.jpg` in the folder of step 4.
 3. **Make the branch** with the commands at the end of `01-baseline.md`.
-4. **Meet the new cast:** `/mnt/project-files/longform-plan/cast/cast.md` and `cast.jpg`. Everybody is there except Joshua, whom Michael is deciding about. `07-art.md` says what each one still needs. The files are large and stay in that folder. Only the smaller copies made for the game are committed.
+4. **Meet the new cast:** `/mnt/project-files/longform-plan/cast/cast.md` and `cast.jpg`. The five other people, the dragons, the guardians and the wolf are there. Joshua is not: Michael is deciding about him. Townspeople, small creatures and things to hold are still to be made (`data/assets.json`). `07-art.md` says what each one still needs. The files are large and stay in that folder. Only the smaller copies made for the game are committed.
 5. **Start the log,** `docs/longform/build/LOG.md`, with these headings: Now, Done and checked, Changed from the plan, Waiting for a person, Known faults, Credits spent. Whoever takes over must be able to go on from that page alone.
 6. **Begin Milestone 0** and go on through Milestone 11 without waiting for approval.
 
