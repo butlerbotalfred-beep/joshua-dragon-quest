@@ -17,6 +17,8 @@ import './homefolk.js'; import './homerooms.js'; import './beneathhome.js'; impo
 import './heart.js';
 import './her.js';
 import './herhall.js';
+import './homecastle.js';
+import './flight.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
 import { Camera } from './camera.js';
@@ -91,7 +93,7 @@ export class View {
     const I = this.ice; let n = 0; for (const d of s.ice) { if (n >= 60) break; O.position.set(d.x, d.y - .05, d.z); O.rotation.set(0, d.x * 3 + d.z, 0); const g = Math.min(1, (T.gifts.icePath.life - d.life) * 7 + .1) * Math.min(1, d.life * 2); O.scale.set(1.12 * g, 1, 1.12 * g); O.updateMatrix(); I.setMatrixAt(n++, O.matrix); } I.count = n; if (n) I.instanceMatrix.needsUpdate = true;
     for (const b of s.blocks) { let v = this.blocks.get(b.id); if (!v) { v = makeBlock(this, b); this.blocks.set(b.id, v); this.scene.add(v); } v.position.set(b.x, b.y, b.z); } for (const [id, v] of this.blocks) if (!s.blocks.some((o) => o.id === id)) { v.removeFromParent(); this.blocks.delete(id); }
     s.suns.forEach((o) => { if (Math.random() < dt * 30) fx.fire(o.x + (Math.random() - .5) * .3, o.y - .2, o.z + (Math.random() - .5) * .3, .55); fx.one(o.x, o.y, o.z, 0, 0, 0, { c: [3.4, 2, .7], life: .12, size: 1.1 + .1 * Math.sin(s.t * 9), a: .5 }); }); for (const c of s.clouds) if (Math.random() < dt * 26) { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * c.r; fx.mist(c.x + Math.sin(a) * r, (c.y || 0) + .4 + Math.random(), c.z + Math.cos(a) * r, 1.8); }
-    for (const id of HEROES) { const h = s.heroes[id]; if (h.act && h.act.k === 'grow') { const x = h.x + Math.sin(h.face) * .8, z = h.z + Math.cos(h.face) * .8, k = Math.min(1, h.act.t / 1.4); fx.one(x, h.y + 1.1, z, 0, 0, 0, { c: [3.2, 1.9, .7], life: .12, size: .4 + 1.3 * k }); if (Math.random() < dt * 40) fx.fire(x, h.y + .9, z, .3 + k * .5); } if (!this.people.visible) continue; if (h.run > 0 || h.act && h.act.k === 'dash') fx.wind(h.x, h.y + .2, h.z, -h.vx * .15, -h.vz * .15, 1); if (h.glide && Math.random() < dt * 20) fx.wind(h.x, h.y + 1, h.z, -h.vx * .2, -h.vz * .2, 1); }
+    for (const id of HEROES) { const h = s.heroes[id]; if (h.act && h.act.k === 'grow') { const x = h.x + Math.sin(h.face) * .8, z = h.z + Math.cos(h.face) * .8, k = Math.min(1, h.act.t / 1.4); fx.one(x, h.y + 1.1, z, 0, 0, 0, { c: [3.2, 1.9, .7], life: .12, size: .4 + 1.3 * k }); if (Math.random() < dt * 40) fx.fire(x, h.y + .9, z, .3 + k * .5); } if (!this.people.visible) continue; if (h.run > 0 || h.act && h.act.k === 'dash') fx.wind(h.x, h.y + .2, h.z, -h.vx * .15, -h.vz * .15, 1); if (h.glide && !(s.mount && s.mount.kind === 'wings') && Math.random() < dt * 20) fx.wind(h.x, h.y + 1, h.z, -h.vx * .2, -h.vz * .2, 1); }
   }
   // a still picture from a chosen place, for the bookmarked views
   // whoever has jumped aboard hangs on at the side of what carries us, until two of us have shaken it off

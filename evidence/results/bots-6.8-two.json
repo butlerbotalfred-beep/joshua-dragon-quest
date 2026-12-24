@@ -1,8 +1,8 @@
 [
  {
   "evidence": "evidence/bots/6.8-two.json",
-  "commit": "dd6ea35",
-  "at": "2026-12-24T16:10:00.289Z",
+  "commit": "b0c2568",
+  "at": "2026-12-24T18:09:46.899Z",
   "row": "two/6.8",
   "status": "pass",
   "by": "bot",

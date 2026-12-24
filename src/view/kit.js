@@ -49,7 +49,7 @@ export class Kit {
   }
   update(g, dt, cam) {
     for (const m of this.moving) { m.g.visible = live(m.s, g.s); if (m.s.mover) { const p = g.s.parts[m.s.mover]; m.g.position.set(m.s.x + (p.ox || 0), m.s.y + (p.oy || 0), m.s.z + (p.oz || 0)); } }
-    for (const id in this.parts) { const v = this.parts[id], s = g.s.parts[id]; if (!s) continue; const d = (v.p.x - cam.x) ** 2 + (v.p.z - cam.z) ** 2, near = d < 8100; v.g.visible = near && !v.gone; if (!near) { if (v.st !== s.st) { v.st = s.st; if (v.set) v.set(s.st, true); } continue; } if (v.st !== s.st) { const first = v.st === ''; v.st = s.st; if (v.set) v.set(s.st, first); } if (v.tick) v.tick(s, dt, g); }
+    for (const id in this.parts) { const v = this.parts[id], s = g.s.parts[id]; if (!s) continue; const d = (v.p.x - cam.x) ** 2 + (v.p.z - cam.z) ** 2, near = d < 8100 || v.always; v.g.visible = near && !v.gone; if (!near) { if (v.st !== s.st) { v.st = s.st; if (v.set) v.set(s.st, true); } continue; } if (v.st !== s.st) { const first = v.st === ''; v.st = s.st; if (v.set) v.set(s.st, first); } if (v.tick) v.tick(s, dt, g); }
     for (const f of this.ticks) f(g, dt, cam); const L = this.level || {}; for (const n in this.batches) this.batches[n].thin(cam, L.small || 190); cull(this.plants, cam, L.far || 130, L.grass ?? 1); for (const m of this.groundG.children) { const s = m.geometry.boundingSphere; m.visible = Math.hypot(s.center.x - cam.x, s.center.z - cam.z) - s.radius < (L.far || 130) + 40; }
   }
   dispose() { this.root.removeFromParent(); this.root.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh) { o.geometry.dispose(); if (o.dispose) o.dispose(); } }); for (const m of Object.values(this.mats)) m.dispose(); }
