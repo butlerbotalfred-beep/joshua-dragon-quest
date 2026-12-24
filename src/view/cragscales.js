@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { SEE, PART, DRESS, SHAPE, addMaterial } from './kit.js';
 import { block, tube, ball, ring, lathe, at, join, cord } from './shapes.js';
-import { mesh, near, clamp, tower, city, wall, frames, bare, ray, littleOne, pavers, roundfloor, fallen, INSIDE, C, TAU } from './crag.js';
+import { mesh, near, clamp, tower, city, wall, frames, bare, ray, littleOne, pavers, roundfloor, fallen, roofway, INSIDE, C, TAU } from './crag.js';
 import { chainShape } from './machines.js';
 import { surface } from './surface.js';
 import { addLook } from './air.js';
@@ -71,7 +71,7 @@ DRESS.weighhouse = (k, { Y, FLOOR, ISLE, DISC, HALL, PAN, END }) => { const q = 
     heat = Math.max(0, heat - dt * .05); rv.emissive.setRGB(1, .42, .1); rv.emissiveIntensity = heat * 6; put = near(put, frozen ? 1 : 0, dt * 1.6); ice.visible = put > .01; ice.scale.y = Math.max(.001, put * (yo.position.y - Y + .1) / 4.2); });
 
   // ---- and out: a bridge up the hill of the roofs, with the evening on it
-  const d0 = w.progress(0, 212, -1, Y).d; for (let d = d0; d < w.length; d += 2) { const p = w.at(d), e = w.at(d + 1); k.put('paving', 'roofway', () => pavers(1.9, 2.3, 2), p.x, p.y, p.z, 1, p.yaw); k.put('bone', 'roofwaybed', () => join([at(block(4.2, .8, 2.3, { cut: .06 }), 0, -1.1, 0), ...[-1, 1].map((s) => at(block(.4, .62, 2.3, { cut: .08 }), s * 2.1, -.3, 0))]), p.x, p.y, p.z, 1, p.yaw); if (Math.round((d - d0) / 2) % 5 === 2) k.put('bone', 'roofwaypier', () => join([at(block(3, 60, 2.2, { cut: .24 }), 0, -61, 0), at(block(3.6, 1, 3, { cut: .24 }), 0, -2.2, 0)]), p.x, p.y, p.z, 1, p.yaw); }
+  roofway(k, w.progress(0, 212, -1, Y).d);
   city(k, { x: 0, z: 262, y: -16, r0: 34, r1: 210, n: 60, seed: 17, rise: 8, houses: 150, big: [.7, 1.2], skip: (x, z) => z < ZE + 12 || Math.abs(x) < 8 && z < 300 }); { const m = mesh(bare(new THREE.CircleGeometry(260, 60).rotateX(-PI / 2)), k.mat('cragstone'), 0, -17, ZE + 262); m.castShadow = false; k.root.add(m); }
   motes(k, { kind: 'pollen', n: 620 });
 };
