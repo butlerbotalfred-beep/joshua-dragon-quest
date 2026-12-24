@@ -16,7 +16,7 @@ for n,w,t in [('meadow','0 7.1','larks, grass, a far bell'),('woods-day','1.1 1.
 s('feet','steps on earth, leaves, wood, stone, metal, ash, snow, ice, water, cloth',60,'library','all','Six of each. Boots, small boots and bare paws are the same files at three pitches')
 s('body','landing, sliding, cloth, cape snap, breath in and out for four heroes, straining, shivering',40,'library','all','Breaths and efforts are cut from the voice sessions, so they belong to the right person')
 s('gift','Lightning, Fire, Ice and Earth: gather, strike, hold, tail',36,'library','all fights','have: strike, fire, ice, slam. Each gift has its own pitch and place in the stereo field')
-s('gift','reactions: the ten pairs',20,'mix','all fights','The two gifts together plus one new thing: glass, steam, bell, thunderclap')
+s('gift','reactions: the six pairs',18,'mix','all fights','The two gifts together plus one new thing: glass, steam, bell, thunderclap')
 s('gift','six Together Moves and All Together',21,'mix','fights and bosses','Call, action, landing. The landing drops everything else for a tenth of a second')
 s('binding','thread searching, tightening, snapping; crystal growing, cracking, shattering',24,'make','everywhere','Two generated clips of 60 s, cut up: glass being drawn slowly, and dry fibers under strain')
 s('binding','Hollows: gather, step, wind up, reach, hurt, lose hold, gone',35,'mix','all fights','No growls and no pain. Paper, glass and breath. Each kind has its own rhythm, so that it can be known with eyes shut')

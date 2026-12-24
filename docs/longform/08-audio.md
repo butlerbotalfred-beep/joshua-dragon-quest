@@ -76,7 +76,7 @@ To make the notes: `generate_sound_effect` costs 5,000 credits a clip. Ask for o
 
 ## Effects
 
-`data/sounds.json`: 47 families, 567 short files. Most come from the free library or already exist. Eight clips of up to a minute are generated and cut up (the Binding 2, guardians 3, the dragon 3), and an avalanche. Rules:
+`data/sounds.json`: 47 families, 565 short files. Most come from the free library or already exist. Eight clips of up to a minute are generated and cut up (the Binding 2, guardians 3, the dragon 3), and an avalanche. Rules:
 
 - Three or more versions of anything heard more than twice a minute, never the same one twice running, pitch moved by up to 4%.
 - **The Binding has one sound that is nowhere else:** glass drawn out into thread. It gets nearer before anything purple can be seen.

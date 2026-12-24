@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Turns British spelling into American in the plan's own files. Run once from docs/longform; safe to run again."""
-import re, glob, sys
+"""Turns British spelling into American in the plan's own files. Works only inside docs/longform; safe to run again."""
+import os, re, glob
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PAIRS = {
  'colour':'color','colours':'colors','coloured':'colored','colouring':'coloring','colourful':'colorful','favourite':'favorite','favourites':'favorites',
  'neighbour':'neighbor','neighbours':'neighbors','neighbourly':'neighborly','honour':'honor','honours':'honors','honourable':'honorable','vigour':'vigor','vigourBack':'vigorBack','armour':'armor','armoured':'armored',

@@ -18,7 +18,7 @@ Counted from the plan's own data by `node tools/make-budget.mjs` and `tools/chec
 | Anywhere: letters, fireside, barks, recaps | | | | | | | | 280 |
 | **All** | **53** | **45** | **100** | **25** | **26** | **100** | **299** | **1,335** |
 
-Besides: 100 gold berries, 18 memory stones, 24 keepsakes, 9 friends to find, 22 ways to move or act, 10 reactions, 6 Together Moves, 4 kinds of Royal Magic, 16 kinds of foe, 5 guardians and the Dragon, 20 lessons to choose from, 6 letters played as other people, one main ending with three fuller versions.
+Besides: 100 gold berries, 18 memory stones, 24 keepsakes, 9 friends to find, 22 ways to move or act, 6 reactions, 6 Together Moves, 4 kinds of Royal Magic, 16 kinds of foe, 5 guardians and the Dragon, 20 lessons to choose from, 6 letters played as other people, one main ending with three things that add to it, 15 Guardian Trials that are not counted in the hours.
 
 (The checker's report counts 84 puzzles and 20 rides in the main story and 16 and 6 in the side adventures. A long puzzle in two halves counts twice in both.)
 
@@ -36,7 +36,7 @@ Besides: 100 gold berries, 18 memory stones, 24 keepsakes, 9 friends to find, 22
 | Things to hold, find or fix | 24 modeled, the rest from kits | Meshy or code |
 | Drawn pictures: journal, map, memory stones, loading | 45 | Meshy's picture model, or drawn in code in the style of Daniel's chalk |
 | Effects | 19 families | Code |
-| Sounds | 47 families, 567 short files, 23 beds | Fish Audio |
+| Sounds | 47 families, 565 short files, 23 beds | Fish Audio |
 | Recorded music | 11 tracks, about 25 minutes, all there | `assets/audio` |
 | Small score | 1 song in 9 forms, about 14 cues | Code, from recorded single notes |
 | Screens | Title, slots, settings (5 pages), pause, journal (goals, map, album, stones, moves), camp, lessons, keepsakes, scene captions, grown-ups' page, credits | HTML |
