@@ -4,6 +4,7 @@ import { setPart } from '../sim/parts.js';
 import { say } from '../sim/beats.js';
 import { makeBoss, bossMoves, inside } from '../sim/boss.js';
 import { hurtHero } from '../sim/combat.js';
+import { heat, ahead } from '../sim/caverns.js';
 import { dist, yawTo, clamp, wrap, turn } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st, PI = Math.PI, by = (g, o) => o[g.s.diff];
 const off = (h, p) => Math.abs(wrap(yawTo(h.x, h.z, p.x, p.z) - h.face)), look = (h, p, inp) => { const a = yawTo(h.x, h.z, p.x, p.z); inp.mx = Math.sin(a) * .2; inp.mz = Math.cos(a) * .2; };
@@ -20,7 +21,6 @@ export default chapter('3.6', (c) => {
   FIN.forEach((f, i) => c.box({ x: f.x, z: f.z, yaw: 0, fy: 0 }, f.hx, 4.6, .55, { see: 'fin', seed: i }));
   const melt = (g) => by(g, { easy: 13, medium: 8.6, hard: 7 }), lane = (g) => g.s.blocks.filter((b) => b.lane && b.life > 0).sort((a, b) => b.z - a.z)[0];
   const shade = (g, x, z) => { if (z < HOT[0] || z > HOT[1]) return true; for (const f of FIN) if (z < f.z && z > f.z - 5.2 && Math.abs(x - f.x) < f.hx + .45) return true; for (const b of g.s.blocks) if (b.k === 'ice' && z < b.z + .2 && z > b.z - 1.8 - 4.2 * b.life / (b.full || 90) && Math.abs(x - b.x) < b.r + .5) return true; return S(g, 'shutter') === 'on'; };
-  const ahead = (g) => g.s.players.map((p) => g.s.heroes[p.hero]).reduce((a, b) => (b.z > a.z ? b : a));   // of two players, the one in front
   c.shade = shade; c.part('shutter', 'lever', { x: 3.2, z: 99, yaw: 0, fy: 0 }, { on: { off: { use: 'on' } }, r: 1.7, stand: false });
   c.parts.shutter.did = (g) => g.ev('shutter', { x: 0, y: 3, z: 100 });
   c.step((g, dt) => {
@@ -28,9 +28,9 @@ export default chapter('3.6', (c) => {
     // the old cart groove down the middle of the hall takes the ice, and keeps it straight
     for (const b of s.blocks) if (b.k === 'ice' && !b.lane) { const h = s.heroes[b.by] || l; if (h.z < HOT[0] - 3 || h.z > HOT[1] - 2) continue; const wet = h.z < HOT[0] + 1 || FIN.some((f) => h.z < f.z && h.z > f.z - 5.5); Object.assign(b, { lane: 1, x: 0, z: Math.max(HOT[0] + .5, h.z + 1.5), y: .02, vx: 0, vz: 0, r: 1.15, h: 1.95, full: melt(g), life: melt(g) * (wet ? 1 : .4), rest: 0 }); g.ev('laneblock', { id: b.id, x: b.x, y: b.y, z: b.z }); }
     for (const b of s.blocks) { if (!b.lane) continue; const m = s.heroes.michael, near = (h) => !h.caught && Math.abs(h.x - b.x) < 1.5 && h.z < b.z - .8 && h.z > b.z - 2.5; let push = 0; for (const h of g.heroes) if (near(h) && (g.isPlayer(h.id) ? h.sz > .3 : h.id === 'michael' && near(l) && l.sz > .2)) push = Math.max(push, h.id === 'michael' ? 2.3 : near(m) ? 2.3 : 1.5); b.x = 0; b.vx = 0; b.vz = push; if (push) b.rest = 0; if (!!push !== !!b.going) { b.going = push ? 1 : 0; g.ev('icepush', { id: b.id, on: b.going }); } if (open) b.life = Math.max(b.life, 1); if (b.z > 95.5) b.vz = 0; }
-    for (const h of g.heroes) { const cool = open || shade(g, h.x, h.z), me = g.isPlayer(h.id); h.heat = clamp((h.heat || 0) + (cool ? -1.4 : me ? 1 / by(g, { easy: 3.4, medium: 2.5, hard: 2 }) : .1) * dt, 0, 1); if (me && h.heat >= 1) { h.heat = 0; let i = -1; FIN.forEach((f, n) => { if (h.z > f.z - 3) i = n; }); const p = back(i); g.ev('scorch', { id: h.id, x: h.x, y: h.y, z: h.z }); hurtHero(g, h, 10, null, { soft: 1 }); if (s.players.length > 1) { h.x = p.x; h.z = p.z; h.y = .05; h.vx = h.vz = 0; } else g.place(p.x, 0, p.z, 0); h.still = .5; } }
     FIN.forEach((f, i) => { if (g.isPlayer(l.id) && l.z > f.z - 5 && Math.abs(l.x - f.x) < f.hx + .3 && (v.fin || 0) <= i) { v.fin = i + 1; g.ev('fin', { i }); } }); if (l.z > HOT[1]) v.fin = Math.max(v.fin || 0, 3);
   });
+  heat(c, { while: (g) => g.s.beat.i < 2 && ahead(g).z > 40 && S(g, 'shutter') !== 'on', cool: shade, secs: { easy: 3.4, medium: 2.5, hard: 2 }, back: (g, h) => { let i = -1; FIN.forEach((f, n) => { if (h.z > f.z - 3) i = n; }); return back(i); } });
   const face0 = (h) => Math.abs(wrap(h.face)) < .3, cross = (i) => (g, h, inp, bot) => {   // from the shade of one fin to the shade of the next
     const from = back(i - 1), end = i < 3 ? FIN[i].z - 2.6 : 96, b = lane(g), mine = b && b.z > from.z + .6 && b.life > (b.going || h.z > b.z - 4 && h.z > from.z + 2 ? .2 : 3.5);
     if (i === 3 && h.z > from.z + 4 && (!b || b.life < 1.1 || b.z > 93)) { if (h.id !== 'joshua') { inp.pick = 'joshua'; return; } const y = yawTo(h.x, h.z, 1.5, 99); inp.mx = Math.sin(y); inp.mz = Math.cos(y); if (!(h.cd.dash > 0) && off(h, { x: 1.5, z: 99 }) < .3) bot.press = { b: 'y', t: .06, len: .06, go: [Math.sin(y), Math.cos(y)] }; return; }

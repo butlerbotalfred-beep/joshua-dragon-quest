@@ -64,7 +64,14 @@ export class Game {
   jump(n) { const b = this.def.beats[n]; this.s.beat = { i: n, st: 'before', t: 0 }; const back = b.d - 9, p = this.world.at(Math.max(0, back)); for (const q of this.def.beats.slice(0, n)) { if (q.learn) for (const k of q.learn) this.learn(k); if (q.skipTo) q.skipTo(this); if (q.part) this.s.parts[q.part].st = (q.open || ['open'])[0]; if (q.steps) for (const st of q.steps) if (st.skip) st.skip(this); } const y = groundAt(this.world, this.s, p.x, p.z, p.y + 2.5).y; this.place(p.x, y, p.z, p.yaw); this.s.cp = { n, x: p.x, y, z: p.z, yaw: p.yaw }; }
 
   // two players share one picture: whoever is left far behind for a few seconds is brought to the other
-  fetchSecond(dt) { const l = this.leader(); for (const p of this.s.players.slice(1)) { const h = this.s.heroes[p.hero]; p.away = !h.caught && l.on && Math.hypot(h.x - l.x, h.z - l.z) + Math.abs(h.y - l.y) * 2 > 24 ? (p.away || 0) + dt : 0; if (p.away > 2.5) { const q = this.s.trail[Math.max(0, this.s.trail.length - 4)]; p.away = 0; h.x = q[0]; h.y = q[1] + .05; h.z = q[2]; h.vx = h.vy = h.vz = 0; h.act = null; h.safe = { x: q[0], y: q[1], z: q[2] }; this.ev('caughtup', { id: h.id }); } } }
+  // Two people drifted apart because one of them is holding something down: that one stays, and their player goes on as somebody near the other
+  leavePost(p, h, to) {
+    const def = this.def.plates.find((d) => this.s.parts[d.id].st === 'down' && Math.abs(h.y - d.y) < .8 && dist(h, d) < (d.r ?? 1.3)); if (!def || Math.hypot(to.vx, to.vz) < .5 && !this.def.plates.some((d) => dist(to, d) < 3)) return false;
+    const free = this.heroes.filter((o) => !this.isPlayer(o.id) && !o.ai.asked && !o.caught && dist(o, to) < 14).sort((a, b) => dist(a, to) - dist(b, to))[0] || this.heroes.find((o) => !this.isPlayer(o.id) && o.ai.asked && !o.caught && dist(o.ai.asked, def) < .5); if (!free) return false;
+    if (dist(free, to) >= 14) { const q = p === this.s.players[0] ? [to.x, to.y, to.z] : this.s.trail[Math.max(0, this.s.trail.length - 4)]; free.x = q[0]; free.y = q[1] + .05; free.z = q[2]; free.vx = free.vy = free.vz = 0; free.safe = { x: q[0], y: q[1], z: q[2] }; }
+    p.hero = free.id; free.ai = {}; h.ai = { asked: { x: def.x, z: def.z, y: def.y } }; this.ev('swap', { id: free.id }); this.ev('asked', { id: h.id, part: def.id }); if (p === this.s.players[0]) { this.s.trail = [[free.x, free.y, free.z]]; this.refreshNear(); } return true;
+  }
+  fetchSecond(dt) { const l = this.leader(); for (const p of this.s.players.slice(1)) { const h = this.s.heroes[p.hero]; p.away = !h.caught && l.on && Math.hypot(h.x - l.x, h.z - l.z) + Math.abs(h.y - l.y) * 2 > 24 ? (p.away || 0) + dt : 0; if (p.away > 2.5) { if (this.leavePost(p, h, l) || this.leavePost(this.s.players[0], l, h)) { p.away = 0; continue; } const q = this.s.trail[Math.max(0, this.s.trail.length - 4)]; p.away = 0; h.x = q[0]; h.y = q[1] + .05; h.z = q[2]; h.vx = h.vy = h.vz = 0; h.act = null; h.safe = { x: q[0], y: q[1], z: q[2] }; this.ev('caughtup', { id: h.id }); } } }
 
   step(inputs = []) {
     const s = this.s, dt = DT; s.n++; s.t = s.n * dt; if (s.n % 12 === 0) this.refreshNear(); s.mu = Math.floor(s.t * 2);
