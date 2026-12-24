@@ -33,7 +33,7 @@ export class Director {
   moving(p) { const h = this.v.g.s.heroes[p.id]; return h && Math.hypot(h.vx, h.vz) > 2.2; }
   // ---- the camera
   start(e) {
-    const s = this.v.g.s.scene; this.on = true; this.n = -1; this.run = 0; this.kind = ''; this.plan = (this.v.g.def.beats[this.v.g.s.beat.i] || {}).shots || {}; this.axis = s.spot[3]; this.focus = new THREE.Vector3(s.spot[0], s.spot[1] + 1.2, s.spot[2]); this.lines = s.lines; this.t = 0; this.v.cam.shot = { update: (cam, dt) => this.frame(cam, dt) }; this.pending = 'open'; { const q = this.v.screen.bloom; if (q) { this.bl = q.strength; q.strength *= .5; } } this.v.screen.blurOk !== false && this.v.screen.focus && (this.v.screen.focus.enabled = true);
+    const s = this.v.g.s.scene; this.on = true; this.n = -1; this.run = 0; this.kind = ''; this.plan = (this.v.g.def.beats[this.v.g.s.beat.i] || {}).shots || {}; this.axis = s.spot[3]; this.focus = new THREE.Vector3(s.spot[0], s.spot[1] + 1.2, s.spot[2]); this.lines = s.lines; this.t = 0; this.v.cam.shot = { update: (cam, dt) => this.frame(cam, dt) }; this.pending = this.plan.open || 'open'; { const q = this.v.screen.bloom; if (q) { this.bl = q.strength; q.strength *= .5; } } this.v.screen.blurOk !== false && this.v.screen.focus && (this.v.screen.focus.enabled = true);
   }
   stop() { if (!this.on) return; this.on = false; this.v.cam.shot = null; this.v.cam.cut(); if (this.v.screen.focus) this.v.screen.focus.enabled = false; if (this.v.screen.bloom && this.bl) this.v.screen.bloom.strength = this.bl; }
   // which picture this line wants
