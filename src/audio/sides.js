@@ -1,12 +1,23 @@
 // How the five side adventures sound. Each has one small tune of its own, played by the game from single notes, and it listens to the play:
 // the tiptoe stops while somebody is looking, and goes on when the door shuts.
-import { melody } from './score.js';
+import { melody, TUNE } from './score.js';
 const now = (s) => s.mix.now() + .02, note = (s, ins, n, at, len, v) => s.score.note(ins, n, at, len, v, s.score.free), later = (s, ins, n, after, len, v) => note(s, ins, n, now(s) + after, len, v);
 const here = (s, id) => s.g && s.g.def.id === id, P = (e, s, up = 0) => ({ x: e.x, y: (e.y ?? s.mix.at.y) + up, z: e.z });
 
 // ---- the tunes. bar(s, g, n) gives the notes of one bar: [beat, instrument, note, beats long, loudness]; tempo in beats a minute
 const WALK = [[43, 50, 43, 38], [43, 46, 45, 42], [48, 43, 48, 39], [50, 45, 38, 42]], PLUCK = [[58, 62], [57, 62], [60, 63], [60, 66]], HIGH = [[74, 70], [72, 69], [75, 72], [72, 66]];
+// an owl in a hurry: six quick notes to a bar, one chord a bar. Under the tree in G, over the cold Woods in E minor, at the castle in G minor
+const HURRY = { tree: [[43, 59, 62, 67], [42, 57, 62, 66], [40, 59, 64, 67], [48, 60, 64, 67]], woods: [[40, 59, 64, 67], [48, 60, 64, 67], [45, 57, 60, 64], [47, 57, 63, 66]], castle: [[43, 58, 62, 67], [39, 58, 63, 67], [48, 60, 63, 67], [38, 57, 62, 66]] };
+const AIRS = { tree: [[74, 71, 67, 71], [69, 66, 69, 74], [71, 67, 71, 76], [76, 72, 67, 72]], woods: [[71, 67, 64, 67], [72, 67, 64, 67], [69, 64, 60, 64], [66, 63, 66, 71]], castle: [[70, 67, 62, 67], [70, 67, 63, 67], [72, 67, 63, 67], [69, 66, 62, 66]] };
 const TUNES = {
+  s2: {
+    beats: 6, tempo: (g) => { const f = g.s.vars.fly; return f ? 290 + 5 * Math.min(18, f.sp) : 250; }, hold: (g) => !!g.s.scene || g.s.beat.i < 1 || g.s.beat.i > 5,
+    bar: (s, g, n) => {
+      const f = g.s.vars.fly, i = n % 4; if (!f) return [[0, 'harp', HURRY.tree[i][1], .8, .16], [3, 'harp', HURRY.tree[i][2], .8, .13]]; const C = HURRY[f.id], A = AIRS[f.id][i], c = C[i], up = f.vy > 1 ? 12 : 0;
+      const out = [[0, 'low', c[0], 1.4, .3], [3, 'low', c[0] + (i % 2 ? 7 : 12), 1, .2], ...[1, 2, 4, 5].map((b, j) => [b, 'harp', c[1 + (j + n) % 3] + up, 1, .15])];
+      if (f.id === 'castle') out.push([0, 'drum', 38, .5, .26]); if (n % 8 > 3) [0, 2, 3, 5].forEach((b, j) => out.push([b, f.id === 'woods' ? 'box' : 'flute', A[j], j % 2 ? .9 : 1.7, f.id === 'castle' ? .1 : .13])); return out;
+    },
+  },
   s1: {
     // a very large person on the ends of his toes
     tempo: (g) => (g.s.vars.run ? 168 + g.s.vars.run.n * 6 : g.s.vars.weir ? 84 : 104),
@@ -27,6 +38,15 @@ function song(s, bars, k, voices, after = .3) { let t = after; for (const b of b
 // ---- what happens in them
 const DOOR = { hide: () => {}, look: (s, e) => { s.at('latch', e, -9, .9); s.at('creak', e, -9, 1.15, 'world', .12); }, pause: (s, e) => { s.at('creak', e, -12, 1.3); s.at('knock', e, -11, .8, 'world', .5); }, done: (s, e) => { s.at('creak', e, -12, 1.25); s.at('knock', e, -10, .75, 'world', .45); s.at('latch', e, -13, 1.1, 'world', .7); later(s, 'harp', 67, 1, 2, .2); later(s, 'harp', 74, 1.18, 2, .16); } };
 const MINE = {
+  s2: {
+    owlbeat: (s, e) => s.at('wingbeat', P(e, s), -15 + 3 * (e.heavy || 0), 1.5 + Math.random() * .16 - .3 * (e.heavy || 0)), owlskim: (s, e) => { s.at('leaves-in', P(e, s), -15, 1.3); s.at('feathers', P(e, s), -17, 1.1); },
+    owlbump: (s, e) => { s.at(e.on === 'stone' ? 'knock' : e.on === 'soft' ? 'body' : 'branch', P(e, s), -11, 1.1); s.at('owl-short', P(e, s), -9, 1.25, 'world', .12); s.at('feathers', P(e, s), -11, .9); },
+    postlamp: (s, e) => { const n = TUNE[(e.n - 1) % TUNE.length]; later(s, 'box', n, 0, 1.6, .34); later(s, 'harp', n - 12, .02, 2, .22); s.at('flame', P(e, s), -14, 1.4); if (e.n === e.of) [67, 71, 74].forEach((m, i) => later(s, 'bell', m, .25 + i * .12, 2.4, .12)); },
+    owlland: (s, e) => { s.at('feathers', P(e, s), -9, .9); s.at('knock', P(e, s), -19, 1.7, 'world', .12); s.at('owl-short', P(e, s), -13, 1.15, 'world', .5); },
+    sortmove: (s) => s.at('knock', null, -23, 2), sorted: (s, e) => { s.at('page', null, -9, 1.2); s.at('latch', null, -17, 1.5, 'world', .16); [62, 67, 71, 74].slice(0, e.n).forEach((n, i) => later(s, 'harp', n, .08 + i * .07, 1.6, .2)); }, missorted: (s) => { s.at('page', null, -11, .8); s.at('owl-short', null, -11, .85, 'world', .1); },
+    mothon: (s, e) => s.at('feathers', P(e, s), -21, 1.9), mothsoff: (s) => { for (let i = 0; i < 3; i++) s.at('feathers', null, -20, 1.7 + i * .15, 'world', i * .11); },
+    feathercold: (s, e) => { s.at('clink', P(e, s), -13, 1.5); s.at('ice', P(e, s), -17, 1.3); }, bigbreath: (s, e) => { const p = P(e, s); s.at('great-breath', p, -5, e.in ? .62 : .48); s.at(e.in ? 'leaves-in' : 'leaves-out', null, -13, .8); if (!e.in) s.at('gust', null, -10, .8, 'world', .3); },
+  },
   s1: {
     door: (s, e) => { if (DOOR[e.st]) DOOR[e.st](s, P(e, s, 1.5)); if (e.id === 'dog' && e.st === 'look') { s.at('pup', P(e, s, 1), -8, 1, 'world', .9); s.at('howl', P(e, s, 1), -13, 1.35, 'world', 2.1); } },
     woken: (s, e) => { s.at('knock', P(e, s, 2), -10, .9); s.at('creak', P(e, s, 2), -12, 1, 'world', .3); later(s, 'low', 37, 0, .5, .4); },
@@ -49,6 +69,14 @@ export function sided(all) {
 
 // ---- what goes on all the time
 const STEP = {
+  // rain on feathers, and a moth or two close to one's ears
+  s2: (s, g, S, dt) => {
+    const f = g.s.vars.fly, h = g.leader(), i = g.s.beat.i; S.rain = (S.rain || 0) - dt; if (S.rain <= 0) { S.rain = 4; s.at('rain', null, i > 1 && i < 6 ? -17 : -23, 1); } if (f && f.load > 1) { S.moth = (S.moth || 0) - dt * f.load; if (S.moth <= 0) { S.moth = 2.4; s.at('feathers', h, -25, 2 + Math.random() * .3); } }
+    if (!S.new) return; const L = S.line; if (L === 's2a-01') { s.at('owl', h, -11, 1.05, 'world', .4); s.at('feathers', h, -14, 1, 'world', 1.2); song(s, melody('A', 'hers').slice(0, 4), .55, [['harp', 0, .15]], 2); }
+    if (L === 's2b-01') { s.at('latch', h, -12, 1.1, 'world', .1); s.at('creak', h, -16, 1.2, 'world', .2); s.at('owl-short', h, -12, 1.1, 'world', 1); } if (L === 's2b-02') song(s, melody('A', 'hers').slice(4), .66, [['box', 0, .14]], .5);
+    if (L === 's2b-03') s.at('page', h, -13, 1, 'world', 1.6); if (L === 's2b-04') { s.at('great-breath', { x: h.x, y: h.y, z: h.z }, -10, .6, 'world', .1); s.at('page', h, -13, 1.2, 'world', 6.3); s.at('feathers', h, -15, 1, 'world', 6.9); s.at('knock', h, -19, 1.5, 'world', 7.6); }
+    if (L === 's2b-05') { S.end = song(s, melody('B', 'hers').slice(4), .66, [['harp', 0, .2], ['box', 0, .1], ['low', -24, .1]], 1.6); s.at('great-breath', h, -13, .7, 'world', 3); }
+  },
   // his feet are as wide as a door: heavy, however softly they come down
   s1: (s, g, S, dt) => {
     const h = g.leader(), v = Math.hypot(h.vx, h.vz), w = g.s.vars, r = w.run, line = S.line; if (h.on && v > .3 && !g.s.scene) { S.d = (S.d || 0) + v * dt; if (S.d > (v > 3 ? 2.1 : 1.35)) { S.d = 0; const hard = Math.min(1, v / 5); s.at('thump', h, -22 + 11 * hard, .62); s.at('step-' + (w.weir ? 'water' : h.surf === 'gravel' ? 'stone' : 'grass'), h, -15 + 9 * hard, .6); if (r) s.at('cart-clack', h, -15, 1.3 + Math.random() * .1); } }
@@ -59,4 +87,4 @@ const STEP = {
 export function aside(s, g, dt) {
   if (!STEP[g.def.id] || !g.s.beat) return; const S = s.side && s.side.g === g ? s.side : (s.side = { g, n: 0, line: '' }), id = g.s.scene && g.s.scene.lines ? g.s.scene.lines[g.s.scene.n] || '' : g.s.saying ? g.s.saying.id : ''; S.new = id !== S.line; S.line = id; tune(s, g); STEP[g.def.id](s, g, S, dt);
 }
-export const SIDE_PLAN = { s1: { track: null, fight: null, beds: ['woods-night'], echo: 'woods', score: ['harp'], owls: .5, quiet: 1 } };
+export const SIDE_PLAN = { s1: { track: null, fight: null, beds: ['woods-night'], echo: 'woods', score: ['harp'], owls: .5, quiet: 1 }, s2: { track: null, fight: null, beds: ['wind', 'woods-night'], echo: 'none', score: ['harp'], owls: .4, quiet: 1 } };

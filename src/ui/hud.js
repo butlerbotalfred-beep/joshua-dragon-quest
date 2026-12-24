@@ -45,14 +45,14 @@ export class Hud {
   }
   goalNow(t = 5) { this.goalT = t; }
   // help with buttons must never be able to stop the game
-  taught(g, dt) { if (this.first) try { return this.first.show(g, dt, this.view_); } catch (e) { console.warn('first lessons are off:', e); this.first = null; } return g.s.teach || null; }
+  taught(g, dt) { if (this.first && !g.def.guise) try { return this.first.show(g, dt, this.view_); } catch (e) { console.warn('first lessons are off:', e); this.first = null; } return g.s.teach || null; }
   // a button is shown when the thing it does is wanted now and has not been done for a while
   lesson(g, dt, h, quiet) {
     const s = g.s, b = g.def.beats[s.beat.i]; let t = null; const hd = s.scene && s.scene.hand; if (hd && hd.text) t = { act: hd.act, text: hd.text }; if (!quiet) { t = this.taught(g, dt); }
     const me = s.players[0].hero, sw = t && t.hero && t.hero !== me && !g.isPlayer(t.hero), key = t ? [t.hero, t.act, t.text, sw, this.input && this.input.last].join() : ''; this.put('teach', key, () => { this.teachE.classList.toggle('on', !!t); if (!t) return; this.teachE.innerHTML = sw ? `<span class="mini">${face(t.hero)}</span>${button(this.input, 'lb')}<span>${HERO[t.hero]}</span>` : `${button(this.input, t.act)}${t.icon ? icon(t.icon) : ''}<span>${t.hold ? 'Hold: ' : ''}${t.text}</span>`; }); this.put('glow', sw ? t.hero : '', (v) => { for (const id of ORDER) this.p[id].e.classList.toggle('glow', id === v); });
   }
   compass(g, view, quiet) {
-    const s = g.s, on = !quiet && !g.fighting() && !!(g.def.open || s.vars.strip); this.put('sOn', on, (v) => this.strip.classList.toggle('on', v)); if (!on || !view) return; const yaw = view.cam.yaw + view.cam.fy, l = g.leader(), b = g.def.beats[s.beat.i], t = b && b.steps ? b.steps.find((q) => !q.done(g)) : null, to = (t && t.at) || g.world.at(b ? Math.max(b.d, s.prog + 6) : s.prog + 10); const marks = [['goal', to]]; for (const p of s.heardParts || []) { const d = g.def.parts[p]; if (d && s.parts[p].st === 'here') marks.push(['note', d]); }
+    const s = g.s, on = !quiet && !g.fighting() && !!(g.def.open || s.vars.strip); this.put('sOn', on, (v) => this.strip.classList.toggle('on', v)); if (!on || !view) return; const yaw = view.cam.yaw + view.cam.fy, l = g.leader(), b = g.def.beats[s.beat.i], t = b && b.steps ? b.steps.find((q) => !q.done(g)) : null, to = (s.vars.strip && s.vars.strip.x !== undefined && s.vars.strip) || (t && t.at) || g.world.at(b ? Math.max(b.d, s.prog + 6) : s.prog + 10); const marks = [['goal', to]]; for (const p of s.heardParts || []) { const d = g.def.parts[p]; if (d && s.parts[p].st === 'here') marks.push(['note', d]); }
     let html = ''; for (const [k, o] of marks) { let a = yaw - Math.atan2(o.x - l.x, o.z - l.z); while (a > Math.PI) a -= 6.2832; while (a < -Math.PI) a += 6.2832; const x = Math.max(-1, Math.min(1, a / 1.3)); html += `<i class="${k}" style="left:${50 + x * 48}%">${icon(k)}</i>`; } this.put('strip', html, (v) => { this.strip.innerHTML = v; });
   }
   // one of two things to say: left or right, then the button
