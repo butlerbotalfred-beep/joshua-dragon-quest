@@ -20,10 +20,14 @@ export function moveBody(g, b, dt, opt = {}) {
   b.wet = waterAt(w, st, b.x, b.z) - b.y;
 }
 const HILL = { hill: true };
+// the last firm piece of the road that the family has reached
+export function roadBack(g) { for (let d = g.s.prog, n = 0; n < 60 && d > 0; d -= .7, n++) { const p = g.world.at(d), q = groundAt(g.world, g.s, p.x, p.z, p.y + 1.2), y = q.y; if (Math.abs(y - p.y) > .7 || q.solid && (q.solid.when || q.solid.mover) || waterAt(g.world, g.s, p.x, p.z) > y + .25) continue; let ok = true; for (const [a, c] of [[.9, 0], [-.9, 0], [0, .9], [0, -.9]]) if (y - groundAt(g.world, g.s, p.x + a, p.z + c, y + .6).y > 1.2) { ok = false; break; } if (ok) return { x: p.x, y, z: p.z }; } return null; }
 // back to the last safe place, with a hand up
 export function rescueFall(g, h) { const tr = g.s.trail, own = g.isPlayer(h.id) || h.ai.asked || !tr.length || Math.abs(tr[tr.length - 1][1] - h.safe.y) < 1 && Math.hypot(tr[tr.length - 1][0] - h.safe.x, tr[tr.length - 1][2] - h.safe.z) < 6; if (!own) { const q = tr[Math.max(0, tr.length - 2 - { joshua: 0, daniel: 1, vanessa: 2, michael: 3 }[h.id])]; h.safe = { x: q[0], y: q[1], z: q[2] }; } const o = own && g.s.players.length > 1 && g.isPlayer(h.id) && g.s.players.map((q) => g.s.heroes[q.hero]).find((q) => q !== h);
   // two people, and one of them is across already: whoever falls twice in a row comes back beside the other
   if (o && !o.caught && g.s.t - (h.fellAt ?? -99) < 15 && Math.hypot(o.safe.x - h.safe.x, o.safe.z - h.safe.z) > 8) { h.safe = { x: o.safe.x, y: o.safe.y, z: o.safe.z }; h.fellAt = -99; } else h.fellAt = g.s.t;
+  // three falls in a short time from the same spot: the way back up to the road, as far along it as the family has come. Nobody is left on the wrong side of a hole
+  if (g.isPlayer(h.id)) { const near = h.fallAt && Math.hypot(h.fallAt.x - h.safe.x, h.fallAt.z - h.safe.z) < 4 && g.s.t - h.fallAt.t < 12; h.fallAt = { x: h.safe.x, z: h.safe.z, t: g.s.t, n: near ? h.fallAt.n + 1 : 1 }; if (h.fallAt.n > 2) { const q = roadBack(g); if (q) { h.safe = q; h.fallAt = null; } } }
   const p = h.safe; h.x = p.x; h.z = p.z; h.y = p.y + .05; h.vx = h.vy = h.vz = 0; h.act = null; h.run = 0; h.glide = false; h.still = .5; h.invuln = 1.2; g.ev('fell', { id: h.id }); if (g.isPlayer(h.id)) g.s.count.falls++; }
 export function noteSafe(g, h, dt) {
   if (h.on && h.wet < .35 && !h.run) { h.safeT = (h.safeT || 0) + dt; if (h.safeT > .35) { h.safeT = 0; const e = 1.1; let ok = true; for (const [a, c] of [[e, 0], [-e, 0], [0, e], [0, -e]]) { const q = groundAt(g.world, g.s, h.x + a, h.z + c, h.y + .4); if (h.y - q.y > 1.4 || waterAt(g.world, g.s, h.x + a, h.z + c) > q.y + .4) { ok = false; break; } } if (ok && !h.onSolid && h.y > g.world.voidY + 2) h.safe = { x: h.x, y: h.y, z: h.z }; } }

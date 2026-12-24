@@ -5,6 +5,7 @@ import { dist, yawTo } from '../core/math.js';
 import { blank, giftKeys } from './botkeys.js';
 import { giftOf } from './tune.js';
 import { clearOf } from './boss.js';
+import { groundAt } from './world.js';
 export const BOTS = {
   child:  { react: .65, miss: .30, wait: 6, wander: .15, gifts: 2, swap: false, dodge: .15, pace: .78 },
   family: { react: .40, miss: .12, wait: 3, wander: 0, gifts: 9, swap: true, dodge: .5, pace: .92, explore: true },
@@ -12,6 +13,8 @@ export const BOTS = {
   masher: { react: .3, miss: .1, wait: 3, wander: 0, gifts: 0, swap: false, dodge: 0, pace: 1 },
   nuisance: { react: .1, miss: .5, wait: 0, wander: 1, gifts: 9, swap: true, dodge: .5, pace: 1, mad: true },
 };
+// nobody walks off a ledge on purpose: where the straight way goes over an edge and does not come back within a jump, turn until the ground goes on
+function brink(g, h, x, z, d) { const deep = (a, b, e) => h.y - groundAt(g.world, g.s, h.x + a * e, h.z + b * e, h.y + .6).y > 2.6, bad = (a, b) => deep(a, b, .9) && (d < 1.2 || [1.8, 2.6, 3.4, 4.2].every((e) => e > d + .5 || deep(a, b, e))); if (d < .9 || !bad(x, z)) return null; for (const t of [.35, -.35, .7, -.7, 1.05, -1.05, 1.4, -1.4, 1.8, -1.8]) { const c = Math.cos(t), q = Math.sin(t), a = x * c + z * q, b = z * c - x * q; if (!deep(a, b, .9) && !deep(a, b, 1.5)) return [a, b]; } return null; }
 export class Bot {
   constructor(kind, seed = 1, player = 0) { this.o = BOTS[kind]; this.kind = kind; this.r = maker(seed * 7919 + kind.length * 31 + player); this.p = player; this.t = 0; this.next = 0; this.press = null; this.log = []; this.wait = this.o.wait; this.idle = 0; this.step = null; }
   think(g) {
@@ -30,7 +33,7 @@ export class Bot {
     return this.walk(g, h, b, inp);
   }
   hit(b, len = .07, face) { this.press = { b, t: len, len, face }; }
-  go(g, h, x, z, inp, near = .35) { const dx = x - h.x, dz = z - h.z, d = Math.hypot(dx, dz); if (d < near) return true; const k = Math.min(1, d) * this.o.pace; inp.mx = dx / d * k; inp.mz = dz / d * k; const sp = Math.hypot(h.vx, h.vz); this.stuck = sp < .8 && h.on ? (this.stuck || 0) + 1 / 60 : 0; if (this.stuck > .4) { if (this.stuck < .43) this.press = { b: 'a', t: .32, len: .32, go: [dx / d, dz / d] }; if (this.stuck > .7) { this.stuck = 0; this.press = { t: .35, len: .35, go: [Math.cos(this.r() * 6.28), Math.sin(this.r() * 6.28)] }; } } return false; }
+  go(g, h, x, z, inp, near = .35) { const dx = x - h.x, dz = z - h.z, d = Math.hypot(dx, dz); if (d < near) return true; const k = Math.min(1, d) * this.o.pace; inp.mx = dx / d * k; inp.mz = dz / d * k; const w = h.on && !this.press && brink(g, h, dx / d, dz / d, d); if (w) { inp.mx = w[0] * this.o.pace; inp.mz = w[1] * this.o.pace; } const L = this.was || (this.was = { x: h.x, z: h.z, v: 9 }); L.v += (Math.hypot(h.x - L.x, h.z - L.z) * 60 - L.v) * .2; L.x = h.x; L.z = h.z; const sp = Math.min(Math.hypot(h.vx, h.vz), L.v); this.stuck = sp < .8 && h.on ? (this.stuck || 0) + 1 / 60 : 0; if (this.stuck > .4) { if (this.stuck < .43) this.press = { b: 'a', t: .32, len: .32, go: [dx / d, dz / d] }; if (this.stuck > .7) { this.stuck = 0; this.press = { t: .35, len: .35, go: [Math.cos(this.r() * 6.28), Math.sin(this.r() * 6.28)] }; } } return false; }
   // things to find beside the road: a child sees some, a family looks for them, a teenager only needs the goal
   seek(g, h, inp) {
     if (!this.o.explore && !(this.o.wander && this.r() < .3) || g.s.scene) return false; const q = this.want && g.s.parts[this.want.id].st === this.want.st ? this.want : null;
