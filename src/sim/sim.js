@@ -53,6 +53,7 @@ export class Game {
   narrow(h) { return this.s.off < 9 && this.world.at(this.s.prog).w < 1.6; }
   // a chapter may ask for one person: the family button and the swap then wait
   become(id) { const p = this.s.players[0], o = this.s.players.find((q) => q !== p && q.hero === id); if (p.hero === id) return; if (o) o.hero = p.hero; p.hero = id; this.s.heroes[id].ai = {}; this.ev('swap', { id }); this.s.trail = [[this.s.heroes[id].x, this.s.heroes[id].y, this.s.heroes[id].z]]; this.refreshNear(); }
+  show(sec, path) { this.s.watch = sec; this.s.watchT = 0; this.ev('watch', { s: sec, path }); }
   learn(k) { if (!this.s.known.includes(k)) { this.s.known.push(k); this.ev('learned', { k }); } }
   usable(h) { let best = null, bd = 1e9; for (const d of this.near.parts) { const p = this.s.parts[d.id], t = onTable(d, p.st); if (!t || !t.use || !(d.use ?? KINDS[d.k].use) || d.off && d.off(this) || d.who && !d.who.includes(h.id)) continue; const r = (d.r ?? KINDS[d.k].r) + .5, e = (d.x + p.ox - h.x) ** 2 + (d.z + p.oz - h.z) ** 2; if (e < r * r && Math.abs(d.y + p.oy - h.y) < 2.2 && e < bd) { bd = e; best = d; } } return best; }
   // what the family button would do right now, for the picture on the screen
@@ -68,6 +69,8 @@ export class Game {
   step(inputs = []) {
     const s = this.s, dt = DT; s.n++; s.t = s.n * dt; if (s.n % 12 === 0) this.refreshNear(); s.mu = Math.floor(s.t * 2);
     for (const k in s.cdT) if (s.cdT[k] > 0) s.cdT[k] -= dt; if (s.royal > 0) s.royal -= dt; if (s.allCaught > 0) { s.allCaught -= dt; if (s.allCaught <= 0) again(this); }
+    // something is being shown: nobody has to do anything until it is over, or until somebody has seen enough
+    if (s.watch > 0) { s.watch = inputs.some((i) => i && (i.skip || i.next)) && s.watchT > 1 ? 0 : s.watch - dt; s.watchT += dt; if (s.watch <= 0) { s.watch = 0; this.ev('watched', {}); } inputs = inputs.map(() => blank()); }
     const first = inputs[0] || blank(); stepScene(this, dt, !!first.skip && (!inputs[1] || !!inputs[1].skip || s.players.length < 2), inputs.some((i) => i && i.next), (inputs.find((i) => i && i.choose) || first).choose || 0);
     const holding = !!(first.rb && s.known.includes('holdHands') && this.leader().held.rb > .3 && !this.fighting()); if (holding !== !!s.hold.on) { s.hold.on = holding ? 1 : 0; this.ev('hands', { on: s.hold.on }); }
     s.players.forEach((p, i) => { const inp = inputs[i] || blank(); this.choose(p, inp); });
