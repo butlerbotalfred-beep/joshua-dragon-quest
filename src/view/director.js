@@ -7,7 +7,7 @@ const HERO = ['joshua', 'daniel', 'vanessa', 'michael'];
 export class Director {
   constructor(view) { this.v = view; this.on = false; this.talk = null; this.t = 0; this.last = ''; this.shot = null; this.side = 1; this.run = 0; }
   // ---- who is there
-  who(id) { const v = this.v; return v.heroes[id] || (v.extras && v.extras.p.get(id)) || null; }
+  who(id) { const v = this.v; return v.heroes[id] || (v.extras && v.extras.p.get(id)) || (v.nest && v.nest.get(id)) || null; }
   cast() { const v = this.v, l = HERO.filter((h) => !v.g.s.heroes[h].caught).map((h) => v.heroes[h]); if (v.extras) for (const p of v.extras.p.values()) if (p.show > .3) l.push(p); return l; }
   // ---- what is said
   events(list) {
@@ -25,7 +25,9 @@ export class Director {
     const v = this.v, k = this.talk, g = v.g; if (k) { k.t += dt; if (k.t > k.len + .5) this.talk = null; } const m = this.mouth(dt), all = this.cast(), sp = k && k.p; for (const p of all) { p.jaw = p === sp ? m : 0; p.look = null; p.b.look = null; }
     // nobody is speaking, or somebody who is not here: eyes go to the letter, the owl, or the middle of it all
     if (this.on && !sp) { const pp = v.extras.paper, rd = pp && this.who(this.reader); if (pp) pp.getWorldPosition(this.sheet = this.sheet || new THREE.Vector3()); const o = v.extras.post && v.extras.owl.root, F = (this.rest = this.rest || new THREE.Vector3()); if (rd) rd.head(F); else if (o) F.copy(o.position).setY(o.position.y + .45); else F.copy(this.focus); for (const p of all) p.look = p.b.look = p === rd ? this.sheet : F; }
-    if (!sp || g.fighting()) return; sp.head(A); const to = this.who(this.last), near = all.filter((p) => p !== sp); let L = to && to !== sp && all.includes(to) ? to : null; if (!L) { let d = 99; for (const p of near) { p.head(B); const e = B.distanceTo(A); if (e < d) { d = e; L = p; } } }
+    // an egg, or who was in it, is looked at before anybody else
+    const eg = this.on && v.nest && v.nest.focus(); if (eg) for (const p of all) p.look = p.b.look = eg;
+    if (!sp || g.fighting() || eg) return; sp.head(A); const to = this.who(this.last), near = all.filter((p) => p !== sp); let L = to && to !== sp && all.includes(to) ? to : null; if (!L) { let d = 99; for (const p of near) { p.head(B); const e = B.distanceTo(A); if (e < d) { d = e; L = p; } } }
     const sc = this.on, far = sc ? 14 : 7; for (const p of near) { p.head(B); if (B.distanceTo(A) > far) continue; p.look = (p.eye = p.eye || new THREE.Vector3()).copy(A); if (sc || !this.moving(p)) p.b.look = p.look; } if (L) { L.head(B); if (B.distanceTo(A) < far) { sp.look = (sp.eye = sp.eye || new THREE.Vector3()).copy(B); if (sc || !this.moving(sp)) sp.b.look = sp.look; } }
   }
   moving(p) { const h = this.v.g.s.heroes[p.id]; return h && Math.hypot(h.vx, h.vz) > 2.2; }
@@ -40,6 +42,8 @@ export class Director {
       if (this.n === 0 && e.len < 2.4 && this.t < 6) return; if (!here) k = ['group', 'close:' + (this.reader || 'vanessa'), 'two', 'group'][this.voices = ((this.voices ?? -1) + 1) % 4]; else if (last && this.lines.length > 3) k = 'close'; else if (e.len < 1.5 && this.sees(p) && this.run < 2) { this.run++; return; } else if (this.run >= 2) k = 'group'; else k = this.n % 3 === 1 ? 'over' : 'medium'; } this.pending = k; this.half = !own && here && e.len > 5.2 ? e.len * .56 : 0; this.lineT = 0; this.target = here ? who : ''; }
   sees(p) { if (!this.shot || !p) return false; p.head(A); const c = this.v.cam3; A.project(c); return Math.abs(A.x) < .8 && Math.abs(A.y) < .8 && A.z < 1; }
   set(k) {
+    // a shot of its own: eye and look as [to the side, up, forward] from the middle of the scene
+    if (typeof k === 'object') { const F = this.focus, c = Math.cos(this.axis), q = Math.sin(this.axis), P = ([a, u, f]) => new THREE.Vector3(F.x + a * c + f * q, F.y - 1.2 + u, F.z - a * q + f * c), pos = P(k.eye), look = P(k.look); this.shot = { pos, look, fov: k.fov || 36, push: k.push ?? .035, mark: k.mark ? P(k.mark) : look, cost: 0 }; this.kind = 'own'; this.st = 0; this.run = 0; this.drift = [Math.random() * 6, Math.random() * 6]; if (this.v.screen.focus) { const u = this.v.screen.focus.uniforms; u.focus.value = pos.distanceTo(this.shot.mark); u.aperture.value = .0004; u.maxblur.value = .0045; } return; }
     const [kind, name] = k.split(':'), all = this.cast(), P = (id) => this.who(id), sp = P(name) || P(this.target), F = this.focus; let s = null;
     if (kind === 'owl' && this.v.extras.post) { const r = this.v.extras.owl.root, H = this.v.extras.post.to.clone(); H.y += .42; s = this.single(H, Math.atan2(this.focus.x - H.x, this.focus.z - H.z) || r.rotation.y, 30, .95, null); } else if (kind === 'open' || kind === 'wide') s = this.fit(all, this.axis + Math.PI + this.side * .62, 40, .55, 1.5, F); else if (kind === 'group' || !sp) s = this.fit(all, this.axis - this.side * .42, 34, .25, 1.25, null);
     else if (kind === 'two') s = this.fit(this.pair(sp, all), this.axis - this.side * .5, 32, .3, 1.1, null);
