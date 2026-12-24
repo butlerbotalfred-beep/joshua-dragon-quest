@@ -66,3 +66,18 @@ export function boughMaterial({ bark = 'bark', moss = 'moss', size = 2.3, tint =
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=roughness;')
       .replace('#include <normal_fragment_maps>', `{ vec4 q=texture2D(sN,bU),q3=texture2D(sN,bU*vec2(.31,.23)+.37); vec3 dp1=dFdx(vWP),dp2=dFdy(vWP); vec2 du1=dFdx(vU),du2=dFdy(vU); vec3 T=normalize(dp1*du2.y-dp2*du1.y+1e-6),B=normalize(dp2*du1.x-dp1*du2.x+1e-6); vec2 nn=((q.xy*2.0-1.0)+(q3.xy*2.0-1.0)*.9)*${bump.toFixed(2)}; vec3 n1=normalize(wN+T*nn.x+B*nn.y); float r1=q.z,r2; vec3 n2=triN(tN,vWP*.4,gB,wN,1.0,r2); n1=normalize(mix(n1,n2,gK)); roughnessFactor=clamp(mix(r1,r2,gK),.05,1.0); normal=normalize((viewMatrix*vec4(n1,0.0)).xyz); }`); }, ['bough', bark, moss, size, bump, mossK, up].join()); return m;
 }
+
+// Heartwood cut across: the rings of a very old tree round one middle, split by the years, with moss coming in from the edge
+export function ringMaterial(cx, cz, { reach = 18 } = {}) {
+  const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 }); for (const n of ['bark', 'moss']) { color(n); bumps(n); }
+  patch(m, (s) => { worldSpace(s); Object.assign(s.uniforms, { sC: { value: color('bark') }, tC: { value: color('moss') }, tN: { value: bumps('moss') } });
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform sampler2D sC,tC,tN; float gK,gH; vec3 gB;\n${NRM}\n${TRI}
+      float hSplit(vec2 q,float r,float a,float n){ float o=0.; for(int i=0;i<3;i++){ float c=float(5+i*6), k=a*c/6.28318+float(i)*.37+.22*sin(r*.9+float(i)*2.)+n*.5, w=abs(fract(k)-.5)*6.28318*r/c; float id=fract(sin(floor(k)*37.7+float(i)*9.1)*917.3); o=max(o,(1.-smoothstep(.015,.05+.05*id,w))*smoothstep(2.+id*9.,4.+id*10.,r)*(1.-smoothstep(9.+id*8.,13.+id*8.,r))); } return o; }`)
+      .replace('#include <map_fragment>', `vec2 q0=vWP.xz-vec2(${cx.toFixed(2)},${cz.toFixed(2)}); float ra=length(q0), an=atan(q0.x,q0.y); gB=vec3(0.,1.,0.);
+        float n0=texture2D(sC,vWP.xz*.031).g, n1=texture2D(sC,vWP.xz*.21+.3).g; float rr=ra+.34*sin(an*2.+.6)+.22*sin(an*5.+ra*.25)+.09*sin(an*13.+ra)+1.1*(n0-.3);
+        float f=rr*2.1+1.3*sin(rr*.83)+.6*sin(rr*2.9), fw=fwidth(rr)*2.6, band=fract(f), late=smoothstep(.45,.93,band)*(1.-smoothstep(.94,1.,band)); late=mix(late,.3,smoothstep(.35,1.1,fw)); float fine=.5+.5*sin(rr*61.); fine=mix(fine,.5,smoothstep(.02,.07,fwidth(rr)));
+        float cr=hSplit(q0,ra,an,n0), old=smoothstep(4.,15.,ra); vec3 lo=mix(vec3(.105,.042,.018),vec3(.07,.045,.028),old), hi=mix(vec3(.36,.185,.082),vec3(.25,.19,.125),old); vec3 wd=mix(hi,lo,late*.85)*(.86+.2*fine)*(.55+1.45*n1)*(.75+.8*n0); wd*=1.-.88*cr;
+        vec3 mc=tri(tC,vWP*.4,gB).rgb; float mz=texture2D(tC,vWP.xz*.09).g; mc*=.6+1.1*mz; gK=smoothstep(.42,.7,smoothstep(${(reach * .5).toFixed(1)},${(reach * 1.08).toFixed(1)},ra)*.95+(mz-.35)*1.15+(mc.g-.22)*.5+cr*.22); gH=(1.-late)*.5+.12*fine-cr*1.6+n1*.35; diffuseColor.rgb*=mix(wd,mc,gK);`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(.62+.25*(1.-gH*.5),.97,gK);')
+      .replace('#include <normal_fragment_maps>', `{ vec3 wN=normalize(vWN), dx=dFdx(vWP), dy=dFdy(vWP), r1=cross(dy,wN), r2=cross(wN,dx); float de=dot(dx,r1), fl=1.-smoothstep(.02,.09,fwidth(ra)); vec3 gr=sign(de)*(dFdx(gH)*r1+dFdy(gH)*r2); vec3 a1=normalize(abs(de)*wN-gr*.03*fl); float r2x; vec3 a2=triN(tN,vWP*.4,gB,wN,1.0,r2x); normal=normalize((viewMatrix*vec4(normalize(mix(a1,a2,gK)),0.0)).xyz); }`); }, 'rings' + cx + cz + reach); return m;
+}

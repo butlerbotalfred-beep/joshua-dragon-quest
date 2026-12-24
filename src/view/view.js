@@ -8,6 +8,7 @@ import './wild.js';
 import './deep.js';
 import './canopy.js';
 import './tangle.js';
+import './vine.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
 import { Camera } from './camera.js';

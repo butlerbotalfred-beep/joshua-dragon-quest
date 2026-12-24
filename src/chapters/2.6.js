@@ -8,7 +8,7 @@ import { dist, yawTo, clamp, wrap } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st, PI = Math.PI;
 const off = (h, p) => Math.abs(wrap(yawTo(h.x, h.z, p.x, p.z) - h.face)), look = (h, p, inp) => { const a = yawTo(h.x, h.z, p.x, p.z); inp.mx = Math.sin(a) * .2; inp.mz = Math.cos(a) * .2; };
 export default chapter('2.6', (c) => {
-  c.look('canopy-rose'); c.lights = [[0, 'dawn']]; c.world.fall = 7; c.ground = 'bough'; c.world.voidY = -16;
+  c.look('canopy-crown'); c.lights = [[0, 'canopy-heart'], [108, 'canopy-vine', 12]]; c.skyline = false; c.cast = ['vine']; c.world.fall = 7; c.ground = 'vinehall'; c.world.voidY = -16;
   const Y = 17, O = { x: 0, z: 122, yaw: 0 }, at = (a, r, y) => ({ x: O.x + Math.sin(a) * r, z: O.z + Math.cos(a) * r, yaw: a, y, fy: y });
   c.route([[0, 0, 0, 3], [3, 14, 2.4, 3], [0, 30, 5, 3.6], [0, 38, 5, 3.6], [0, 39, 10, 3.6], [0, 46, 10, 3.6], [0, 58, 12, 3.6], [0, 87.5, 12, 3.6], [0, 89, Y, 3.6], [0, 102, Y, 3.6], [0, 122, Y, 18], [0, 138, Y, 14]], { kind: 'wall', rise: 9, from: .8, to: 5 });
   const L = c.length, Z = (z) => c.world.progress(0, z).d;
@@ -46,6 +46,8 @@ export default chapter('2.6', (c) => {
   c.init = (g) => { if (g.s.diff === 'easy') for (const i of [1, 3]) g.s.parts['arm' + i].st = 'open'; };
   const tight = (g) => arms.map((_, i) => i).filter((i) => S(g, 'arm' + i) !== 'open');
   const stepSlabs = (g, dt) => { for (let i = 0; i < 4; i++) { const p = g.s.parts['slab' + i], cut = S(g, 'arm' + i) === 'open', gone = p.st === 'hold' && !cut || p.st === 'gone', to = gone ? -9 : 0, v = Math.max(-6, Math.min(3, (to - p.oy) * 3)); p.vy = v; p.vx = p.vz = 0; p.oy += v * dt; if (p.st === 'grip' || p.st === 'hold') { if (cut) { p.st = 'here'; p.t = 0; g.ev('armfree', { i, x: slabs[i].x, y: Y, z: slabs[i].z }); } } } };
+  // low enough to see his face over the floor
+  c.camera = (g) => { const i = g.s.beat.i; return i === 3 ? { pitch: .12, up: 1.9, dist: 9.4, fov: 56 } : i === 5 ? { pitch: .17, up: 1.6, dist: 8, fov: 54 } : null; };
   c.boss = { moves: (g, B) => (B.mode === 'grip' ? [GRIP] : MOVES), step: (g, B, dt) => {
     const s = g.s; if (B.act < 3) stepSlabs(g, dt);
     if (B.act === 1) { const left = tight(g);
@@ -87,12 +89,12 @@ export default chapter('2.6', (c) => {
   // act three, Loosen: nobody hits anything. Vanessa puts a hand on him, and each of them undoes one coil
   const coils = ['joshua', 'daniel', 'vanessa', 'michael'].map((who, i) => { const a = arms[i], p = at(a, 5.4, Y), q = at(a, 7.4, Y); return { id: 'wound' + i, who, x: p.x, z: p.z, cx: q.x, cz: q.z, dir: i % 2 ? -1 : 1 }; });
   c.wound = coils; const hand = at(0, 10.4, Y); c.part('calm', 'prop', hand, { y: Y, st: 'waiting', on: { waiting: { use: 'done' } }, use: true, who: ['vanessa'], r: 1.9, off: (g) => g.s.beat.i !== 5 });
-  coils.forEach((q) => c.part(q.id, 'prop', { ...q, yaw: 0 }, { y: Y, st: 'tight', on: { tight: { use: 'held' } }, use: true, who: [q.who], r: 1.7, see: 'wound', dir: q.dir, off: (g) => g.s.beat.i !== 5 || S(g, 'calm') !== 'done' }));
+  coils.forEach((q) => c.part(q.id, 'prop', { ...q, yaw: 0 }, { y: Y, st: 'tight', on: { tight: { use: 'held' } }, use: true, who: [q.who], r: 1.7, see: 'wound', dir: q.dir, cx: q.cx, cz: q.cz, off: (g) => g.s.beat.i !== 5 || S(g, 'calm') !== 'done' }));
   c.still = (g) => g.s.beat.i === 5 && !!g.s.boss;
   c.parts.calm.did = (g) => say(g, c.lines('2.6p', 5, 6));
   c.beat({ k: 'boss', d: Z(110), music: 'none', trig: 60, goal: 3, start: (g) => { endComet(g); makeBoss(g, { id: 'vine', name: '', act: 3, ...at(0, 15.5, Y), r: 2, h: 5, said: 1, acts: 3, calm: 1 }); g.s.vars.breath = 0; say(g, c.lines('2.6p', 3, 4)); g.place(O.x, Y, O.z - 1, 0); }, end: (g) => { for (const h of g.heroes) h.ai = {}; },
     steps: [{ who: 'vanessa', act: 'use', at: hand, done: (g) => S(g, 'calm') === 'done', skip: (g) => { g.s.parts.calm.st = 'done'; } }, ...coils.map((q) => ({ who: q.who, act: 'use', at: { x: q.cx, z: q.cz }, from: q, done: (g) => S(g, q.id) === 'open', skip: (g) => { g.s.parts[q.id].st = 'open'; }, bot: (g, h, inp, bot) => { if (h.id !== q.who) { const mine = coils.find((o) => o.who === h.id && S(g, o.id) !== 'open'); if (!mine) { inp.pick = q.who; return; } } const w = coils.find((o) => o.who === h.id); if (S(g, w.id) === 'held') { const a = -w.dir * g.s.t * 2.6; inp.mx = Math.sin(a); inp.mz = Math.cos(a); return; } if (dist(h, w) > .7) return bot.go(g, h, w.x, w.z, inp, .3); bot.hit('rb', .07); } }))] });
   c.beat({ k: 'scene', d: Z(110), music: 'none', trig: 60, start: (g) => { g.ev('breathein', {}); }, stage: { at: { ...at(0, 5, Y), yaw: 0 } }, folk: { keeper: [.4, 2] } });
   c.part('berry0', 'berry', at(PI * .5, 16.6, Y), {});
-  c.beasts = () => []; c.dress('vinehall', {}); c.view('wide', { d: Z(107), back: 0, up: 2, side: 1.4, look: [Z(126), 5], fam: [Z(112), 1] }); c.view('play', { d: Z(43), back: 0, up: 1.9, look: [Z(58), 12.5], fam: [Z(47.6)] });
+  c.beasts = () => []; c.dress('vinehall', { R, coils: [[A0, A1, H[0], H[1]], [B0, A2, H[1], H[2]], [A2, A3, H[2], H[3]]] }); c.view('wide', { d: Z(107), back: 0, up: 2, side: 1.4, look: [Z(126), 6], fam: [Z(112), 1] }); c.view('play', { d: Z(43), back: 0, up: 1.9, look: [Z(62), 2.4], fam: [Z(47.6)] });
 });

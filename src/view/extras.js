@@ -8,7 +8,7 @@ import { Owl } from './owl.js';
 import { patch } from './air.js';
 import { groundAt } from '../sim/world.js';
 import { inside } from './camera.js';
-const V = new THREE.Vector3(), CAPE = { keeper: { tint: 0x3a4660, wide: .28, hem: .56, long: .74 } };
+const V = new THREE.Vector3(), CAPE = {};      // the Keeper wears his hood and his robe, and that is enough
 // where they stand in a scene unless the scene says otherwise: [to the side, forward]
 const SPOT = { keeper: [-1.75, -.35], renee: [.2, .5] };
 const turn = (a, b, k) => { let d = b - a; while (d > Math.PI) d -= 6.28319; while (d < -Math.PI) d += 6.28319; return a + d * k; };

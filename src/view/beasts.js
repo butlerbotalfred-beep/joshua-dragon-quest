@@ -41,7 +41,7 @@ export class Beasts {
   static models(c) { return [...new Set((c.creatures || []).map(beastModel))]; }
   list(g) {
     const s = g.s, l = g.def.beasts ? g.def.beasts(g).filter(Boolean) : [], B = s.boss || s.beast, C = s.chase, m = s.mount;
-    if (B && this.v.M[beastModel(B.id)]) { const st = B.st; l.push({ id: B.id, x: B.x, y: B.y, z: B.z, f: B.face, crack: B.act > 1 ? .35 : 0, pose: st === 'wind' ? 'wind' : st === 'dazed' ? 'dazed' : st === 'kneel' ? 'kneel' : st === 'lie' ? 'lie' : st === 'strike' && B.id === 'oldlady' ? 'wind' : 'stand', pitch: st === 'strike' ? .2 : 0, breath: 1 }); }
+    if (B && B.id !== 'vine' && this.v.M[beastModel(B.id)]) { const st = B.st; l.push({ id: B.id, x: B.x, y: B.y, z: B.z, f: B.face, crack: B.act > 1 ? .35 : 0, pose: st === 'wind' ? 'wind' : st === 'dazed' ? 'dazed' : st === 'kneel' ? 'kneel' : st === 'lie' ? 'lie' : st === 'strike' && B.id === 'oldlady' ? 'wind' : 'stand', pitch: st === 'strike' ? .2 : 0, breath: 1 }); }
     if (C && this.v.M.bear) l.push({ id: 'bear', x: C.x, y: C.y, z: C.z, f: C.yaw, v: Math.max(C.sp, 3), look: null, breath: 1 }); if (m && !m.kind && m.x !== undefined && this.v.M.bear) l.push({ id: 'bear', x: m.x, y: m.y, z: m.z, f: m.yaw, v: m.sp, free: 1, look: null }); return l;
   }
   update(dt) {
