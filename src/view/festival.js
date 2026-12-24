@@ -13,6 +13,7 @@ import { motes } from './sky.js';
 import { Person } from './extras.js';
 import { Body, HEIGHT, seat } from './people.js';
 import { Dragon } from './dragon.js';
+import { twelveAsleep } from './clinkers.js';
 import { maker } from '../core/rng.js';
 import { dist } from '../core/math.js';
 const PI = Math.PI, TAU = PI * 2, V = new THREE.Vector3(), W = new THREE.Vector3(), M4 = new THREE.Matrix4(), QT = new THREE.Quaternion(), ONE = new THREE.Vector3(1, 1, 1), NONE = new THREE.Vector3(0, 0, 0);
@@ -115,6 +116,8 @@ DRESS.festival = (k, o) => {
   if (kid) kid.b.root.rotation.z = 1.4;
   // a scarf as long as a road, for whoever has heard that story
   let scarf = null; if (S.bear) { scarf = mesh(k.own('longscarf', () => { const p = []; for (let i = 0; i <= 40; i++) { const u = i / 40, a = u * TAU * 1.6; if (u < .6) p.push([Math.sin(a) * 1.7, 3.1 - u * .8, Math.cos(a) * 1.5 + 2]); else { const v = (u - .6) / .4; p.push([1.6 + v * 2.4, Math.max(.16, 2.6 - v * 6), 3.2 + Math.sin(v * 5) * 1.6 + v * 5]); } } return flat([cord(p, .2, 180, 8)]); }), k.mat('scarfwool')); scarf.position.set(P.bear.x - 1.6, -.4, P.bear.z); scarf.rotation.y = PI / 2 - .2; scarf.visible = false; k.root.add(scarf); }
+  // and twelve small stones who fell asleep in the coals of the forge, for whoever has heard that one
+  const twelve = twelveAsleep(); twelve.position.set(P.forge.x, 1.0, P.forge.z); twelve.visible = false; k.root.add(twelve);
   // ---- and her --------------------------------------------------------------------------------------------------------
   const D = S.dragon ? new Dragon(S.dragon, { height: 16 }) : null, me = { x: 0, z: -17, y: 0, yaw: 0 }, claw = pawShape(k), hung = [0, 1].map(() => { const g = new THREE.Group(); g.add(mesh(k.own('hunglamp', lanternShape), k.mat('lampbrass')), mesh(k.own('hungglobe', globe), k.mat('paperlamp'))); g.scale.setScalar(2.4); g.visible = false; k.root.add(g); return g; }), look = new THREE.Vector3(), HEAD = new THREE.Vector3(); if (D) { D.to('sit', .01); D.wings('fold', .01); k.root.add(D.root); (k.actors = k.actors || {}).dragon = { id: 'dragon', b: D.b, show: 1, jaw: 0, look: null, on() {}, head: (a) => D.head(a) }; }
   k.root.add(claw); claw.visible = false;
@@ -148,6 +151,7 @@ DRESS.festival = (k, o) => {
     for (const q of guests) if (!q.none && q.at) { const o = q.b.root; o.visible = !!q.places[q.at] && !(i === 3 && Math.abs(o.position.x) < 10 && o.position.z > 27); } for (const q of guests) q.update(dt, cam, party ? null : HEAD);
     // beasts breathe, look round, and mind their elbows
     for (const q of big) { q.t += dt; const d = q.b.root.position.distanceTo(cam); q.b.detail(d < 26 ? 0 : 1); q.b.look = i < 5 && q !== kid ? HEAD : null; q.b.update(dt, {}); } if (bear) { bear.b.root.position.y = -.2 + .04 * Math.sin(s.t * .9); if (scarf) scarf.visible = (s.story.sides || []).includes('s1'); }
+    twelve.visible = (s.story.sides || []).includes('s3') && Math.hypot(cam.x - P.forge.x, cam.z - P.forge.z) < 45; if (twelve.visible) twelve.scale.set(1, 1 + .018 * Math.sin(s.t * 1.3), 1);
     if (v.rink) { const l = v.rink.stones || []; stones.forEach((m, j) => { const q = l[j]; m.visible = !!q; if (q) { m.position.set(Q.x + q.x, .05, Q.z + q.z); m.rotation.y += Math.hypot(q.vx, q.vz) * dt * .4; } }); }
     if (Math.random() < dt * 5 && k.forgeAt && k.fx) k.fx.embers(k.forgeAt.x, 1.6, k.forgeAt.z, 1, .4);
   });
