@@ -176,15 +176,18 @@ const FILM = {
   },
 };
 export const CASTLE = Object.keys(FILM);
+// other files may bring a film of their own. places: { name: { look, env, enter(S), aside } }, the parts of it a shot can be in ({ in: 'name' });
+// with aside the chapter itself is what one sees, going on as before
+export const addFilm = (id, o) => { FILM[id] = o; };
 
 export class Castle {
-  static models(c) { return c.beats.some((b) => b.film === 'castle') ? ['dragon', 'renee', 'baker', 'fiddler', 'townsman', 'townswoman', 'guard', 'archer', 'clinker', 'snowling'] : []; }
+  static models(c) { return c.beats.some((b) => b.film === 'castle') ? ['dragon', 'renee', 'baker', 'fiddler', 'townsman', 'townswoman', 'guard', 'archer', 'clinker', 'snowling', ...c.beats.flatMap((b) => (b.film && FILM[b.id] && FILM[b.id].models) || [])] : []; }
   constructor(view) { this.v = view; this.on = false; this.lamps = []; const b = view.g.def.beats.find((q) => q.film === 'castle'); this.id = b.id; this.o = FILM[b.id] || null; }
   async build() {
-    const o = this.o, v = this.v; if (!o) return; const k = this.k = new Kit({ id: 'castle' + this.id, world: { height: () => 0, solids: [], volumes: [], waters: [], length: 1 } }, v.scene, { level: v.screen.level }); k.fx = v.fx; k.models = v.M; k.eye = v.cam3.position; SETS[o.set](this); this.all = []; this.by = {};
+    const o = this.o, v = this.v; if (!o) return; const k = this.k = new Kit({ id: 'castle' + this.id, world: { height: () => 0, solids: [], volumes: [], waters: [], length: 1 } }, v.scene, { level: v.screen.level }); k.fx = v.fx; k.models = v.M; k.eye = v.cam3.position; if (o.set) SETS[o.set](this); this.all = []; this.by = {};
     if (o.dragon) { const D = o.dragon, d = this.d = new Dragon(v.M.dragon, { height: D.tall || 18 }); d.root.position.set(D.at[0], D.at[3] || 0, D.at[1]); d.root.rotation.y = D.at[2]; d.to(D.pose, .01); d.wings(D.wings, .01); k.root.add(d.root); this.add('dragon', { id: 'dragon', b: d.b, show: 1, jaw: 0, look: null, on() {}, head: (a) => d.head(a) }); d.update(.02); }
     if (o.renee) { const p = new Person('renee', v.M.renee, k.root); p.put(o.renee[0], o.renee[3] || 0, o.renee[1], o.renee[2]); p.show = p.want = 1; if (o.set === 'school') p.b.play('Sit_Cross_Legged', { tag: 'sit', loop: true, legs: 1, fade: .01, speed: .6 }); this.add('renee', p); }
-    if (o.build) o.build(this); for (const n in k.batches) { const m = k.batches[n].build(); if (m) m.renderOrder = k.batches[n].m.transparent ? 2 : 0; } await v.light.env(o.look === 'castle-dusk' ? 'dawn' : 'night'); k.root.visible = false;
+    if (o.build) o.build(this); for (const n in k.batches) { const m = k.batches[n].build(); if (m) m.renderOrder = k.batches[n].m.transparent ? 2 : 0; } await v.light.env(o.look === 'castle-dusk' ? 'dawn' : 'night'); for (const n in o.places || {}) if (o.places[n].env) await v.light.env(o.places[n].env); k.root.visible = false;
   }
   add(id, p) { this.by[id] = p; this.all.push(p); }
   table(x, z, R, h) { const k = this.k; k.put('darkoak', 'tablelegs' + R, LEGS(R, h), x, 0, z); k.put('linen', 'tablecloth' + R, CLOTH(R + .02, .34), x, h + .004, z); }
@@ -195,12 +198,15 @@ export class Castle {
     const v = this.v, L = v.light; this.on = true; this.n = -1; this.t = 0; this.dark = 1; this.was = { look: L.look, dir: L.dir, env: v.scene.environment, hid: [] }; const keep = new Set([this.k.root, v.fx.root, L.sky, L.sun, L.sun.target, L.fill, L.fill.target, L.hemi, v.store]); for (const o of v.scene.children) if (!keep.has(o) && !o.isLight && o.visible) { o.visible = false; this.was.hid.push(o); }
     this.k.root.visible = true; L.set(this.o.look, 0, true); v.scene.environment = L.envs[this.o.look === 'castle-dusk' ? 'dawn' : 'night'] || v.scene.environment; L.mistY = undefined;
   }
-  leave() { const v = this.v, w = this.was; this.on = false; this.k.root.visible = false; for (const o of w.hid) o.visible = true; v.light.put(w.look, w.dir); v.scene.environment = w.env; if (v.light.onLook) v.light.onLook(w.look); v.zkey = ''; v.light.mistY = undefined; v.screen.grade.uniforms.fade.value = 0; v.snap(); }
+  // to another part of a film that has several, on the cut
+  place(n) { const P = (this.o.places || {})[n], v = this.v, L = v.light, w = this.was; if (!P || this.now === n) return; this.now = n; if (P.dip) this.dark = 1; const was = this.aside; this.aside = P.aside ? P.late ? 'late' : 'on' : ''; if (!!was !== !!this.aside) { this.k.root.visible = !this.aside; for (const o of w.hid) o.visible = !!this.aside; } if (P.aside) { v.light.put(w.look, w.dir); if (P.look) L.set(P.look, w.dir, true); v.scene.environment = w.env; } else { L.set(P.look, P.dir || 0, true); v.scene.environment = L.envs[P.env || 'night'] || v.scene.environment; L.mistY = undefined; } if (P.enter) P.enter(this); }
+  leave() { const v = this.v, w = this.was; this.on = false; this.aside = ''; this.now = ''; this.k.root.visible = false; for (const o of w.hid) o.visible = true; v.light.put(w.look, w.dir); v.scene.environment = w.env; if (v.light.onLook) v.light.onLook(w.look); v.zkey = ''; v.light.mistY = undefined; v.screen.grade.uniforms.fade.value = 0; v.snap(); }
   // the picture while the castle is on: nothing of the chapter moves, only this room
   update(dt) {
     const v = this.v, d = this.d, a = this.by.dragon, o = this.o; this.t += dt; const s = v.g.s.scene, end = !s || s.hands && s.hands.length ? 9 : (s.closed ? s.closed + 5 : s.len) - s.t; this.dark = Math.max(0, this.dark - dt * 1.1); v.screen.grade.uniforms.fade.value = Math.max(this.dark, s && s.n >= s.lines.length - 1 ? clamp(1 - end / .7) : 0);
+    if (this.aside) { if (o.tick) o.tick(this, dt, this.hand); return; }
     if (d) { d.jaw = a.jaw; const h = this.hand; if (!(h && h.k === 'turn')) d.look = this.gaze || a.look; d.heat = this.heat || 0; d.lids = this.lids || 0; d.update(dt, this.move || {}); } for (const p of this.all) if (p.update) p.update(v.g, dt); if (o.tick) o.tick(this, dt, this.hand); for (const f of this.k.ticks) f(v.g, dt, v.cam3.position);
-    v.light.mist(0, dt); const c = v.cam3.position, q = v.cam3.getWorldDirection(V); q.y = 0; q.normalize(); v.light.follow({ x: c.x * .3, y: 0, z: c.z * .3 }, q, dt);
+    v.light.mist(0, dt); const c = v.cam3.position, q = v.cam3.getWorldDirection(V); q.y = 0; q.normalize(); v.light.follow(o.places ? { x: c.x + q.x * 6, y: 0, z: c.z + q.z * 6 } : { x: c.x * .3, y: 0, z: c.z * .3 }, q, dt);
   }
   dispose() { if (this.k) this.k.dispose(); }
 }

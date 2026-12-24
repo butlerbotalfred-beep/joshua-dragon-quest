@@ -19,6 +19,7 @@ import './her.js';
 import './herhall.js';
 import './homecastle.js';
 import './festival.js';
+import './lastpage.js';
 import './flight.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
@@ -78,7 +79,7 @@ export class View {
   who() { const s = this.g.s, L = s.players.filter((p) => !s.heroes[p.hero].taken || s.players.length === 1); return (L.length ? L : s.players).map((p) => { const v = this.heroes[p.hero].b.root.position, h = this.g.s.heroes[p.hero]; return { x: v.x, y: v.y, z: v.z, on: h.on }; }); }
   // k: how far between the last two steps of the rules this picture lies
   update(dt, k = 1, draw = true) { if (this.rim) { const r = this.g.s.parts.rim; this.rim.visible = r ? r.st === 'done' : this.g.def.id >= '3.6'; }
-    const g = this.g, s = g.s; if (this.castle && this.castle.on) { this.director.update(dt); this.castle.update(dt); this.cam.update(g, this.who(), dt, { shake: 0 }); this.fx.dim = 0; this.fx.steady = this.castle.k.lights; this.fx.update(dt, this.cam3, this.light, this.screen.ph); if (draw) this.screen.render(dt); return; } this.director.update(dt); for (const id of HEROES) this.heroes[id].update(g, s.heroes[id], k, dt, g.isPlayer(id)); s.heroes && HEROES.forEach((id, i) => AIR.aFeet.value[i].set(s.heroes[id].x, s.heroes[id].y, s.heroes[id].z, 1));
+    const g = this.g, s = g.s; if (this.castle && this.castle.on && this.castle.aside) this.castle.update(dt); if (this.castle && this.castle.on && !this.castle.aside) { this.director.update(dt); this.castle.update(dt); this.cam.update(g, this.who(), dt, { shake: 0 }); this.fx.dim = 0; this.fx.steady = this.castle.k.lights; this.fx.update(dt, this.cam3, this.light, this.screen.ph); if (draw) this.screen.render(dt); return; } this.director.update(dt); for (const id of HEROES) this.heroes[id].update(g, s.heroes[id], k, dt, g.isPlayer(id)); s.heroes && HEROES.forEach((id, i) => AIR.aFeet.value[i].set(s.heroes[id].x, s.heroes[id].y, s.heroes[id].z, 1));
     for (const f of s.foes) { if (f.hidden) continue; let v = this.foes.get(f.id); if (!v) { const n = f.kind === 'twin' && f.who || modelsFor([f.kind])[0]; if (!this.M[n] && f.kind !== 'weaver') continue; v = new (f.kind === 'weaver' ? Weaver : Foe)(f, this.M[n], this.people, this.fx); this.foes.set(f.id, v); } v.update(g, f, k, dt); } for (const [id, v] of this.foes) if (!s.foes.some((f) => f.id === id)) { v.dispose(); this.foes.delete(id); }
     this.boarders(g, k, dt);
     this.extras.update(dt); this.beasts.update(dt); this.nest.update(dt); this.moments.update(dt); this.moving(dt); this.lead(dt); this.cam.update(g, this.who(), dt, { shake: this.set.shake ?? 1, front: this.set.chase !== 'behind' }); this.zone(dt); if (g.def.memory) this.people.visible = !g.def.memory(g); const c = this.cam3.position, d = this.cam3.getWorldDirection(DIR); d.y = 0; d.normalize(); this.light.mist(g.def.mistAt ? g.def.mistAt(g) : g.world.at(s.prog).y, dt); this.light.follow(this.heroes[s.players[0].hero].b.root.position, d, dt); this.kit.update(g, dt, c); if (this.kit.bump) { this.cam.bump(this.kit.bump); this.kit.bump = 0; } this.fx.dim = (this.light.look || {}).dust; this.fx.steady = this.lamps(); this.fx.update(dt, this.cam3, this.light, this.screen.ph); if (this.kit.motes) for (const m of this.kit.motes) m.uniforms.px.value = this.screen.ph; if (draw) this.screen.render(dt);

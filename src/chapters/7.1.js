@@ -98,7 +98,7 @@ export default chapter('7.1', (c) => {
   c.beat({ k: 'explore', d: 8, trig: 99, goal: 1, music: 'festival', done: (g) => !!g.s.vars.bed && !g.s.saying, bot: tour, start: (g) => { g.s.vars.bed = 0; g.ev('party', {}); } });
 
   // ---- the last page. More of it for whoever read every stone, and found every friend
-  c.beat({ k: 'scene', d: 9, trig: 99, goal: -1, music: 'none', stage: { stay: 1 }, film: 'lastpage', lead: 5, insert: (g) => { const l = []; if (every(g, 'stone')) { l.push(['7.1e-06', '7.1T']); ending(g, 'tale'); } if (every(g, 'friend')) { l.push([every(g, 'stone') ? '7.1T-03' : '7.1e-06', '7.1H']); ending(g, 'home'); } return l; } });
+  c.beat({ k: 'scene', d: 9, trig: 99, goal: -1, music: 'none', stage: { at: { x: -.4, z: 43.4, yaw: -.5 }, marks: { joshua: [-.7, .5], daniel: [.4, .8], vanessa: [1.5, 0], michael: [-1.9, -.2] }, to: [0, 8] }, film: 'castle', lead: 5, rests: { '7.1e-02': .5, '7.1e-03': 5.4, '7.1e-04': .8, '7.1e-05': .8, '7.1e-06': 6, '7.1e-07': 1.4, '7.1e-08': 2.6, '7.1e-09': 2.6, '7.1e-10': 11, '7.1T-01': 1.2, '7.1T-02': 1.4, '7.1T-03': 2.4, '7.1H-01': 1, '7.1H-02': 1, '7.1H-03': 5 }, insert: (g) => { const l = []; if (every(g, 'stone')) { l.push(['7.1e-06', '7.1T']); ending(g, 'tale'); } if (every(g, 'friend')) { l.push([every(g, 'stone') ? '7.1T-03' : '7.1e-06', '7.1H']); ending(g, 'home'); } return l; } });
 
   // what stands in the yard and is not only to be looked at
   c.cyl(at(P.bear), 4, 3, { see: false }); c.box(at(P.stall), 2, 1, .7, { see: 'bakerstall' }); c.box(at({ x: P.stage.x, z: P.stage.z + 1.4 }), 4.6, .7, 2.2, { see: 'bandstage' }); c.box(at(P.table), 1.3, .8, .7, { see: false }); c.box(at(P.forge), 1.6, 1.1, 1.6, { see: 'yardforge' }); c.box(at(K), .8, .45, 2.4, { see: 'kitchenstep' });
