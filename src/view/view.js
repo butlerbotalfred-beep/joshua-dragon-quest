@@ -12,7 +12,7 @@ import './vine.js';
 import './cavern.js';
 import './golem.js';
 import './warmdoor.js';
-import './ashslope.js';
+import './ashslope.js'; import './works.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
 import { Camera } from './camera.js';

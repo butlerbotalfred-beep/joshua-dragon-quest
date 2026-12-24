@@ -24,6 +24,7 @@ export class Kit {
   hear(name, f) { (this.hears[name] = this.hears[name] || []).push(f); }
   on(e) { for (const f of this.hears[e.e] || []) f(e); }
   mat(n) { return this.mats[n] || (this.mats[n] = (MATS[n] || MATS.stone)()); }
+  fresh(n) { return (MATS[n] || MATS.stone)(); }
   own(key, make) { let g = this.shapes.get(key); if (!g) { g = make(); g.computeBoundingSphere(); this.shapes.set(key, g); } return g; }
   // put(material, name of the shape, how to make it, where, size, turn): into the big piece, or into the group of a part
   put(m, key, make, x, y, z, s = 1, yaw = 0, o = {}) {

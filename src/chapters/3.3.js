@@ -65,7 +65,13 @@ export default chapter('3.3', (c) => {
   heat(c, { while: (g) => !!g.s.fight && g.s.beat.i === 5, cool: (g, x, z, h) => Math.hypot(h.vx, h.vz) > 1.1 || h.act || !h.on, secs: { easy: 6, medium: 3.4, hard: 2.6 } });
   c.beat({ k: 'fight', d: Z(170), at: { x: 0, z: 176, y: U }, r: 10.5, place: (g, n, k) => { const a = n * 1.9; return { x: Math.sin(a) * 9, z: 176 + Math.cos(a) * 7 }; }, each: (g) => { for (const f of g.s.foes) if (f.kind === 'guard' && f.hot === undefined) f.hot = 1; } });
   // ---- the works wake
-  c.beat({ k: 'set', d: Z(184), trig: 8, goal: 3, start: (g) => { g.ev('fan', { n: 0 }); }, step: (g, t) => { const n = [4, 9, 14, 20, 27].filter((q) => t.t > q).length; if (n > (t.w || 0)) { t.w = n; g.ev('fan', { n }); if (n === 5) say(g, c.lines('3.3p', 7)); } } });
+  // [at second, for how long, the path of the eye: where it stands and what it looks at, how many things turn by then]
+  const Y = U + 19, WAKE = [
+    [0, 5, [[1.6, U + 1.9, 172, 0, U + 12, 226, 50], [1.2, U + 2.2, 175, 0, U + 15, 226, 50]], 0], [5, 5, [[6, U + 4, 158, 20.5, U + 11, 172, 46], [7, U + 5, 159, 20.5, U + 11, 172, 42]], 1], [10, 4.6, [[-3, U + 5, 152, -20, U + 8, 168, 50], [-4, U + 9, 160, -18, U + 14, 186, 56]], 2],
+    [14.6, 5, [[-1.6, U + 4, 108, 0, U + 6.4, 120, 42], [.6, U + 5, 111, 0, U + 6.6, 120, 40]], 2], [19.6, 7, [[-6, U + 9.4, 188, 0, Y - 1, 226, 66], [-3, U + 9.8, 191, 0, Y - 2, 226, 62]], 4], [26.6, 5, [[1.4, U + 1.4, 186, .2, U + 1.3, 178, 44], [.6, U + 1.4, 184.6, .1, U + 1.3, 178, 40]], 4], [31.6, 8, [[-3, U + 1.6, 168, 0, U + 9, 226, 52], [3, U + 5, 160, 0, U + 13, 226, 56]], 5]];
+  c.beat({ k: 'set', d: Z(184), trig: 8, goal: 3, s: 39.4, start: (g) => { g.ev('fan', { n: 0 }); for (const [i, h] of g.heroes.entries()) { const [x, z] = [[-.9, 178.6], [.5, 178.9], [1.5, 178], [-1.9, 177.7]][i]; h.x = x; h.z = z; h.y = U; h.face = 0; h.vx = h.vz = 0; } }, step: (g, t) => {
+    if (t.seen !== undefined && t.seen < WAKE.length - 1 && !(g.s.watch > 0) && t.t < WAKE[t.seen + 1][0] - .4) t.t = 40; const i = Math.min(WAKE.length - 1, WAKE.filter((q) => t.t >= q[0]).length - 1);
+    if (i !== t.seen && t.t < 39) { t.seen = i; g.show(WAKE[i][1], WAKE[i][2]); } const n = t.t >= 39 ? 5 : t.t > WAKE[i][0] + 1.2 ? WAKE[i][3] : t.w || 0; if (n > (t.w || 0)) { t.w = n; g.ev('fan', { n }); if (n === 5) say(g, c.lines('3.3p', 7)); } } });
   c.part('berry0', 'berry', c.at(Z(34), -3.6), {}); c.part('berry1', 'berry', { x: B.x + 5, z: 92.4, yaw: 0, fy: U }, {}); c.part('berry2', 'berry', { x: -4, z: 139.6, yaw: 0, fy: U }, {});
-  c.view('wide', { d: Z(76), back: 0, up: 2, side: 1.6, look: [Z(100), U - 3], fam: [Z(81)] }); c.view('play', { d: Z(47), back: 0, up: 2, side: 1.4, look: [Z(60), 3], fam: [Z(52)] });
+  c.dress('works', { U, A, B, C, eye: EYE, floor: [164.5, 187.5], pressure: part3 }); c.view('wide', { d: Z(72), back: 0, up: 4.6, side: 1.2, look: [Z(100), 5.6], fam: [Z(81)] }); c.view('play', { d: Z(47), back: 0, up: 2, side: 1.4, look: [Z(60), 4.4], fam: [Z(52)] });
 });
