@@ -32,7 +32,9 @@ export const KINDS = {
 };
 export function makePart(def, state) { const k = KINDS[def.k]; if (!k) throw Error('no such part: ' + def.k); return { st: state || def.st || k.st, t: 0, by: '', n: 0, ox: 0, oy: 0, oz: 0 }; }
 export const onTable = (def, st) => (def.on || KINDS[def.k].on || {})[st];
-export function setPart(g, id, st, by = '') { const p = g.s.parts[id]; if (!p || p.st === st) return false; const was = p.st; p.st = st; p.t = 0; p.n++; p.by = by || p.by; g.ev('part', { id, st, was, by }); return true; }
+export function setPart(g, id, st, by = '') { const p = g.s.parts[id]; if (!p || p.st === st) return false; const was = p.st; p.st = st; p.t = 0; p.n++; p.by = by || p.by; g.ev('part', { id, st, was, by }); const f = g.def.parts[id]; if (f && FOUND[f.k] === st && !g.s.found[g.def.id + '/' + id]) { g.s.found[g.def.id + '/' + id] = f.k; g.ev('found', { id, k: f.k, name: f.name || '' }); } return true; }
+// things that stay found, and the state they are in when one comes back
+export const FOUND = { berry: 'taken', stone: 'open', treasure: 'taken', friend: 'found' };
 // something touched the world: kind is a gift, 'strike', 'use', 'reach'... Returns the parts that answered.
 export function touch(g, kind, at, radius, by) {
   let hits = 0; const parts = g.s.parts;

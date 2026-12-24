@@ -1,0 +1,115 @@
+// The game as a person meets it: title, saves, menus, the clock, the pictures and the sound, held together.
+import { Game, DT, ORDER } from '../sim/sim.js';
+import { checkpoint, passBeat } from '../sim/beats.js';
+import { load, READY } from '../chapters/index.js';
+import { planOf, lineText } from '../sim/chapter.js';
+import { lines as LINES } from '../../data/all.js';
+import { Saves, localStore, idbStore, Tab, oldGame } from '../core/save.js';
+import { loadSettings, saveSettings } from '../core/settings.js';
+import { Input, toWorld } from '../core/input.js';
+import { View } from '../view/view.js';
+import { Hud, el, spoken } from './hud.js';
+import { Menus } from './menu.js';
+import { Touch } from './touch.js';
+import { pages, bindItems } from './options.js';
+import { journal } from './journal.js';
+import { Sound } from '../audio/sound.js';
+import { button, HERO } from './icons.js';
+const ORDER4 = ['joshua', 'daniel', 'vanessa', 'michael'];
+const LEVEL = { easy: ['Easy', 'The story first. You are never stuck and never told off.'], medium: ['Medium', 'A real adventure. You have to look, and you have to help each other.'], hard: ['Hard', 'For sharp eyes and quick hands. Every fight is a small plan.'] };
+const PLACE = { woods: 'The Great Woods', canopy: 'The Treetop Canopy', caverns: 'The Scorched Caverns', frostpeak: 'Frostpeak', craglands: 'The Craglands', beneath: 'Beneath the Castle', festival: 'The Lantern Festival' };
+const clock = (s) => (s < 3600 ? Math.max(1, Math.round(s / 60)) + ' min' : Math.floor(s / 3600) + ' h ' + Math.round(s % 3600 / 60) + ' min'), pic = (id) => `assets/ui/place-${(planOf(id) || {}).place || 'woods'}.webp`;
+export const STORY = ORDER.filter((id) => !/^s/.test(id));
+const LOOK = /iPad|iPhone|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) ? 'medium' : 'high';
+
+const app_items = (app) => function () { return pages(app.set, app)[this.tab || 0].items(); };
+
+export class App {
+  constructor({ canvas, ui }) {
+    this.canvas = canvas; this.ui = ui; const ls = (() => { try { return globalThis.localStorage; } catch { return null; } })(); this.ls = ls; this.set = loadSettings(ls); this.input = new Input({ win: window, settings: this.set }); this.sound = new Sound(this.set); this.sound.whoOf = (id) => { const l = lineText(id), w = l && l.who.toLowerCase(); return ORDER4.includes(w) ? w : ''; };
+    this.hud = new Hud(ui, { input: this.input, settings: this.set }); this.hud.show(false); this.sound.onBark = (id, len) => this.hud.say(id, len); this.sound.onCaption = (t) => this.hud.sound(t); this.touch = new Touch(ui, this.input); this.menus = new Menus(ui, { input: this.input, settings: this.set, sound: this.sound }); this.skipE = el('teach'); this.skipE.style.cssText = 'bottom:calc(2*var(--u))'; ui.append(this.skipE);
+    this.tab = ls ? new Tab(ls) : null; this.last = 0; this.acc = 0; this.playing = false; this.busy = false; this.slow = { t: 0, n: 0 }; this.held = 0; this.me = null; this.slot = 0; this.frame = this.frame.bind(this);
+    addEventListener('resize', () => this.size()); document.addEventListener('visibilitychange', () => { if (document.hidden) { this.keep('hidden'); if (this.playing && !this.menus.open) this.pause(); this.sound.sleep(); } else this.sound.wake(); }); addEventListener('pagehide', () => { this.keep('closed'); if (this.tab) this.tab.leave(); });
+  }
+  async start(id) {
+    this.saves = new Saves([await idbStore(), localStore()].filter(Boolean)); if (this.tab) { if (this.tab.other()) this.saves.readonly = true; else { this.tab.beat(); setInterval(() => { if (!this.saves.readonly) this.tab.beat(); }, 1500); } } requestAnimationFrame(this.frame);
+    if (id) { this.me = this.fresh('medium'); return this.play(id); } this.title();
+  }
+  fresh(diff) { return { made: Date.now(), played: 0, diff, sliders: {}, found: {}, lessons: {}, worn: {}, told: [], endings: [], done: [], best: {} }; }
+  size() { if (this.view) this.view.screen.size(innerWidth, innerHeight); }
+  // ---- outside the story
+  title() {
+    this.playing = false; this.hud.show(false); this.sound.music('main_theme'); const up = async () => { this.sound.unlock(); this.sound.ui('ok'); this.menus.pop(true); if (this.saves.readonly) { const ok = await this.menus.ask('The game is already open', 'It is running in another window. If you go on here, this window will not save. Closing the other one first is better.', 'Go on without saving', 'Look again'); if (!ok) { this.saves.readonly = this.tab.other(); return this.title(); } } this.home(); };
+    this.menus.clear(); const s = this.menus.push({ cls: 'title', bg: 'assets/ui/title.webp', big: true, title: '<small>Joshua and</small>The Royal<br>Dragon Rescue', items: [], any: up, html: `<div class="press" style="margin-top:3em">Press any button</div>`, foot: false }); s.e.addEventListener('pointerdown', () => { this.menus.top === s && up(); }, { once: true });
+  }
+  async home() {
+    const last = await this.saves.latest(), l = last && last.data, items = []; if (l) items.push({ t: `Continue <small>${this.nameOf(l.chapter)}</small>`, do: () => this.continue(last.slot) });
+    items.push({ t: 'New game', do: () => this.slots('new') }); if (l) items.push({ t: 'Choose a save', do: () => this.slots('open') }); if (l && l.done && l.done.length) items.push({ t: 'Play a chapter again', do: () => this.chapters(last) }); items.push({ t: 'Settings', do: () => this.settings() }, { t: 'For grown-ups', hold: 3, note: 'Hold for three seconds.', do: () => this.grown() });
+    this.menus.clear(); this.menus.push({ cls: 'title', bg: 'assets/ui/title.webp', big: true, title: '<small>Joshua and</small>The Royal<br>Dragon Rescue', items, back: false });
+  }
+  nameOf(id) { const p = planOf(id); return p ? p.name : ''; }
+  async slots(why) {
+    const all = await this.saves.list(); this.menus.push({ title: why === 'new' ? 'Where shall we keep it?' : 'Which one?', cls: 'mid', bg: 'assets/ui/title.webp', list: 'cards', items: all.map((s) => { const d = s.data; return { im: d ? pic(d.chapter) : '', t: d ? `${d.chapter === '0' ? 'Prologue' : d.chapter}. ${this.nameOf(d.chapter)}` : 'Empty', sub: d ? `${clock(d.played)} played, ${LEVEL[d.diff || 'medium'][0]}<br>${Object.keys(d.found || {}).length} things found` : s.damaged ? 'A damaged save was here' : 'A fresh start', off: why === 'open' && !d, note: s.damaged && d ? 'The newest copy of this save was damaged. The one before it is fine.' : '', do: async () => { if (why === 'open') return this.continue(s.slot); if (d) { if (!await this.menus.ask('This place is in use', `${this.nameOf(d.chapter)}, ${clock(d.played)} played. Starting here would replace it.`, 'Replace it', 'Keep it')) return; if (!await this.menus.ask('Are you quite sure?', 'The old adventure will be gone.', 'Yes, begin again', 'No, keep it')) return; } this.slot = s.slot; this.level(); } }; }) });
+  }
+  level() { this.menus.push({ title: 'How shall we play?', text: 'You can change this at any time.', cls: 'mid', bg: 'assets/ui/title.webp', list: 'cards', first: 1, items: Object.entries(LEVEL).map(([k, [t, sub]]) => ({ im: `assets/ui/${{ easy: 'daniel', medium: 'vanessa', hard: 'joshua' }[k]}.webp`, t, sub, do: async () => { this.me = this.fresh(k); await this.saves.erase(this.slot); this.play(READY.includes('0') ? '0' : READY[0]); } })) }); }
+  async continue(slot) { const r = await this.saves.read(slot); if (!r.data) return this.slots('open'); this.slot = slot; const d = r.data; this.me = { ...this.fresh(d.diff), ...d }; if (r.damaged) this.note = 'The newest copy of this save was damaged, so this is the one before it.'; this.play(d.chapter, d.state); }
+  chapters(last) { const d = last.data; this.menus.push({ title: 'Play a chapter again', text: 'Your adventure stays where it is. New things found here are kept.', cls: 'mid', bg: 'assets/ui/title.webp', list: 'cards small', items: [...ORDER].filter((id) => READY.includes(id) && d.done.includes(id)).map((id) => ({ im: pic(id), t: `${id}. ${this.nameOf(id)}`, sub: PLACE[planOf(id).place] || '', do: () => { this.slot = last.slot; this.me = { ...this.fresh(d.diff), ...d, again: id }; this.play(id); } })) }); }
+  settings() { const P = pages(this.set, this); return this.menus.push({ title: 'Settings', cls: this.playing ? 'over' : 'mid', bg: this.playing ? '' : 'assets/ui/title.webp', list: 'list wide', tabs: P.map((p) => p.name), items: app_items(this), closed: () => this.savePrefs() }); }
+  savePrefs() { if (this.ls) saveSettings(this.ls, this.set); }
+  changed(k) { this.hud.apply(); this.sound.levels(); if (this.view) this.view.screen.comfort(this.set); if (k === 'diff' && this.me) this.me.diff = this.game.s.diff; this.savePrefs(); }
+  binds(dev) { this.menus.push({ title: dev === 'pad' ? 'Controller buttons' : 'Keys', cls: this.playing ? 'over' : 'mid', bg: this.playing ? '' : 'assets/ui/title.webp', list: 'list wide', items: () => bindItems(this.set, dev, this.input, this) }); }
+  catchBind(dev, act) { this.catching = { dev, act, t: .35 }; this.menus.noteOnly = true; const n = this.menus.top.noteE; if (n) n.textContent = 'Now press the new button …'; }
+  grown() { const m = this.me; this.menus.push({ title: 'For grown-ups', cls: 'mid', bg: 'assets/ui/title.webp', html: `<p>Everything here stays on this machine. Nothing is sent anywhere. A sitting is about ten minutes: the game says so at the end of every chapter.</p><p>The voices of the four heroes are stand-ins until the family records its own.</p>`, items: [{ t: 'Save to a file', note: 'To take an adventure from the Mac to the iPad, or to keep a copy.', do: () => this.toFile() }, { t: 'Bring in a file', do: () => this.fromFile() }, { t: 'Credits and licenses', do: () => this.menus.push({ title: 'Credits', cls: 'mid', html: '<p>Story and characters: Michael and Vanessa and their boys. Models: Meshy. Voices and sounds: Fish Audio. Music: Suno and the game itself.</p><p>three.js (MIT), n8ao (CC0), postprocessing (Zlib), meshoptimizer (MIT). Sky pictures: pmndrs assets (CC0).</p>', items: [{ t: 'Back', do: () => this.menus.pop() }] }) }, { t: 'Back', do: () => this.menus.pop() }] }); }
+  async toFile() { const l = await this.saves.latest(); if (!l) return this.hud.toast('<b>There is no save yet.</b>'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([this.saves.toFile(l.data)], { type: 'application/json' })); a.download = `royal-dragon-rescue-${l.data.chapter}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2e4); }
+  fromFile() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { const f = i.files[0]; if (!f) return; const r = this.saves.fromFile(await f.text()); if (!r.data) return this.menus.ask('That file cannot be read', r.bad === 'newer' ? 'It comes from a newer version of the game.' : 'It is damaged, or it is something else.', 'All right', 'Back'); const all = await this.saves.list(), free = all.find((s) => !s.data); let slot = free ? free.slot : -1; if (slot < 0) return this.menus.ask('All three places are in use', 'Make room first: a new game can replace an old one.', 'All right', 'Back'); await this.saves.write(slot, r.data); this.home(); }; i.click(); }
+
+  // ---- inside the story
+  async play(id, state = null) {
+    if (this.busy) return; this.busy = true; this.playing = false; this.hud.show(false); this.hud.hush(); const plan = planOf(id) || { name: '' }, recap = LINES.recaps[id]; this.sound.quiet(.8); await this.menus.fade(true, .35); this.menus.clear();
+    const s = this.menus.push({ cls: 'load', bg: pic(id), items: [], back: false, foot: false, html: `<small>${PLACE[plan.place] || ''}</small><h1>${plan.name}</h1>${recap ? `<p>${spoken(recap)}</p>` : ''}<div class="line"><i></i></div>` }), bar = s.e.querySelector('.line i'), go = (v) => { bar.style.width = v * 100 + '%'; }; this.menus.fade(false, .4); if (state && recap) this.sound.voice('recap-' + id);
+    try {
+      const ch = await load(id); go(.15); const m = this.me, o = { diff: m.diff, sliders: m.sliders, found: m.found, lessons: m.lessons, worn: m.worn, durations: this.sound.durations, seed: (m.made + id.length * 97) & 0xffff, players: 1 }; let g; try { g = new Game(ch, state ? { ...o, state } : o); } catch (e) { console.error(e); g = new Game(ch, o); }
+      this.game = g; if (this.view) this.view.dispose(); else { this.view = new View(this.canvas, { quality: this.set.quality === 'auto' ? LOOK : this.set.quality, settings: this.set }); this.view.onRumble = (hero, a, b, ms) => { const n = g && this.game.s.players.findIndex((p) => p.hero === hero); if (n >= 0) this.input.rumble(n, a, b, ms); }; } this.size(); let n = 0; await Promise.all([this.view.load(g, () => go(.15 + ++n * .2)), this.sound.chapter(id, plan)]); go(1); this.view.update(0, 1, true);
+    } catch (e) { console.error(e.stack || e); this.busy = false; this.menus.clear(); this.menus.push({ title: 'Something went wrong', text: 'The chapter could not be opened. Your save is safe.', cls: 'mid', items: [{ t: 'Back to the title', do: () => this.title() }], back: false }); return; }
+    await new Promise((r) => setTimeout(r, recap && state ? 1600 : 250)); await this.menus.fade(true, .4); this.menus.clear(); this.busy = false; this.playing = true; this.acc = 0; this.last = performance.now(); this.hud.show(true); this.hud.goalNow(7); this.view.cam.cut(); this.menus.fade(false, .8); this.sound.start(this.game); if (this.note) { this.hud.toast(`<b>${this.note}</b>`, 7); this.note = ''; } if (state) this.menus.fade(false); else this.keep('begin');
+  }
+  // the newest state goes into the save; at a lantern, and when the page goes away
+  keep(why) {
+    const g = this.game, m = this.me; if (!g || !m || !this.playing && why !== 'end') return Promise.resolve(); m.found = { ...m.found, ...g.s.found }; Object.assign(m, { lessons: g.s.lessons, worn: g.s.worn, sliders: g.s.sliders, diff: this.passed || g.s.diff }); if (m.again) { return this.saves.read(this.slot).then((r) => r.data && this.saves.write(this.slot, { ...r.data, found: { ...r.data.found, ...m.found } })); }
+    const state = why === 'end' ? null : why === 'checkpoint' || !this.cp ? (this.cp = g.save()) : this.cp; if (why === 'checkpoint') this.hud.saving(); const d = { ...m, chapter: why === 'end' ? this.next || g.def.id : g.def.id, checkpoint: g.s.cp.n, state, settings: { difficulty: m.diff, sliders: m.sliders, players: g.s.players.length } }; delete d.again;
+    return this.saves.write(this.slot, d).then((r) => { if (!r.ok && !this.told) { this.told = 1; this.hud.toast('<b>This browser will not keep saves. A save file can be made from the pause menu.</b>', 8); } return r; });
+  }
+  pause() {
+    if (!this.playing || this.menus.open) return; this.sound.duck(true); const g = this.game, s = g.s, b = g.def.beats[s.beat.i], stuck = s.hint.n >= 4 || ((s.fight && s.fight.tries) || s.beat.tries || 0) >= 4;
+    const items = [{ t: 'Go on', do: () => this.resume() }, { t: 'Journal', do: () => this.journal() }, { t: 'Settings', do: () => this.settings() }]; if (stuck && b && !(s.scene)) items.push({ t: 'Let the Keeper help', note: 'He sees to this one. Nothing is lost by it.', do: () => { passBeat(g); this.resume(); } }); items.push({ t: 'Pass it over', note: 'Somebody else plays until the next lantern, on their own setting.', do: () => this.pass() }, { t: 'Back to the last lantern', do: () => { this.resume(); const c = s.cp; g.place(c.x, c.y, c.z, c.yaw); this.view.snap(); this.view.cam.cut(); } }); if (s.players.length > 1) items.push({ t: 'One player leaves', do: () => { this.leave(s.players.length - 1); this.resume(); } }); items.push({ t: 'Save to a file', do: () => this.toFile() }, { t: 'Stop here', note: 'Everything up to the last lantern is kept.', do: async () => { await this.keep('hidden'); this.playing = false; this.menus.clear(); await this.menus.fade(true, .4); this.sound.quiet(.5); this.title(); this.menus.fade(false, .5); } });
+    this.menus.push({ cls: 'over pause', title: this.nameOf(g.def.id), text: g.def.goals.steps[Math.min(s.goal, g.def.goals.steps.length - 1)] || '', items, back: () => this.resume() });
+  }
+  resume() { this.menus.clear(); this.last = performance.now(); this.acc = 0; this.sound.duck(false); this.input.keys.clear(); this.wait = .15; this.canvas.focus && this.canvas.focus(); }
+  pass() { const old = this.passed || this.game.s.diff; this.menus.push({ cls: 'over', title: 'Pass it over', text: 'Until the next lantern, on which setting?', items: Object.entries(LEVEL).map(([k, [t]]) => ({ t, do: () => { this.passed = old; this.game.s.diff = k; this.resume(); } })) }); }
+  journal() { this.menus.push({ cls: 'over', ...journal(this) }); }
+  leave(n) { const g = this.game; g.s.players.splice(n, 1); this.input.dropPlayer(n); }
+  join(dev) { const g = this.game, free = ['joshua', 'daniel', 'vanessa', 'michael'].filter((h) => !g.isPlayer(h) && !g.s.heroes[h].caught); if (!free.length || g.def.only) return; const n = this.input.addPlayer(dev); if (n < 0) return; g.s.players.push({ hero: free[0], lb: 1, lt: 0 }); this.hud.toast(`<div><b>${HERO[free[0]]} is yours</b><small>${button(this.input, 'lb')} changes hero</small></div>`, 4); this.sound.ui('ok'); }
+  async ended() {
+    const g = this.game, id = g.def.id, m = this.me; this.playing = false; this.hud.show(false); if (!m.done.includes(id)) m.done.push(id); m.played += 0; const i = STORY.indexOf(id), nx = STORY[i + 1]; this.next = nx && READY.includes(nx) ? nx : id; this.cp = null; await this.keep('end'); const has = nx && READY.includes(nx); this.sound.quiet(2); await this.menus.fade(true, 1.2);
+    const f = Object.keys(g.s.found).filter((k) => k.startsWith(id + '/')).length; this.menus.push({ cls: '', bg: has ? pic(nx) : pic(id), title: 'A good place to stop', text: `${this.nameOf(id)} is behind you.${f ? ` You found ${f} hidden thing${f > 1 ? 's' : ''} there.` : ''}`, items: m.again ? [{ t: 'Back to the title', do: () => this.title() }] : [...(has ? [{ t: `Go on: ${this.nameOf(nx)}`, do: () => this.play(nx) }] : []), { t: 'Stop for today', do: () => this.title() }], back: false }); this.menus.fade(false, .8);
+  }
+  // ---- sixty times a second
+  frame(now) {
+    requestAnimationFrame(this.frame); const real = Math.max(0, (now - this.last) / 1000), dt = Math.min(.1, real); this.last = now; const inp = this.input.poll(dt), p = inp[0]; if (this.catching) this.catch(dt); else if (this.menus.open) { this.menus.update({ ...p.menu, okHeld: p.a || p.enter || (this.input.last !== 'touch' && p.x && 0) }, dt); return; }
+    if (!this.playing) return; if (p.menu.pause) return this.pause(); if (p.menu.map) { this.pause(); return this.journal(); } if (this.input.lost && !this.lost) { this.lost = 1; this.pause(); this.menus.push({ cls: 'over', title: 'The controller is asleep', text: 'Press its middle button to wake it, or go on with the keys or the screen.', items: [{ t: 'Go on', do: () => this.resume() }] }); return; } if (!this.input.lost) this.lost = 0; if (this.input.join.length) this.join(this.input.join[0]);
+    this.tick(dt, inp); if (real < .5) this.watch(real);
+  }
+  tick(dt, inp) {
+    const g = this.game, v = this.view, s = g.s, p = inp[0]; if (this.wait > 0) { this.wait -= dt; for (const k of ['a', 'b', 'x', 'y']) p[k] = 0; } const lock = s.scene && s.scene.lock; v.cam.look(p.lx * (this.set.look || 1) * .5, (this.set.invertY ? -1 : 1) * p.ly * (this.set.look || 1) * .5, dt); if (p.menu.up === undefined && p.way && !this.wasWay) { v.way(); this.hud.way(); } this.wasWay = p.way;
+    // a scene is skipped by holding for a second, never by a single press
+    if (lock) { this.held = p.b || p.a ? this.held + dt : 0; this.skipE.classList.toggle('on', this.held > .12); if (this.held > .12) this.skipE.innerHTML = `${button(this.input, 'b')}<span>Keep holding to skip</span>`; } else if (this.held) { this.held = 0; this.skipE.classList.remove('on'); } const skip = lock && this.held > 1; if (skip) { this.held = 0; const t = LINES.skips[s.scene.id]; if (t) this.hud.toast(`<b>${t}</b>`, 5); }
+    const yaw = v.cam.yaw + v.cam.fy, W = inp.map((r) => ({ ...toWorld(r, yaw), skip, next: lock && r.menu.ok ? 1 : 0 })), speed = this.set.speed || 1; const S = this.set.simple; s.simple = S === 'auto' ? 0 : S === 'on' ? 1 : -1; if (v.hold > 0) v.hold -= dt; else this.acc += dt * speed;
+    let n = 0; while (this.acc >= DT && n < 5 && this.playing) { v.before(); g.step(W); const ev = g.take(); if (ev.length) { v.events(ev); this.hud.events(g, ev); this.sound.events(g, ev, v); this.on(ev); } for (const w of W) w.next = 0; this.acc -= DT; n++; } if (n === 5) this.acc = 0; this.me.played += dt;
+    v.update(dt, Math.min(1, this.acc / DT), true); this.hud.update(g, dt, v); this.touch.update(g, true); this.sound.update(g, dt, v);
+  }
+  on(ev) { for (const e of ev) { if (e.e === 'checkpoint') { if (this.passed) { this.game.s.diff = this.passed; this.passed = ''; } this.keep('checkpoint'); } else if (e.e === 'chapterEnd') this.ended(); else if (e.e === 'again') this.hud.toast('<b>Take a breath. Again.</b>', 2.5); } }
+  // the machine is measured while playing; if it is too slow, one thing is given up at a time
+  watch(dt) { const w = this.slow; if (this.set.quality !== 'auto' || this.game.s.scene || document.hidden) return; w.t += dt; w.n++; if (w.t < 3) return; const ms = w.t / w.n * 1000; w.t = w.n = 0; w.bad = ms > 19.5 ? (w.bad || 0) + 1 : 0; this.ms = ms; if (w.bad >= 2) { w.bad = 0; const k = this.view.screen.stepDown(); if (k) this.view.apply(); } }
+  catch(dt) { const c = this.catching; if ((c.t -= dt) > 0) { this.was0 = [...this.input.keys].join(); return; } let got = null; if (c.dev === 'keys') { got = [...this.input.keys][0]; } else for (const p of this.input.pads()) if (p) p.buttons.forEach((b, i) => { if (b.pressed) got = i; }); if (got === null || got === undefined) return; this.catching = null; if (got !== 'Escape') { this.set.binds[c.dev] = { ...(this.set.binds[c.dev] || {}), [c.act]: [got] }; this.changed('binds'); } this.input.keys.clear(); this.menus.redraw(); }
+}
+export { checkpoint, oldGame };

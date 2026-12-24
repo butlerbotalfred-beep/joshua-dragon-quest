@@ -4,7 +4,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const SHOWN = ['index.html', 'bench.html', 'manifest.webmanifest', 'src', 'data', 'assets', 'vendor'];
 const homeOnly = (a) => { const ip = String(a || '').replace('::ffff:', ''); return ip === '::1' || /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.)/.test(ip) || /^f[cde]/i.test(ip); };
-export function serve({ port = 8080, host = '0.0.0.0', root = ROOT, perf = path.join(root, 'evidence', 'perf'), saves = null } = {}) {
+export function serve({ port = 8080, host = '0.0.0.0', root = ROOT, perf = path.join(root, 'evidence', 'perf'), saves = null, more = [] } = {}) {
   const small = new Map(), log = [];
   const server = http.createServer((req, res) => {
     if (!homeOnly(req.socket.remoteAddress)) { res.writeHead(403); return res.end(); }
@@ -12,7 +12,7 @@ export function serve({ port = 8080, host = '0.0.0.0', root = ROOT, perf = path.
     if (req.method === 'POST') return take(req, res, rel);
     if (rel.startsWith('/copy/') && saves) { const f = path.join(saves, path.basename(rel)); return fs.readFile(f, (e, b) => { res.writeHead(e ? 404 : 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(e ? '{}' : b); }); }
     if (rel === '/') rel = '/index.html'; const file = path.normalize(path.join(root, rel)), top = path.relative(root, file).split(path.sep)[0];
-    if (!file.startsWith(root + path.sep) || !SHOWN.includes(top)) { res.writeHead(404); return res.end('not here'); }
+    if (!file.startsWith(root + path.sep) || !SHOWN.includes(top) && !more.includes(top)) { res.writeHead(404); return res.end('not here'); }
     fs.stat(file, (e, st) => {
       if (e || !st.isFile()) { log.push([404, rel]); res.writeHead(404); return res.end('not here'); }
       const ext = path.extname(file).toLowerCase(), tag = `"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`, h = { 'content-type': TYPES[ext] || 'application/octet-stream', etag: tag, 'cache-control': 'no-cache', 'accept-ranges': 'bytes', 'x-content-type-options': 'nosniff' };

@@ -4,6 +4,7 @@ import { dist, yawTo, clamp } from '../core/math.js';
 import { sceneOf, lineText } from './chapter.js';
 import { makeFoe } from './foes.js';
 import { groundAt } from './world.js';
+import { setPart } from './parts.js';
 export const secondsOf = (g, id) => { const d = g.durations && g.durations[id]; if (d) return d + .25; const l = lineText(id); return l && l.text ? Math.max(1.3, .55 + l.text.split(/\s+/).length * .34) : 1; };
 
 export function stepBeats(g, dt) {
@@ -39,7 +40,7 @@ export const stepAt = (g, b) => { const q = b.steps.find((x) => !x.done(g)); ret
 
 // ---- scenes: lines one after another; skipping leaves the world as if it had been watched
 export function playScene(g, b) { const c = sceneOf(b.id), L = (c ? c.lines : []).filter((l) => l.text), lead = b.lead ?? 1.2; g.s.queue = []; g.s.saying = null; const secs = L.map((l) => secondsOf(g, l.id)), sum = secs.reduce((a, q) => a + q, 0), len = Math.max(b.s || 0, sum + lead + 1), pause = L.length ? (len - lead - 1 - sum) / L.length : 0; g.s.scene = { id: b.id, t: 0, n: -1, lock: b.lock !== false, len, at: [], lines: L.map((l) => l.id) }; let t = lead; for (let i = 0; i < L.length; i++) { g.s.scene.at.push(t); t += secs[i] + Math.min(pause, 6); } g.ev('scene', { id: b.id, len }); }
-export function stepScene(g, dt, skip) { const s = g.s, c = s.scene; if (!c) return; c.t += dt; while (c.n + 1 < c.lines.length && c.t >= c.at[c.n + 1]) { c.n++; g.ev('line', { id: c.lines[c.n], scene: c.id, len: secondsOf(g, c.lines[c.n]) }); s.heard.push(c.lines[c.n]); } const last = c.at.length ? c.at[c.at.length - 1] + secondsOf(g, c.lines[c.at.length - 1]) + .8 : c.len; if (skip) { g.ev('skipped', { id: c.id }); s.scene = null; } else if (c.t >= Math.max(last, Math.min(c.len, last + 6))) { s.scene = null; g.ev('sceneEnd', { id: c.id }); } }
+export function stepScene(g, dt, skip, next) { const s = g.s, c = s.scene; if (!c) return; c.t += dt; if (next && c.n >= 0 && c.n + 1 < c.lines.length && c.t < c.at[c.n + 1]) c.t = c.at[c.n + 1]; while (c.n + 1 < c.lines.length && c.t >= c.at[c.n + 1]) { c.n++; g.ev('line', { id: c.lines[c.n], scene: c.id, len: secondsOf(g, c.lines[c.n]) }); s.heard.push(c.lines[c.n]); } const last = c.at.length ? c.at[c.at.length - 1] + secondsOf(g, c.lines[c.at.length - 1]) + .8 : c.len; if (skip) { g.ev('skipped', { id: c.id }); s.scene = null; } else if (c.t >= Math.max(last, Math.min(c.len, last + 6))) { s.scene = null; g.ev('sceneEnd', { id: c.id }); } }
 export function say(g, list) { for (const id of list) g.s.queue.push(id); if (g.s.queue.length > 24) g.s.queue.splice(0, g.s.queue.length - 24); }
 function talkStep(g, dt) { const s = g.s; if (s.scene) return; if (s.saying) { s.saying.t += dt; if (s.saying.t < s.saying.len) return; s.saying = null; } if (!s.queue.length || g.fighting() && !s.fight.said) return; const id = s.queue.shift(); s.saying = { id, t: 0, len: secondsOf(g, id) }; s.heard.push(id); g.ev('line', { id, len: s.saying.len }); }
 
@@ -64,3 +65,6 @@ function stepFight(g, b, dt) {
 // all four caught: the fight starts again, kinder, with everything found kept
 export function again(g) { const s = g.s, b = g.def.beats[s.beat.i]; s.allCaught = 0; s.count.restarts++; const tries = ((s.fight && s.fight.tries) || (s.beat.tries || 0)) + 1; const from = { easy: 1, medium: 2, hard: 99 }[s.diff]; s.kindness = clamp(tries - from + 1, 0, 3); s.foes = []; s.shots = []; s.clouds = []; s.suns = []; const p = s.cp; g.place(p.x, p.y, p.z, p.yaw); for (const h of g.heroes) { h.caught = 0; h.vigor = T.heroes[h.id].vigor; h.act = null; h.invuln = 2; h.ai = {}; } g.ev('again', { tries, kind: s.kindness }); if (b.k === 'fight') { s.fight = { tries }; const q = s.prog; s.beat = { i: b.i, st: 'on', t: 0 }; startFight(g, b); s.fight.tries = tries; s.fight.next = 2; } else { if (s.fight) s.fight = null; s.beat = { i: b.i, st: 'on', t: 0, tries }; if (b.start) b.start(g, s.beat); } }
 export { HEROES };
+
+// "Let the Keeper help": this beat is over, as if it had been done
+export function passBeat(g) { const s = g.s, b = g.def.beats[s.beat.i]; if (!b || s.scene) return; s.passed = (s.passed || 0) + 1; for (const h of g.heroes) { h.caught = 0; h.vigor = T.heroes[h.id].vigor; } for (const f of s.foes) if (!f.gone) g.ev('shatter', { id: f.id, x: f.x, y: f.y, z: f.z, by: 'keeper' }); s.foes = []; s.shots = []; s.fight = null; if (b.skipTo) b.skipTo(g); if (b.part) g.s.parts[b.part].st !== (b.open || ['open'])[0] && setPart(g, b.part, (b.open || ['open'])[0], 'keeper'); if (b.steps) for (const q of b.steps) if (q.skip && !q.done(g)) q.skip(g); if (s.boss) { s.boss = null; } if (s.beat.st === 'before') begin(g, b); if (s.fight) { s.fight = null; s.foes = []; } g.ev('kept', { i: b.i }); finish(g, b); }

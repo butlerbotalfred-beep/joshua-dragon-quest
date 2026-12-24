@@ -20,7 +20,7 @@ export function stepHero(g, h, inp, dt) {
   const press = {}, let_ = {}, held = h.held; for (const k of ['a', 'b', 'x', 'y', 'rb', 'rt']) { press[k] = !!inp[k] && !h.was[k]; let_[k] = !inp[k] && h.was[k] ? held[k] : 0; held[k] = inp[k] ? held[k] + dt : 0; h.was[k] = inp[k] ? 1 : 0; }
   let mx = inp.mx, mz = inp.mz; const m = Math.hypot(mx, mz); if (m > 1) { mx /= m; mz /= m; }
   const locked = s.scene && s.scene.lock || h.still > 0; if (locked) { mx = mz = 0; for (const k in press) press[k] = false; }
-  if (!locked) { if (player && dv(s, 'simpleControls') && press.x) simple(g, h, press); buttons(g, h, press, held, let_, inp, mx, mz, dt); }
+  if (!locked) { if (player && press.x && (s.simple > 0 || s.simple !== -1 && dv(s, 'simpleControls'))) simple(g, h, press); buttons(g, h, press, held, let_, inp, mx, mz, dt); }
   // moving
   const a = h.act, slow = a ? (a.slow ?? .25) : h.carry ? T.gifts.lift.carrySpeed / t.run : s.hold && s.hold.on ? .62 : 1; let top = t.run * slow * (g.speedOf ? g.speedOf(h) : 1);
   if (h.run > 0) { h.run -= dt; top = T.gifts.windRun.speed; if (m < .2) { mx = Math.sin(h.face); mz = Math.cos(h.face); } g.touchNear('windRun', h, .6); if (h.run <= 0) { h.run = 0; h.vy = 0; } }

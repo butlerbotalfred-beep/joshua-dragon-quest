@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Portraits</title>
+<!-- Draws the small round pictures of people. Open with ?who=michael ; tools/art/portraits.mjs saves them all. -->
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.js","three/addons/":"../../vendor/three/jsm/"}}</script>
+<body style="margin:0;background:#456"><script type="module">
+import * as THREE from 'three';
+import { model, Body, HEIGHT } from '../../src/view/people.js';
+const who = new URLSearchParams(location.search).get('who') || 'michael', S = 320;
+const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setSize(S, S); r.setPixelRatio(1); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; document.body.append(r.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(22, 1, .05, 50), L = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); scene.add(l); };
+L(0xffe2b8, 3.4, 2, 2.2, 2.4); L(0x9cc4ff, 1.3, -2.5, 1, 1.5); L(0xffc890, 3, -1.2, 2, -2.5); scene.add(new THREE.HemisphereLight(0xdde8ff, 0x5a4838, 1.1));
+const m = await model(who), b = new Body(m, { idle: m.hips ? 'Listening_Gesture' : 'none', height: HEIGHT[who] || 1.6, seed: 1, shadow: false }); scene.add(b.root); b.update(.6, { speed: 0 }); b.root.updateMatrixWorld(true);
+const box = new THREE.Box3().setFromObject(b.root, true), H = box.max.y - box.min.y, head = b.bones && (b.bones.Head || b.bones.head), P = new THREE.Vector3(); let size = H * .3, y = box.max.y - H * .14, z = 0, x = 0;
+if (head) { head.getWorldPosition(P); const top = box.max.y; size = (top - P.y) * 1.72; y = P.y + (top - P.y) * .42; x = P.x; z = P.z; } if (!m.hips) { size = H * 1.05; y = box.min.y + H * .55; box.getCenter(P); x = P.x; z = P.z; }
+const d = size / 2 / Math.tan(11 * Math.PI / 180); cam.position.set(x + d * .32, y + d * .04, z + d * .95); cam.lookAt(x, y, z); r.render(scene, cam); window.picture = r.domElement.toDataURL('image/webp', .86); window.done = true;
+</script>

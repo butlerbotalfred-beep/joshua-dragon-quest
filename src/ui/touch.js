@@ -1,0 +1,32 @@
+// Fingers: the left thumb is a stick wherever it lands, the right side looks, flicks and has the few large buttons.
+import { el } from './hud.js';
+import { icon } from './icons.js';
+import { giftOf } from '../sim/tune.js';
+const SPOT = { x: [3.2, 4, 11.4], a: [15.4, 3, 8.6], y: [4.6, 16.4, 8.6], b: [14.4, 12.6, 7], rb: [25.6, 3.4, 8], rt: [15, 21, 6.6] };
+export class Touch {
+  constructor(root, input) {
+    this.input = input; this.on = false; const e = this.e = el('touch', '<div class="zone l"></div><div class="zone r"></div><div class="stick"><i></i></div>'); root.append(e); this.stick = e.querySelector('.stick'); this.knob = this.stick.firstChild; this.b = {};
+    for (const k in SPOT) { const [r, b, s] = SPOT[k], q = el('', '', 'button'); q.style.cssText = `right:calc(${r}*var(--u));bottom:calc(${b}*var(--u));width:calc(${s}*var(--u));height:calc(${s}*var(--u))`; e.append(q); this.b[k] = q; this.hold(q, k); }
+    for (const [k, left, ic] of [['pause', 2, 'pause'], ['map', 7.6, 'map'], ['lt', 13.2, 'paw']]) { const q = el('small', icon(ic), 'button'); q.style.cssText = `right:calc(${left}*var(--u));top:calc(1.8*var(--u));width:calc(4.8*var(--u));height:calc(4.8*var(--u))`; e.append(q); this.b[k] = q; this.hold(q, k); }
+    this.left(e.querySelector('.l')); this.right(e.querySelector('.r')); this.b.x.innerHTML = icon('strike'); this.b.a.innerHTML = icon('jump'); this.b.b.innerHTML = icon('dodge');
+    addEventListener('touchstart', () => this.wake(), { passive: true, once: false }); this.root = root;
+  }
+  wake() { this.input.touching = true; this.input.last = 'touch'; }
+  get t() { return this.input.touch; }
+  hold(q, k) { const set = (v) => (e) => { e.preventDefault(); e.stopPropagation(); this.wake(); this.t[k] = v; q.classList.toggle('down', !!v); if (v && q.setPointerCapture) try { q.setPointerCapture(e.pointerId); } catch { /* gone already */ } }; q.addEventListener('pointerdown', set(1)); for (const n of ['pointerup', 'pointercancel']) q.addEventListener(n, set(0)); }
+  left(z) {
+    let id = null, x0 = 0, y0 = 0; const R = () => Math.max(40, this.stick.offsetWidth * .42); z.addEventListener('pointerdown', (e) => { if (id !== null) return; id = e.pointerId; z.setPointerCapture(id); x0 = e.clientX; y0 = e.clientY; this.wake(); this.stick.style.display = 'block'; this.stick.style.left = x0 + 'px'; this.stick.style.top = y0 + 'px'; });
+    z.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; let x = (e.clientX - x0) / R(), y = (e.clientY - y0) / R(); const m = Math.hypot(x, y); if (m > 1) { x0 += (x - x / m) * R() * .5; y0 += (y - y / m) * R() * .5; x /= m; y /= m; this.stick.style.left = x0 + 'px'; this.stick.style.top = y0 + 'px'; } const k = m < .16 ? 0 : 1; this.t.mx = x * k; this.t.my = -y * k; this.knob.style.transform = `translate(${x * 75}%,${y * 75}%)`; });
+    const up = (e) => { if (e.pointerId !== id) return; id = null; this.t.mx = this.t.my = 0; this.stick.style.display = 'none'; this.knob.style.transform = ''; }; z.addEventListener('pointerup', up); z.addEventListener('pointercancel', up);
+  }
+  right(z) {
+    let id = null, lx = 0, ly = 0, sx = 0, sy = 0, t0 = 0; z.addEventListener('pointerdown', (e) => { if (id !== null) return; id = e.pointerId; z.setPointerCapture(id); lx = sx = e.clientX; ly = sy = e.clientY; t0 = performance.now(); this.wake(); });
+    z.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; this.t.lx += (e.clientX - lx) * .11; this.t.ly += (e.clientY - ly) * .09; lx = e.clientX; ly = e.clientY; });
+    // a quick flick is a dodge
+    const up = (e) => { if (e.pointerId !== id) return; id = null; const d = Math.hypot(e.clientX - sx, e.clientY - sy); if (d > 45 && performance.now() - t0 < 230) { this.t.b = 1; setTimeout(() => { this.t.b = 0; }, 90); } }; z.addEventListener('pointerup', up); z.addEventListener('pointercancel', up);
+  }
+  update(g, playing) {
+    const on = this.input.last === 'touch'; if (on !== this.on) { this.on = on; this.e.classList.toggle('on', on); this.root.classList.toggle('istouch', on); } if (!on) return; this.e.style.visibility = playing ? '' : 'hidden'; if (!playing) { this.t.mx = this.t.my = 0; return; }
+    const me = g.s.players[0].hero, h = g.s.heroes[me], a = giftOf[me][0], p = g.prompt(h), d = { joshua: 'gale', daniel: 'greatFlame', vanessa: 'greatFreeze', michael: 'mightyPush' }[me], key = [me, a, p && p.k, p && p.who, g.s.known.includes(d)].join(); if (key !== this.key) { this.key = key; this.b.y.innerHTML = icon(a); this.b.y.style.display = g.s.known.includes(a) ? '' : 'none'; this.b.rb.innerHTML = p ? icon(p.k) : ''; this.b.rb.style.display = p ? '' : 'none'; this.b.rt.innerHTML = icon(d); this.b.rt.style.display = g.s.known.includes(d) ? '' : 'none'; }
+  }
+}
