@@ -1,11 +1,11 @@
 [
  {
   "evidence": "evidence/bots/6.5-two.json",
-  "commit": "990e1ab",
-  "at": "2026-12-24T16:03:53.801Z",
+  "commit": "b83081e",
+  "at": "2026-12-24T16:04:03.144Z",
   "row": "two/6.5",
-  "status": "fail",
+  "status": "pass",
   "by": "bot",
-  "value": 7
+  "value": 4.26
  }
 ]

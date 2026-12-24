@@ -22,6 +22,8 @@ const DRAGON = { '2.7': 'gale', '3.7': 'greatFlame', '4.7': 'greatFreeze', '5.7'
 
 // how a family stands when it has just arrived: one in front, the others close behind and to the sides
 const STAND = [[0, .5], [.85, -.1], [-.95, -.35], [1.75, -.75]];
+// which way somebody holds the stick, for hands that turn something
+const angleOf = (inputs) => { const i = inputs.find((q) => q && Math.hypot(q.mx || 0, q.mz || 0) > .5); return i ? Math.atan2(i.mx, i.mz) : null; };
 export class Game {
   constructor(chapter, o = {}) {
     this.def = chapter.make(); this.world = this.def.world; this.events = []; this.durations = o.durations || null; this.opt = o; this.near = { parts: [] };
@@ -79,7 +81,7 @@ export class Game {
     // something is being shown: nobody has to do anything until it is over, or until somebody has seen enough
     if (s.watch > 0) { s.watch = inputs.some((i) => i && (i.skip || i.next)) && s.watchT > 1 ? 0 : s.watch - dt; s.watchT += dt; if (s.watch <= 0) { s.watch = 0; this.ev('watched', {}); } inputs = inputs.map(() => blank()); }
     if (this.def.hands) inputs = this.def.hands(this, inputs);   // two people may have one pair of hands between them
-    const first = inputs[0] || blank(); stepScene(this, dt, !!first.skip && (!inputs[1] || !!inputs[1].skip || s.players.length < 2), inputs.some((i) => i && i.next), (inputs.find((i) => i && i.choose) || first).choose || 0, Math.max(0, ...inputs.map((i) => (i ? Math.hypot(i.mx || 0, i.mz || 0) : 0))));
+    const first = inputs[0] || blank(); stepScene(this, dt, !!first.skip && (!inputs[1] || !!inputs[1].skip || s.players.length < 2), inputs.some((i) => i && i.next), (inputs.find((i) => i && i.choose) || first).choose || 0, Math.max(0, ...inputs.map((i) => (i ? Math.hypot(i.mx || 0, i.mz || 0) : 0))), angleOf(inputs));
     const holding = !!(first.rb && s.known.includes('holdHands') && this.leader().held.rb > .3 && !this.fighting()); if (holding !== !!s.hold.on) { s.hold.on = holding ? 1 : 0; this.ev('hands', { on: s.hold.on }); }
     s.players.forEach((p, i) => { const inp = inputs[i] || blank(); this.choose(p, inp); });
     stepTrail(this);
