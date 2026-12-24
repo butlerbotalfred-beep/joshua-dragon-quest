@@ -14,6 +14,9 @@ import './golem.js';
 import './warmdoor.js';
 import './ashslope.js'; import './works.js'; import './rails.js'; import './forge.js'; import './dark.js'; import './frost.js'; import './frostvillage.js'; import './frostriver.js'; import './frostpass.js'; import './frostgallery.js'; import './frosthall.js'; import './frostslope.js'; import './frostgarden.js'; import './frostsummit.js'; import './cragroad.js'; import './craglamp.js'; import './cragbells.js'; import './cragmemory.js'; import './cragscales.js'; import './cragmirror.js'; import './cragavenue.js'; import './cragwatch.js'; import './cragvault.js';
 import './homefolk.js'; import './homerooms.js'; import './beneathhome.js'; import './beneathgate.js'; import './beneathriver.js'; import './beneathnest.js'; import './beneathdoors.js';
+import './heart.js';
+import './her.js';
+import './herhall.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
 import { Camera } from './camera.js';
@@ -97,7 +100,7 @@ export class View {
       const f = { id: 9e5 + r.id, kind: r.kind, x, z, y: m.y + ((R && R.hangY) ?? .25) + (r.t < .4 ? Math.sin(r.t / .4 * Math.PI) * 1.1 : 0) - (wild ? .25 : 0), vx: 0, vz: 0, vy: 0, face: m.yaw + r.side * (1.5708 + (wild ? .5 * Math.sin(g.s.t * 22) : 0)), on: true, h: .9, r: .4, st: wild ? 'wind' : 'roam', windK: .6, shell: wild ? .01 : 1, max: 1, cracked: wild }; let v = L.get(r.id); if (!v) L.set(r.id, v = new Foe(f, this.M[n], this.people, this.fx)); v.last = f; v.update(g, f, 1, dt); }
     for (const [id, v] of L) if (!on.some((r) => r.id === id)) { this.fx.shatter(v.last.x, v.last.y, v.last.z, .9, 16); v.dispose(); L.delete(id); }
   }
-  still(v) { const w = this.g.world, a = w.at(v.d, v.side || 0), b = w.at(v.look[0], v.look[2] || 0), H = (x, z, p) => (v.road ? p.y : w.height(x, z)); const y = H(a.x, a.z, a), dx = Math.sin(a.yaw), dz = Math.cos(a.yaw); const x = a.x - dx * (v.back || 0), z = a.z - dz * (v.back || 0); this.cam3.fov = v.fov || 46; this.cam3.updateProjectionMatrix(); this.cam3.position.set(x, Math.max(H(x, z, a) + .3, y + (v.up || 1.6)), z); this.cam3.lookAt(b.x, H(b.x, b.z, b) + v.look[1], b.z); this.cam3.updateMatrixWorld(); this.cam.shot = { update: () => { this.cam.fov = this.cam3.fov; if (this.screen.focus) this.screen.focus.enabled = false; return true; } }; }
+  still(v) { const w = this.g.world, a = w.at(v.d, v.side || 0), b = w.at(v.look[0], v.look[2] || 0), H = (x, z, p) => (v.road ? p.y : w.height(x, z)); const y = H(a.x, a.z, a), dx = Math.sin(a.yaw), dz = Math.cos(a.yaw); const x = a.x - dx * (v.back || 0), z = a.z - dz * (v.back || 0); this.cam3.fov = v.fov || 46; this.cam3.updateProjectionMatrix(); this.cam3.position.set(x, Math.max(H(x, z, a) + .3, y + (v.up || 1.6)), z); this.cam3.lookAt(b.x, H(b.x, b.z, b) + v.look[1], b.z); if (v.eye) { this.cam3.position.set(...v.eye); this.cam3.lookAt(...v.aim); } this.cam3.updateMatrixWorld(); this.cam.shot = { update: () => { this.cam.fov = this.cam3.fov; if (this.screen.focus) this.screen.focus.enabled = false; return true; } }; }
   info() { const r = this.screen.r.info; return { calls: r.render.calls, tris: r.render.triangles, geometries: r.memory.geometries, textures: r.memory.textures, w: this.screen.pw, h: this.screen.ph }; }
   dispose() { if (this.director) this.director.stop(); if (this.nest) this.nest.dispose(); if (this.extras) this.extras.dispose(); if (this.beasts) this.beasts.dispose(); if (this.kit) this.kit.dispose(); if (this.castle) this.castle.dispose(); this.people.clear(); this.foes.clear(); if (this.fx) this.fx.root.removeFromParent(); if (this.line) this.line.removeFromParent(); if (this.ice) this.ice.removeFromParent(); for (const v of this.blocks ? this.blocks.values() : []) v.removeFromParent(); }
 }
