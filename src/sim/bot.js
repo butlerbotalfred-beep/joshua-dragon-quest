@@ -18,7 +18,7 @@ function brink(g, h, x, z, d) { const deep = (a, b, e) => h.y - groundAt(g.world
 export class Bot {
   constructor(kind, seed = 1, player = 0) { this.o = BOTS[kind]; this.kind = kind; this.r = maker(seed * 7919 + kind.length * 31 + player); this.p = player; this.t = 0; this.next = 0; this.press = null; this.log = []; this.wait = this.o.wait; this.idle = 0; this.step = null; }
   think(g) {
-    const inp = this.decide(g), s = g.s; if (inp.pick && s.players.length > 1) { const o = s.players.find((q, i) => i !== this.p && q.hero === inp.pick); if (o) { inp.pick = undefined; const h = s.heroes[s.players[this.p].hero], q = s.heroes[o.hero]; if (dist(h, q) > 5) this.go(g, h, q.x, q.z, inp, 1); } } return inp;   // that one belongs to the other person: go along and keep near
+    const inp = this.decide(g), s = g.s; if (inp.pick && s.players.length > 1) { const o = s.players.find((q, i) => i !== this.p && q.hero === inp.pick); if (o) { inp.pick = undefined; const h = s.heroes[s.players[this.p].hero], q = s.heroes[o.hero], b = g.def.beats[s.beat.i]; if (dist(h, q) > 5 && !(b && b.stay && b.stay(g, h))) this.go(g, h, q.x, q.z, inp, 1); } } return inp;   // that one belongs to the other person: go along and keep near
   }
   decide(g) {
     const s = g.s, inp = blank(), dt = 1 / 60; this.t += dt; if (s.over) return inp; const h = s.heroes[s.players[this.p].hero]; if (this.o.mad) return this.mad(g, h, inp);
