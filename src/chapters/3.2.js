@@ -58,5 +58,6 @@ export default chapter('3.2', (c) => {
   c.beat({ k: 'fight', d: END + 14, at: { ...FE }, r: 8.6, pit: 4, loose: true, place: (g, n, k) => (k === 'guard' ? { x: FE.x + 5, z: FE.z + (n % 2 ? 3.4 : -3) } : { x: FE.x - 3 + (n % 3) * 2, z: FE.z + 5 }) });
   c.beat({ k: 'walk', d: END + 34, to: L - 3 });
   c.part('berry0', 'berry', { x: -5.2, z: 17, yaw: 0, fy: 0 }, {}); c.part('berry1', 'berry', c.at(Z(140, 4), -3.2), {});
+  c.dress('ashslope', { road: ROAD, hill: from, z: Z, shelf: SHELF, edge: FE }); c.cast = ['clinker'];
   c.view('wide', { d: 1, back: 0, up: 2, side: 1, look: [Z(40), 3], fam: [4] }); c.view('play', { d: Z(90), back: 0, up: 2.2, side: 1.6, look: [Z(110), 4], fam: [Z(96)] });
 });

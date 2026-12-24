@@ -59,5 +59,7 @@ export default chapter('3.1', (c) => {
   c.step((g, dt) => { const v = g.s.vars; if (g.s.beat.i === 4 && g.s.beat.st === 'before' && dist(g.leader(), LIFT) < 7) v.waited = (v.waited || 0) + dt; });
   c.beat({ k: 'scene', d: Z(207), trig: 3, stage: { ahead: 2.6 }, folk: { keeper: [-2.4, .6] } });
   c.part('berry0', 'berry', c.at(Z(48), 5), {}); c.part('berry1', 'berry', c.at(Z(92), -5.2), {}); c.part('berry2', 'berry', { x: 7.2, z: 153, yaw: 0, fy: 0 }, {}); c.part('fireunder', 'stone', c.at(Z(78), 5.4), {});
-  c.view('wide', { d: Z(4), back: 0, up: 1.8, side: 1.6, look: [Z(24), 8], fam: [Z(9)] }); c.view('play', { d: Z(120), back: 0, up: 2.2, side: 1.4, look: [Z(146), 3], fam: [Z(110)] });
+  c.world.keep = (x, z) => z > 173 && Math.hypot(x - LIFT.x, z - LIFT.z) < 13.4 || z > 208;
+  c.dress('warmdoor', { lift: LIFT, wheels: W, vents: V.map((v) => [Math.sign(v.x) * 1.6, 0, v.z]), towers: [[-9.4, 40, 2.1, 5.4], [10.2, 47, 2.4, 3.4], [-8.4, 57, 2.3, 7.5], [11, 63, 2, 4.4], [-9.8, 77, 2.4, 3.4], [7.4, 84, 2.1, 6.4], [-10, 93, 2.2, 5], [8.6, 101, 2.4, 3.4]] });
+  c.view('wide', { d: Z(4), back: 0, up: 1.8, side: 1.6, look: [Z(24), 7], fam: [Z(11)] }); c.view('play', { d: Z(104.5), back: 0, up: 2.4, side: 1.6, look: [Z(146), 3], fam: [Z(110.6)] });
 });

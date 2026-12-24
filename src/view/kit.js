@@ -19,7 +19,10 @@ const MATS = {
 };
 export const addMaterial = (n, f) => { MATS[n] = f; };
 export class Kit {
-  constructor(chapter, scene, { level } = {}) { this.c = chapter; this.w = chapter.world; this.level = level; this.root = new THREE.Group(); this.plants = new THREE.Group(); this.root.add(this.plants); scene.add(this.root); this.mats = {}; this.batches = {}; this.moving = []; this.parts = {}; this.ticks = []; this.r = maker(seedOf(chapter.id + 'kit')); this.garden = new Garden(chapter, this.plants); this.shapes = new Map(); this.lights = []; }
+  constructor(chapter, scene, { level } = {}) { this.c = chapter; this.w = chapter.world; this.level = level; this.root = new THREE.Group(); this.plants = new THREE.Group(); this.root.add(this.plants); scene.add(this.root); this.mats = {}; this.batches = {}; this.moving = []; this.parts = {}; this.ticks = []; this.r = maker(seedOf(chapter.id + 'kit')); this.garden = new Garden(chapter, this.plants); this.shapes = new Map(); this.lights = []; this.hears = {}; }
+  // a piece of the scenery that answers when something happens in the rules
+  hear(name, f) { (this.hears[name] = this.hears[name] || []).push(f); }
+  on(e) { for (const f of this.hears[e.e] || []) f(e); }
   mat(n) { return this.mats[n] || (this.mats[n] = (MATS[n] || MATS.stone)()); }
   own(key, make) { let g = this.shapes.get(key); if (!g) { g = make(); g.computeBoundingSphere(); this.shapes.set(key, g); } return g; }
   // put(material, name of the shape, how to make it, where, size, turn): into the big piece, or into the group of a part

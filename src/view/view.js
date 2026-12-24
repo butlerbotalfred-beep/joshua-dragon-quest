@@ -9,6 +9,10 @@ import './deep.js';
 import './canopy.js';
 import './tangle.js';
 import './vine.js';
+import './cavern.js';
+import './golem.js';
+import './warmdoor.js';
+import './ashslope.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
 import { Camera } from './camera.js';
@@ -59,13 +63,13 @@ export class View {
   }
   before() { for (const id of HEROES) { const h = this.g.s.heroes[id], p = this.heroes[id].prev; p.x = h.x; p.y = h.y; p.z = h.z; } for (const f of this.g.s.foes) { const v = this.foes.get(f.id); if (v) { v.prev = v.prev || {}; v.prev.x = f.x; v.prev.y = f.y; v.prev.z = f.z; } } }
   talker() { const k = this.director.talk; return k && k.p; }
-  events(list) { this.extras.events(list); this.nest.events(list); this.director.events(list); for (const e of list) this.moments.on(e); for (const e of list) { const h = this.heroes[e.id]; if (h) h.on(e); const f = this.foes.get(e.id); if (f) f.on(e); play(this, e); } }
+  events(list) { this.extras.events(list); this.nest.events(list); this.director.events(list); for (const e of list) { this.moments.on(e); this.kit.on(e); } for (const e of list) { const h = this.heroes[e.id]; if (h) h.on(e); const f = this.foes.get(e.id); if (f) f.on(e); play(this, e); } }
   who() { const s = this.g.s, L = s.players.filter((p) => !s.heroes[p.hero].taken || s.players.length === 1); return (L.length ? L : s.players).map((p) => { const v = this.heroes[p.hero].b.root.position, h = this.g.s.heroes[p.hero]; return { x: v.x, y: v.y, z: v.z, on: h.on }; }); }
   // k: how far between the last two steps of the rules this picture lies
   update(dt, k = 1, draw = true) {
     const g = this.g, s = g.s; this.director.update(dt); for (const id of HEROES) this.heroes[id].update(g, s.heroes[id], k, dt, g.isPlayer(id)); s.heroes && HEROES.forEach((id, i) => AIR.aFeet.value[i].set(s.heroes[id].x, s.heroes[id].y, s.heroes[id].z, 1));
     for (const f of s.foes) { if (f.hidden) continue; let v = this.foes.get(f.id); if (!v) { const n = modelsFor([f.kind])[0]; if (!this.M[n] && f.kind !== 'weaver') continue; v = new (f.kind === 'weaver' ? Weaver : Foe)(f, this.M[n], this.people, this.fx); this.foes.set(f.id, v); } v.update(g, f, k, dt); } for (const [id, v] of this.foes) if (!s.foes.some((f) => f.id === id)) { v.dispose(); this.foes.delete(id); }
-    this.extras.update(dt); this.beasts.update(dt); this.nest.update(dt); this.moments.update(dt); this.moving(dt); this.lead(dt); this.cam.update(g, this.who(), dt, { shake: this.set.shake ?? 1, front: this.set.chase !== 'behind' }); this.zone(dt); const c = this.cam3.position, d = this.cam3.getWorldDirection(DIR); d.y = 0; d.normalize(); this.light.mist(g.def.mistAt ? g.def.mistAt(g) : g.world.at(s.prog).y, dt); this.light.follow(this.heroes[s.players[0].hero].b.root.position, d, dt); this.kit.update(g, dt, c); this.fx.steady = this.lamps(); this.fx.update(dt, this.cam3, this.light, this.screen.ph); if (this.kit.motes) for (const m of this.kit.motes) m.uniforms.px.value = this.screen.ph; if (draw) this.screen.render(dt);
+    this.extras.update(dt); this.beasts.update(dt); this.nest.update(dt); this.moments.update(dt); this.moving(dt); this.lead(dt); this.cam.update(g, this.who(), dt, { shake: this.set.shake ?? 1, front: this.set.chase !== 'behind' }); this.zone(dt); const c = this.cam3.position, d = this.cam3.getWorldDirection(DIR); d.y = 0; d.normalize(); this.light.mist(g.def.mistAt ? g.def.mistAt(g) : g.world.at(s.prog).y, dt); this.light.follow(this.heroes[s.players[0].hero].b.root.position, d, dt); this.kit.update(g, dt, c); this.fx.dim = (this.light.look || {}).dust; this.fx.steady = this.lamps(); this.fx.update(dt, this.cam3, this.light, this.screen.ph); if (this.kit.motes) for (const m of this.kit.motes) m.uniforms.px.value = this.screen.ph; if (draw) this.screen.render(dt);
   }
   lamps() { const l = [], s = this.g.s, L = this.light.look || {}; const d = this.heroes.daniel; if (d && d.item) { d.item.getWorldPosition(P); l.push({ x: P.x, y: P.y - .1, z: P.z, color: 0xffc480, power: (L.lantern ?? 2.2) * (this.director.on ? .3 : 1), reach: 9 }); } for (const o of s.suns) l.push({ x: o.x, y: o.y + .5, z: o.z, color: 0xffb868, power: 26 * Math.min(1, o.life), reach: o.r + 5 }); for (const o of this.kit.lights) l.push(o); for (const o of s.shots) if (o.k === 'spark' || o.k === 'coal') l.push({ x: o.x, y: o.y, z: o.z, color: 0xff9040, power: 10, reach: 8 }); return l; }
   // the light changes while walking from one part of a chapter to the next
