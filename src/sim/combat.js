@@ -10,7 +10,7 @@ export function hurtFoe(g, f, dmg, kind, by, mark) {
   if (f.gone || f.hidden || f.stone) { if (f.stone) g.ev('clink', { id: f.id }); return false; }
   const s = g.s, player = g.isPlayer(by), h = s.heroes[by], fight = s.fight;
   if (f.block && !f.soft && !HEAVY[kind] && h && Math.abs(wrap(yawTo(f.x, f.z, h.x, h.z) - f.face)) < 1.05) { g.ev('blocked', { id: f.id, by }); dmg *= .08; mark = null; }
-  if (fight && !player) { const all = fight.dp + fight.dc; if (all > 60 && fight.dc / all > dv(s, 'familyShare') - .03) dmg *= .12; }
+  if (fight && !player) { const all = fight.dp + fight.dc; if (fight.dc > 14 && fight.dc / all > dv(s, 'familyShare') - .03) dmg *= .12; }
   if (mark) { const m = f.mark, life = dv(s, 'marksLife'); if (m && m.k !== mark && m.by !== by && m.until > s.t) { f.mark = null; react(g, f, REACT[[m.k, mark].sort().join()], by, m.by); if (f.gone) return true; } else { f.mark = { k: mark, by, until: s.t + life }; if (mark === 'chilled') cold(g, f); g.ev('mark', { id: f.id, k: mark, by }); } }
   if (f.cracked) { const c = f.cracked, other = c.by !== by, how = dv(s, 'sameHeroFinish'); let ok = false; if (c.t < .12) return true;
     if (other) ok = player || c.t > 1.5; else if (how === 'at once') ok = c.t > .35; else if (how === 'heavy only') ok = HEAVY[kind] && kind !== 'slam'; else ok = ++c.hits >= 3;

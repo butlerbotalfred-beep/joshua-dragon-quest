@@ -46,8 +46,12 @@ function talkStep(g, dt) { const s = g.s; if (s.scene) return; if (s.saying) { s
 // ---- fights
 // a number, or one number for each difficulty
 const byDiff = (v, s) => (v && typeof v === 'object' ? v[s.diff] : v);
+const BIG = ['giant', 'rider', 'twin', 'choir', 'bellman', 'weaver'];
 export function startFight(g, b) {
-  const s = g.s, at = b.at || g.world.at(b.d + (b.ahead ?? 7)), foes = { ...b.foes }; if (b.more && b.more[s.diff]) for (const [k, n] of Object.entries(b.more[s.diff])) foes[k] = (foes[k] || 0) + n; const list = []; const kinds = Object.keys(foes); let any = true; while (any) { any = false; for (const k of kinds) if (foes[k] > 0) { foes[k]--; list.push(k); any = true; } }
+  const s = g.s, at = b.at || g.world.at(b.d + (b.ahead ?? 7)), foes = { ...b.foes }; if (b.more && b.more[s.diff]) for (const [k, n] of Object.entries(b.more[s.diff])) foes[k] = (foes[k] || 0) + n;
+  // small foes come in greater numbers on harder settings; large ones never do
+  if (!b.exact) for (const k in foes) if (!BIG.includes(k)) foes[k] = Math.max(foes[k], Math.round(foes[k] * dv(s, 'foeCount')));
+  const list = []; const kinds = Object.keys(foes); let any = true; while (any) { any = false; for (const k of kinds) if (foes[k] > 0) { foes[k]--; list.push(k); any = true; } }
   s.fight = { id: b.id || String(b.i), t: 0, list, arena: { x: at.x, y: groundAt(g.world, s, at.x, at.z, at.y + 2).y, z: at.z, r: b.r || 9 }, dp: 0, dc: 0, combos: 0, caught: 0, tries: (s.fight && s.fight.tries) || 0, want: b.want || '', called: 0, next: .4, calm: 0 }; s.stats[s.fight.id] = s.stats[s.fight.id] || { tries: 0 }; g.ev('fight', { id: s.fight.id });
 }
 function stepFight(g, b, dt) {

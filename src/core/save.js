@@ -22,7 +22,7 @@ export function open(text) {
 
 export class Saves {
   // stores: things with get(key), set(key, text) and del(key), which may be slow (promises) or quick
-  constructor(stores) { this.stores = stores.filter(Boolean); this.trouble = ''; this.said = false; this.readonly = false; this.busy = Promise.resolve(); }
+  constructor(stores, now = () => Date.now()) { this.now = now; this.stores = stores.filter(Boolean); this.trouble = ''; this.said = false; this.readonly = false; this.busy = Promise.resolve(); }
   async copies(store, slot) { const out = []; for (let i = 0; i < KEEP; i++) { let t = null; try { t = await store.get(key(slot, i)); } catch { out.push({ i, bad: 'blocked' }); continue; } out.push({ i, ...open(t) }); } return out; }
   // the newest good copy from either place
   async read(slot) {
@@ -37,9 +37,10 @@ export class Saves {
   async writeNow(slot, data) {
     if (this.readonly) return { ok: false, why: 'another tab' };
     let n = 0; const all = []; for (const st of this.stores) { const c = await this.copies(st, slot); all.push(c); for (const q of c) if (q.data) n = Math.max(n, q.data.n || 0); }
-    const text = seal({ ...data, slot, n: n + 1 }); let good = 0;
+    // the clock is in the number, so a newer copy in a place that can't be read just now still counts as older than this one
+    n = Math.max(n + 1, this.now()); const text = seal({ ...data, slot, n }); let good = 0;
     for (let k = 0; k < this.stores.length; k++) if (await this.put(this.stores[k], all[k], slot, text)) good++;
-    this.trouble = good ? '' : 'none'; return { ok: good > 0, places: good, n: n + 1 };
+    this.trouble = good ? '' : 'none'; return { ok: good > 0, places: good, n };
   }
   async put(store, copies, slot, text) {
     const order = copies.filter((c) => c.bad !== 'newer' && c.bad !== 'blocked').sort((a, b) => (a.data ? a.data.n : -1) - (b.data ? b.data.n : -1));

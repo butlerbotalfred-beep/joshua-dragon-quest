@@ -1,80 +1,482 @@
 {
-  "version": 1,
-  "scale": "1 unit = 1 meter, time in seconds, turn in degrees",
-  "world": { "gravity": 26, "step": 0.0166667, "stepUp": 0.35, "fallReset": 14, "coyote": 0.12, "jumpBuffer": 0.15 },
-  "reach": { "hop": 1.1, "ledge": 2.0, "ledgeDaniel": 1.6, "highLedgeUpYouGo": 6.0, "gapJump": 3.6, "gapDash": 7.5, "gapIcePath": 12, "gapSkate": 40, "gapGlide": 24 },
-  "heroes": {
-    "joshua":  { "height": 1.32, "radius": 0.28, "run": 6.4, "accel": 46, "jump": 9.4, "vigor": 80,  "dodge": { "dist": 3.6, "time": 0.30, "cooldown": 0.30 } },
-    "daniel":  { "height": 1.08, "radius": 0.24, "run": 5.2, "accel": 40, "jump": 8.4, "vigor": 80,  "dodge": { "dist": 2.8, "time": 0.32, "cooldown": 0.35 } },
-    "vanessa": { "height": 1.76, "radius": 0.32, "run": 5.4, "accel": 38, "jump": 8.6, "vigor": 100, "dodge": { "dist": 3.2, "time": 0.34, "cooldown": 0.35 } },
-    "michael": { "height": 1.92, "radius": 0.42, "run": 5.0, "accel": 34, "jump": 8.0, "vigor": 140, "brace": { "arc": 130, "reduce": 0.85, "perfect": 0.18 } }
+ "version": 1,
+ "scale": "1 unit = 1 meter, time in seconds, turn in degrees",
+ "world": {
+  "gravity": 26,
+  "step": 0.0166667,
+  "stepUp": 0.35,
+  "fallReset": 14,
+  "coyote": 0.12,
+  "jumpBuffer": 0.15
+ },
+ "reach": {
+  "hop": 1.1,
+  "ledge": 2.0,
+  "ledgeDaniel": 1.6,
+  "highLedgeUpYouGo": 6.0,
+  "gapJump": 3.6,
+  "gapDash": 7.5,
+  "gapIcePath": 12,
+  "gapSkate": 40,
+  "gapGlide": 24
+ },
+ "heroes": {
+  "joshua": {
+   "height": 1.32,
+   "radius": 0.28,
+   "run": 6.4,
+   "accel": 46,
+   "jump": 9.4,
+   "vigor": 80,
+   "dodge": {
+    "dist": 3.6,
+    "time": 0.3,
+    "cooldown": 0.3
+   }
   },
-  "strikes": {
-    "joshua":  { "light": [7, 7, 8, 12], "gap": 0.19, "reach": 1.5, "heavy": { "damage": 18, "wind": 0.28, "radius": 2.0 } },
-    "daniel":  { "light": [9, 9, 12],    "gap": 0.27, "reach": 2.2, "heavy": { "damage": 20, "wind": 0.42, "radius": 2.5, "mark": "burning" } },
-    "vanessa": { "light": [9, 9, 13],    "gap": 0.28, "reach": 3.0, "heavy": { "damage": 16, "wind": 0.36, "reach": 6, "pull": 4 } },
-    "michael": { "light": [16, 22],      "gap": 0.42, "reach": 2.0, "heavy": { "damage": 26, "wind": 0.48, "range": 9, "returns": true } }
+  "daniel": {
+   "height": 1.08,
+   "radius": 0.24,
+   "run": 5.2,
+   "accel": 40,
+   "jump": 8.4,
+   "vigor": 80,
+   "dodge": {
+    "dist": 2.8,
+    "time": 0.32,
+    "cooldown": 0.35
+   }
   },
-  "gifts": {
-    "dash":      { "hero": "joshua",  "dist": 6, "time": 0.22, "damage": 10, "mark": "spinning", "cooldown": 1.4, "learned": "0" },
-    "spark":     { "hero": "daniel",  "range": 14, "speed": 18, "damage": 9, "mark": "burning", "cooldown": 0.6, "learned": "0" },
-    "frost":     { "hero": "vanessa", "range": 6, "arc": 60, "damage": 6, "mark": "chilled", "cooldown": 1.6, "learned": "0" },
-    "slam":      { "hero": "michael", "radius": 4, "damage": 16, "mark": "staggered", "cooldown": 2.0, "learned": "0" },
-    "lift":      { "hero": "michael", "carrySpeed": 3.6, "throw": 11, "damage": 34, "learned": "1.2" },
-    "icePath":   { "hero": "vanessa", "length": 12, "width": 1.6, "life": 8, "learned": "1.3" },
-    "littleSun": { "hero": "daniel",  "grow": 1.4, "light": 11, "radius": 3.5, "damage": 30, "cooldown": 5, "learned": "1.5" },
-    "windRun":   { "hero": "joshua",  "time": 2.5, "speed": 9.5, "cooldown": 4, "learned": "1.6" }
+  "vanessa": {
+   "height": 1.76,
+   "radius": 0.32,
+   "run": 5.4,
+   "accel": 38,
+   "jump": 8.6,
+   "vigor": 100,
+   "dodge": {
+    "dist": 3.2,
+    "time": 0.34,
+    "cooldown": 0.35
+   }
   },
-  "marks": { "life": 3 },
-  "cold": { "slow": 0.6, "hold": 1.2, "holdAgain": 5, "bigSlow": 0.8, "bigHold": 0, "greatFreezeHoldsBig": 1 },
-  "reactions": {
-    "shatter":   { "marks": ["chilled", "staggered"], "damage": 34, "radius": 3 },
-    "cometTail": { "marks": ["burning", "spinning"], "damage": 14, "jumps": 2 },
-    "launch":    { "marks": ["staggered", "spinning"], "damage": 12, "air": 1.5 },
-    "steam":     { "marks": ["burning", "chilled"], "damage": 6, "radius": 4, "life": 4 },
-    "soften":    { "marks": ["burning", "staggered"], "damage": 16, "life": 8 },
-    "slide":     { "marks": ["chilled", "spinning"], "damage": 14, "speed": 12 }
-  },
-  "together": {
-    "call": 8, "cooldown": 6,
-    "iceBlock":  { "pair": ["vanessa", "michael"], "damage": 38, "learned": "1.4" },
-    "upYouGo":   { "pair": ["michael", "joshua"],  "damage": 44, "learned": "2.1", "height": 6 },
-    "comet":     { "pair": ["joshua", "daniel"],   "damage": 36, "learned": "2.3", "length": 18 },
-    "cloud":     { "pair": ["daniel", "vanessa"],  "damage": 10, "learned": "3.3", "radius": 5, "life": 7 },
-    "forge":     { "pair": ["daniel", "michael"],  "damage": 48, "learned": "3.5" },
-    "skate":     { "pair": ["vanessa", "joshua"],  "damage": 34, "learned": "4.2", "length": 40 }
-  },
-  "dragons": {
-    "gale":       { "hero": "joshua",  "learned": "2.7", "range": 10, "cooldown": 5, "glide": 4, "sink": 1.6 },
-    "greatFlame": { "hero": "daniel",  "learned": "3.7", "range": 9, "time": 3, "dps": 26, "cooldown": 9 },
-    "greatFreeze":{ "hero": "vanessa", "learned": "4.7", "radius": 9, "time": 3, "worldTime": 8, "cooldown": 14 },
-    "mightyPush": { "hero": "michael", "learned": "5.7", "range": 8, "damage": 60, "cooldown": 11 }
-  },
-  "royalMagic": { "learned": "1.7", "full": 100, "reaction": 8, "together": 12, "finishOther": 6, "rescue": 15, "perfect": 5, "radius": 12, "time": 6 },
-  "shell": { "crackTime": 4, "crackBonus": 1.5 },
-  "caught": { "handTime": 0.8, "autoFreeAlone": 0 },
-  "family": { "follow": 2.6, "teleportBehind": 16, "protectRadius": 4 },
-  "difficulty": {
-    "easy": {
-      "damageTaken": 0.35, "foeShell": 0.8, "windUp": 1.45, "tokens": 1, "attackGap": 2.6, "foeSpeed": 0.88,
-      "sameHeroFinish": "at once", "crackHeals": 0, "familyShare": 0.45, "familyThink": 0.35,
-      "dodgeSafe": 0.30, "perfectWindow": 0.28, "handTime": 0.4, "lastStands": true, "vigorBack": 14,
-      "hintSeconds": [20, 45, 75, 110], "aimHelp": 0.9, "jumpHelp": "ledge magnet and auto-hop", "timers": 2.2,
-      "bossActSeconds": 60, "bossMoves": 2, "rideHelp": 0.75, "puzzleSteps": "short", "marksLife": 5, "simpleControls": true
-    },
-    "medium": {
-      "damageTaken": 1.0, "foeShell": 1.0, "windUp": 1.0, "tokens": 2, "attackGap": 1.6, "foeSpeed": 1.0,
-      "sameHeroFinish": "after 3 more hits", "crackHeals": 0, "familyShare": 0.35, "familyThink": 0.5,
-      "dodgeSafe": 0.22, "perfectWindow": 0.20, "handTime": 0.8, "lastStands": false, "vigorBack": 8,
-      "hintSeconds": [35, 80, 140, 220], "aimHelp": 0.55, "jumpHelp": "ledge catch", "timers": 1.3,
-      "bossActSeconds": 95, "bossMoves": 4, "rideHelp": 0.35, "puzzleSteps": "full", "marksLife": 3, "simpleControls": false
-    },
-    "hard": {
-      "damageTaken": 1.7, "foeShell": 1.15, "windUp": 0.76, "tokens": 3, "attackGap": 1.0, "foeSpeed": 1.1,
-      "sameHeroFinish": "heavy only", "crackHeals": 0.4, "familyShare": 0.25, "familyThink": 0.8,
-      "dodgeSafe": 0.18, "perfectWindow": 0.15, "handTime": 1.2, "lastStands": false, "vigorBack": 0,
-      "hintSeconds": [90, 180, 300, 0], "aimHelp": 0.2, "jumpHelp": "none", "timers": 1.0,
-      "bossActSeconds": 130, "bossMoves": 6, "rideHelp": 0, "puzzleSteps": "extended", "marksLife": 2.5, "simpleControls": false
-    }
+  "michael": {
+   "height": 1.92,
+   "radius": 0.42,
+   "run": 5.0,
+   "accel": 34,
+   "jump": 8.0,
+   "vigor": 140,
+   "brace": {
+    "arc": 130,
+    "reduce": 0.85,
+    "perfect": 0.18
+   }
   }
+ },
+ "strikes": {
+  "joshua": {
+   "light": [
+    7,
+    7,
+    8,
+    12
+   ],
+   "gap": 0.19,
+   "reach": 1.5,
+   "heavy": {
+    "damage": 18,
+    "wind": 0.28,
+    "radius": 2.0
+   }
+  },
+  "daniel": {
+   "light": [
+    9,
+    9,
+    12
+   ],
+   "gap": 0.27,
+   "reach": 2.2,
+   "heavy": {
+    "damage": 20,
+    "wind": 0.42,
+    "radius": 2.5,
+    "mark": "burning"
+   }
+  },
+  "vanessa": {
+   "light": [
+    9,
+    9,
+    13
+   ],
+   "gap": 0.28,
+   "reach": 3.0,
+   "heavy": {
+    "damage": 16,
+    "wind": 0.36,
+    "reach": 6,
+    "pull": 4
+   }
+  },
+  "michael": {
+   "light": [
+    16,
+    22
+   ],
+   "gap": 0.42,
+   "reach": 2.0,
+   "heavy": {
+    "damage": 26,
+    "wind": 0.48,
+    "range": 9,
+    "returns": true
+   }
+  }
+ },
+ "gifts": {
+  "dash": {
+   "hero": "joshua",
+   "dist": 6,
+   "time": 0.22,
+   "damage": 10,
+   "mark": "spinning",
+   "cooldown": 1.4,
+   "learned": "0"
+  },
+  "spark": {
+   "hero": "daniel",
+   "range": 14,
+   "speed": 18,
+   "damage": 9,
+   "mark": "burning",
+   "cooldown": 0.6,
+   "learned": "0"
+  },
+  "frost": {
+   "hero": "vanessa",
+   "range": 6,
+   "arc": 60,
+   "damage": 6,
+   "mark": "chilled",
+   "cooldown": 1.6,
+   "learned": "0"
+  },
+  "slam": {
+   "hero": "michael",
+   "radius": 4,
+   "damage": 16,
+   "mark": "staggered",
+   "cooldown": 2.0,
+   "learned": "0"
+  },
+  "lift": {
+   "hero": "michael",
+   "carrySpeed": 3.6,
+   "throw": 11,
+   "damage": 34,
+   "learned": "1.2"
+  },
+  "icePath": {
+   "hero": "vanessa",
+   "length": 12,
+   "width": 1.6,
+   "life": 8,
+   "learned": "1.3"
+  },
+  "littleSun": {
+   "hero": "daniel",
+   "grow": 1.4,
+   "light": 11,
+   "radius": 3.5,
+   "damage": 30,
+   "cooldown": 5,
+   "learned": "1.5"
+  },
+  "windRun": {
+   "hero": "joshua",
+   "time": 2.5,
+   "speed": 9.5,
+   "cooldown": 4,
+   "learned": "1.6"
+  }
+ },
+ "marks": {
+  "life": 3
+ },
+ "cold": {
+  "slow": 0.6,
+  "hold": 1.2,
+  "holdAgain": 5,
+  "bigSlow": 0.8,
+  "bigHold": 0,
+  "greatFreezeHoldsBig": 1
+ },
+ "reactions": {
+  "shatter": {
+   "marks": [
+    "chilled",
+    "staggered"
+   ],
+   "damage": 34,
+   "radius": 3
+  },
+  "cometTail": {
+   "marks": [
+    "burning",
+    "spinning"
+   ],
+   "damage": 14,
+   "jumps": 2
+  },
+  "launch": {
+   "marks": [
+    "staggered",
+    "spinning"
+   ],
+   "damage": 12,
+   "air": 1.5
+  },
+  "steam": {
+   "marks": [
+    "burning",
+    "chilled"
+   ],
+   "damage": 6,
+   "radius": 4,
+   "life": 4
+  },
+  "soften": {
+   "marks": [
+    "burning",
+    "staggered"
+   ],
+   "damage": 16,
+   "life": 8
+  },
+  "slide": {
+   "marks": [
+    "chilled",
+    "spinning"
+   ],
+   "damage": 14,
+   "speed": 12
+  }
+ },
+ "together": {
+  "call": 8,
+  "cooldown": 6,
+  "iceBlock": {
+   "pair": [
+    "vanessa",
+    "michael"
+   ],
+   "damage": 38,
+   "learned": "1.4"
+  },
+  "upYouGo": {
+   "pair": [
+    "michael",
+    "joshua"
+   ],
+   "damage": 44,
+   "learned": "2.1",
+   "height": 6
+  },
+  "comet": {
+   "pair": [
+    "joshua",
+    "daniel"
+   ],
+   "damage": 36,
+   "learned": "2.3",
+   "length": 18
+  },
+  "cloud": {
+   "pair": [
+    "daniel",
+    "vanessa"
+   ],
+   "damage": 10,
+   "learned": "3.3",
+   "radius": 5,
+   "life": 7
+  },
+  "forge": {
+   "pair": [
+    "daniel",
+    "michael"
+   ],
+   "damage": 48,
+   "learned": "3.5"
+  },
+  "skate": {
+   "pair": [
+    "vanessa",
+    "joshua"
+   ],
+   "damage": 34,
+   "learned": "4.2",
+   "length": 40
+  }
+ },
+ "dragons": {
+  "gale": {
+   "hero": "joshua",
+   "learned": "2.7",
+   "range": 10,
+   "cooldown": 5,
+   "glide": 4,
+   "sink": 1.6
+  },
+  "greatFlame": {
+   "hero": "daniel",
+   "learned": "3.7",
+   "range": 9,
+   "time": 3,
+   "dps": 26,
+   "cooldown": 9
+  },
+  "greatFreeze": {
+   "hero": "vanessa",
+   "learned": "4.7",
+   "radius": 9,
+   "time": 3,
+   "worldTime": 8,
+   "cooldown": 14
+  },
+  "mightyPush": {
+   "hero": "michael",
+   "learned": "5.7",
+   "range": 8,
+   "damage": 60,
+   "cooldown": 11
+  }
+ },
+ "royalMagic": {
+  "learned": "1.7",
+  "full": 100,
+  "reaction": 8,
+  "together": 12,
+  "finishOther": 6,
+  "rescue": 15,
+  "perfect": 5,
+  "radius": 12,
+  "time": 6
+ },
+ "shell": {
+  "crackTime": 4,
+  "crackBonus": 1.5
+ },
+ "caught": {
+  "handTime": 0.8,
+  "autoFreeAlone": 0
+ },
+ "family": {
+  "follow": 2.6,
+  "teleportBehind": 16,
+  "protectRadius": 4
+ },
+ "difficulty": {
+  "easy": {
+   "damageTaken": 0.35,
+   "foeShell": 0.8,
+   "windUp": 1.45,
+   "tokens": 1,
+   "attackGap": 2.6,
+   "foeSpeed": 0.88,
+   "sameHeroFinish": "at once",
+   "crackHeals": 0,
+   "familyShare": 0.45,
+   "familyThink": 0.35,
+   "dodgeSafe": 0.3,
+   "perfectWindow": 0.28,
+   "handTime": 0.4,
+   "lastStands": true,
+   "vigorBack": 14,
+   "hintSeconds": [
+    20,
+    45,
+    75,
+    110
+   ],
+   "aimHelp": 0.9,
+   "jumpHelp": "ledge magnet and auto-hop",
+   "timers": 2.2,
+   "bossActSeconds": 60,
+   "bossMoves": 2,
+   "rideHelp": 0.75,
+   "puzzleSteps": "short",
+   "marksLife": 5,
+   "simpleControls": true,
+   "foeCount": 1.35
+  },
+  "medium": {
+   "damageTaken": 1.0,
+   "foeShell": 1.0,
+   "windUp": 1.0,
+   "tokens": 2,
+   "attackGap": 1.6,
+   "foeSpeed": 1.0,
+   "sameHeroFinish": "after 3 more hits",
+   "crackHeals": 0,
+   "familyShare": 0.35,
+   "familyThink": 0.5,
+   "dodgeSafe": 0.22,
+   "perfectWindow": 0.2,
+   "handTime": 0.8,
+   "lastStands": false,
+   "vigorBack": 8,
+   "hintSeconds": [
+    35,
+    80,
+    140,
+    220
+   ],
+   "aimHelp": 0.55,
+   "jumpHelp": "ledge catch",
+   "timers": 1.3,
+   "bossActSeconds": 95,
+   "bossMoves": 4,
+   "rideHelp": 0.35,
+   "puzzleSteps": "full",
+   "marksLife": 3,
+   "simpleControls": false,
+   "foeCount": 1.7
+  },
+  "hard": {
+   "damageTaken": 1.7,
+   "foeShell": 1.15,
+   "windUp": 0.76,
+   "tokens": 3,
+   "attackGap": 1.0,
+   "foeSpeed": 1.1,
+   "sameHeroFinish": "heavy only",
+   "crackHeals": 0.4,
+   "familyShare": 0.25,
+   "familyThink": 0.8,
+   "dodgeSafe": 0.18,
+   "perfectWindow": 0.15,
+   "handTime": 1.2,
+   "lastStands": false,
+   "vigorBack": 0,
+   "hintSeconds": [
+    90,
+    180,
+    300,
+    0
+   ],
+   "aimHelp": 0.2,
+   "jumpHelp": "none",
+   "timers": 1.0,
+   "bossActSeconds": 130,
+   "bossMoves": 6,
+   "rideHelp": 0,
+   "puzzleSteps": "extended",
+   "marksLife": 2.5,
+   "simpleControls": false,
+   "foeCount": 2.0
+  }
+ }
 }

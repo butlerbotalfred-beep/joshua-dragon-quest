@@ -25,7 +25,14 @@ export class Bot {
   }
   hit(b, len = .07, face) { this.press = { b, t: len, len, face }; }
   go(g, h, x, z, inp, near = .35) { const dx = x - h.x, dz = z - h.z, d = Math.hypot(dx, dz); if (d < near) return true; const k = Math.min(1, d) * this.o.pace; inp.mx = dx / d * k; inp.mz = dz / d * k; const sp = Math.hypot(h.vx, h.vz); this.stuck = sp < .8 && h.on ? (this.stuck || 0) + 1 / 60 : 0; if (this.stuck > .4) { inp.a = 1; if (this.stuck > .7) { this.stuck = 0; this.press = { t: .35, len: .35, go: [Math.cos(this.r() * 6.28), Math.sin(this.r() * 6.28)] }; } } return false; }
-  walk(g, h, b, inp) { const s = g.s; if (this.o.wander && this.t > (this.wAt || 4)) { this.wAt = this.t + 9 + this.r() * 10; this.idle = this.o.wander * 14 * this.r(); } let d = s.prog + 2.6; const w = b.st === 'on' || b.to === undefined ? b.d + 3 : b.to + 4; const p = g.world.at(Math.min(g.world.length, d)); if (b.ways) { const q = b.ways(g, h); if (q) { this.go(g, h, q.x, q.z, inp); if (q.jump && h.on) inp.a = 1; return inp; } } const gap = g.world.gaps && g.world.gaps.find((q) => s.prog > q[0] - 1.1 && s.prog < q[1]); if (gap) inp.a = 1; this.go(g, h, p.x, p.z, inp, .1); return inp; }
+  // things to find beside the road: a child sees some, a family looks for them, a teenager only needs the goal
+  seek(g, h, inp) {
+    if (!this.o.explore && !(this.o.wander && this.r() < .3) || g.s.scene) return false; const q = this.want && g.s.parts[this.want.id].st === this.want.st ? this.want : null;
+    if (!q) { this.want = null; if (this.t < (this.seekAt || 0)) return false; this.seekAt = this.t + 1; for (const d of g.near.parts) { const st = g.s.parts[d.id].st; if (!FIND.includes(d.k) || !/here|lost/.test(st) || (this.gaveUp || []).includes(d.id) || d.off && d.off(g) || Math.hypot(d.x - h.x, d.z - h.z) > 13 || Math.abs(d.y - h.y) > 1.2) continue; this.want = { id: d.id, st, d, until: this.t + 9 }; break; } if (!this.want) return false; }
+    const w = this.want; if (!w) return false; if (this.t > w.until) { (this.gaveUp = this.gaveUp || []).push(w.id); this.want = null; return false; }
+    if (this.go(g, h, w.d.x, w.d.z, inp, .9)) { if (!this.press) this.hit('rb', .07); } return true;
+  }
+  walk(g, h, b, inp) { const s = g.s; if (this.seek(g, h, inp)) return inp; if (this.o.wander && this.t > (this.wAt || 4)) { this.wAt = this.t + 9 + this.r() * 10; this.idle = this.o.wander * 14 * this.r(); } let d = s.prog + 2.6; const w = b.st === 'on' || b.to === undefined ? b.d + 3 : b.to + 4; const p = g.world.at(Math.min(g.world.length, d)); if (b.ways) { const q = b.ways(g, h); if (q) { this.go(g, h, q.x, q.z, inp); if (q.jump && h.on) inp.a = 1; return inp; } } const gap = g.world.gaps && g.world.gaps.find((q) => s.prog > q[0] - 1.1 && s.prog < q[1]); if (gap) inp.a = 1; this.go(g, h, p.x, p.z, inp, .1); return inp; }
   solve(g, h, b, inp) {
     const s = g.s; let q = b.k === 'gate' ? { who: b.who[0], act: b.act || b.needs[0], at: b.at || g.def.parts[b.part], from: b.from, bot: b.botStep, to: b.botTo } : b.steps.find((x) => !x.done(g)); if (!q) return this.walk(g, h, b, inp);
     if (this.step !== q) { if (!this.step || b.k !== 'gate') { this.step = q; this.wait = this.o.wait * (.6 + .8 * this.r()); this.tries = 0; } this.step = q; } if (this.gateOf !== b.i) { this.gateOf = b.i; this.wait = this.o.wait; } if (b.k === 'gate') this.step = q = this.gateStep && this.gateStep.i === b.i ? this.gateStep : (this.gateStep = { ...q, i: b.i }); if (this.wait > 0) { this.wait -= 1 / 60; return inp; }
@@ -52,5 +59,6 @@ export class Bot {
   }
   mad(g, h, inp) { if (this.t > this.next) { this.next = this.t + .1 + this.r() * .7; const a = this.r() * 6.28, m = this.r() < .8 ? 1 : 0; this.m = { ...blank(), mx: Math.sin(a) * m, mz: Math.cos(a) * m }; const p = g.world.at(g.s.prog + 4); if (this.r() < .45) { const y = yawTo(h.x, h.z, p.x, p.z); this.m.mx = Math.sin(y); this.m.mz = Math.cos(y); } for (const b of ['a', 'b', 'x', 'y', 'rb', 'rt', 'lt']) if (this.r() < .22) this.m[b] = 1; if (this.r() < .1) this.m.lb = 1; if (this.r() < .02) this.m.skip = 1; } return { ...this.m }; }
 }
+const FIND = ['berry', 'stone', 'treasure', 'friend'];
 const score = (f, h) => dist(f, h) + (f.cracked ? (f.cracked.by === h.id ? 5 : -5) : 0) - (f.st === 'wind' ? 1 : 0);
 const REACH = { spark: 9, frost: 3.6, slam: 2.4, dash: 4, use: 1.6, littleSun: 3, strike: 1.8, iceBlock: 5, icePath: 2.2, upYouGo: 6, reach: .3, comet: 7, lift: 1.8, throw: 6 };

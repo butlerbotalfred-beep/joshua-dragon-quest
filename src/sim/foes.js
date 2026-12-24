@@ -21,7 +21,7 @@ const M = {
   ledgeling:[{ k: 'snatch', shape: 'lunge', range: 7, speed: 12, time: .5, leap: 4, after: 1.2 }],
   choir:    [{ k: 'shriek', shape: 'ring', range: 5, reach: 5, after: 2 }],
   giant:    [{ k: 'stomp', shape: 'ring', range: 5.5, reach: 6, after: 1.6 }, { k: 'sweep', shape: 'arc', range: 6, reach: 6.5, half: 1.2, after: 1.8 }],
-  twin:     [{ k: 'cut', shape: 'arc', range: 2.2, reach: 2.3, half: .8, wind: .8, after: .9 }, { k: 'dash', shape: 'lunge', range: 6, speed: 13, time: .4, after: 1.2 }],
+  twin:     [{ k: 'cut', shape: 'arc', range: 2.2, reach: 2.3, half: .8, after: .9 }, { k: 'dash', shape: 'lunge', range: 6, speed: 13, time: .4, after: 1.2 }],
 };
 export function makeFoe(g, kind, at, o = {}) {
   const d = F[kind], [r, h] = SIZE[kind], ease = 1 - .15 * Math.min(3, g.kind || 0), more = 1 + .2 * (g.s.players.length - 1); const shell = d.shell * dv(g.s, 'foeShell') * ease * more * (o.shell || 1);
