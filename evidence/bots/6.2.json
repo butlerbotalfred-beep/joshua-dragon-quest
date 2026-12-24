@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T15:58:28.446Z",
- "commit": "610d865+",
+ "at": "2026-12-24T16:51:28.118Z",
+ "commit": "bb3b99d+",
  "runs": [
   {
    "id": "6.2",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.06,
-   "wall": 0.91,
-   "speed": 201,
+   "wall": 2.22,
+   "speed": 83,
    "beats": 6,
    "of": 6,
    "times": {
@@ -135,9 +135,9 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 2.68,
-   "wall": 1,
-   "speed": 161,
+   "minutes": 2.91,
+   "wall": 2.2,
+   "speed": 79,
    "beats": 6,
    "of": 6,
    "times": {
@@ -145,8 +145,8 @@
     "1": 26.6,
     "2": 28.9,
     "3": 12.7,
-    "4": 42,
-    "5": 25
+    "4": 55,
+    "5": 25.1
    },
    "count": {
     "foes": 7,
@@ -156,9 +156,9 @@
     "caught": 0,
     "falls": 0,
     "restarts": 0,
-    "hints": 0,
+    "hints": 1,
     "hurt": {
-     "michael": 7.15,
+     "michael": 23.15,
      "daniel": 18
     }
    },
@@ -172,11 +172,11 @@
      "caught": 0
     },
     "boss4": {
-     "t": 42
+     "t": 55
     }
    },
-   "gap": 42,
-   "hash": 4068162969,
+   "gap": 55,
+   "hash": 2552885916,
    "cps": [
     [
      1,
@@ -196,13 +196,13 @@
     ],
     [
      5,
-     132.1
+     145
     ]
    ],
    "ev": {
     "beat": 6,
     "line": 15,
-    "caughtup": 6,
+    "caughtup": 8,
     "beatdone": 6,
     "checkpoint": 5,
     "fight": 1,
@@ -211,10 +211,10 @@
     "warn": 8,
     "mark": 36,
     "hit": 129,
-    "land": 11,
+    "land": 9,
     "dodge": 2,
     "strike": 7,
-    "swing": 57,
+    "swing": 64,
     "blocked": 12,
     "reaction": 28,
     "slam": 8,
@@ -223,10 +223,10 @@
     "jumpfire": 6,
     "crack": 7,
     "shatter": 7,
-    "jump": 9,
-    "brace": 2,
+    "jump": 7,
+    "brace": 7,
     "perfect": 3,
-    "hurt": 2,
+    "hurt": 3,
     "swap": 6,
     "magicFull": 1,
     "climbup": 3,
@@ -236,7 +236,7 @@
     "thud": 2,
     "pinsout": 1,
     "step": 5,
-    "part": 16,
+    "part": 20,
     "dragon": 1,
     "gateturns": 1,
     "solved": 1,
@@ -244,9 +244,11 @@
     "use": 1,
     "goal": 2,
     "boss": 1,
-    "bosswarn": 7,
-    "bossstrike": 7,
-    "giantdown": 2,
+    "bosswarn": 9,
+    "bossstrike": 9,
+    "giantdown": 4,
+    "giantup": 2,
+    "hint": 1,
     "giantknot": 4,
     "knot": 4,
     "together": 2,
@@ -265,9 +267,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 2.41,
-   "wall": 0.74,
-   "speed": 196,
+   "minutes": 3.08,
+   "wall": 2.29,
+   "speed": 81,
    "beats": 6,
    "of": 6,
    "times": {
@@ -275,7 +277,7 @@
     "1": 18.4,
     "2": 17.8,
     "3": 13.1,
-    "4": 51.2,
+    "4": 90.4,
     "5": 22.8
    },
    "count": {
@@ -288,7 +290,8 @@
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "vanessa": 12.155000000000001
+     "vanessa": 12.155000000000001,
+     "joshua": 16.830000000000002
     }
    },
    "stats": {
@@ -301,11 +304,11 @@
      "caught": 0
     },
     "boss4": {
-     "t": 51.2
+     "t": 90.4
     }
    },
-   "gap": 51,
-   "hash": 2131623008,
+   "gap": 90,
+   "hash": 248088486,
    "cps": [
     [
      1,
@@ -325,7 +328,7 @@
     ],
     [
      5,
-     118.4
+     157.6
     ]
    ],
    "ev": {
@@ -347,17 +350,17 @@
     "reaction": 24,
     "jumpfire": 8,
     "shotend": 18,
-    "swing": 34,
+    "swing": 59,
     "blocked": 9,
-    "hurt": 1,
+    "hurt": 2,
     "slam": 6,
     "crack": 8,
     "dodge": 2,
-    "land": 13,
+    "land": 28,
     "swap": 7,
     "shatter": 8,
     "magicFull": 1,
-    "jump": 6,
+    "jump": 20,
     "thud": 3,
     "fightWon": 1,
     "melted": 1,
@@ -365,18 +368,20 @@
     "putdown": 1,
     "pinsout": 1,
     "step": 5,
-    "part": 15,
+    "part": 43,
     "dragon": 1,
     "gateturns": 1,
     "solved": 1,
     "goal": 2,
     "boss": 1,
-    "bosswarn": 13,
-    "bossstrike": 13,
-    "giantdown": 2,
+    "bosswarn": 20,
+    "bossstrike": 20,
+    "giantdown": 6,
     "throw": 1,
     "bump": 1,
-    "climbup": 4,
+    "climbup": 16,
+    "giantup": 4,
+    "brace": 5,
     "giantknot": 4,
     "knot": 4,
     "thrown": 1,

@@ -44,13 +44,13 @@ const LOOSE = {
   bow: ['apron', 'Hips', () => join([-1, 1].flatMap((s) => [at(ball(.03, 9), s * .037, .55, -.115, 0, 0, s * .4, [1.3, .75, .45]), at(block(.022, .15, .006, { cut: .002 }), s * .024, .42, -.128, 0, .12, s * .12)]))],
   cap: ['apron', 'Head', () => join([at(ball(.079, 18), 0, .952, -.016, 0, -.25, 0, [1.04, .66, 1.12]), at(wrap([[0, .08, 1.1], [-.014, .093, 1.1]], -PI, PI, 18, .06, 60), 0, .945, -.012, 0, -.25)])],
 };
-export const KIND = { maid: ['townswoman', 'apron', ['bow', 'cap']], footman: ['townsman', 'livery', []], cook: ['baker', 'apron', ['bow']], butler: ['townsman', 'black', []], tall: ['townswoman', 'night', []], lady: ['townswoman', 'silk', []], lord: ['townsman', 'brown', []] };
+export const KIND = { maid: ['townswoman', 'apron', ['bow', 'cap']], footman: ['townsman', 'livery', []], cook: ['baker', 'apron', ['bow']], butler: ['townsman', 'black', []], tall: ['townswoman', 'night', []], lady: ['townswoman', 'silk', []], lord: ['townsman', 'brown', []], child: ['joshua', '', []], child2: ['daniel', '', []] };
 export const FOLK_MODELS = ['townsman', 'townswoman', 'baker'];
 export class Folk {
   constructor(k, kind, { height = 0, seed = 1, idle = 'Listening_Gesture' } = {}) {
     const [model, dress, loose] = KIND[kind], m = k.models && k.models[model]; this.k = k; this.kind = kind; this.mat = hollow(); this.mat.opacity = .93; this.mat.color.set(0x231736); this.u = this.mat.userData.u; this.ear = 0; this.f = 0; this.bow = 0; this.sit = 0; this.low = 0; this.t = seed;
     if (!m) { this.none = 1; this.root = new THREE.Group(); return; } const h = height || (model === 'townsman' ? 1.86 : 1.74), b = this.b = new Body(m, { height: h, mat: this.mat, idle, run: 'none', seed }); this.root = b.root; k.root.add(b.root); b.root.updateMatrixWorld(true);
-    const skins = []; b.root.traverse((o) => { if (o.isSkinnedMesh) skins.push(o); }); for (const o of skins) { const q = new THREE.SkinnedMesh(o.geometry, k.mat('wear' + dress)); q.bind(o.skeleton, o.bindMatrix); q.position.copy(o.position); q.quaternion.copy(o.quaternion); q.scale.copy(o.scale); q.receiveShadow = true; q.frustumCulled = false; o.parent.add(q); }
+    const skins = []; b.root.traverse((o) => { if (o.isSkinnedMesh) skins.push(o); }); if (dress) for (const o of skins) { const q = new THREE.SkinnedMesh(o.geometry, k.mat('wear' + dress)); q.bind(o.skeleton, o.bindMatrix); q.position.copy(o.position); q.quaternion.copy(o.quaternion); q.scale.copy(o.scale); q.receiveShadow = true; q.frustumCulled = false; o.parent.add(q); }
     for (const w of loose) { const [mat, bone, make] = LOOSE[w], o = b.bones[bone]; if (!o) continue; const q = new THREE.Mesh(k.own('wear' + w, make), k.mat(mat)); q.castShadow = q.receiveShadow = true; q.frustumCulled = false; M.compose(X.set(0, 0, 0), Q.identity(), new THREE.Vector3(h, h, h)); q.matrixAutoUpdate = false; q.matrix.copy(o.matrixWorld).invert().multiply(b.root.matrixWorld).multiply(M); o.add(q); }
   }
   // something carried: hangs before the chest, and does not swing
