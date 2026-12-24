@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T03:46:15.496Z",
- "commit": "4d5b00f+",
+ "at": "2026-12-24T03:51:01.155Z",
+ "commit": "ae39773+",
  "runs": [
   {
    "id": "0",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.09,
-   "wall": 0.89,
-   "speed": 411,
+   "wall": 0.82,
+   "speed": 443,
    "beats": 10,
    "of": 10,
    "times": {
@@ -132,8 +132,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.52,
-   "wall": 0.72,
-   "speed": 459,
+   "wall": 0.91,
+   "speed": 363,
    "beats": 10,
    "of": 10,
    "times": {
@@ -145,12 +145,12 @@
     "5": 17.5,
     "6": 103,
     "7": 23.1,
-    "8": 5.3,
+    "8": 5.1,
     "9": 25
    },
    "count": {
     "foes": 1,
-    "reactions": 4,
+    "reactions": 3,
     "together": 0,
     "rescues": 0,
     "caught": 0,
@@ -162,15 +162,15 @@
    "stats": {
     "0F1": {
      "tries": 0,
-     "t": 5.3,
+     "t": 5.1,
      "dp": 19,
      "dc": 37,
-     "combos": 4,
+     "combos": 3,
      "caught": 0
     }
    },
    "gap": 103,
-   "hash": 751954634,
+   "hash": 2187929963,
    "cps": [
     [
      1,
@@ -205,7 +205,7 @@
     "beatdone": 10,
     "checkpoint": 6,
     "climbup": 2,
-    "jump": 22,
+    "jump": 20,
     "caughtup": 8,
     "splash": 2,
     "fell": 2,
@@ -224,7 +224,7 @@
     "holdon": 1,
     "wave": 1,
     "learned": 4,
-    "gift": 12,
+    "gift": 11,
     "step": 4,
     "slam": 2,
     "land": 1,
@@ -233,13 +233,13 @@
     "shotend": 5,
     "fight": 1,
     "foe": 1,
-    "mark": 4,
+    "mark": 3,
     "hit": 10,
     "warn": 1,
-    "reaction": 4,
+    "reaction": 3,
     "crack": 2,
     "mended": 1,
-    "swing": 7,
+    "swing": 9,
     "shatter": 1,
     "fightWon": 1,
     "chapterEnd": 1
@@ -255,8 +255,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.41,
-   "wall": 0.84,
-   "speed": 386,
+   "wall": 0.82,
+   "speed": 395,
    "beats": 10,
    "of": 10,
    "times": {
@@ -296,7 +296,7 @@
     }
    },
    "gap": 103,
-   "hash": 3460437094,
+   "hash": 572828060,
    "cps": [
     [
      1,

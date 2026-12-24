@@ -18,7 +18,9 @@ export class World {
   }
   at(d, side = 0) { const R = this.route; let lo = 0, hi = R.length - 1; d = clamp(d, 0, this.length); while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R[m].d <= d) lo = m; else hi = m; } const a = R[lo], b = R[hi], t = (d - a.d) / Math.max(1e-6, b.d - a.d), dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1; const yaw = Math.atan2(dx, dz); return { x: lerp(a.x, b.x, t) - dz / l * side, z: lerp(a.z, b.z, t) + dx / l * side, y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), yaw, d }; }
   // how far along the route a place is; hint makes it quick and keeps it from jumping to another bend
-  progress(x, z, hint = -1, y = null) { const R = this.route; let best = 1e9, bi = 0, a = 0, b = R.length; if (hint >= 0) { const c = this.indexAt(hint); a = Math.max(0, c - 14); b = Math.min(R.length, c + 26); } for (let i = a; i < b; i++) { const e = (R[i].x - x) ** 2 + (R[i].z - z) ** 2 + (y === null ? 0 : (R[i].y - y) ** 2); if (e < best) { best = e; bi = i; } } return { d: R[bi].d, off: Math.sqrt(best), i: bi }; }
+  progress(x, z, hint = -1, y = null) { const R = this.route; let best = 1e9, bi = 0, a = 0, b = R.length; if (hint >= 0) { const c = this.indexAt(hint); a = Math.max(0, c - 14); b = Math.min(R.length, c + 26); } for (let i = a; i < b; i++) { const e = (R[i].x - x) ** 2 + (R[i].z - z) ** 2 + (y === null ? 0 : (R[i].y - y) ** 2); if (e < best) { best = e; bi = i; } }
+    if (hint >= 0 && y !== null && Math.abs(R[bi].y - y) > 4) { const q = this.progress(x, z, -1, y); if (q.off < Math.sqrt(best) * .5) return q; }   // fallen from a high place: the road down here is another part of the road
+    return { d: R[bi].d, off: Math.sqrt(best), i: bi }; }
   indexAt(d) { const R = this.route; let lo = 0, hi = R.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R[m].d <= d) lo = m; else hi = m; } return lo; }
 
   // ---- the height grid

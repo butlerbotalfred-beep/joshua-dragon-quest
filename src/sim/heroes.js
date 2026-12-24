@@ -53,8 +53,9 @@ function simple(g, h, press) { if (nearestFoe(g, h, 6)) return; const u = g.usab
 
 function buttons(g, h, press, held, let_, inp, mx, mz, dt) {
   const s = g.s, G = T.gifts, [tap, hold] = giftOf[h.id], busy = h.act && !h.act.free;
-  if (press.rb) { const c = g.heroes.find((o) => o.caught && !o.taken && dist(o, h) < 2.2); if (!c) { if (h.carry) return drop(g, h); const u = g.usable(h); if (u) { use(g, h, u); return; } if (!busy && together(g, h)) return; } }
+  if (press.rb) { const c = g.heroes.find((o) => o.caught && !o.taken && dist(o, h) < 2.2); if (!c) { if (h.carry) return drop(g, h); const u = g.usable(h); if (u) { use(g, h, u); return; } if (!busy && !(g.def.still && g.def.still(g, h)) && together(g, h)) return; } }
   if (inp.rb) { const c = g.heroes.find((o) => o.caught && !o.taken && dist(o, h) < 2.2); if (c) { h.hand = (h.hand || 0) + dt; h.act = h.act && h.act.k === 'hand' ? h.act : { k: 'hand', t: 0, d: 9, slow: 0, who: c.id }; if (h.hand >= dv(s, 'handTime')) { h.hand = 0; h.act = null; free(g, c, h); } return; } } else { h.hand = 0; if (h.act && h.act.k === 'hand') h.act = null; }
+  if (g.def.still && g.def.still(g, h)) return;       // hands are for holding on now, not for anything else
   if (inp.rt && inp.lt && allTogether(g, h)) return;
   if (press.rt) dragonGift(g, h);
   if (h.carry) { if (press.x || press.y) toss(g, h); return; }
@@ -88,7 +89,7 @@ function gift(g, h, k) {
 export const liftable = (g, h) => g.s.blocks.find((b) => b.k !== 'ice' && !b.held && !b.stuck && Math.abs(b.y - h.y) < 1.5 && dist(b, h) < 2.4);
 function drop(g, h) { const b = g.s.blocks.find((q) => q.id === h.carry); h.carry = 0; if (b) { b.held = 0; b.x = h.x + Math.sin(h.face) * (b.r + h.r + .25); b.z = h.z + Math.cos(h.face) * (b.r + h.r + .25); b.vy = 0; g.ev('putdown', { id: h.id, b: b.id }); } }
 function toss(g, h) { const b = g.s.blocks.find((q) => q.id === h.carry); h.carry = 0; if (!b) return; b.held = 0; const v = T.gifts.lift.throw; b.vx = Math.sin(h.face) * v; b.vz = Math.cos(h.face) * v; b.vy = 4; b.thrown = h.id; g.ev('throw', { id: h.id, b: b.id }); }
-function endGrow(g, h) { const G = T.gifts.littleSun, k = clamp(h.act.t / G.grow, .25, 1); h.act = null; const x = h.x + Math.sin(h.face) * .8, z = h.z + Math.cos(h.face) * .8; g.s.suns.push({ x, y: h.y + 1.1, z, r: G.light * k, life: 16 }); if (g.s.suns.length > 2) g.s.suns.shift(); areaHit(g, { x, y: h.y, z }, G.radius * k, G.damage * k, 'littleSun', h.id, 'burning'); touch(g, 'littleSun', { x, y: h.y, z }, 1.5 + 2 * k, h.id); g.ev('sun', { id: h.id, x, y: h.y + 1.1, z, k }); }
+function endGrow(g, h) { const G = T.gifts.littleSun, k = clamp(h.act.t / G.grow, .25, 1); h.act = null; const x = h.x + Math.sin(h.face) * .8, z = h.z + Math.cos(h.face) * .8; g.s.suns.push({ x, y: h.y + 1.1, z, r: G.light * k, life: g.def.sunLife || 16 }); if (g.s.suns.length > 2) g.s.suns.shift(); areaHit(g, { x, y: h.y, z }, G.radius * k, G.damage * k, 'littleSun', h.id, 'burning'); touch(g, 'littleSun', { x, y: h.y, z }, 1.5 + 2 * k, h.id); g.ev('sun', { id: h.id, x, y: h.y + 1.1, z, k }); }
 function use(g, h, u) { const t = onTable(u, g.s.parts[u.id].st); setPart(g, u.id, t.use, h.id); h.face = yawTo(h.x, h.z, u.x, u.z); g.ev('use', { id: h.id, part: u.id }); if (u.did) u.did(g, h.id, 'use'); }
 export function free(g, c, h) { c.caught = 0; c.vigor = T.heroes[c.id].vigor * .6; c.invuln = 1.5; g.ev('freed', { id: c.id, by: h.id }); if (g.isPlayer(h.id)) g.magic(T.royalMagic.rescue); g.s.count.rescues++; }
 

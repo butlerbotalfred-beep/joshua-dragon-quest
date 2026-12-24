@@ -8,7 +8,8 @@ const turn = (a, b, m) => { const d = ((b - a + 9.42477796) % 6.28318531) - 3.14
 export const makeBeast = (g, o) => Object.assign({ beast: 1, r: 2.1, h: 4.4, st: 'rest', t: 0, face: 0, hits: [], n: 0 }, o);
 // o: aim(g) who he looks at; targets [{ id, x, z, r, ok(g), hit(g) }]; rest, wind, speed, far, dmg; brake(g, B) stops him; hush: he only looks
 export function stepBeast(g, B, dt, o) {
-  B.t += dt; const s = g.s, tgt = (o.aim && o.aim(g)) || g.leader(), y = (x, z) => groundAt(g.world, s, x, z, B.y + 3).y;
+  B.t += dt; const s = g.s, tgt = (o.aim && o.aim(g)) || g.leader(), y = (x, z) => Math.max(o.floor ?? -1e9, groundAt(g.world, s, x, z, B.y + 3).y);
+  if (B.st === 'rest' && o.center && !o.inside(B.x, B.z)) { const a = yawTo(B.x, B.z, o.center.x, o.center.z); B.x += Math.sin(a) * 6 * dt; B.z += Math.cos(a) * 6 * dt; B.y = y(B.x, B.z); B.face = turn(B.face, a, 5 * dt); B.t = 0; return; }
   if (B.st === 'rest') { B.face = turn(B.face, yawTo(B.x, B.z, tgt.x, tgt.z), 2.4 * dt); if (o.home && dist(B, o.home) > 1.2 && B.t < 6 && !B.stay) { const a = yawTo(B.x, B.z, o.home.x, o.home.z); B.x += Math.sin(a) * 4 * dt; B.z += Math.cos(a) * 4 * dt; B.face = turn(B.face, a, 5 * dt); B.y = y(B.x, B.z); B.t = Math.min(B.t, .2); return; } if (o.hush || B.t < (o.rest ?? 1.6) * dv(s, 'attackGap') / 1.6) return; B.st = 'wind'; B.t = 0; B.wind = (o.wind ?? 1.5) * dv(s, 'windUp'); B.far = o.far || 26; B.w = B.r + .5; g.ev('beastwarn', { x: B.x, y: B.y, z: B.z, yaw: B.face, len: B.far, w: B.w, time: B.wind }); return; }
   if (B.st === 'wind') { if (B.t < B.wind * .72) B.face = turn(B.face, yawTo(B.x, B.z, tgt.x, tgt.z), 3.2 * dt); if (B.t >= B.wind) { B.st = 'charge'; B.t = 0; B.gone = 0; B.hits = []; B.n++; g.ev('charge', { x: B.x, y: B.y, z: B.z, yaw: B.face }); } return; }
   if (B.st === 'charge') {
