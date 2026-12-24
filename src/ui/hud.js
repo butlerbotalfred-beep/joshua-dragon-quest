@@ -44,9 +44,11 @@ export class Hud {
     this.put('gt', n + ':' + g.def.id, () => { this.goal.querySelector('b').textContent = steps[n] || ''; this.goal.querySelector('small').textContent = n === 0 ? G.why || '' : ''; }); const of = b && b.steps && s.beat.st === 'on' ? b.steps.length : 0; this.put('gd', of + ':' + (s.beat.n || 0), () => { this.goal.querySelector('.dots').innerHTML = of > 1 && of < 9 ? Array.from({ length: of }, (_, i) => `<i class="${i < (s.beat.n || 0) ? 'y' : ''}"></i>`).join('') : ''; });
   }
   goalNow(t = 5) { this.goalT = t; }
+  // help with buttons must never be able to stop the game
+  taught(g, dt) { if (this.first) try { return this.first.show(g, dt, this.view_); } catch (e) { console.warn('first lessons are off:', e); this.first = null; } return g.s.teach || null; }
   // a button is shown when the thing it does is wanted now and has not been done for a while
   lesson(g, dt, h, quiet) {
-    const s = g.s, b = g.def.beats[s.beat.i]; let t = null; const hd = s.scene && s.scene.hand; if (hd && hd.text) t = { act: hd.act, text: hd.text }; if (!quiet) { t = this.first ? this.first.show(g, dt, this.view_) : s.teach || null; }
+    const s = g.s, b = g.def.beats[s.beat.i]; let t = null; const hd = s.scene && s.scene.hand; if (hd && hd.text) t = { act: hd.act, text: hd.text }; if (!quiet) { t = this.taught(g, dt); }
     const me = s.players[0].hero, sw = t && t.hero && t.hero !== me && !g.isPlayer(t.hero), key = t ? [t.hero, t.act, t.text, sw, this.input && this.input.last].join() : ''; this.put('teach', key, () => { this.teachE.classList.toggle('on', !!t); if (!t) return; this.teachE.innerHTML = sw ? `<span class="mini">${face(t.hero)}</span>${button(this.input, 'lb')}<span>${HERO[t.hero]}</span>` : `${button(this.input, t.act)}${t.icon ? icon(t.icon) : ''}<span>${t.hold ? 'Hold: ' : ''}${t.text}</span>`; }); this.put('glow', sw ? t.hero : '', (v) => { for (const id of ORDER) this.p[id].e.classList.toggle('glow', id === v); });
   }
   compass(g, view, quiet) {
