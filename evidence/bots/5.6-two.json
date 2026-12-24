@@ -1,0 +1,355 @@
+{
+ "at": "2026-12-24T14:45:28.432Z",
+ "commit": "c954bf5+",
+ "runs": [
+  {
+   "id": "5.6",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.99,
+   "wall": 0.79,
+   "speed": 227,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 39.9,
+    "1": 15,
+    "2": 49.8,
+    "3": 25.6,
+    "4": 38.1
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 10,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 5,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {
+     "michael": 11.0075,
+     "vanessa": 3.6575,
+     "joshua": 3.6575
+    }
+   },
+   "stats": {
+    "boss0": {
+     "t": 39.9
+    },
+    "boss2": {
+     "t": 49.8
+    },
+    "boss3": {
+     "t": 25.6
+    }
+   },
+   "gap": 50,
+   "hash": 3057944045,
+   "cps": [
+    [
+     1,
+     45.3
+    ],
+    [
+     2,
+     65.7
+    ],
+    [
+     3,
+     115.5
+    ],
+    [
+     4,
+     141.1
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "boss": 3,
+    "bosswarn": 7,
+    "beamcomes": 3,
+    "land": 5,
+    "bossstrike": 6,
+    "caughtup": 11,
+    "stoned": 3,
+    "together": 10,
+    "fell": 5,
+    "jump": 32,
+    "part": 54,
+    "thrown": 2,
+    "knot": 6,
+    "line": 13,
+    "ropeup": 1,
+    "wakes": 2,
+    "cometend": 4,
+    "gift": 1,
+    "notyet": 1,
+    "perches": 1,
+    "bossDone": 3,
+    "beatdone": 5,
+    "checkpoint": 4,
+    "placed": 8,
+    "scene": 2,
+    "sceneEnd": 2,
+    "goal": 2,
+    "dodge": 6,
+    "brace": 3,
+    "hurt": 4,
+    "swap": 3,
+    "dragon": 3,
+    "platerings": 4,
+    "perfect": 3,
+    "parries": 18,
+    "hint": 1,
+    "magicFull": 1,
+    "platecracks": 1,
+    "launched": 1,
+    "threadshines": 3,
+    "threadpulled": 3,
+    "melted": 1,
+    "threadgone": 1,
+    "found": 1,
+    "lightningwalks": 3,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "5.6",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.36,
+   "wall": 0.95,
+   "speed": 212,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 42.3,
+    "1": 15,
+    "2": 59.5,
+    "3": 33.8,
+    "4": 38.1
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 11,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 20,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {
+     "daniel": 8.8,
+     "michael": 31.900000000000002,
+     "joshua": 11
+    }
+   },
+   "stats": {
+    "boss0": {
+     "t": 42.3
+    },
+    "boss2": {
+     "t": 59.5
+    },
+    "boss3": {
+     "t": 33.8
+    }
+   },
+   "gap": 59,
+   "hash": 671776388,
+   "cps": [
+    [
+     1,
+     46
+    ],
+    [
+     2,
+     70.2
+    ],
+    [
+     3,
+     129.7
+    ],
+    [
+     4,
+     163.5
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "boss": 3,
+    "land": 21,
+    "caughtup": 15,
+    "fell": 20,
+    "jump": 55,
+    "bosswarn": 16,
+    "bossstrike": 14,
+    "beamcomes": 3,
+    "stoned": 3,
+    "wakes": 2,
+    "together": 11,
+    "part": 97,
+    "thrown": 2,
+    "knot": 6,
+    "line": 13,
+    "ropeup": 1,
+    "cometend": 4,
+    "gift": 1,
+    "notyet": 1,
+    "perches": 7,
+    "climbup": 2,
+    "hurt": 5,
+    "dodge": 8,
+    "bossDone": 3,
+    "beatdone": 5,
+    "checkpoint": 4,
+    "placed": 8,
+    "scene": 2,
+    "sceneEnd": 2,
+    "goal": 2,
+    "swap": 4,
+    "dragon": 4,
+    "platerings": 7,
+    "parries": 27,
+    "hint": 1,
+    "magicFull": 1,
+    "platecracks": 1,
+    "launched": 1,
+    "threadshines": 3,
+    "threadpulled": 3,
+    "threadgone": 1,
+    "found": 1,
+    "lightningwalks": 5,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "5.6",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.12,
+   "wall": 0.87,
+   "speed": 215,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 44.1,
+    "1": 15,
+    "2": 44,
+    "3": 33.6,
+    "4": 38.1
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 9,
+    "rescues": 1,
+    "caught": 0,
+    "falls": 21,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "daniel": 84.065,
+     "vanessa": 66.3,
+     "michael": 17.765
+    }
+   },
+   "stats": {
+    "boss0": {
+     "t": 44.1
+    },
+    "boss2": {
+     "t": 44
+    },
+    "boss3": {
+     "t": 33.6
+    }
+   },
+   "gap": 48,
+   "hash": 3590288349,
+   "cps": [
+    [
+     1,
+     47.5
+    ],
+    [
+     2,
+     71.4
+    ],
+    [
+     3,
+     115.4
+    ],
+    [
+     4,
+     149
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "boss": 3,
+    "land": 27,
+    "caughtup": 15,
+    "jump": 80,
+    "fell": 27,
+    "bosswarn": 19,
+    "bossstrike": 18,
+    "beamcomes": 3,
+    "stoned": 3,
+    "together": 9,
+    "part": 31,
+    "thrown": 2,
+    "knot": 6,
+    "line": 13,
+    "ropeup": 1,
+    "wakes": 2,
+    "cometend": 2,
+    "brace": 3,
+    "climbup": 4,
+    "gift": 2,
+    "notyet": 2,
+    "perches": 2,
+    "dodge": 9,
+    "bossDone": 3,
+    "beatdone": 5,
+    "checkpoint": 4,
+    "placed": 8,
+    "scene": 2,
+    "sceneEnd": 2,
+    "goal": 2,
+    "swap": 5,
+    "dragon": 4,
+    "platerings": 7,
+    "hurt": 6,
+    "caught": 1,
+    "freed": 1,
+    "platecracks": 1,
+    "melted": 1,
+    "magicFull": 1,
+    "launched": 1,
+    "threadshines": 3,
+    "threadpulled": 3,
+    "threadgone": 1,
+    "found": 1,
+    "lightningwalks": 5,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}
