@@ -19,6 +19,8 @@ const MATS = {
   glow: () => { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 1.9, .8) }); return m; }, crystal: () => crystal({ alpha: .62 }), thread: () => thread(1),
 };
 export const addMaterial = (n, f) => { if (MATS[n]) throw new Error(`two kits both make a material called ${n}`); MATS[n] = f; };
+// materials whose heavy shapes are built of cut blocks: far away their edges are left square
+const SQUARE = new Set(['bonetrim', 'vaultstone', 'cragstone', 'stone', 'drystone', 'rusttile', 'cityiron']);
 export class Kit {
   constructor(chapter, scene, { level } = {}) { this.c = chapter; this.w = chapter.world; this.level = level; this.root = new THREE.Group(); this.plants = new THREE.Group(); this.root.add(this.plants); scene.add(this.root); this.mats = {}; this.batches = {}; this.moving = []; this.parts = {}; this.ticks = []; this.r = maker(seedOf(chapter.id + 'kit')); this.garden = new Garden(chapter, this.plants); this.shapes = new Map(); this.lights = []; this.hears = {}; }
   // a piece of the scenery that answers when something happens in the rules
@@ -30,7 +32,7 @@ export class Kit {
   // put(material, name of the shape, how to make it, where, size, turn): into the big piece, or into the group of a part
   put(m, key, make, x, y, z, s = 1, yaw = 0, o = {}) {
     if (this.group) { const k = new THREE.Mesh(this.own(key, make), typeof m === 'string' ? this.mat(m) : m); k.name = key; k.position.set(x, y, z); k.rotation.set(o.rx || 0, yaw, o.rz || 0, 'YXZ'); if (Array.isArray(s)) k.scale.set(...s); else k.scale.setScalar(s); k.castShadow = o.cast !== false; k.receiveShadow = true; this.group.add(k); return k; }
-    const b = this.batches[m + (o.cast === false ? '-' : '')] || (this.batches[m + (o.cast === false ? '-' : '')] = new Batch(this.mat(m), this.root, { cast: o.cast !== false && !this.mat(m).transparent })); b.shape(key, make); b.put(key, x, y, z, s, yaw, o); return null;
+    const b = this.batches[m + (o.cast === false ? '-' : '')] || (this.batches[m + (o.cast === false ? '-' : '')] = new Batch(this.mat(m), this.root, { cast: o.cast !== false && !this.mat(m).transparent, coarse: SQUARE.has(m) })); b.shape(key, make); b.put(key, x, y, z, s, yaw, o); return null;
   }
   // everything put by f goes into a group of its own at (x, y, z), turned by yaw
   apart(x, y, z, yaw, f) { const was = this.group, g = this.group = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = yaw; (was || this.root).add(g); f(g); this.group = was; return g; }

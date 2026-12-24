@@ -1,5 +1,6 @@
 // Growing things and stones in great numbers, planted by a seed so that they stand in the same place every time.
 // Things that grow are kept in strips along the way: a strip is drawn only when it is near and in sight.
+import { plainly } from './shapes.js';
 import * as THREE from 'three';
 import { maker, seedOf } from '../core/rng.js';
 import { fbm2, noise2, smooth } from '../core/math.js';
@@ -56,16 +57,21 @@ export class Garden {
   done() { for (const f of Object.values(this.fields)) f.build(this.w, this.g, f.name === 'leaf'); }
 }
 // ---- large solid things: one batch for each material, with what is out of sight left out
+const corners = (g) => (g.index ? g.index.count : g.attributes.position.count);
+const COARSE = 26;   // metres from the outside of a thing to the eye
 export class Batch {
-  constructor(material, group, { cast = true } = {}) { this.m = material; this.g = group; this.items = []; this.shapes = new Map(); this.cast = cast; }
+  constructor(material, group, { cast = true, coarse = false } = {}) { this.coarse = coarse; this.m = material; this.g = group; this.items = []; this.shapes = new Map(); this.cast = cast; }
   nameOf(i) { return this.items[i] ? this.items[i].key : '?'; }
-  shape(key, make) { if (!this.shapes.has(key)) { const g = make(); this.shapes.set(key, g); } return key; }
+  shape(key, make) { if (!this.shapes.has(key)) { const g = make(); this.shapes.set(key, g); if (this.coarse && corners(g) > 3000) (this.plain = this.plain || new Map()).set(key, make); } return key; }
   put(key, x, y, z, s = 1, yaw = 0, o = {}) { this.items.push({ key, x, y, z, s, yaw, ...o }); return this.items.length - 1; }
   build() {
-    if (!this.items.length) return null; let v = 0, ix = 0; const used = new Set(this.items.map((i) => i.key)); for (const k of used) { const g = this.shapes.get(k); if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]); if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', this.m.vertexColors ? 'color' : ''].includes(a)) g.deleteAttribute(a); v += g.attributes.position.count; ix += g.index.count; }
-    const b = this.mesh = new THREE.BatchedMesh(this.items.length, v, ix, this.m), id = {}; b.userData.batch = this; for (const k of used) id[k] = b.addGeometry(this.shapes.get(k)); for (const i of this.items) { const n = b.addInstance(id[i.key]); D.position.set(i.x, i.y, i.z); D.rotation.set(i.rx || 0, i.yaw, i.rz || 0, 'YXZ'); if (Array.isArray(i.s)) D.scale.set(...i.s); else D.scale.setScalar(i.s); D.updateMatrix(); b.setMatrixAt(n, D.matrix); i.n = n; if (i.tint) b.setColorAt(n, COL.set(i.tint)); } if (this.items.some((i) => i.tint)) for (const i of this.items) if (!i.tint) b.setColorAt(i.n, COL.set(0xffffff)); b.castShadow = this.cast; b.receiveShadow = true; b.sortObjects = false; b.frustumCulled = false; this.g.add(b);
+    if (!this.items.length) return null; let v = 0, ix = 0; const used = new Set(this.items.map((i) => i.key)), far = {};
+    // a heavy shape made of many cut stones gets a second one with square edges, for when it stands further off
+    if (this.plain) for (const [k, make] of this.plain) if (used.has(k)) { const g = plainly(make); if (corners(g) < corners(this.shapes.get(k)) * .7) { this.shapes.set(k + '~', g); used.add(k + '~'); far[k] = k + '~'; } }
+    for (const k of used) { const g = this.shapes.get(k); if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]); if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', this.m.vertexColors ? 'color' : ''].includes(a)) g.deleteAttribute(a); v += g.attributes.position.count; ix += g.index.count; }
+    const b = this.mesh = new THREE.BatchedMesh(this.items.length, v, ix, this.m), id = {}; b.userData.batch = this; for (const k of used) id[k] = b.addGeometry(this.shapes.get(k)); for (const i of this.items) { const n = b.addInstance(id[i.key]); D.position.set(i.x, i.y, i.z); D.rotation.set(i.rx || 0, i.yaw, i.rz || 0, 'YXZ'); if (Array.isArray(i.s)) D.scale.set(...i.s); else D.scale.setScalar(i.s); D.updateMatrix(); b.setMatrixAt(n, D.matrix); i.n = n; if (far[i.key]) i.lod = [id[i.key], id[far[i.key]], 0]; if (i.tint) b.setColorAt(n, COL.set(i.tint)); } if (this.items.some((i) => i.tint)) for (const i of this.items) if (!i.tint) b.setColorAt(i.n, COL.set(0xffffff)); b.castShadow = this.cast; b.receiveShadow = true; b.sortObjects = false; b.frustumCulled = false; this.g.add(b);
     this.far = this.items.map((i) => { const g = this.shapes.get(i.key); if (!g.boundingSphere) g.computeBoundingSphere(); const s = Array.isArray(i.s) ? Math.max(...i.s) : i.s; return [i.x, i.y + g.boundingSphere.center.y * s, i.z, g.boundingSphere.radius * s, true]; }); this.next = 0; return b;
   }
   // what would be smaller than a few dots on the screen is not drawn. A few hundred are looked at each time, all of them after a cut
-  thin(cam, reach) { const F = this.far; if (!F) return; const all = !this.eye || Math.hypot(cam.x - this.eye[0], cam.y - this.eye[1], cam.z - this.eye[2]) > 5, n = all ? F.length : Math.min(F.length, 240); this.eye = [cam.x, cam.y, cam.z]; for (let q = 0; q < n; q++) { const j = this.next = (this.next + 1) % F.length, f = F[j], on = Math.hypot(f[0] - cam.x, f[1] - cam.y, f[2] - cam.z) < f[3] * reach * (f[4] ? 1.08 : 1); if (on !== f[4]) { f[4] = on; this.mesh.setVisibleAt(this.items[j].n, on); } } }
+  thin(cam, reach) { const F = this.far; if (!F) return; const all = !this.eye || Math.hypot(cam.x - this.eye[0], cam.y - this.eye[1], cam.z - this.eye[2]) > 5, n = all ? F.length : Math.min(F.length, 240); this.eye = [cam.x, cam.y, cam.z]; for (let q = 0; q < n; q++) { const j = this.next = (this.next + 1) % F.length, f = F[j], on = Math.hypot(f[0] - cam.x, f[1] - cam.y, f[2] - cam.z) < f[3] * reach * (f[4] ? 1.08 : 1); if (on !== f[4]) { f[4] = on; this.mesh.setVisibleAt(this.items[j].n, on); } const L = this.items[j].lod; if (L && on) { const w = Math.hypot(f[0] - cam.x, f[1] - cam.y, f[2] - cam.z) - f[3] > COARSE ? 1 : 0; if (w !== L[2]) { L[2] = w; this.mesh.setGeometryIdAt(this.items[j].n, L[w]); } } } }
 }

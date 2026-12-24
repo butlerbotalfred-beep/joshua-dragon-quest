@@ -27,6 +27,15 @@ function fit(clip, m) { return new THREE.AnimationClip(clip.name, clip.duration,
 function pace(m, n) { const clip = m.clips[n]; if (!clip) return 1.4; const s = clone(m.scene), mx = new THREE.AnimationMixer(s); mx.clipAction(clip).play(); const feet = []; s.traverse((o) => { if (o.isBone && /(ToeBase|Toe\.[LR])$/.test(o.name)) feet.push(o); }); if (!feet.length) return n === 'Run' ? 4 : 1.4; const N = 24, P = feet.map(() => []), v = new THREE.Vector3(); for (let i = 0; i <= N; i++) { mx.setTime(clip.duration * i / N * .999); s.updateMatrixWorld(true); feet.forEach((f, k) => P[k].push(f.getWorldPosition(v).clone())); } const S = []; for (const p of P) { const low = Math.min(...p.map((q) => q.y)); for (let i = 0; i < N; i++) if (p[i].y < low + .035 * m.tall && p[i + 1].y < low + .035 * m.tall) S.push(-(p[i + 1].z - p[i].z) / (clip.duration / N)); } S.sort((a, b) => a - b); return Math.max(.3, S.length ? S[Math.floor(S.length * .6)] : 1.4); }
 const halves = (m, n) => { if (m.split.has(n)) return m.split.get(n); const c = m.clips[n]; if (!c) return null; const r = { up: new THREE.AnimationClip(n + '+', c.duration, c.tracks.filter((t) => UP.test(t.name))), low: new THREE.AnimationClip(n + '-', c.duration, c.tracks.filter((t) => !UP.test(t.name))) }; m.split.set(n, r); return r; };
 
+// Whoever is near is drawn finely, but the shadow is cast by the coarse figure: nobody can tell, and it is half of the triangles.
+// Both figures hang on the same bones, so nothing is moved twice. Whoever has left the scene is forgotten here too.
+const CASTERS = new Set();
+export function coarseShadows(renderer) {
+  const map = renderer.shadowMap, draw = map.render; map.render = (...a) => {
+    const on = []; for (const b of CASTERS) { if (!b.root.parent) { if (b.stood) CASTERS.delete(b); continue; } b.stood = 1; const [fine, coarse] = [b.lod[0][0], b.lod[1][0]]; if (!fine.visible || !fine.castShadow) continue; fine.visible = false; coarse.visible = true; on.push(fine, coarse); }
+    draw.apply(map, a); for (let i = 0; i < on.length; i += 2) { on[i].visible = true; on[i + 1].visible = false; }
+  };
+}
 const Q = new THREE.Quaternion(), QE = new THREE.Euler(), QW = new THREE.Quaternion(), QP = new THREE.Quaternion(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), AX = new THREE.Vector3();
 export class Body {
   constructor(m, { height = HEIGHT[m.name] || m.tall, mat = null, idle = 'Idle', walk = 'Walk', run = 'Run', shadow = true, seed = 0 } = {}) {
@@ -34,6 +43,7 @@ export class Body {
     s.traverse((o) => { if (o.isBone) this.bones[o.name.replace('.', '')] = o; if (o.isMesh) { if (mat) o.material = mat; o.castShadow = shadow; o.receiveShadow = true; o.frustumCulled = false; const i = /lod1/.test(o.name) || /lod1/.test(o.parent.name) ? 1 : 0; (this.lod[i] = this.lod[i] || []).push(o); } }); this.detail(0);
     if (m.skinned) { this.mx = new THREE.AnimationMixer(s); const A = (n) => { const c = m.clips[n]; if (!c) return null; const a = this.mx.clipAction(c); a.play(); a.setEffectiveWeight(0); a.time = (seed * .37 % 1) * c.duration; return a; }; this.idle = A(idle) || A('Walk'); this.walk = A(walk); this.run = A(run); if (!m.clips[idle] && this.idle) this.idle.timeScale = 0; this.still = !m.clips[idle]; }
     this.shots = []; this.w = { walk: 0, run: 0 }; this.lean = 0; this.turn = 0; this.look = null; this.lookK = 0; this.lookQ = [0, 0]; this.t = seed * 3.1; this.speed = 0; this.sway = 1; this.y0 = 0;
+    if (m.skinned && this.lod.length > 1 && this.lod[0].length === 1 && this.lod[1].length === 1 && this.lod[0][0].skeleton.bones.length === this.lod[1][0].skeleton.bones.length) { this.lod[1][0].skeleton = this.lod[0][0].skeleton; CASTERS.add(this); }
   }
   detail(i) { if (this.now === i) return; this.now = i; const n = Math.min(i, this.lod.length - 1); this.lod.forEach((l, k) => l.forEach((o) => { o.visible = k === n; })); }
   shadow(on) { for (const l of this.lod) for (const o of l) o.castShadow = on; }

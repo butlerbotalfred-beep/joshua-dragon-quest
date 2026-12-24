@@ -4,7 +4,11 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 import { noise2 } from '../core/math.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 // a block with cut corners; wob makes it look made by hand. y goes from 0 to h
+// the same thing for far away: while it is being made, no block has its edges cut
+let plain = false;
+export const plainly = (make) => { plain = true; try { return make(); } finally { plain = false; } };
 export function block(w, h, d, { cut = .04, wob = .012, seed = 1, n = 2 } = {}) {
+  if (plain) { const g = new THREE.BoxGeometry(w, h, d); g.deleteAttribute('uv'); g.translate(0, h / 2, 0); return g; }
   const c = Math.min(cut, w * .45, h * .45, d * .45), g = new THREE.BoxGeometry(w - 2 * c, h - 2 * c, d - 2 * c, n, n, n), p = g.attributes.position, nn = g.attributes.normal, P = [], N = [], I = [];
   // six pushed-out faces, joined by slanted edges
   const X = w / 2, Y = h / 2, Z = d / 2, x = X - c, y = Y - c, z = Z - c; const quad = (a, b, e, f) => { const k = P.length / 3, u = V(...b).sub(V(...a)), v = V(...e).sub(V(...a)), q = u.cross(v).normalize(); for (const t of [a, b, e, f]) { P.push(...t); N.push(q.x, q.y, q.z); } I.push(k, k + 1, k + 2, k, k + 2, k + 3); }; const tri = (a, b, e) => { const k = P.length / 3, q = V(...b).sub(V(...a)).cross(V(...e).sub(V(...a))).normalize(); for (const t of [a, b, e]) { P.push(...t); N.push(q.x, q.y, q.z); } I.push(k, k + 1, k + 2); };

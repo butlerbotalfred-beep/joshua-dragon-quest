@@ -1,4 +1,5 @@
 // The renderer and what happens to a picture before it reaches the glass: soft corners, focus, glow, color, grain.
+import { coarseShadows } from './people.js';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -25,7 +26,7 @@ const BLUR = { uniforms: { tDiffuse: { value: null }, tDepth: { value: null }, f
 export class Screen {
   constructor(canvas, scene, camera, { quality = 'high', keep = false } = {}) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: keep, stencil: false });
-    r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.info.autoReset = false; this.scene = scene; this.camera = camera; this.scale = 1; this.rung = 0; this.w = 1280; this.h = 720; this.cut = {}; this.quality = quality; this.build();
+    r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.info.autoReset = false; this.scene = scene; this.camera = camera; this.scale = 1; this.rung = 0; this.w = 1280; this.h = 720; this.cut = {}; this.quality = quality; r.shadowMap.autoUpdate = false; coarseShadows(r); this.build();
   }
   get level() { return LEVEL[this.quality] || LEVEL.high; }
   build() {
@@ -41,5 +42,5 @@ export class Screen {
   comfort(s) { const g = this.grade.uniforms; g.grain.value = s.grain ? .014 : 0; g.bright.value = s.bright || 1; this.blurOk = s.blur; }
   // slow for a while: give up one rung. Returns its name.
   stepDown() { if (this.rung >= LADDER.length) return ''; const [k, v] = LADDER[this.rung++]; if (k === 'scale') this.scale = v; else this.cut[k] = v; this.build(); return k; }
-  render(dt) { if (this.focus && this.focus.enabled) { const u = this.focus.uniforms, C = this.camera; u.near.value = C.near; u.far.value = C.far; u.aspect.value = this.pw / this.ph; } this.grade.uniforms.t.value = (this.grade.uniforms.t.value + dt) % 10; this.r.info.reset(); this.comp.render(dt); }
+  render(dt) { if (this.focus && this.focus.enabled) { const u = this.focus.uniforms, C = this.camera; u.near.value = C.near; u.far.value = C.far; u.aspect.value = this.pw / this.ph; } this.grade.uniforms.t.value = (this.grade.uniforms.t.value + dt) % 10; this.r.info.reset(); this.r.shadowMap.needsUpdate = true; this.comp.render(dt); }
 }
