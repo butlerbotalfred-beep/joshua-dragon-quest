@@ -4,6 +4,7 @@ import { Mix, dB } from './mix.js';
 import { Score, TUNE } from './score.js';
 import { Barks } from './barks.js';
 import { planFor } from './plan.js';
+import { MOMENTS, tread } from './creatures.js';
 import { HEROES, T } from '../sim/tune.js';
 const COARSE = globalThis.matchMedia && matchMedia('(pointer:coarse)').matches;
 const FEET = { joshua: { v: -23, r: 1.16, n: 1.9 }, daniel: { v: -26, r: 1.3, n: 1.55 }, vanessa: { v: -23, r: 1, n: 2.1 }, michael: { v: -19, r: .84, n: 2.4 } };
@@ -23,6 +24,7 @@ const HEAR = {
   together: (s) => { s.clear(); s.score.family(); }, fight: () => {}, fightWon: (s) => s.at('gold', null, -17, .9), beast: (s, e, p) => s.at('roar', p || (e.x !== undefined ? e : null), -10, .8), found: (s) => s.at('gold', null, -12, 1.1), checkpoint: (s) => { s.at('flame', null, -17, 1.2); s.at('chime', null, -15); }, hint: (s) => s.at('chirp', null, -18), solved: (s) => s.at('chime', null, -14, 1.12), step: (s) => s.at('chime', null, -17, 1.33), turned: (s) => s.at('swap', null, -16, .7), again: (s) => s.at('swap', null, -16, .7), chapterEnd: (s) => s.at('level_done', null, -13), frozen: () => {},
   land: (s, e, p) => { const f = FEET[e.id]; if (!p) return; const w = Math.min(1, (e.v - 5) / 14); s.at('step-' + (STEP[e.surf] || 'earth'), p, (f ? f.v + 7 : -16) + 8 * w, f ? f.r * .9 : .9); if (w > .45) s.at('thump', p, -20 + 8 * w, f ? f.r : 1); }, part: (s, e, p, d) => s.part(e, d),
 };
+Object.assign(HEAR, MOMENTS);
 const PART = {
   bramble: { burning: ['fire', -9], open: ['step-leaves', -16] }, web: { burning: ['fire', -13, 1.3], open: ['web', -16] }, boulder: { breaking: ['slam', -8], open: ['rumble', -12] }, falls: { freezing: ['ice', -7, .8], frozen: ['crack', -12, 1.3] }, pool: { freezing: ['ice', -9, .9], frozen: ['crack', -13, 1.2] }, drip: { freezing: ['ice', -13, 1.2] }, span: { frozen: ['ice', -12, 1.1] }, lever: { on: ['lever', -11], off: ['lever', -13, .9] }, lamp: { lit: ['flame', -10] }, knot: { loose: ['thread', -11], done: ['thread-snap', -9] },
   crate: { open: ['knock', -9, .8] }, plate: { down: ['latch', -11, .8], up: ['latch', -15] }, culvert: { falling: ['creak', -8, .8], fallen: ['body', -7, .8] }, log: { falling: ['creak', -9], down: ['body', -7, .7] }, basket: { taken: ['berry', -14] }, stone: { up: ['rumble', -15, 1.3] }, treasure: { taken: ['gold', -11], open: ['latch', -10] },
@@ -65,7 +67,7 @@ export class Sound {
     const m = this.mix, P = this.plan = planFor(id, plan || {}); await m.index(); if (!m.ctx) { this.unlock(); if (!m.ctx) return; } m.drop(/^(voice|bed)\//); const mine = Object.keys(m.voices).filter((k) => new RegExp(`^${id.replace('.', '\\.')}[a-z]`).test(k)); await Promise.all([m.load(m.effects()), m.load(P.beds.concat(P.sources.map((s) => s[0])).map((b) => 'bed/' + b)), m.load(mine.slice(0, 24).map((k) => 'voice/' + k))]); m.load([...mine.slice(24), ...Object.keys(m.voices).filter((k) => /^b\./.test(k))].map((k) => 'voice/' + k), 3); m.echo(P.echo);
   }
   start(g) {
-    this.g = g; const m = this.mix, P = this.plan || planFor(g.def.id); this.feet = {}; this.barks = new Barks(this.set); this.state = ''; this.after = 0; this.berry = Object.keys(g.s.found || {}).length; if (!m.ctx) return; this.beds = P.beds.map((n) => ({ ...m.bed(n), vol: -14 })); for (const b of this.beds) { b.g.gain.setTargetAtTime(dB(b.vol), m.now(), 1); } this.bind = m.bed('binding'); this.beds.push(this.bind); this.places = (P.sources || []).map(([n, d, side, ref]) => { const p = g.world.at(d, side), b = m.bed(n); return { b, ref, p: { x: p.x, y: g.world.height(p.x, p.z) + 1, z: p.z } }; });
+    this.g = g; this.held = 0; this.tr = {}; const m = this.mix, P = this.plan || planFor(g.def.id); this.feet = {}; this.barks = new Barks(this.set); this.state = ''; this.after = 0; this.berry = Object.keys(g.s.found || {}).length; if (!m.ctx) return; this.beds = P.beds.map((n) => ({ ...m.bed(n), vol: -14 })); for (const b of this.beds) { b.g.gain.setTargetAtTime(dB(b.vol), m.now(), 1); } this.bind = m.bed('binding'); this.beds.push(this.bind); this.places = (P.sources || []).map(([n, d, side, ref]) => { const p = g.world.at(d, side), b = m.bed(n); return { b, ref, p: { x: p.x, y: g.world.height(p.x, p.z) + 1, z: p.z } }; });
     this.score.with = P.score; this.where = 'play';
   }
   warn(e, p) {
@@ -85,7 +87,7 @@ export class Sound {
   }
   who(id) { return this.whoOf ? this.whoOf(id) : ''; }
   update(g, dt, view) {
-    this.clock += dt; const m = this.mix, s = g.s, P = this.plan || {}; if (view) { m.listen(view.cam3); const e = view.cam3.matrixWorld.elements; this.fwd = { x: -e[8], z: -e[10] }; } this.steps(g, dt);
+    this.clock += dt; const m = this.mix, s = g.s, P = this.plan || {}; if (view) { m.listen(view.cam3); const e = view.cam3.matrixWorld.elements; this.fwd = { x: -e[8], z: -e[10] }; } this.steps(g, dt); tread(this, g, dt);
     const talking = this.clock < (this.storyTill || 0) || !!this.saying && !/^b\./.test(this.saying.id); const b = this.barks.step(g, this.pending || [], dt, talking || s.queue.length > 0); this.pending = null; if (b) { const len = (this.durations[b.id] || 1.6) + .2; this.barks.spoke(len); this.voice(b.id, s.heroes[b.who]); if (this.onBark) this.onBark(b.id, len); }
     if (!m.ctx) return; this.turnBack(); this.score.update(); for (const q of this.places) { const h = m.hear(q.p, q.ref), v = q.off ? 0 : h.g * .5; q.b.g.gain.setTargetAtTime(v, m.now(), .25); q.b.p.pan.value = h.pan; q.b.f.frequency.value = 2500 + 15000 * h.g; }
     this.follow(g, dt, P); if (P.birds && !g.fighting() && Math.random() < dt * .09 * P.birds) { const a = Math.random() * 6.28; this.at('bird', { x: m.at.x + Math.sin(a) * 14, y: m.at.y + 5, z: m.at.z + Math.cos(a) * 14 }, -17, .85 + Math.random() * .4); }
@@ -97,9 +99,9 @@ export class Sound {
   }
   // calm, curious, trouble, after: the music goes where the play goes
   follow(g, dt, P) {
-    const s = g.s, b = g.def.beats[s.beat.i], fight = g.fighting(), nm = b && b.music, near = s.foes.reduce((a, f) => (f.gone || f.hidden ? a : Math.min(a, Math.hypot(f.x - this.mix.at.x, f.z - this.mix.at.z))), 99), tied = Object.entries(g.def.parts || {}).reduce((a, [id, d]) => (d.k === 'knot' && s.parts[id].st !== 'done' ? Math.min(a, Math.hypot(d.x - this.mix.at.x, d.z - this.mix.at.z)) : a), 99); if (this.bind) this.bind.g.gain.setTargetAtTime(.32 / (1 + (Math.min(near, tied) / 7) ** 2), this.mix.now(), .4);
+    const s = g.s, b = g.def.beats[s.beat.i], fight = g.fighting() || !!s.chase || !!s.beast && s.beast.st !== 'rest', nm = this.held ? 'none' : b && b.music, near = s.foes.reduce((a, f) => (f.gone || f.hidden ? a : Math.min(a, Math.hypot(f.x - this.mix.at.x, f.z - this.mix.at.z))), 99), tied = Object.entries(g.def.parts || {}).reduce((a, [id, d]) => (d.k === 'knot' && s.parts[id].st !== 'done' ? Math.min(a, Math.hypot(d.x - this.mix.at.x, d.z - this.mix.at.z)) : a), 99); if (this.bind) this.bind.g.gain.setTargetAtTime(.32 / (1 + (Math.min(near, tied) / 7) ** 2), this.mix.now(), .4);
     if (this.after > 0 && !fight) this.after -= dt; const st = fight ? 'trouble' : this.after > 0 ? 'after' : s.scene ? 'scene' : b && s.beat.st === 'on' && (b.k === 'puzzle' || b.k === 'gate') ? 'curious' : 'calm', key = st + (nm || ''); if (key === this.state) return; this.state = key; const T_ = P.track, S = this.score;
-    if (nm === 'none') { this.track(null, { fade: 3 }); S.set(0); S.drum = 0; return; } if (st === 'trouble') { if (nm !== 'low') { this.track(P.fight || T_, { v: 0, fade: 1 }); S.set(0); S.drum = 0; } else { this.track(null, { fade: 2 }); S.set(1, { tempo: 92 }); S.drum = .8; } } else if (st === 'after') { this.track(null, { fade: 2.5 }); S.set(0); S.drum = 0; } else { S.drum = 0; const thin = P.sparse; if (T_) this.track(T_, { v: st === 'scene' ? -9 : -7, dark: st === 'scene' ? 1400 : 2600, fade: 2.5 }); else this.track(null, { fade: 2.5 }); S.set(st === 'curious' ? (thin ? 1 : 2) : T_ ? 0 : 1, { with: P.score, tempo: st === 'curious' ? 100 : 84 }); }
+    if (nm === 'none') { this.track(null, { fade: 3 }); S.set(0); S.drum = 0; return; } if (nm && nm !== 'low') { this.track(nm, { v: 0, fade: 1.5 }); S.set(0); S.drum = 0; return; } if (st === 'trouble') { if (nm !== 'low') { this.track(P.fight || T_, { v: 0, fade: 1 }); S.set(0); S.drum = 0; } else { this.track(null, { fade: 2 }); S.set(1, { tempo: 92 }); S.drum = .8; } } else if (st === 'after') { this.track(null, { fade: 2.5 }); S.set(0); S.drum = 0; } else { S.drum = 0; const thin = P.sparse; if (T_) this.track(T_, { v: st === 'scene' ? -9 : -7, dark: st === 'scene' ? 1400 : 2600, fade: 2.5 }); else this.track(null, { fade: 2.5 }); S.set(st === 'curious' ? (thin ? 1 : 2) : T_ ? 0 : 1, { with: P.score, tempo: st === 'curious' ? 100 : 84 }); }
   }
 }
 export { TUNE, T, COARSE };

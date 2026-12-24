@@ -2,10 +2,10 @@
 // they are and what they are doing; this gives them weight, breath and a head that looks at somebody.
 import * as THREE from 'three';
 import { Body } from './people.js';
-import { bound, vines, cluster } from './glass.js';
+import { bound } from './glass.js';
 import { Owl } from './owl.js';
 import { patch } from './air.js';
-import { cord, join } from './shapes.js';
+import { join } from './shapes.js';
 import { maker } from '../core/rng.js';
 const Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), M = new THREE.Matrix4(), AX = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), V = new THREE.Vector3();
 const near = (a, b, k) => a + (b - a) * k, arc = (a, b, k) => { let d = b - a; while (d > Math.PI) d -= 6.28319; while (d < -Math.PI) d += 6.28319; return a + d * k; };

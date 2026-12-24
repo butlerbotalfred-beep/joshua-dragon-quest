@@ -19,7 +19,7 @@ export function stepHero(g, h, inp, dt) {
   // presses and holds
   const press = {}, let_ = {}, held = h.held; for (const k of ['a', 'b', 'x', 'y', 'rb', 'rt']) { press[k] = !!inp[k] && !h.was[k]; let_[k] = !inp[k] && h.was[k] ? held[k] : 0; held[k] = inp[k] ? held[k] + dt : 0; h.was[k] = inp[k] ? 1 : 0; }
   let mx = inp.mx, mz = inp.mz, m = Math.hypot(mx, mz), stroll = 1; if (m > 1) { mx /= m; mz /= m; }
-  const locked = s.scene && s.scene.lock || h.still > 0; if (locked) { mx = mz = m = 0; for (const k in press) press[k] = false; const q = s.scene && s.scene.marks && s.scene.marks[h.id]; if (q) { const dx = q[0] - h.x, dz = q[1] - h.z, d = Math.hypot(dx, dz); if (d > .18 && s.scene.t < 4.5) { m = Math.min(1, d * 1.4 + .25); mx = dx / d * m; mz = dz / d * m; stroll = .42; } else h.face = turn(h.face, q[2], 4 * dt); } }
+  const acting = s.scene && s.scene.lock, locked = acting || h.still > 0, early = locked && !acting && press.a; if (locked) { mx = mz = m = 0; for (const k in press) press[k] = false; const q = s.scene && s.scene.marks && s.scene.marks[h.id]; if (q) { const dx = q[0] - h.x, dz = q[1] - h.z, d = Math.hypot(dx, dz); if (d > .18 && s.scene.t < 4.5) { m = Math.min(1, d * 1.4 + .25); mx = dx / d * m; mz = dz / d * m; stroll = .42; } else h.face = turn(h.face, q[2], 4 * dt); } }
   if (!locked) { if (player && press.x && (s.simple > 0 || s.simple !== -1 && dv(s, 'simpleControls'))) simple(g, h, press); buttons(g, h, press, held, let_, inp, mx, mz, dt); }
   // moving
   const a = h.act, slow = a ? (a.slow ?? .25) : h.carry ? T.gifts.lift.carrySpeed / t.run : s.hold && s.hold.on ? .62 : stroll; let top = t.run * slow * (g.speedOf ? g.speedOf(h) : 1);
@@ -28,9 +28,9 @@ export function stepHero(g, h, inp, dt) {
   else { const acc = t.accel * (h.on ? (h.surf === 'ice' ? .35 : 1) : .55) * dt, tx = mx * top, tz = mz * top, dx = tx - h.vx, dz = tz - h.vz, l = Math.hypot(dx, dz); if (l <= acc) { h.vx = tx; h.vz = tz; } else { h.vx += dx / l * acc; h.vz += dz / l * acc; } }
   if (m > .12 && !(a && a.aim !== undefined)) h.face = turn(h.face, Math.atan2(mx, mz), 13 * dt);
   // jumping, with a little kindness at the edges
-  h.coyote = h.on ? T.world.coyote : h.coyote - dt; h.buf = press.a ? T.world.jumpBuffer : h.buf - dt;
+  h.coyote = h.on ? T.world.coyote : h.coyote - dt; h.buf = early ? h.still + T.world.jumpBuffer : press.a ? T.world.jumpBuffer : h.buf - dt;   // a jump pressed while getting up is not lost
   const canHop = !h.carry && !(a && a.root);
-  if (h.buf > 0 && h.coyote > 0 && canHop) { h.vy = t.jump; h.on = false; h.coyote = 0; h.buf = 0; g.ev('jump', { id: h.id }); h.hop = 1; }
+  if (h.buf > 0 && h.coyote > 0 && canHop && !locked) { h.vy = t.jump; h.on = false; h.coyote = 0; h.buf = 0; g.ev('jump', { id: h.id }); h.hop = 1; }
   if (!inp.a && h.vy > 3 && h.hop) { h.vy *= .55; h.hop = 0; }
   h.glide = !!(inp.a && !h.on && h.vy < 0 && knows(g, 'gale') && (h.glideT = (h.glideT || 0) + dt) < T.dragons.gale.glide && !h.run); if (h.on) h.glideT = 0;
   if (player || h.ai.hop) autoHop(g, h, mx, mz, m);

@@ -3,7 +3,7 @@ import { NAME } from './save.js';
 export const DEFAULTS = {
   quality: 'auto', volume: { voice: 1, music: .7, world: .85, sudden: .8 }, night: false, mono: false,
   captions: true, captionSize: 1, captionBack: .55, ui: 1, contrast: false, bright: 1,
-  shake: 1, blur: true, grain: true, lean: true, calm: false, goalAlways: false,
+  shake: 1, blur: true, grain: true, lean: true, chase: 'front', calm: false, goalAlways: false,
   speed: 1, clocks: 1, holdToTap: false, simple: 'auto', rumble: .8, look: 1, invertY: false, dead: .2,
   gentle: false, roundSpiders: false, speakMenus: true, binds: { pad: null, keys: null }, copyOnMac: false,
 };

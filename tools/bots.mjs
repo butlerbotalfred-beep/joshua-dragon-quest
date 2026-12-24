@@ -1,4 +1,4 @@
-// npm run bots -- 1.1 [1.2 ...] | all   [--reload] [--nuisance] [--players 2] [--seeker]
+// npm run bots -- 1.1 [1.2 ...] | all   [--reload] [--nuisance] [--players 2]
 // People made of rules play whole chapters without pictures. Their times are "model times": they say nothing about real people.
 import os from 'node:os'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url';
 import { play } from './play.mjs'; import { READY, load } from '../src/chapters/index.js'; import { record } from './record.mjs'; import { chapters } from '../data/all.js';

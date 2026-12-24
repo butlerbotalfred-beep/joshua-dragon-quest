@@ -24,6 +24,13 @@ FX = {
   'gather': ('lib/magic2', AT, [1.6], 1.6, -12, 80, 8000, 1), 'bloom': ('lib/magic3', AT, [.2], 2.2, -11, 150, 9000, 1), 'ward': ('lib/magic5', AT, [.35, 3.8], 1.4, -11, 120, 11000, 1), 'flame': ('lib/fire4', AT, [.1, 8.2, 15.0], 1.1, -10, 200, 9000, 1),
   'bird': ('lib/bird5', AT, [0, 1.1, 2.95, 4.4], .85, -20, 900, 9000, 1),
   'tick': ('lib/run_wood', CUT, .07, 3, -20, 500, 7000, 1.5), 'chime': ('lib/bell3', AT, [0], 2.2, -14, 900, 9000, .75),
+  # the big creatures. A ninth entry is the slow beginning and end, in seconds.
+  'bear-roar': ('gen/bear', AT, [5.55, 22.85], 2.9, -5, 40, 7000, .94, (.03, .7)), 'bear-groan': ('gen/bear', AT, [11.85, 2.9], 2.9, -10, 40, 4200, .86, (.08, .9)), 'bear-huff': ('gen/bear', AT, [.42, 2.35, 10.72], .85, -12, 60, 4500, .92, (.05, .3)),
+  'great-roar': ('gen/dragon', AT, [2.65, 9.35], 5.2, -3, 24, 9000, .86, (.06, 2.2)), 'great-breath': ('gen/dragon', AT, [.25], 2.4, -13, 28, 2600, .8, (.5, .8)),
+  'howl': ('gen/wolves', AT, [.55, 4.45], 3.75, -10, 180, 6000, 1, (.05, .9)), 'howl-low': ('gen/wolves', AT, [19.15, 23.05], 2.1, -11, 120, 4500, .88, (.12, .6)), 'pup': ('gen/wolves', AT, [15.72, 16.4], .62, -13, 350, 8000, 1.12, (.01, .2)), 'pup-howl': ('gen/wolves', AT, [26.55], 3.2, -15, 300, 7000, 1.25, (.05, .7)),
+  'whinny': ('gen/horse', AT, [.3], 3.3, -10, 250, 8000, 1, (.06, .5)), 'whinny-small': ('gen/horse', AT, [4.9], 1.9, -13, 250, 8000, 1.05, (.05, .4)),
+  'wingbeat': ('gen/wings', AT, [5.35, 7.75, 3.3], 1.25, -7, 28, 3200, .8, (.4, .7)), 'overhead': ('gen/wings', AT, [2.2], 9, -6, 24, 5000, .9, (1.8, 3.5)),
+  'splinter': ('gen/timber', AT, [1.14, 2.48], 1.9, -4, 40, 12000, .9, (.003, .7)), 'branch': ('gen/timber', AT, [7.2, 5.45], .9, -9, 70, 10000, 1, (.003, .3)), 'logdrop': ('gen/timber', AT, [11.85, 13.65], 1.0, -7, 35, 6000, .85, (.003, .4)), 'stonecrack': ('gen/timber', AT, [19.85, 22.55], 1.3, -5, 30, 5500, .72, (.003, .6)),
 }
 BED = {  # name: (source, start, length, level LUFS, hi, lo, speed)
   'woods-day': ('gen/redwoods', 0, 30, -30, 90, 6000, 1), 'woods-air': ('lib/wind2', 8, 20, -34, 160, 5000, 1), 'woods-water': ('lib/river2', .2, 11.5, -32, 260, 7500, .72), 'woods-night': ('gen/night', 4, 25, -32, 120, 9000, 1), 'waterfall': ('lib/river5', 1, 26, -28, 60, 6500, 1), 'campfire': ('lib/fire4', 1, 27, -32, 180, 8000, 1), 'binding': ('gen/thread', 3.2, 3.6, -30, 500, 9000, .7), 'wind': ('lib/wind5', 1, 27, -32, 100, 4000, 1),
@@ -52,9 +59,9 @@ def cuts(x, length, n):
         if e[i] > 2.2 * e[i - 6:i - 1].max() and e[i] >= e[i:i + 3].max() * .5 and (not g or i - g[-1] > .1 * SR / h): g.append(i)
     lv = [e[i:i + 8].max() for i in g]; m = np.median(lv); L = int(length * SR / h); q = [(abs(np.log(v / m)) + 1.5 * (e[i + L // 2:i + L].max() / v) + e[i - 5:i - 1].max() / v, i) for i, v in zip(g, lv)]; return [i * h - 60 for _, i in sorted(q)[:n]]
 def fx(name):
-    src, how, ln, n, pk, hi, lo, sp = FX[name]; x = load(src); at = [t / SR for t in cuts(x, ln, n)] if how == CUT else ln; length = ln if how == CUT else n; out = []
+    src, how, ln, n, pk, hi, lo, sp = FX[name][:8]; slow = FX[name][8:]; x = load(src); at = [t / SR for t in cuts(x, ln, n)] if how == CUT else ln; length = ln if how == CUT else n; out = []
     for i, t in enumerate(at):
-        s = x[max(0, int(t * SR)):int((t + length * sp) * SR)]; s = ends(band(speed(s, sp), hi, lo)); s *= 10 ** (pk / 20) / (np.abs(s).max() + 1e-9); save(f'{A}/fx/{name}-{i + 1}.mp3', s); out.append(round(len(s) / SR, 2))
+        s = x[max(0, int(t * SR)):int((t + length * sp) * SR)]; s = ends(band(speed(s, sp), hi, lo), *(slow[0] if slow else ())); s *= 10 ** (pk / 20) / (np.abs(s).max() + 1e-9); save(f'{A}/fx/{name}-{i + 1}.mp3', s); out.append(round(len(s) / SR, 2))
     return name, len(out), out
 def bed(name):
     src, a, ln, lv, hi, lo, sp = BED[name]; x = speed(load(src)[int(a * SR):int((a + ln) * SR)], sp); x = band(x, hi, lo); c = int(min(1.5, len(x) / SR / 4) * SR); w = np.sin(np.linspace(0, np.pi / 2, c)); body = x[:-c].copy(); body[:c] = x[:c] * w + x[-c:] * w[::-1]

@@ -15,6 +15,9 @@ export const BOTS = {
 export class Bot {
   constructor(kind, seed = 1, player = 0) { this.o = BOTS[kind]; this.kind = kind; this.r = maker(seed * 7919 + kind.length * 31 + player); this.p = player; this.t = 0; this.next = 0; this.press = null; this.log = []; this.wait = this.o.wait; this.idle = 0; this.step = null; }
   think(g) {
+    const inp = this.decide(g), s = g.s; if (inp.pick && s.players.length > 1) { const o = s.players.find((q, i) => i !== this.p && q.hero === inp.pick); if (o) { inp.pick = undefined; const h = s.heroes[s.players[this.p].hero], q = s.heroes[o.hero]; if (dist(h, q) > 5) this.go(g, h, q.x, q.z, inp, 1); } } return inp;   // that one belongs to the other person: go along and keep near
+  }
+  decide(g) {
     const s = g.s, inp = blank(), dt = 1 / 60; this.t += dt; if (s.over) return inp; const h = s.heroes[s.players[this.p].hero]; if (this.o.mad) return this.mad(g, h, inp);
     if (s.scene && s.scene.lock) { inp.skip = this.skips ? 1 : 0; return inp; }
     if (this.press) { const q = this.press; q.t -= dt; if (q.t > 0) { if (q.b) inp[q.b] = 1; if (q.face !== undefined && q.t > q.len - .05) { inp.mx = Math.sin(q.face) * .16; inp.mz = Math.cos(q.face) * .16; } if (q.go) { inp.mx = q.go[0]; inp.mz = q.go[1]; } return inp; } this.press = null; }

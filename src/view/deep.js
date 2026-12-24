@@ -4,13 +4,13 @@ import * as THREE from 'three';
 import { SEE, PART, DRESS, addMaterial } from './kit.js';
 import { block, tube, ball, ring, cord, lathe, at, join, plate } from './shapes.js';
 import { trunkShape, rockShape } from './scatter.js';
-import { cluster, vines } from './glass.js';
+import { cluster } from './glass.js';
 import { surface } from './surface.js';
 import { water } from './surface.js';
 import { barrel, shatterable, fallMat } from './woods.js';
 import { PROP } from './wild.js';
 import { motes } from './sky.js';
-import { AIR, patch } from './air.js';
+import { AIR } from './air.js';
 import { maker } from '../core/rng.js';
 import { fbm2, noise2 } from '../core/math.js';
 const mesh = (g, m, x = 0, y = 0, z = 0) => { const q = new THREE.Mesh(g, m); q.position.set(x, y, z); q.castShadow = !m.transparent; q.receiveShadow = true; return q; };
@@ -21,7 +21,7 @@ const lamp = (k, x, y, z, color, power, reach) => { const l = { x, y, z, color, 
 export function lyingMist(k, x, z, w, d, y, much = .5, yaw = 0) {
   const g = new THREE.PlaneGeometry(w, d, 1, 1).rotateX(-Math.PI / 2), m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { ...AIR, much: { value: much } }, vertexShader: 'varying vec3 p; varying vec2 u; void main(){ u=uv; vec4 w=modelMatrix*vec4(position,1.0); p=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: `varying vec3 p; varying vec2 u; uniform float aTime,much; uniform vec3 aCool,aWarm,aSun; float h(vec2 q){ return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453); } float n(vec2 q){ vec2 i=floor(q),f=fract(q); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
   void main(){ vec2 q=p.xz*.16+vec2(aTime*.03,aTime*.017); float a=n(q)*.55+n(q*2.3+4.0)*.3+n(q*5.1-aTime*.04)*.15; a=smoothstep(.3,.75,a); vec2 e=smoothstep(vec2(0.0),vec2(.18),u)*smoothstep(vec2(0.0),vec2(.18),1.0-u); vec3 v=p-cameraPosition; float L=length(v); float s=max(dot(v/L,aSun),0.0); a*=e.x*e.y*much*smoothstep(.6,3.5,L); gl_FragColor=vec4(aCool*1.5+vec3(.02)+aWarm*(.2+.7*pow(s,4.0)),a); }` });
-  for (let i = 0; i < 3; i++) { const o = new THREE.Mesh(g, m); o.position.set(x + i * 1.7, y + .1 + i * .15, z - i * 1.1); o.rotation.y = yaw + i * .1; o.renderOrder = 4; k.root.add(o); }
+  for (let i = 0; i < 3; i++) { const o = new THREE.Mesh(g, m); o.position.set(x + i * 1.7, y + .1 + i * .09, z - i * 1.1); o.rotation.y = yaw + i * .1; o.renderOrder = 4; k.root.add(o); }
 }
 // a column of light that does not depend on where the sun is
 const column = (k, x, z, y0, y1, r0, r1, c, a) => { const g = new THREE.CylinderGeometry(r1, r0, y1 - y0, 28, 1, true); g.translate(0, (y0 + y1) / 2, 0); const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { ...AIR, c: { value: new THREE.Color(c) }, a: { value: a } }, vertexShader: 'varying vec3 n,v; varying vec2 u; void main(){ u=uv; vec4 w=modelMatrix*vec4(position,1.0); n=normalize(mat3(modelMatrix)*normal); v=normalize(cameraPosition-w.xyz); gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: 'varying vec3 n,v; varying vec2 u; uniform vec3 c; uniform float a,aTime; void main(){ float f=pow(abs(dot(normalize(n),normalize(v))),1.6); float s=.7+.3*sin(u.x*44.0+aTime*.2)*sin(u.x*17.0-aTime*.13); gl_FragColor=vec4(c,a*f*s*(.25+.75*u.y)); }' }); const o = new THREE.Mesh(g, m); o.position.set(x, 0, z); o.renderOrder = 5; k.root.add(o); return o; };
@@ -55,7 +55,7 @@ DRESS.creek = (k, o) => {
   const w = k.w, L = w.length, G = k.garden; DRESS.woods(k, { to: 66, shafts: 0 }); DRESS.woods(k, { from: 92, shafts: 0 }); G.rocks(62, 100, 1.1, { min: -2, max: 8, size: [.3, 1.1] }); G.rocks(180, 270, .5, { min: -1.4, max: 7, size: [.25, 1] }); G.rocks(350, 384, .8, { min: 0, max: 9, size: [.5, 1.8] });
   // reeds along every edge of water
   for (const v of w.waters) for (let i = 0; i < Math.min(90, v.hx * v.hz * .9); i++) { const e = i % 2 ? 1 : -1, u = G.R(-1, 1) * Math.min(v.hx, 24), t = e * (v.hz + G.R(-.5, .7)), c = Math.cos(v.yaw || 0), s = Math.sin(v.yaw || 0), x = v.x + u * c + t * s, z = v.z - u * s + t * c, f = G.fields.grass; if (f && Math.abs(w.height(x, z) - v.y) < .6) f.add(x, w.height(x, z) - .05, z, [1.1, G.R(.7, 1.3), 1.1], G.R(0, 6.28), [G.R(.16, .24), .4, G.R(.08, .17)], { d: w.along(x, z) }); }
-  for (let d = 20; d < L; d += 34) { const p = w.at(d); lyingMist(k, p.x, p.z, 60, 46, p.y + .1, .13, p.yaw); }
+  for (let d = 20; d < L; d += 34) { const p = w.at(d); lyingMist(k, p.x, p.z, 60, 46, p.y + .34, .11, p.yaw); }
   // small prints, wet ones, going where a cub goes
   k.put('dark', 'print', () => join([at(new THREE.CylinderGeometry(.07, .07, .012, 10), 0, 0, 0), ...[-1, 0, 1].map((e) => at(new THREE.CylinderGeometry(.03, .03, .012, 8), e * .065, 0, .1 - Math.abs(e) * .02))]), 0, -50, 0, 1, 0, { cast: false }); for (const [a, b] of k.c.prints || []) { const n = Math.floor(Math.hypot(b.x - a.x, b.z - a.z) / .55), y = Math.atan2(b.x - a.x, b.z - a.z); for (let i = 1; i < n; i++) { const t = i / n, e = i % 2 ? .12 : -.12, x = a.x + (b.x - a.x) * t + Math.cos(y) * e, z = a.z + (b.z - a.z) * t - Math.sin(y) * e; k.put('dark', 'print', null, x, k.h(x, z) + .03, z, 1.25, y, { cast: false }); } }
 };
@@ -129,5 +129,5 @@ DRESS.stones = (k, o) => {
   const w = k.w, L = w.length, Z = (z) => w.progress(0, z).d, G = k.garden, a = Z(44), b = Z(92); DRESS.woods(k, { to: Z(42), shafts: .5 }); DRESS.woods(k, { from: Z(98), to: L - 20, shafts: 1.4 }); G.grass(a, b, 190, { min: -19, max: 8, light: [.07, .15], hue: [.18, .27], h: [.16, .42] }); G.flowers(a, b, 9, { min: -17, max: 6 }); G.rocks(a, b, 1, { min: 0, max: 9, size: [.5, 2.2] }); G.ferns(a, b, 5, { min: .5, max: 10 });
   for (let i = 0; i < 17; i++) { const q = i / 17 * 6.283, R = 23.5 + 1.6 * Math.sin(i * 5), x = Math.sin(q) * R, z = 66 + Math.cos(q) * R; if (Math.abs(x) < 6 || x < -8 && z < 56) continue; SEE.menhir(k, { x, y: k.h(x, z) - .6, z, yaw: q + .3 * Math.sin(i * 3), seed: i, h: 5 }); if (i % 3 === 0) k.put('crystal', 'cl' + i % 5, () => cluster(i % 5 + 20, { n: 11, r: .9, h: [.5, 2] }), x * .93, k.h(x * .93, z), z, 1.3, i); }
   for (let i = 0; i < 9; i++) { const q = i * .7 + .3, x = Math.sin(q) * 19, z = 66 + Math.cos(q) * 19; if (Math.abs(x) < 9 || x < 0 && z < 60) continue; k.put('log', 'bowlroot' + i % 3, () => { const r = maker(i + 44), p = []; for (let j = 0; j < 8; j++) p.push([(r() - .5) * 1.4, Math.sin(j / 7 * Math.PI) * .9 - .2, (j / 7 - .5) * 11]); return cord(p, .34, 44, 8, (t) => 1.3 - .7 * t); }, x, k.h(x, z), z, 1, q + 1.2); }
-  lyingMist(k, 0, 66, 58, 58, .3, .11); lyingMist(k, 0, 30, 34, 50, .2, .08); motes(k, { kind: 'pollen' });
+  lyingMist(k, 0, 66, 58, 58, .6, .085); lyingMist(k, 0, 30, 34, 50, .6, .07); motes(k, { kind: 'pollen' });
 };

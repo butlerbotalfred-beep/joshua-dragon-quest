@@ -24,6 +24,8 @@ const LOOK = /iPad|iPhone|Android/.test(navigator.userAgent) || (navigator.maxTo
 
 const app_items = (app) => function () { return pages(app.set, app)[this.tab || 0].items(); };
 
+// with the camera out in front there is only one way to run: up the stick and down the stick both mean away from him
+const onward = (o, g, v) => { if (!v.cam.front) return o; const y = g.world.at(g.s.prog + 1).yaw, a = Math.sin(y), b = Math.cos(y), f = o.mx * a + o.mz * b; if (f < 0) { o.mx -= 2 * f * a; o.mz -= 2 * f * b; } return o; };
 export class App {
   constructor({ canvas, ui }) {
     this.canvas = canvas; this.ui = ui; const ls = (() => { try { return globalThis.localStorage; } catch { return null; } })(); this.ls = ls; this.set = loadSettings(ls); this.input = new Input({ win: window, settings: this.set }); this.sound = new Sound(this.set); this.sound.whoOf = (id) => { const l = lineText(id), w = l && l.who.toLowerCase(); return ORDER4.includes(w) ? w : ''; };
@@ -103,7 +105,7 @@ export class App {
     const g = this.game, v = this.view, s = g.s, p = inp[0]; if (this.wait > 0) { this.wait -= dt; for (const k of ['a', 'b', 'x', 'y']) p[k] = 0; } const lock = s.scene && s.scene.lock; v.cam.look(p.lx * (this.set.look || 1) * .5, (this.set.invertY ? -1 : 1) * p.ly * (this.set.look || 1) * .5, dt); if (p.menu.up === undefined && p.way && !this.wasWay) { v.way(); this.hud.way(); } this.wasWay = p.way;
     // a scene is skipped by holding for a second, never by a single press
     if (lock) { this.held = p.b || p.a ? this.held + dt : 0; this.skipE.classList.toggle('on', this.held > .12); if (this.held > .12) this.skipE.innerHTML = `${button(this.input, 'b')}<span>Keep holding to skip</span>`; } else if (this.held) { this.held = 0; this.skipE.classList.remove('on'); } const skip = lock && this.held > 1; if (skip) { this.held = 0; const t = LINES.skips[s.scene.id]; if (t) this.hud.toast(`<b>${t}</b>`, 5); }
-    const yaw = v.cam.yaw + v.cam.fy, W = this.robot ? [{ ...this.robot(g), skip, next: 0 }] : inp.map((r) => ({ ...toWorld(r, yaw), skip, next: lock && r.menu.ok ? 1 : 0 })), speed = this.set.speed || 1; const S = this.set.simple; s.simple = S === 'auto' ? 0 : S === 'on' ? 1 : -1; if (v.hold > 0) v.hold -= dt; else this.acc += dt * speed;
+    const yaw = v.cam.yaw + v.cam.fy, W = this.robot ? [{ ...this.robot(g), skip, next: 0 }] : inp.map((r) => ({ ...onward(toWorld(r, yaw), g, v), skip, next: lock && r.menu.ok ? 1 : 0 })), speed = this.set.speed || 1; const S = this.set.simple; s.simple = S === 'auto' ? 0 : S === 'on' ? 1 : -1; if (v.hold > 0) v.hold -= dt; else this.acc += dt * speed;
     let n = 0; while (this.acc >= DT && n < 5 && this.playing) { v.before(); g.step(W); const ev = g.take(); if (ev.length) { v.events(ev); this.hud.events(g, ev); this.sound.events(g, ev, v); this.on(ev); } for (const w of W) w.next = 0; this.acc -= DT; n++; } if (n === 5) this.acc = 0; this.me.played += dt;
     v.update(dt, Math.min(1, this.acc / DT), this.draw !== false); this.hud.update(g, dt, v); this.touch.update(g, true); this.sound.update(g, dt, v);
   }

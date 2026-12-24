@@ -61,6 +61,7 @@ export class World {
 }
 const NONE = [];
 
+// is a solid that comes and goes there now?
 const live = (o, st) => { if (!o.when) return true; const p = st.parts[o.when[0]]; if (!p) return false; for (let i = 1; i < o.when.length; i++) if (p.st === o.when[i]) return true; return false; };
 // top of a solid under a point, or null when the point is not over it. grow makes edges forgiving.
 function top(o, x, z, st, grow) { let ox = o.x, oy = o.y, oz = o.z; if (o.mover) { const p = st.parts[o.mover]; ox += p.ox || 0; oy += p.oy || 0; oz += p.oz || 0; } const dx = x - ox, dz = z - oz;
