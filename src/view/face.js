@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { patch } from './air.js';
 // eye: center x (left and right are mirrored about cx), y, half width, half height; tilt of the outer corner
+// paint: 0 leaves the eyes as they were painted, 2 gives the lid a plain color because the skin above it lies elsewhere in the picture
 // mouth: y, half width, z of the lips' front; chin y; hinge y and z of the jaw; skin color of the lid; iris color
 export const MARKS = {
   michael: { cx: 0, eye: [.0355, 1.6742, .0140, .0072], tilt: .02, mouth: [1.6005, .027, 0], chin: 1.545, hinge: [1.645, .03], size: .24, lid: '#c39378', color: '#5a3320' },
@@ -11,7 +12,7 @@ export const MARKS = {
   daniel: { cx: 0, eye: [.0322, .8825, .0145, .0088], tilt: .05, mouth: [.8238, .0215, .0026], chin: .792, hinge: [.85, -.008], size: .2, lid: '#cf9f86', color: '#6a5220' },
   keeper: { cx: 0, eye: [.0360, 1.6650, .0145, .0068], tilt: -.06, mouth: [1.5685, .027, .0112], chin: 1.505, hinge: [1.625, .0], size: .235, lid: '#a98a72', color: '#43342a' },
   renee: { cx: 0, eye: [.0360, 1.4452, .0120, .0060], tilt: .0, mouth: [1.3752, .029, .0012], chin: 1.332, hinge: [1.41, .0], size: .225, lid: '#ab8264', color: '#6f7f86' },
-  joshua: { cx: -.001, eye: [.0495, 1.2265, .0235, .0225], mouth: [1.1575, .036, -.0045], chin: 1.108, hinge: [1.19, -.028], size: .25, lid: '#dda58c', color: '#1c2a22', paint: 0 },
+  joshua: { cx: .0004, eye: [.0334, 1.0518, .0150, .0074], tilt: .0, mouth: [.9955, .0255, .0004], chin: .958, hinge: [1.024, -.006], size: .215, lid: '#cf9f86', color: '#5e3c20', paint: 2 },
 };
 const V = `uniform mat4 fS, fI; uniform vec4 fMouth, fJawAt, fEyeA, fEyeB; uniform vec4 fMove; varying vec3 vFace; varying float vFront;
 vec3 faceMove(vec3 p){ float x=p.x-fMouth.x; float w=fMouth.z; float front=smoothstep(fJawAt.y+.10*fJawAt.w,fJawAt.y+.42*fJawAt.w,p.z);
@@ -34,7 +35,7 @@ const PAINT = `{ vec3 fp=vFace; vec2 eA=dFdx(fp.xy), eB=dFdy(fp.xy), uA=dFdx(vMa
       vec3 ir=fIris*(.55+.55*smoothstep(1.0,.25,r))*(.82+.28*sin(ang*23.0+sin(ang*7.0)*2.0)); ir=mix(ir,fIris*1.9,smoothstep(.2,-.7,n.y-g.y)*.45); ir=mix(ir,vec3(.015),smoothstep(.40,.33,r)); ir*=mix(1.0,.35,smoothstep(.80,1.0,r)); vec3 ey=mix(ir,white,smoothstep(.97,1.05,r)); ey*=mix(.42,1.0,smoothstep(topL+.02,topL-.42,n.y));
       if(fEyeB.w<.5) ey=diffuseColor.rgb; vec3 lid=fLid*(1.12+.10*n.y);
       // the lid has the skin that lies above the eye: the picture is looked up a little higher, whatever way it is laid on the face
-      { float dt_=eA.x*eB.y-eA.y*eB.x; if(abs(dt_)>1e-12&&fLook.z>0.0){ vec2 off=vec2(0.0,(1.95+.35*n.y-n.y)*fEyeA.w); vec2 st=vec2(off.x*eB.y-off.y*eB.x,eA.x*off.y-eA.y*off.x)/dt_; vec2 du=uA*st.x+uB*st.y; if(length(du)<.08) lid=mix(lid,texture2D(map,vMapUv+du).rgb,smoothstep(.15,.5,vFront)); } } float cl=smoothstep(lidY-.10,lidY+.06,n.y); vec3 c=mix(ey,lid,cl); c=mix(c,fLid*.16,smoothstep(.17,.03,abs(n.y-lidY))*.85); diffuseColor.rgb=mix(diffuseColor.rgb,c,in_); fGloss=in_*(1.0-cl)*fEyeB.w; vec2 hl=vec2(n.x*fEyeA.z-(g.x-.10*sd)*fEyeA.z,(n.y-g.y)*fEyeA.w-.34*fEyeB.z*fEyeA.w); fSpark=fEyeB.w*in_*(1.0-cl)*smoothstep(.21,.12,length(hl)/(fEyeB.z*fEyeA.w)); }
+      { float dt_=eA.x*eB.y-eA.y*eB.x; if(abs(dt_)>1e-12&&fLook.z>0.0&&fEyeB.w<1.5){ vec2 off=vec2(0.0,(1.95+.35*n.y-n.y)*fEyeA.w); vec2 st=vec2(off.x*eB.y-off.y*eB.x,eA.x*off.y-eA.y*off.x)/dt_; vec2 du=uA*st.x+uB*st.y; if(length(du)<.08) lid=mix(lid,texture2D(map,vMapUv+du).rgb,smoothstep(.15,.5,vFront)); } } float cl=smoothstep(lidY-.10,lidY+.06,n.y); vec3 c=mix(ey,lid,cl); c=mix(c,fLid*.16,smoothstep(.17,.03,abs(n.y-lidY))*.85); diffuseColor.rgb=mix(diffuseColor.rgb,c,in_); fGloss=in_*(1.0-cl)*min(1.0,fEyeB.w); vec2 hl=vec2(n.x*fEyeA.z-(g.x-.10*sd)*fEyeA.z,(n.y-g.y)*fEyeA.w-.34*fEyeB.z*fEyeA.w); fSpark=min(1.0,fEyeB.w)*in_*(1.0-cl)*smoothstep(.21,.12,length(hl)/(fEyeB.z*fEyeA.w)); }
     float w=fMouth.z, x=fp.x-fMouth.x, line=fMouth.y+fMouth.w*(1.0-min(1.0,x*x/(w*w))); float o=clamp(fMove.x,0.0,1.0); float half_=.013*hh*smoothstep(0.0,.25,o)*sqrt(max(0.0,1.0-pow(x/(w*mix(.92,.70,fMove.w)),2.0))); float mid_=line-half_*.42; float d=abs(fp.y-mid_); if(half_>0.0){ float m=smoothstep(half_*1.1,half_*.8,d)*fz; vec3 inn=mix(vec3(.05,.012,.012),vec3(.24,.06,.06),smoothstep(mid_+half_*.3,mid_-half_,fp.y)); inn=mix(inn,vec3(.62,.58,.52),smoothstep(mid_+half_*.30,mid_+half_*.55,fp.y)*smoothstep(w*.72,w*.5,abs(x))*.8); diffuseColor.rgb=mix(diffuseColor.rgb,inn,m); fGloss=max(fGloss,m*.35); } } }`;
 // the skin round the mouth is made finer, or an opening mouth would show the triangles it is made of
 function finer(g, S, box, passes = 3) {

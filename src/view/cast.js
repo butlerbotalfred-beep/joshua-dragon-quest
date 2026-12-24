@@ -9,20 +9,26 @@ import { Face } from './face.js';
 import { T } from '../sim/tune.js';
 import { MOVES } from '../sim/foes.js';
 import { AIR } from './air.js';
+import { color, bumps } from './surface.js';
 import { dist } from '../core/math.js';
 const V = new THREE.Vector3(), lerp = (a, b, t) => a + (b - a) * t;
 const CAPES = { michael: { tint: 0x6a2434, wide: .3, hem: .5, long: .72, back: .155, up: .05, chest: .135, skirt: .11 }, vanessa: { tint: 0x7d95bb, wide: .22, hem: .5, long: .66, back: .085, skirt: .125 }, daniel: { tint: 0xc4622a, wide: .27, hem: .5, long: .6, back: .09, chest: .1, skirt: .125 }, joshua: { tint: 0x2c6e4f, wide: .23, hem: .42, long: .5 }, keeper: { tint: 0x3a4660, wide: .28, hem: .56, long: .74 } };
-export const wooden = () => new THREE.MeshStandardMaterial({ color: 0x9a7448, roughness: .75 });
-const sword = () => { const m = new THREE.Mesh(join([at(block(.055, .62, .02, { cut: .012, wob: 0 }), 0, .08, 0), at(block(.2, .035, .04, { cut: .012, wob: 0 }), 0, .06, 0), at(tube(.016, .016, .13, 8), 0, -.07, 0), at(ball(.024, 8), 0, -.08, 0)]), wooden()); m.castShadow = true; return m; };
+// a whittled toy: real grain along the blade, darkened by hands
+export const wooden = () => new THREE.MeshStandardMaterial({ map: color('planks'), normalMap: bumps('planks'), color: 0x9c8468, roughness: .85 });
+const grain = (g) => { const p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = (p.getX(i) + p.getZ(i)) * 1.1 + .31; uv[i * 2 + 1] = p.getY(i) * .55; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return g; };
+// what is not hanging down is wound round the hand, three loops of it
+const coil = () => { const l = []; for (let i = 0; i < 3; i++) { const g = new THREE.TorusGeometry(.062 + i * .006, .0085, 6, 22); g.rotateX(Math.PI / 2 + (i - 1) * .16); g.scale(1, 1, .8); g.translate(0, (i - 1) * .016, 0); l.push(g); } const m = new THREE.Mesh(join(l), new THREE.MeshStandardMaterial({ color: 0x7fa6d6, roughness: .45 })); m.castShadow = true; return m; };
+const sword = () => { const m = new THREE.Mesh(grain(join([at(block(.055, .62, .02, { cut: .012, wob: 0 }), 0, .08, 0), at(block(.2, .035, .04, { cut: .012, wob: 0 }), 0, .06, 0), at(tube(.016, .016, .13, 8), 0, -.07, 0), at(ball(.024, 8), 0, -.08, 0)])), wooden()); m.castShadow = true; return m; };
 
 export class Hero {
   constructor(id, m, group, props) {
     this.id = id; const mat = m.mat; if (!mat.userData.edge) { mat.userData.edge = 1; warmEdge(mat, .3); } this.b = new Body(m, { idle: 'Listening_Gesture', height: T.heroes[id].height, seed: T.heroes[id].height * 7 }); group.add(this.b.root); this.g = group; this.px = null; const b = this.b, H = b.height;
     this.cape = new Cape(b, CAPES[id]); group.add(this.cape.mesh); this.face = new Face(b, id);
     if (id === 'joshua') { this.item = sword(); this.item.scale.setScalar(1); this.grip = b.hold(this.item, 'RightHand', [0, .07, .02], [Math.PI / 2, 0, 0]); }
-    if (id === 'michael' && props.wheel) { this.item = props.wheel; this.grip = b.hold(this.item, 'LeftHand', [.03, .12, .1], [0, 0, Math.PI / 2]); }
+    // his arm goes through the wheel as through the straps of a shield
+    if (id === 'michael' && props.wheel) { this.item = props.wheel; this.grip = b.hold(this.item, 'LeftForeArm', [-.05, .15, -.085], [0, 2.1, 0]); }
     if (id === 'daniel' && props.lantern) { this.item = props.lantern; this.grip = b.hold(this.item, 'LeftHand', [0, .06, 0], [0, 0, 0]); this.hang = true; }
-    if (id === 'vanessa') { this.rope = new Ribbon({ n: 18, len: 1.5, r: .017, tint: 0xc3d4ea }); group.add(this.rope.mesh); }
+    if (id === 'vanessa') { this.rope = new Ribbon({ n: 24, len: 1.5, flat: .017, tint: 0x7fa6d6 }); this.rope.rest = .34; this.rope.curl = .026; this.coil = b.hold(coil(), 'RightHand', [0, .075, .03], [0, 0, 0]); group.add(this.rope.mesh); }
     this.shell = null; this.blink = 0; this.face_ = 0; this.air = 0; this.idleT = 4 + H; this.hurt = 0;
   }
   // events that start a movement
