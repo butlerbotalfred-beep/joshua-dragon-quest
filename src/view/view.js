@@ -12,7 +12,7 @@ import './vine.js';
 import './cavern.js';
 import './golem.js';
 import './warmdoor.js';
-import './ashslope.js'; import './works.js'; import './rails.js';
+import './ashslope.js'; import './works.js'; import './rails.js'; import './forge.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
 import { Camera } from './camera.js';
@@ -21,7 +21,7 @@ import { Weaver } from './weaver.js';
 import { model, loadGlb, Body } from './people.js';
 import { texturesReady } from './surface.js';
 import { HEROES, T } from '../sim/tune.js';
-import { block, at, join } from './shapes.js';
+import { block, at, join, ring } from './shapes.js';
 import { play } from './react.js';
 import { Extras } from './extras.js';
 import { Beasts } from './beasts.js';
@@ -38,7 +38,8 @@ export class View {
     const c = game.def, L = this.screen.level; this.g = game; onStep('light'); const need = new Set(); for (const b of c.beats) { if (b.foes) for (const k in b.foes) need.add(k); if (b.more) for (const d in b.more) for (const k in b.more[d]) need.add(k); } for (const k of c.kinds || []) need.add(k); for (const R of Object.values(c.rides || {})) for (const q of R.things) if (q.k === 'board') need.add(q.kind || 'runner');
     const names = [...HEROES, ...modelsFor([...need]), ...(c.sleepers ? sleeperModels : []), ...(c.cast || []), ...Extras.models(c), ...Beasts.models(c), ...Nestlings.models(c), ...Moments.models(c)], M = this.M = {}; await Promise.all([...new Set(names)].map(async (n) => { M[n] = await model(n); })); onStep('people'); setPeople(M);
     this.fx = new Fx(this.scene, { parts: L.parts }); const k = this.kit = new Kit(c, this.scene, { level: L }); k.fx = this.fx; k.models = M; k.eye = this.cam3.position; const zones = this.zones = (c.lights || [[0, c.lookId || 'woods-day']]); await this.light.set(zones[0][1], this.yawOf(zones[0][0])); for (const z of [...zones.slice(1), ...(c.moreLooks || []).map((n) => [0, n])]) await this.light.env(lookOf(z[1]).sky); await k.build(); onStep('place'); if (c.skyline !== false) this.line = skyline(this.scene, c.skyline || {});
-    const [wheel, lantern] = await Promise.all([loadGlb('wheel'), loadGlb('lantern')]); const prop = (s, h) => { const o = s.scene, b = new THREE.Box3().setFromObject(o), q = h / (b.max.y - b.min.y), g = new THREE.Group(); o.traverse((m) => { if (m.isMesh) { m.castShadow = true; if (/lod1/.test(m.name) || /lod1/.test(m.parent.name)) m.visible = false; } }); o.scale.multiplyScalar(q); b.getCenter(o.position).multiplyScalar(-q); g.add(o); return g; }; this.wheel = prop(wheel, .74); const lan = prop(lantern, .33); lan.children[0].position.y -= .17; const flame = new THREE.Mesh(new THREE.SphereGeometry(.028, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 3.2, 1) })); flame.position.y = -.2; lan.add(flame);
+    const [wheel, lantern] = await Promise.all([loadGlb('wheel'), loadGlb('lantern')]); const prop = (s, h) => { const o = s.scene, b = new THREE.Box3().setFromObject(o), q = h / (b.max.y - b.min.y), g = new THREE.Group(); o.traverse((m) => { if (m.isMesh) { m.castShadow = true; if (/lod1/.test(m.name) || /lod1/.test(m.parent.name)) m.visible = false; } }); o.scale.multiplyScalar(q); b.getCenter(o.position).multiplyScalar(-q); g.add(o); return g; }; this.wheel = prop(wheel, .74); { const m = this.rim = new THREE.Mesh(join([at(new THREE.CylinderGeometry(.374, .374, .066, 44, 1, true).rotateZ(Math.PI / 2)), ...[-1, 1].map((s) => at(ring(.37, .012, 44, 6), s * .033, 0, 0, Math.PI / 2))]), this.kit.mat('brass')); m.castShadow = true; m.visible = false; this.wheel.add(m); }   // the smith's mend: from the Old Forge on
+    const lan = prop(lantern, .33); lan.children[0].position.y -= .17; const flame = new THREE.Mesh(new THREE.SphereGeometry(.028, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 3.2, 1) })); flame.position.y = -.2; lan.add(flame);
     this.heroes = {}; for (const id of HEROES) this.heroes[id] = new Hero(id, M[id], this.people, { wheel: this.wheel, lantern: lan }); this.cam = new Camera(this.cam3); this.cam.bend = c.camera || null; this.extras = new Extras(this); this.beasts = new Beasts(this); this.nest = new Nestlings(this); this.director = new Director(this); this.moments = new Moments(this); this.snap(); this.apply(); this.ice = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, .86, .14, 9), k.mat('ice'), 60); this.ice.receiveShadow = true; this.ice.count = 0; this.ice.frustumCulled = false; this.scene.add(this.ice); this.blocks = new Map(); this.suns = []; if (c.dress3d) c.dress3d(this); if (this.debug) this.scene.traverse((o) => { const p = o.geometry && o.geometry.attributes.position; if (p) for (let i = 0; i < p.array.length; i++) if (Number.isNaN(p.array[i])) { console.error('bad shape', o.type, o.name, o.material && o.material.userData.surface, p.count, i); break; } }); this.update(0, 1, false); await texturesReady(); await warm(this, this.spares([...need], c), (k) => onStep('warm', k)); onStep('ready');
   }
   // one of everything that may appear later in the chapter
@@ -66,7 +67,7 @@ export class View {
   events(list) { this.extras.events(list); this.nest.events(list); this.director.events(list); for (const e of list) { this.moments.on(e); this.kit.on(e); } for (const e of list) { const h = this.heroes[e.id]; if (h) h.on(e); const f = this.foes.get(e.id); if (f) f.on(e); play(this, e); } }
   who() { const s = this.g.s, L = s.players.filter((p) => !s.heroes[p.hero].taken || s.players.length === 1); return (L.length ? L : s.players).map((p) => { const v = this.heroes[p.hero].b.root.position, h = this.g.s.heroes[p.hero]; return { x: v.x, y: v.y, z: v.z, on: h.on }; }); }
   // k: how far between the last two steps of the rules this picture lies
-  update(dt, k = 1, draw = true) {
+  update(dt, k = 1, draw = true) { if (this.rim) { const r = this.g.s.parts.rim; this.rim.visible = r ? r.st === 'done' : this.g.def.id >= '3.6'; }
     const g = this.g, s = g.s; this.director.update(dt); for (const id of HEROES) this.heroes[id].update(g, s.heroes[id], k, dt, g.isPlayer(id)); s.heroes && HEROES.forEach((id, i) => AIR.aFeet.value[i].set(s.heroes[id].x, s.heroes[id].y, s.heroes[id].z, 1));
     for (const f of s.foes) { if (f.hidden) continue; let v = this.foes.get(f.id); if (!v) { const n = modelsFor([f.kind])[0]; if (!this.M[n] && f.kind !== 'weaver') continue; v = new (f.kind === 'weaver' ? Weaver : Foe)(f, this.M[n], this.people, this.fx); this.foes.set(f.id, v); } v.update(g, f, k, dt); } for (const [id, v] of this.foes) if (!s.foes.some((f) => f.id === id)) { v.dispose(); this.foes.delete(id); }
     this.boarders(g, k, dt);

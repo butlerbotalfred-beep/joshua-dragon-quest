@@ -64,5 +64,5 @@ export default chapter('3.4', (c) => {
   c.part('brake', 'treasure', { x: W.x + 8.4, z: W.z + 3, yaw: 0, fy: W.y }, { keepsake: 'brake' });
   c.camera = (g) => (g.s.mount ? { pitch: .3, up: 1.9, dist: 8.8 } : null); c.moreLooks = ['cavern-forge']; c.lookFor = (g, n) => (n === 'cavern-crystal' && g.s.vars.fork === 1 ? 'cavern-forge' : n);
   c.dress('rails', { from: FROM, len: LEN, bend, things: T1, W, P0, TOP, apart: APART, tables: T.map((p) => p.z) });
-  c.view('wide', { d: FROM + 1322, back: 0, up: 5, side: 1.6, look: [FROM + 1352, 1], ride: 1331, fov: 58 }); c.view('play', { d: 9, back: 0, up: 2.2, side: 1.4, look: [Z(30, 0), 1], fam: [15] });
+  c.view('wide', { d: FROM + 1322, back: 0, up: 5, side: 1.6, look: [FROM + 1352, 1], ride: 1325, fov: 58 }); c.view('play', { d: 9, back: 0, up: 2.2, side: 1.4, look: [Z(30, 0), 1], fam: [15] });
 });
