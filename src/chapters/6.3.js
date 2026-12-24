@@ -60,5 +60,5 @@ export default chapter('6.3', (c) => {
   c.world.hide = (d, x, pz) => (pz > A + 3 && pz < B - 2) || (pz > C - 2 && pz < END - 1);
   c.lights = [[0, 'river-shore'], [D(A + 10), 'river-dreams'], [D(C + 60), 'river-rapids'], [D(END - 10), 'river-end']];
   c.dress('blackriver', { A, B, C, X, POOL, END, EY, SL, CH, WL, RAFT, D });
-  c.view('wide', { d: D(A) + 96, back: 0, up: 1.5, side: -3.4, look: [D(A) + 122, 2.6, 1], fam: [D(A) + 104, 0], cast: {}, ride: 104 }); c.view('play', { d: D(A) + 223, up: 2.3, back: 0, side: .6, fam: [D(A) + 230, 0], look: [D(A) + 243, 2.2, 0], cast: {}, ride: 230 });
+  c.view('wide', { d: D(A) + 96, back: 0, up: 1.7, side: 1.4, look: [D(A) + 122, 2.6, 1], fam: [D(A) + 104, 0], cast: {}, ride: 104 }); c.view('play', { d: D(A) + 223, up: 2.3, back: 0, side: .6, fam: [D(A) + 230, 0], look: [D(A) + 243, 2.2, 0], cast: {}, ride: 230 });
 });
