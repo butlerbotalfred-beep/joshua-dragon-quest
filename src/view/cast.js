@@ -42,6 +42,8 @@ export class Hero {
     if (e.e === 'brace') P('Block1', { from: .95, to: 1.4, speed: 2.2, hold: true, legs: 1 });
     if (e.e === 'hurt') { P('Hit_Reaction', { from: .2, to: .85, speed: 1.5, fade: .05 }); this.hurt = .3; }
     if (e.e === 'caught') { b.stop(); b.play('Pull_Radish', { tag: 'caught', from: 1.15, to: 1.9, speed: .25, hold: true, legs: 1, fade: .35 }); }
+    if (e.e === 'taken') { b.stop(); b.play(...{ michael: ['Jump_and_Grab_Wall', { from: .5, to: .55 }], daniel: ['Sit_Cross_Legged', { from: 2, to: 5, speed: .4 }], vanessa: ['Listening_Gesture', { from: .6, to: 3, speed: .35 }] }[this.id].map((q, i) => (i ? { ...q, tag: 'taken', hold: true, legs: 1, fade: .2 } : q))); }
+    if (e.e === 'released') { b.stop('taken', .4); P('Kneel_on_One_Knee_and_Stand', { from: .5, to: 1.6, speed: 1.4, legs: 1 }); }
     if (e.e === 'freed') { b.stop('caught', .3); P('Kneel_on_One_Knee_and_Stand', { from: .5, to: 1.6, speed: 1.6, legs: 1 }); }
     if (e.e === 'jump') { this.up = b.play('Run_and_Leap', { tag: 'air', from: 1.72, to: 2.02, speed: 1, hold: true, legs: 1, fade: .1, weight: .85 }); }
     if (e.e === 'land') { b.stop('air', .14); if (e.v > 7) P('Basic_Jump', { from: 2.62, to: 3.4, speed: 2.2, legs: .5, fade: .05, out: .3 }); }
@@ -64,7 +66,7 @@ const M1 = new THREE.Matrix4(), Q1 = new THREE.Quaternion(), Q1b = new THREE.Qua
 
 // ---- foes
 const BODY = { runner: ['wolf', 1.02, 'hollow'], wolf: ['wolf', 1.1, 'bound'], tickler: ['tickler', .95, 'bound'], guard: ['guard', 2.1, 'hollow'], archer: ['archer', 1.9, 'hollow'], clinker: ['clinker', 1.05, 'bound'], snowling: ['snowling', 1.08, 'bound'], ledgeling: ['gargoyle', 1.3, 'bound'], rider: ['guard', 2.1, 'hollow'], giant: ['golem', 6.2, 'hollow'], twin: ['joshua', 1.4, 'hollow'], choir: ['archer', 2, 'hollow'] };
-export const modelsFor = (kinds) => [...new Set(kinds.map((k) => (BODY[k] || BODY.guard)[0]))];
+export const modelsFor = (kinds) => [...new Set(kinds.filter((k) => k !== 'weaver').map((k) => (BODY[k] || BODY.guard)[0]))];
 export class Foe {
   constructor(f, m, group, fx) { const [, h, how] = BODY[f.kind] || BODY.guard; this.kind = f.kind; this.how = how; this.mat = how === 'hollow' ? hollow() : bound(m.mat); this.b = new Body(m, { height: h * (f.scale || 1), mat: this.mat, idle: f.kind === 'wolf' || f.kind === 'runner' ? 'none' : 'Idle', seed: f.id }); this.g = group; group.add(this.b.root); this.u = this.mat.userData.u; this.face_ = f.face; this.gone = 0; this.hitK = 0; this.fx = fx; this.id = f.id; this.bob = f.id * 1.7; if (how === 'hollow') for (const l of this.b.lod) for (const o of l) o.renderOrder = 3; }
   on(e) { const b = this.b; if (e.e === 'hit') { this.hitK = 1; if (!this.quad) b.play('Hit_Reaction', { tag: 'hit', from: .22, to: .7, speed: 1.8, fade: .04 }); } if (e.e === 'warn' && b.m.hips) b.play(e.shape === 'ring' ? 'Charged_Spell_Cast' : e.shape === 'bolt' ? 'Archery_Aim_with_Lateral_Scan' : 'Double_Combo_Attack', { tag: 'do', from: 0, to: e.shape === 'ring' ? .42 : e.shape === 'bolt' ? .5 : .42, speed: .42 / e.time, hold: true, legs: 1, fade: .2 }); if (e.e === 'strike' && b.m.hips) b.play(/ring/.test(e.shape || '') ? 'Charged_Spell_Cast' : 'Double_Combo_Attack', { tag: 'do', from: .42, to: 1.1, speed: 2.4, legs: 1, fade: .05 }); }

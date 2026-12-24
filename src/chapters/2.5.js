@@ -7,8 +7,8 @@ import { dist, yawTo, turn, clamp } from '../core/math.js';
 import { T } from '../sim/tune.js';
 const S = (g, id) => g.s.parts[id].st, FAMILY = ['michael', 'vanessa', 'daniel'];
 export default chapter('2.5', (c) => {
-  c.look('canopy-rose'); c.lights = [[0, 'mill-gold']]; c.world.fall = 6;
-  c.route([[0, 0, 0, 3.2], [5, 18, .3, 2.6], [-4, 38, .6, 2.4], [4, 58, .6, 2.4], [0, 74, .8, 4.6], [0, 84, .8, 3], [0, 92, .8, 11], [0, 108, .8, 11], [1, 118, .8, 2.6], [8, 126, .8, 2.6], [12, 134, .8, 11], [12, 150, .8, 11], [12, 160, .8, 2.6], [12, 172, 1, 6], [10, 182, 1.2, 2.6], [2, 194, 1.4, 2.4], [-12, 204, 1.6, 2.4], [-27, 214, 1.8, 2.4], [-37, 226, 2, 5], [-41, 236, 2, 5.4], [-40, 246, 2, 5], [-34, 256, 1.8, 2.6], [-26, 266, 1.4, 8], [-18, 276, 1.4, 8], [-8, 288, 1.8, 3], [0, 302, 2, 12], [4, 318, 2, 11], [6, 332, 2.4, 4]], { kind: 'wall', rise: 3.6, from: .7, to: 6 });
+  c.look('canopy-rose'); c.lights = [[0, 'canopy-rose']]; c.ground = 'garden'; c.skyline = false; c.world.fall = 6;
+  c.route([[0, 0, 0, 3.2], [5, 18, .3, 2.6], [-4, 38, .6, 2.4], [4, 58, .6, 2.4], [0, 74, .8, 4.6], [0, 84, .8, 3], [0, 92, .8, 11], [0, 108, .8, 11], [1, 118, .8, 2.6], [8, 126, .8, 2.6], [12, 134, .8, 11], [12, 150, .8, 11], [12, 160, .8, 2.6], [12, 172, 1, 6], [10, 182, 1.2, 2.6], [2, 194, 1.4, 2.4], [-12, 204, 1.6, 2.4], [-27, 214, 1.8, 2.4], [-37, 226, 2, 5], [-41, 236, 2, 5.4], [-40, 246, 2, 5], [-34, 256, 1.8, 2.6], [-26, 266, 1.4, 8], [-18, 276, 1.4, 8], [-8, 288, 1.8, 3], [0, 302, 2, 12], [4, 318, 2, 11], [6, 332, 2.4, 4]], { kind: 'wall', rise: 4.8, from: .7, to: 7 });
   const L = c.length, Z = (x, z) => c.world.progress(x, z).d, flat = (d, side = 0) => c.at(d, side);
 
   // four pairs of footsteps, then three, then two, then one. Nobody sees it happen
@@ -28,7 +28,7 @@ export default chapter('2.5', (c) => {
 
   // two rooms of hedge, two weavers in each. Nothing he cracks stays cracked; but a thread thrown at him does not mind whom it meets
   const ROOM = [{ x: 0, z: 100, r: 10, y: .8, in: { x: 0, z: 88 }, home: [[-6, 104], [6, 98]], door: 'room0' }, { x: 12, z: 142, r: 10, y: .8, in: { x: 10, z: 130 }, home: [[5.6, 146], [18, 140]], door: 'room1' }];
-  [[-3.4, 95.6, .4, 2.2], [3.8, 103.6, -.5, 2.4], [-4.4, 109, 1.3, 1.8], [8.4, 136.6, .7, 2], [15.6, 144.4, .2, 2.4], [9.6, 149.6, 1.4, 1.8]].forEach(([x, z, yaw, hx], i) => { c.part('hedge' + i, 'prop', { x, z, yaw }, { y: .8, r: 0 }); c.box({ x, z, yaw }, hx, 2.3, .6, { y: .7, see: 'hedge', surf: 'leaf', seed: i, mover: 'hedge' + i }); });
+  [[-3.4, 95.6, .4, 2.2], [3.8, 103.6, -.5, 2.4], [-4.4, 109, 1.3, 1.8], [8.4, 136.6, .7, 2], [15.6, 144.4, .2, 2.4], [9.6, 149.6, 1.4, 1.8]].forEach(([x, z, yaw, hx], i) => { c.part('hedge' + i, 'prop', { x, z, yaw }, { y: .8, r: 0, see: false }); c.box({ x, z, yaw }, hx, 2.3, .6, { y: .7, see: 'hedge', surf: 'leaf', seed: i, mover: 'hedge' + i }); });
   c.gate('room0', 'wall', Z(1, 116.6), { shut: ['shut'], wide: 4, high: 3.4, thick: .6, see: 'rosewall' }); c.gate('room1', 'wall', Z(12, 158.4), { shut: ['shut'], wide: 4, high: 3.4, thick: .6, see: 'rosewall' });
   const sees = (g, a, b, y) => { const D = dist(a, b), n = Math.ceil(D / .8); for (let i = 1; i < n; i++) if (g.blocked({ x: a.x + (b.x - a.x) * i / n, y: y + 1, z: a.z + (b.z - a.z) * i / n, r: .08, h: .3 })) return false; return true; }, off = (p, a, yaw) => { const dx = p.x - a.x, dz = p.z - a.z; return [dx * Math.sin(yaw) + dz * Math.cos(yaw), Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw))]; };
   const weavers = (g, k) => g.s.foes.filter((f) => f.own && f.room === k && !f.gone), WIND = { easy: 1.7, medium: 1.25, hard: .95 }, REACH = 13, tied = (g, k) => (g.s.vars.tied || 0) > k;
@@ -78,5 +78,5 @@ export default chapter('2.5', (c) => {
   const A = { x: 2, z: 309, y: 2 }; c.beat({ k: 'fight', d: Z(0, 300), goal: 3, at: A, r: 11, exact: true, music: 'guardian_encounter', start0: 1 });
   c.beat({ k: 'scene', d: Z(4, 318), trig: 40, stage: { at: { x: 5, z: 320, y: 2, yaw: .2 } } });
   c.part('berry0', 'berry', { x: 15.4, z: 169, yaw: 0 }, {}); c.part('berry1', 'berry', { x: -44.4, z: 237, yaw: 0 }, {}); c.part('berry2', 'berry', { x: -14, z: 279, yaw: 0 }, {}); c.part('ribbon', 'treasure', c.at(66.6, 1.4), { keepsake: 'ribbon', off: (g) => g.s.beat.i < 1 });
-  c.dress('tangle', {}); c.view('wide', { d: 6, back: 0, up: 2, side: 1, look: [44, 3], fam: [16, 1] }); c.view('play', { d: Z(0, 86), back: 0, up: 2.4, look: [Z(0, 106), 1.2], fam: [Z(0, 90)] });
+  c.dress('tangle', { roses: ROSE, deer: [[-20.6, 274.2, .4, 1.15], [-23.4, 274.8, 2.3, 1], [-22, 276.6, -1.2, 1.25]] }); c.view('wide', { d: 19, back: 0, up: 2.1, side: .4, look: [36, 4.4], fam: [25.5, -.6] }); c.view('play', { d: Z(0, 89), back: 0, up: 3, side: -3, look: [Z(0, 106), 1.5], fam: [Z(0, 97), -1] });
 });

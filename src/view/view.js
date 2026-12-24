@@ -7,10 +7,12 @@ import './woods.js';
 import './wild.js';
 import './deep.js';
 import './canopy.js';
+import './tangle.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
 import { Camera } from './camera.js';
 import { Hero, Foe, modelsFor, setPeople, sleeperModels } from './cast.js';
+import { Weaver } from './weaver.js';
 import { model, loadGlb, Body } from './people.js';
 import { texturesReady } from './surface.js';
 import { HEROES, T } from '../sim/tune.js';
@@ -35,7 +37,7 @@ export class View {
   }
   // one of everything that may appear later in the chapter
   spares(kinds, c) {
-    const l = []; for (const id of ['keeper', ...Extras.models(c)]) if (this.M[id]) this.extras.ready(id); kinds.forEach((k, i) => { const n = modelsFor([k])[0]; if (this.M[n]) { const g = new THREE.Group(), f = new Foe({ id: -1 - i, kind: k, x: 0, y: 0, z: 0, face: 0 }, this.M[n], g, this.fx); f.b.update(0, {}); l.push(g); } });
+    const l = []; for (const id of ['keeper', ...Extras.models(c)]) if (this.M[id]) this.extras.ready(id); kinds.forEach((k, i) => { const n = modelsFor([k])[0]; if (this.M[n] || k === 'weaver') { const g = new THREE.Group(), f = new (k === 'weaver' ? Weaver : Foe)({ id: -1 - i, kind: k, x: 0, y: 0, z: 0, face: 0 }, this.M[n], g, this.fx); f.b.update(0, {}); l.push(g); } });
     for (const k of ['wheel', 'thread', 'web', 'snow', 'spark']) l.push(makeShot(this, { k, x: 0, y: 0, z: 0, vx: 0, vz: 1 }).o); for (const k of ['ice', 'stone']) l.push(makeBlock(this, { k, r: .5, h: .5 })); l.push(new THREE.Mesh(this.kit.own('caughtshell', () => shell(3, 1.2)), this.kit.mat('crystal'))); if (this.kit.spares) l.push(...this.kit.spares()); return l;
   }
   yawOf(d) { return this.g.world.at(d + 2).yaw; }
@@ -60,7 +62,7 @@ export class View {
   // k: how far between the last two steps of the rules this picture lies
   update(dt, k = 1, draw = true) {
     const g = this.g, s = g.s; this.director.update(dt); for (const id of HEROES) this.heroes[id].update(g, s.heroes[id], k, dt, g.isPlayer(id)); s.heroes && HEROES.forEach((id, i) => AIR.aFeet.value[i].set(s.heroes[id].x, s.heroes[id].y, s.heroes[id].z, 1));
-    for (const f of s.foes) { if (f.hidden) continue; let v = this.foes.get(f.id); if (!v) { const n = modelsFor([f.kind])[0]; if (!this.M[n]) continue; v = new Foe(f, this.M[n], this.people, this.fx); this.foes.set(f.id, v); } v.update(g, f, k, dt); } for (const [id, v] of this.foes) if (!s.foes.some((f) => f.id === id)) { v.dispose(); this.foes.delete(id); }
+    for (const f of s.foes) { if (f.hidden) continue; let v = this.foes.get(f.id); if (!v) { const n = modelsFor([f.kind])[0]; if (!this.M[n] && f.kind !== 'weaver') continue; v = new (f.kind === 'weaver' ? Weaver : Foe)(f, this.M[n], this.people, this.fx); this.foes.set(f.id, v); } v.update(g, f, k, dt); } for (const [id, v] of this.foes) if (!s.foes.some((f) => f.id === id)) { v.dispose(); this.foes.delete(id); }
     this.extras.update(dt); this.beasts.update(dt); this.moments.update(dt); this.moving(dt); this.lead(dt); this.cam.update(g, this.who(), dt, { shake: this.set.shake ?? 1, front: this.set.chase !== 'behind' }); this.zone(dt); const c = this.cam3.position, d = this.cam3.getWorldDirection(DIR); d.y = 0; d.normalize(); this.light.mist(g.def.mistAt ? g.def.mistAt(g) : g.world.at(s.prog).y, dt); this.light.follow(this.heroes[s.players[0].hero].b.root.position, d, dt); this.kit.update(g, dt, c); this.fx.steady = this.lamps(); this.fx.update(dt, this.cam3, this.light, this.screen.ph); if (this.kit.motes) for (const m of this.kit.motes) m.uniforms.px.value = this.screen.ph; if (draw) this.screen.render(dt);
   }
   lamps() { const l = [], s = this.g.s, L = this.light.look || {}; const d = this.heroes.daniel; if (d && d.item) { d.item.getWorldPosition(P); l.push({ x: P.x, y: P.y - .1, z: P.z, color: 0xffc480, power: (L.lantern ?? 2.2) * (this.director.on ? .3 : 1), reach: 9 }); } for (const o of s.suns) l.push({ x: o.x, y: o.y + .5, z: o.z, color: 0xffb868, power: 26 * Math.min(1, o.life), reach: o.r + 5 }); for (const o of this.kit.lights) l.push(o); for (const o of s.shots) if (o.k === 'spark' || o.k === 'coal') l.push({ x: o.x, y: o.y, z: o.z, color: 0xff9040, power: 10, reach: 8 }); return l; }
