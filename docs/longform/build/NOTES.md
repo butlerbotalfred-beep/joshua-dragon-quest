@@ -1,9 +1,28 @@
 # How to work in this code
 
+## Rules (`src/sim`, `src/core`)
+
 - `src/sim` is the whole game without pictures. All state is plain data in `game.s`. Events come out of `game.take()`; the name is in the field `e`.
 - A chapter is `src/chapters/<id>.js`, written with the builder in `src/sim/chapter.js`. Its beats line up one to one with `docs/longform/data/chapters.json`. Change data there, then `npm run data`.
-- `d` is meters along the route, `side` is meters to the side. Positive is toward the screen's left when you look along the route.
+- `d` is meters along the route, `side` is meters to the side. Positive `side` is the right of the picture when you look along the route; there `+x` is on the left when the route runs toward `+z`.
 - Companions and bots press the same buttons as a player.
-- `npm run check`, `npm test`, `npm run bots -- 1.1` are quick. `npm run matrix` collects `evidence/`.
-- The cloud machine has no graphics chip: a drawn frame takes 2 to 3 seconds. It says nothing about frames a second.
-- `src/chapters/lab.js` has one of everything, for tests and for trying controls (`?ch=lab`).
+- Parts may carry `ox`, `oy`, `oz`: solids with `mover` follow them and carry whoever stands on top. Safe places are never noted on movers.
+- A closed gate brings back whoever climbed round it (`notPast`). A puzzle with `past` is solved by whoever got to the other side some other way.
+- `src/sim/boss.js` guardians, `beast.js` charging animals, `ride.js` everything that carries the family, `canopy.js` and `caverns.js` rules a place shares.
+- Rides are one list of things. `ask` is a moment for one person (Y in time, or somebody asks them), `fork` picks which things are there afterwards.
+- Two players: whoever is more than 24 meters behind is brought along. If one of them holds down a plate, that hero stays and the player becomes somebody near the other (`leavePost`). A beat with `alone` switches this off.
+- One-button controls on Easy: X does whatever fits (`simple()` in `heroes.js`).
+
+## Pictures (`src/view`)
+
+- `kit.js` is the box of tools for a place; each place has its own file with `SEE` (solids), `PART`, `PROP` and `DRESS` (scenery): `woods`, `wild`, `deep`, `canopy`, `tangle`, `vine`.
+- `air.js` holds the light for each look id (`OVER`, and `AS` for a look that is another one with changes). Gold means "can be broken now, by somebody else". Purple belongs to the Binding.
+- `moments.js` answers events with effects, `director.js` picks shots in scenes, `camera.js` follows play. `game.show(seconds, path)` is a short flight.
+- `warm.js` draws everything once before a chapter starts, so that the first fight does not freeze.
+- In `onBeforeCompile`, code put before an `#include` must end with a new line.
+
+## Checks
+
+- `npm run check`, `npm test`, `npm run bots -- 1.1` are quick. `npm run watch -- <chapter> out.jpg` draws what a bot does, `npm run film -- <scene> out.jpg` draws a scene, `npm run audio:check -- --mix <chapter>` measures loudness.
+- The cloud machine has no graphics chip: a drawn frame takes 2 to 3 seconds. It says nothing about frames a second. `bench.html` measures speed on a real machine.
+- `src/chapters/lab.js` has one of everything (`?ch=lab`).
