@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { AIR, Light, lookOf } from './air.js';
 import { Screen, LEVEL } from './screen.js';
-import { Kit } from './kit.js';
+import { Kit, SHAPE } from './kit.js';
 import './woods.js';
 import './wild.js';
 import './deep.js';
@@ -12,7 +12,7 @@ import './vine.js';
 import './cavern.js';
 import './golem.js';
 import './warmdoor.js';
-import './ashslope.js'; import './works.js'; import './rails.js'; import './forge.js'; import './dark.js'; import './frost.js'; import './frostvillage.js'; import './frostriver.js'; import './frostpass.js'; import './frostgallery.js'; import './frosthall.js';
+import './ashslope.js'; import './works.js'; import './rails.js'; import './forge.js'; import './dark.js'; import './frost.js'; import './frostvillage.js'; import './frostriver.js'; import './frostpass.js'; import './frostgallery.js'; import './frosthall.js'; import './frostslope.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
 import { Camera } from './camera.js';
@@ -104,4 +104,4 @@ function makeShot(v, o) {
   if (o.k === 'snow') { const m = new THREE.Mesh(new THREE.SphereGeometry(.17, 12, 8), new THREE.MeshStandardMaterial({ color: 0xeaf3ff, roughness: .9 })); g.add(m); return { o: g }; }
   return { o: g, tick: (s) => { fx.one(s.x, s.y, s.z, 0, 0, 0, { c: [4.5, 2.4, .8], life: .1, size: .55 }); for (let i = 0; i < 2; i++) fx.one(s.x, s.y, s.z, (Math.random() - .5) * 1.5, (Math.random() - .5) * 1.5, (Math.random() - .5) * 1.5, { k: 6, c: [3.4, 1.2, .3], life: .28, size: .3 }); } };
 }
-function makeBlock(v, b) { const m = new THREE.Mesh(block(b.r * 2, b.h, b.r * 2, { cut: b.k === 'ice' ? .1 : .07, wob: .05, n: 3 }), v.kit.mat(b.k === 'ice' ? 'ice' : b.look || 'stone')); m.castShadow = m.receiveShadow = true; return m; }
+function makeBlock(v, b) { if (SHAPE[b.look]) return SHAPE[b.look](v.kit, b); const m = new THREE.Mesh(block(b.r * 2, b.h, b.r * 2, { cut: b.k === 'ice' ? .1 : .07, wob: .05, n: 3 }), v.kit.mat(b.k === 'ice' ? 'ice' : b.look || 'stone')); m.castShadow = m.receiveShadow = true; return m; }

@@ -10,7 +10,7 @@ import { buildRide } from './rides.js';
 import { maker, seedOf } from '../core/rng.js';
 import { block, join } from './shapes.js';
 import { live } from '../sim/world.js';
-export const SEE = {}, PART = {}, DRESS = {}, GROUND = {};      // filled by the kits of each place
+export const SEE = {}, PART = {}, DRESS = {}, GROUND = {}, SHAPE = {};      // filled by the kits of each place
 const MATS = {
   stone: () => surface('blocks', { scale: .42, top: 'moss', lo: .55, hi: .95, topK: .8 }), drystone: () => surface('cobble', { scale: .5, top: 'moss', lo: .5, hi: .9 }), rock: () => surface('rock', { scale: .33, top: 'moss', lo: .28, hi: .62 }), barerock: () => surface('rock', { scale: .33 }), bark: () => surface('bark', { scale: .36, top: 'moss', lo: .5, hi: .95, bump: 1.5 }), log: () => surface('bark', { scale: .5, top: 'moss', lo: .35, hi: .75 }),
   needles: () => leafy(leafTex('bough'), { cut: .36, thru: .75, still: true }),
