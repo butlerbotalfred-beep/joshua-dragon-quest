@@ -12,7 +12,7 @@ const P = {
 };
 export const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n] || P.goal}"/></svg>`;
 export const NAMES = { dash: 'Dash', windRun: 'Wind Run', spark: 'Spark', littleSun: 'Little Sun', frost: 'Frost', icePath: 'Ice Path', slam: 'Ground Slam', lift: 'Lift', gale: 'Gale', greatFlame: 'Great Flame', greatFreeze: 'Great Freeze', mightyPush: 'Mighty Push', iceBlock: 'Ice Block', upYouGo: 'Up You Go', comet: 'Comet', cloud: 'Cloud', forge: 'Forge', skate: 'Skate', allTogether: 'All Together', hand: 'Take a hand', use: 'Use it', putdown: 'Put it down', stay: 'Stay here', heavy: 'Heavy strike', crawl: 'Crawl', holdHands: 'Hold hands' };
-export const HERO = { joshua: 'Joshua', daniel: 'Daniel', vanessa: 'Vanessa', michael: 'Michael' };
+export const HERO = { joshua: 'Joshua', daniel: 'Daniel', vanessa: 'Vanessa', michael: 'Michael', speedy: 'Speedy', ember: 'Ember', frosty: 'Frosty', samson: 'Samson' };
 // who speaks, and whose picture stands beside the words
 export const FACE = { KEEPER: 'keeper', NARRATOR: 'keeper', RENEE: 'renee', DRAGON: 'dragon', JOSHUA: 'joshua', DANIEL: 'daniel', VANESSA: 'vanessa', MICHAEL: 'michael', BAKER: 'baker', FIDDLER: 'fiddler', GIRL: 'townswoman', 'GIRLS FATHER': 'townsman', PAINTER: 'painter' };
 export const SAID = { KEEPER: 'The Keeper', NARRATOR: 'The Keeper', RENEE: 'Renee', DRAGON: 'The Dragon', JOSHUA: 'Joshua', DANIEL: 'Daniel', VANESSA: 'Mama', MICHAEL: 'Dad', BAKER: 'The baker', FIDDLER: 'The fiddler', GIRL: 'The girl', 'GIRLS FATHER': 'Her father', PAINTER: 'The painter' };

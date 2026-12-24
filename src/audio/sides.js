@@ -14,7 +14,18 @@ const HURRY = { tree: [[43, 59, 62, 67], [42, 57, 62, 66], [40, 59, 64, 67], [48
 const AIRS = { tree: [[74, 71, 67, 71], [69, 66, 69, 74], [71, 67, 71, 76], [76, 72, 67, 72]], woods: [[71, 67, 64, 67], [72, 67, 64, 67], [69, 64, 60, 64], [66, 63, 66, 71]], castle: [[70, 67, 62, 67], [70, 67, 63, 67], [72, 67, 63, 67], [69, 66, 62, 66]] };
 // twelve small stones going downstairs: three to a beat, always falling, never quite landing
 const TUMBLE = [[43, 74, 71, 67, 71, 67, 62], [40, 71, 67, 64, 67, 64, 59], [36, 72, 67, 64, 67, 64, 60], [38, 74, 69, 66, 69, 66, 62]];
+// a music box on its toes: one beat at a time, so that it can stop between two notes when a plate stops
+const TOES = [[79, 0, 74, 0], [77, 0, 74, 70], [79, 0, 75, 0], [74, 72, 70, 0], [75, 0, 72, 0], [74, 0, 70, 67], [69, 0, 72, 0], [74, 0, 0, 0]], UNDER = [43, 50, 48, 55, 39, 46, 38, 50];
+const nearest = (g) => { const T = g.def.tip, h = g.leader(); if (!T || g.s.beat.i !== 2 || g.s.beat.st !== 'on') return -1; let k = -1, best = 99; T.eyes.forEach((e, i) => { const d = Math.hypot(e.x - h.x, e.z - h.z) * (T.before(i, h.x, h.z) ? .5 : 1); if (d < best) { best = d; k = i; } }); return k; };
 const TUNES = {
+  s5: {
+    beats: 1, tempo: (g) => (g.s.mount ? 168 + 3 * Math.min(12, g.s.mount.sp || 0) : g.s.vars.rail ? 190 : g.s.vars.pan && g.s.vars.pan.in ? 104 : 126),
+    hold: (g) => { const k = nearest(g), t = g.s.vars.tip, i = g.s.beat.i; return !!g.s.scene || i < 1 || i > 4 || i === 3 && g.s.parts.jug.st === 'going' || t && t.basket > 0 || k >= 0 && g.def.tip.doing(g, k).k !== 'work'; },
+    bar: (s, g, n) => {
+      const b = n % 4, r = Math.floor(n / 4) % 8, ride = !!g.s.mount, pan = g.s.vars.pan && g.s.vars.pan.in, out = [], m = TOES[r][b]; if (m) out.push([0, 'box', m, .8, ride ? .24 : .2]); if (b % 2 === 0) out.push([0, 'low', UNDER[r] + (b ? 7 : 0), .2, .2]); else out.push([0, 'harp', UNDER[r] + 19, .2, .13]);
+      if (pan) out.push([0, 'drum', b % 2 ? 50 : 45, .2, .2]); if (ride) { out.push([.5, 'harp', UNDER[r] + 24 + (b % 2 ? 3 : 0), .3, .14]); if (b % 2) out.push([0, 'drum', 48, .2, .16]); if (r > 3 && m) out.push([0, 'flute', m - 12, .8, .1]); } return out;
+    },
+  },
   s3: {
     beats: 6, tempo: (g) => { const b = g.s.vars.ball, r = b && b.run; return r ? 230 + 8 * Math.min(18, r.sp) : 190 + 5 * (b ? b.n : 0); }, hold: (g) => { const b = g.s.vars.ball; return !!g.s.scene || g.s.beat.i < 1 || g.s.beat.i > 5 || !b || b.lost > 0; },
     bar: (s, g, n) => {
@@ -52,7 +63,17 @@ function song(s, bars, k, voices, after = .3) { let t = after; for (const b of b
 // ---- what happens in them
 const DOOR = { hide: () => {}, look: (s, e) => { s.at('latch', e, -9, .9); s.at('creak', e, -9, 1.15, 'world', .12); }, pause: (s, e) => { s.at('creak', e, -12, 1.3); s.at('knock', e, -11, .8, 'world', .5); }, done: (s, e) => { s.at('creak', e, -12, 1.25); s.at('knock', e, -10, .75, 'world', .45); s.at('latch', e, -13, 1.1, 'world', .7); later(s, 'harp', 67, 1, 2, .2); later(s, 'harp', 74, 1.18, 2, .16); } };
 const SONG = (s) => TUNE[(s.side.bell = (s.side.bell ?? -1) + 1) % TUNE.length];
+// a hatchling has something to say: which of them is heard in how high it says it
+const PIP = { joshua: 1.05, daniel: 1.3, vanessa: 1.15, michael: .72 };
 const MINE = {
+  // the plates tell everything: while one is being dried nobody is looking
+  s5: {
+    tidy: (s, e) => { if (e.i !== nearest(s.g)) return; const p = P(e, s); if (e.k === 'turn') { s.at('clink', p, -13, .75); later(s, 'low', 42, .02, .5, .3); } else if (e.k === 'look') s.at('step-stone', p, -17, .8); else { s.at('clink', p, -17, 1.1); s.at('step-stone', p, -20, .85, 'world', .1); } },
+    noticed: (s, e) => { s.at('chick-squeak', P(e, s), -11, 1.2); [55, 54].forEach((n, i) => later(s, 'low', n - 12, i * .2, .22, .34)); }, tidied: (s, e) => { s.at('cloth', P(e, s), -8, .8); s.at('chick-squeak', P(e, s), -9, .9, 'world', .2); s.at('creak', P(e, s), -14, 1.4, 'world', .75); s.at('thump', P(e, s), -14, 1.4, 'world', .8); [62, 58, 55].forEach((n, i) => later(s, 'box', n, .8 + i * .14, .7, .2)); }, basketout: (s, e) => { s.at('creak', P(e, s), -15, 1.6); s.at('chick', P(e, s), -13, 1.1, 'world', .15); },
+    railon: (s, e) => { s.at('chick-twitter', P(e, s), -11, 1.1); s.at('cloth', P(e, s), -12, 1.2); }, railoff: (s, e) => { s.at('whoosh', P(e, s), -13, 1.4); s.at('chick-squeak', P(e, s), -9, 1.3); }, railland: (s, e) => { for (let i = 0; i < 4; i++) s.at('body', P(e, s), -14 - i, 1.7 - i * .1, 'world', i * .13); s.at('chick-sneeze', P(e, s), -13, 1.2, 'world', .9); },
+    panin: (s, e) => { s.at('clink', P(e, s), -7, .45); s.at('iron-slam', P(e, s), -22, 2.2); s.at('chick', P(e, s), -19, .8, 'world', .5); }, panstep: (s, e) => { s.at('clink', P(e, s), -24, .5 + Math.random() * .08); for (let i = 0; i < 3; i++) s.at('step-stone', P(e, s), -24, 1.9, 'world', i * .07); }, panout: (s, e) => { s.at('iron-slam', P(e, s), -17, 1.9); s.at('clink', P(e, s), -9, .42, 'world', .05); s.at('chick-twitter', P(e, s), -15, 1.1, 'world', .5); },
+    ridehit: (s, e) => { const p = P(e, s); s.at(e.look === 'slipper' ? 'cloth' : e.look === 'spilledmarbles' ? 'clink' : 'knock', p, -8, .9); s.at('clink', p, -10, .7, 'world', .06); s.at('splash', p, -19, 1.7, 'world', .1); s.at('chick-squeak', p, -12, 1.2, 'world', .12); },
+  },
   s3: {
     // each cousin has a note, one higher than the last
     cousin: (s, e) => { const p = P(e, s), n = [55, 59, 62, 64, 67, 69, 71, 74, 76, 79, 83][(e.n - 1) % 11]; s.at('knock', p, -9, 1.25); s.at('clink', p, -15, .8, 'world', .05); later(s, 'box', n, .04, 1.4, .34); later(s, 'harp', n - 12, .1, 1.8, .2); if (e.n === 4 || e.n === 8) { s.at('stone-grind', p, -14, 1.3, 'world', .1); [43, 50, 55].forEach((m, i) => later(s, 'low', m, .15 + i * .1, 1.6, .26)); } if (e.n === 11) [67, 71, 74, 79].forEach((m, i) => later(s, 'bell', m, .3 + i * .13, 2.6, .13)); },
@@ -109,6 +130,19 @@ export function sided(all) {
 
 // ---- what goes on all the time
 const STEP = {
+  // a cloth going round a plate, a house asleep, and four small dragons trying to be quiet
+  s5: (s, g, S, dt) => {
+    const h = g.leader(), i = g.s.beat.i, t = g.s.beat.t, was = S.t ?? 0, at = (x) => was < x && t >= x, st = (id) => g.s.parts[id].st, M = g.s.mount, up = { x: h.x, y: h.y + 3, z: h.z }; S.t = t; const turned = (id, to) => { const k = 'p' + id, q = st(id), y = S[k] !== undefined && S[k] !== q && q === to; if (to) return y; S[k] = q; return y; };
+    if (i === 3) { const J = g.def.pantry; if (turned('cup', 'over')) { s.at('clink', J.CUP, -8, .8); s.at('pour', J.CUP, -10, 1.1, 'world', .15); } if (turned('jug', 'going')) { s.at('stone-grind', J.JUG, -13, 1.5); s.at('skate', J.LIP, -10, .8, 'world', 1.3); [79, 77, 74, 72, 70, 67, 65, 62].forEach((n, k) => later(s, 'box', n, 1.2 + k * .17, .5, .2)); } if (turned('jug', 'down')) { s.at('clink', J.TRAY, -7, .5); s.at('iron-slam', J.TRAY, -20, 1.8); s.at('chick-twitter', J.TRAY, -13, 1.1, 'world', .6); later(s, 'harp', 67, .5, 1.6, .2); later(s, 'harp', 74, .68, 1.6, .2); } } for (const id of ['cup', 'jug']) turned(id);
+    if (!g.s.scene) {
+      const k = nearest(g); if (k >= 0 && g.def.tip.doing(g, k).k === 'work') { S.wipe = (S.wipe || 0) - dt; if (S.wipe <= 0) { S.wipe = .62; const e = g.def.tip.eyes[k]; s.at('cloth', { x: e.x, y: 4, z: e.z }, -21, 1.5 + .2 * Math.random()); } } else S.wipe = .2;
+      if (M) { S.slide = (S.slide || 0) - dt; if (S.slide <= 0) { S.slide = .55; s.at('cloth', h, -25 + Math.min(8, M.sp), .6); if (Math.random() < .4) s.at('clink', h, -27, 1.5); } } if (g.s.vars.rail) { S.slide = (S.slide || 0) - dt; if (S.slide <= 0) { S.slide = .3; s.at('cloth', h, -17, 1.3); } }
+      S.tick = (S.tick || 0) - dt; if (S.tick <= 0) { S.tick = 1; if (i < 3 && h.z < 77) s.at('knock', { x: -4, y: 2, z: 68 }, -29, S.tock ? 1.9 : 2.1); S.tock = !S.tock; } S.talk = (S.talk ?? 6) - dt; if (S.talk <= 0) { S.talk = 7 + Math.random() * 7; if (k < 0 || g.def.tip.doing(g, k).k === 'work') { const q = g.heroes[Math.floor(Math.random() * 4)]; s.at(q.id === 'michael' ? 'chick-coo' : 'chick', q, -21, PIP[q.id]); } } return;
+    }
+    if (g.s.beat.st !== 'on') return; const steps = (list) => { for (const x of list) if (at(x)) s.at('step-stone', up, -14, .8); };
+    if (i === 0) { if (at(1.4)) s.at('chick-coo', h, -21, .8); if (at(4.8)) s.at('snuffle', h, -25, 1.8); ['joshua', 'daniel', 'vanessa', 'michael'].forEach((id, n) => { if (at(14.4 + n * .45)) s.at(id === 'michael' ? 'chick-coo' : 'chick', g.s.heroes[id], -15, PIP[id]); }); if (at(17)) for (const [k, n] of [67, 70, 74, 79].entries()) later(s, 'box', n, k * .16, 1, .2); return; }
+    steps([1, 1.7, 2.4, 3.1, 21.3, 22, 22.7, 23.4]); if (at(.2)) s.at('chick-squeak', h, -15, 1.1); if (at(4)) s.at('cloth', up, -17, .9); if (at(7.4)) s.at('chick', h, -25, 1.3); if (at(11.8)) { s.at('clink', up, -14, .55); s.at('cloth', up, -18, .8); } if (at(14.4)) s.at('pour', h, -9, 1.25); if (at(16)) s.at('pour', h, -11, 1.35); if (at(19.6)) s.at('clink', h, -13, .55); if (at(23.6)) { s.at('latch', up, -14, .9); s.at('creak', up, -14, .8, 'world', .15); } if (at(26)) s.at('chick-twitter', h, -16, 1); if (at(30)) S.end = song(s, melody('A', 'hers').slice(0, 4), .74, [['box', 0, .16], ['harp', -12, .12]], .2); if (S.new && S.line === 's5b-02') { s.at('chick-coo', null, -19, .8, 'world', 2.2); song(s, melody('A', 'hers').slice(4), .74, [['box', 0, .16], ['harp', -12, .14], ['low', -24, .08]], 2.6); }
+  },
   // stone rolling on stone, lumpier with every cousin; and at the end the hand, and the breath of somebody the size of a hill
   s3: (s, g, S, dt) => {
     const h = g.leader(), b = g.s.vars.ball, i = g.s.beat.i, v = Math.hypot(h.vx, h.vz), r = b && b.run, sp = r ? r.sp : v; if (!b) return;
@@ -150,4 +184,4 @@ const STEP = {
 export function aside(s, g, dt) {
   if (!STEP[g.def.id] || !g.s.beat) return; const S = s.side && s.side.g === g ? s.side : (s.side = { g, n: 0, line: '' }), id = g.s.scene && g.s.scene.lines ? g.s.scene.lines[g.s.scene.n] || '' : g.s.saying ? g.s.saying.id : ''; S.new = id !== S.line; S.line = id; tune(s, g); STEP[g.def.id](s, g, S, dt);
 }
-export const SIDE_PLAN = { s1: { track: null, fight: null, beds: ['woods-night'], echo: 'woods', score: ['harp'], owls: .5, quiet: 1 }, s2: { track: null, fight: null, beds: ['wind', 'woods-night'], echo: 'none', score: ['harp'], owls: .4, quiet: 1 }, s3: { track: null, fight: null, beds: ['deep', 'forge'], echo: 'cavern', score: ['box'], owls: 0, quiet: 1 }, s4: { track: null, fight: null, beds: ['high'], echo: 'none', score: ['box'], owls: 0, quiet: 1 } };
+export const SIDE_PLAN = { s1: { track: null, fight: null, beds: ['woods-night'], echo: 'woods', score: ['harp'], owls: .5, quiet: 1 }, s2: { track: null, fight: null, beds: ['wind', 'woods-night'], echo: 'none', score: ['harp'], owls: .4, quiet: 1 }, s3: { track: null, fight: null, beds: ['deep', 'forge'], echo: 'cavern', score: ['box'], owls: 0, quiet: 1 }, s4: { track: null, fight: null, beds: ['high'], echo: 'none', score: ['box'], owls: 0, quiet: 1 }, s5: { track: null, fight: null, beds: ['indoors'], echo: 'cottage', score: ['box'], owls: .15, quiet: 1 } };

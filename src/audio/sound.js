@@ -14,6 +14,8 @@ import { festive, YARD_PART, YARD_TUNES, evening } from './festival.js';
 import { sided, aside } from './sides.js';
 import { HEROES, T } from '../sim/tune.js';
 const COARSE = globalThis.matchMedia && matchMedia('(pointer:coarse)').matches;
+// four hatchlings on a kitchen floor: quick, light, and a little scratchy
+const CLAWS = { n: .62, v: -24, r: 1.9 };
 const FEET = { joshua: { v: -23, r: 1.16, n: 1.9 }, daniel: { v: -26, r: 1.3, n: 1.55 }, vanessa: { v: -23, r: 1, n: 2.1 }, michael: { v: -19, r: .84, n: 2.4 } };
 const STEP = { leaves: 'leaves', grass: 'grass', earth: 'earth', path: 'earth', moss: 'grass', wood: 'wood', stone: 'stone', snow: 'snow', ice: 'ice', water: 'water', ash: 'earth', rock: 'stone' };
 const BODY = { runner: 1.25, tickler: 1.5, wolf: 1.1, moths: 1.7, guard: .9, archer: 1.1, snapper: 1.2, weaver: .8, clinker: 1.3, bellman: .7, snowling: 1.2, rider: .75, ledgeling: .8, choir: 1.4, giant: .6, twin: .7 };
@@ -104,7 +106,7 @@ export class Sound {
   // the feet: one step for each stretch of ground, by the size of the leg and what it lands on
   steps(g, dt) {
     if (g.def.guise) return;   // somebody else's feet
-    for (const id of HEROES) { const h = g.s.heroes[id], F = FEET[id], v = Math.hypot(h.vx, h.vz), q = this.feet[id] = this.feet[id] || { d: 0 }; if (!h.on || h.caught || v < .5) { q.d = F.n * .3; continue; } const len = F.n * (v > 3 ? .62 : .4); q.d += v * dt; if (q.d < len) continue; q.d -= len; const wet = h.wet > .05, k = wet ? 'water' : STEP[h.surf] || (g.def.id[0] === '1' || g.def.id === '0' ? 'leaves' : 'stone'); this.mix.play('step-' + k, { p: h, v: F.v + (v > 3 ? 4 : 0) - (g.isPlayer(id) ? 0 : 4), rate: F.r, wet: .3 }); }
+    for (const id of HEROES) { const h = g.s.heroes[id], F = g.def.little ? CLAWS : FEET[id], v = Math.hypot(h.vx, h.vz), q = this.feet[id] = this.feet[id] || { d: 0 }; if (!h.on || h.caught || v < .5) { q.d = F.n * .3; continue; } const len = F.n * (v > 3 ? .62 : .4); q.d += v * dt; if (q.d < len) continue; q.d -= len; const wet = h.wet > .05, k = wet ? 'water' : STEP[h.surf] || (g.def.id[0] === '1' || g.def.id === '0' ? 'leaves' : 'stone'); this.mix.play('step-' + k, { p: h, v: F.v + (v > 3 ? 4 : 0) - (g.isPlayer(id) ? 0 : 4), rate: F.r, wet: .3 }); }
     for (const f of g.s.foes) { if (f.gone || f.hidden || f.h < 1.9) continue; const v = Math.hypot(f.vx, f.vz), q = this.feet[f.id] = this.feet[f.id] || { d: 0 }; q.d += v * dt; if (q.d > f.h * .55) { q.d = 0; this.at('thump', f, -15 + Math.min(6, f.h * 2), BODY[f.kind] || .8); } }
   }
   // the air going by: on anything ridden, on a Wind Run, in a glide

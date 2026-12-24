@@ -1,0 +1,289 @@
+{
+ "at": "2026-12-24T21:28:35.756Z",
+ "commit": "82fef1a+",
+ "runs": [
+  {
+   "id": "s5",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.24,
+   "wall": 1.64,
+   "speed": 155,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 17.7,
+    "1": 35.1,
+    "2": 43.2,
+    "3": 47.4,
+    "4": 64.7,
+    "5": 44.2
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 3,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 65,
+   "hash": 1732308107,
+   "cps": [
+    [
+     2,
+     52.8
+    ],
+    [
+     3,
+     98.3
+    ],
+    [
+     4,
+     145.7
+    ],
+    [
+     5,
+     210.4
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "placed": 8,
+    "scene": 2,
+    "line": 5,
+    "sceneEnd": 2,
+    "beatdone": 6,
+    "land": 10,
+    "together": 3,
+    "part": 13,
+    "thrown": 2,
+    "step": 12,
+    "jump": 20,
+    "caughtup": 7,
+    "gift": 10,
+    "climbup": 2,
+    "railon": 1,
+    "railoff": 1,
+    "railland": 1,
+    "solved": 3,
+    "checkpoint": 4,
+    "goal": 2,
+    "tidy": 58,
+    "use": 1,
+    "panin": 1,
+    "panstep": 13,
+    "panout": 1,
+    "cometend": 1,
+    "swap": 4,
+    "slam": 3,
+    "shot": 5,
+    "shotend": 5,
+    "ridehit": 5,
+    "ridejump": 5,
+    "rideland": 7,
+    "rideramp": 2,
+    "rideduck": 2,
+    "ridefork": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "s5",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.31,
+   "wall": 1.33,
+   "speed": 149,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 17.7,
+    "1": 20.1,
+    "2": 37,
+    "3": 22.6,
+    "4": 55.8,
+    "5": 44.2
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 3,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 56,
+   "hash": 681321425,
+   "cps": [
+    [
+     2,
+     37.8
+    ],
+    [
+     3,
+     75.7
+    ],
+    [
+     4,
+     98.3
+    ],
+    [
+     5,
+     154.1
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "placed": 8,
+    "scene": 2,
+    "line": 5,
+    "sceneEnd": 2,
+    "beatdone": 6,
+    "land": 11,
+    "together": 3,
+    "part": 13,
+    "thrown": 2,
+    "step": 12,
+    "jump": 74,
+    "gift": 5,
+    "railon": 1,
+    "railoff": 1,
+    "railland": 1,
+    "solved": 3,
+    "checkpoint": 4,
+    "goal": 2,
+    "tidy": 60,
+    "climbup": 1,
+    "caughtup": 3,
+    "use": 1,
+    "panin": 1,
+    "panstep": 13,
+    "panout": 1,
+    "swap": 3,
+    "cometend": 1,
+    "slam": 3,
+    "ridehit": 5,
+    "ridejump": 4,
+    "rideland": 6,
+    "rideduck": 3,
+    "rideedge": 1,
+    "rideramp": 2,
+    "ridefork": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "s5",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.03,
+   "wall": 1.36,
+   "speed": 134,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 17.7,
+    "1": 15.6,
+    "2": 36,
+    "3": 17.5,
+    "4": 49.9,
+    "5": 44.2
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 3,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 50,
+   "hash": 3257785802,
+   "cps": [
+    [
+     2,
+     33.3
+    ],
+    [
+     3,
+     70.2
+    ],
+    [
+     4,
+     87.7
+    ],
+    [
+     5,
+     137.6
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "placed": 8,
+    "scene": 2,
+    "line": 5,
+    "sceneEnd": 2,
+    "beatdone": 6,
+    "land": 10,
+    "together": 3,
+    "part": 13,
+    "thrown": 2,
+    "step": 12,
+    "jump": 65,
+    "gift": 5,
+    "railon": 1,
+    "railoff": 1,
+    "railland": 1,
+    "solved": 3,
+    "checkpoint": 4,
+    "goal": 2,
+    "tidy": 70,
+    "climbup": 1,
+    "caughtup": 3,
+    "use": 1,
+    "panin": 1,
+    "panstep": 13,
+    "panout": 1,
+    "swap": 3,
+    "slam": 3,
+    "cometend": 1,
+    "ridehit": 4,
+    "ridejump": 5,
+    "rideland": 7,
+    "rideduck": 3,
+    "rideedge": 2,
+    "rideramp": 2,
+    "ridefork": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

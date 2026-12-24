@@ -17,8 +17,10 @@ vec4 tri(sampler2D t, vec3 p, vec3 b){ return texture2D(t,p.zy)*b.x+texture2D(t,
 vec3 triN(sampler2D t, vec3 p, vec3 b, vec3 n, float k, out float r){ vec4 x=texture2D(t,p.zy),y=texture2D(t,p.xz),z=texture2D(t,p.xy); r=x.z*b.x+y.z*b.y+z.z*b.z; vec2 a=x.xy*2.0-1.0,c=y.xy*2.0-1.0,d=z.xy*2.0-1.0; return normalize(n+k*(vec3(0.0,a.y,a.x)*b.x+vec3(c.x,0.0,-c.y)*b.y+vec3(d.x,d.y,0.0)*b.z)); }`;
 // A surface laid over whatever stands there by its place in the world, with something settled on top: moss, snow, ash, leaves.
 //   surface('blocks', { scale: .4, top: 'moss', lo: .3, hi: .7 })
+// how many times larger than life the thing is that wears the material: its grain grows with it (see whileasleep.js)
+export const grain = { by: 1 };
 export function surface(name, o = {}) {
-  const m = new THREE.MeshStandardMaterial({ color: o.color || 0xffffff, roughness: 1, metalness: o.metal || 0, side: o.side || THREE.FrontSide }), S = o.scale || .4, k = o.bump ?? .9, uv = !!o.uv; for (const n of [name, o.top]) if (n) { color(n); bumps(n); }
+  const m = new THREE.MeshStandardMaterial({ color: o.color || 0xffffff, roughness: 1, metalness: o.metal || 0, side: o.side || THREE.FrontSide }), S = (o.scale || .4) / grain.by, k = o.bump ?? .9, uv = !!o.uv; for (const n of [name, o.top]) if (n) { color(n); bumps(n); }
   patch(m, (s) => {
     worldSpace(s); Object.assign(s.uniforms, { sC: { value: color(name) }, sN: { value: bumps(name) } }); if (o.top) Object.assign(s.uniforms, { tC: { value: color(o.top) }, tN: { value: bumps(o.top) } });
     if (uv) s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvU=uv;');
