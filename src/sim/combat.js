@@ -7,7 +7,7 @@ const HEAVY = { slam: 1, heavy: 1, throw: 1, iceBlock: 1, upYouGo: 1, forge: 1, 
 const REACT = {}; for (const [k, r] of Object.entries(T.reactions)) REACT[[...r.marks].sort().join()] = k;
 
 export function hurtFoe(g, f, dmg, kind, by, mark) {
-  if (f.gone || f.hidden || f.stone) { if (f.stone) g.ev('clink', { id: f.id }); return false; }
+  if (f.own && f.cracked) return false; if (f.gone || f.hidden || f.stone) { if (f.stone) g.ev('clink', { id: f.id }); return false; }
   const s = g.s, player = g.isPlayer(by), h = s.heroes[by], fight = s.fight;
   if (f.block && !f.soft && !HEAVY[kind] && h && Math.abs(wrap(yawTo(f.x, f.z, h.x, h.z) - f.face)) < 1.05) { g.ev('blocked', { id: f.id, by }); dmg *= .08; mark = null; }
   if (fight && !player) { const all = fight.dp + fight.dc; if (fight.dc > 14 && fight.dc / all > dv(s, 'familyShare') - .03) dmg *= .12; }

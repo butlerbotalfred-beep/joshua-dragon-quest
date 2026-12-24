@@ -8,7 +8,7 @@ const G = T.together;
 // what RB would do now with somebody near: { k, who } or null. The HUD shows it.
 export function offer(g, h) {
   const s = g.s; if (h.caught || s.scene && s.scene.lock) return null; let best = null;
-  for (const o of g.heroes) { if (o === h || o.caught || o.carry || g.isPlayer(o.id) && dist(o, h) > 3.5 || dist(o, h) > G.call) continue; const k = pairMove(h.id, o.id); if (!k || !s.known.includes(k) || s.cdT[k] > 0) continue; const w = want(g, h, k), d = dist(o, h) - w * 20; if (!best || d < best.d) best = { k, who: o.id, d, w }; }
+  for (const o of g.heroes) { if (o === h || o.caught || o.carry || g.isPlayer(o.id) && dist(o, h) > 3.5 || dist(o, h) > 14) continue; const k = pairMove(h.id, o.id); if (!k || !s.known.includes(k) || s.cdT[k] > 0) continue; const w = want(g, h, k); if (dist(o, h) > (w === 1 ? 14 : G.call)) continue; const d = dist(o, h) - w * 20; if (!best || d < best.d) best = { k, who: o.id, d, w }; }
   if (best && !best.w && !g.fighting()) return s.known.includes('iceBlock') && best.k === 'iceBlock' ? best : best.k === 'skate' || best.k === 'cloud' ? best : null; return best;
 }
 // a move that something nearby is waiting for comes first

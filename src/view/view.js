@@ -53,7 +53,7 @@ export class View {
   before() { for (const id of HEROES) { const h = this.g.s.heroes[id], p = this.heroes[id].prev; p.x = h.x; p.y = h.y; p.z = h.z; } for (const f of this.g.s.foes) { const v = this.foes.get(f.id); if (v) { v.prev = v.prev || {}; v.prev.x = f.x; v.prev.y = f.y; v.prev.z = f.z; } } }
   talker() { const k = this.director.talk; return k && k.p; }
   events(list) { this.extras.events(list); this.director.events(list); for (const e of list) this.moments.on(e); for (const e of list) { const h = this.heroes[e.id]; if (h) h.on(e); const f = this.foes.get(e.id); if (f) f.on(e); play(this, e); } }
-  who() { return this.g.s.players.map((p) => { const v = this.heroes[p.hero].b.root.position, h = this.g.s.heroes[p.hero]; return { x: v.x, y: v.y, z: v.z, on: h.on }; }); }
+  who() { const s = this.g.s, L = s.players.filter((p) => !s.heroes[p.hero].taken || s.players.length === 1); return (L.length ? L : s.players).map((p) => { const v = this.heroes[p.hero].b.root.position, h = this.g.s.heroes[p.hero]; return { x: v.x, y: v.y, z: v.z, on: h.on }; }); }
   // k: how far between the last two steps of the rules this picture lies
   update(dt, k = 1, draw = true) {
     const g = this.g, s = g.s; this.director.update(dt); for (const id of HEROES) this.heroes[id].update(g, s.heroes[id], k, dt, g.isPlayer(id)); s.heroes && HEROES.forEach((id, i) => AIR.aFeet.value[i].set(s.heroes[id].x, s.heroes[id].y, s.heroes[id].z, 1));

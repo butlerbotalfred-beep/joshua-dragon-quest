@@ -35,7 +35,8 @@ export const inCloud = (g, o) => g.s.clouds.some((c) => dist(c, o) < c.r);
 
 export function stepFoes(g, dt) {
   const s = g.s; let attackers = 0; for (const f of s.foes) if (!f.gone && !f.boss && (f.st === 'wind' || f.st === 'strike')) attackers++; s.atkGap = Math.max(0, (s.atkGap || 0) - dt); const tokens = dv(s, 'tokens') + (s.players.length > 1 && s.diff !== 'easy' ? 1 : 0), sp = dv(s, 'foeSpeed');
-  for (const f of s.foes) { if (f.gone) { f.gone += dt; continue; } if (f.hidden) continue; if (f.boss) continue;
+  for (const f of s.foes) { if (f.gone) { f.gone += dt; continue; } if (f.hidden) continue; if (f.boss || f.own) continue;   // own: a chapter moves this one by itself
+   
     const d = F[f.kind]; f.t += dt; if (f.soft && f.soft < s.t) f.soft = 0; if (f.mark && f.mark.until < s.t) f.mark = null;
     if (f.cracked) { f.cracked.t += dt; const heal = dv(s, 'crackHeals'); if (heal && f.cracked.t > T.shell.crackTime) { f.shell = f.max * heal; f.cracked = null; g.ev('mended', { id: f.id }); } }
     if (f.held > 0) { f.held -= dt; f.vx *= .8; f.vz *= .8; moveBody(g, f, dt); continue; }
