@@ -74,6 +74,7 @@ const aimAt = (g, h, r) => { const help = g.isPlayer(h.id) ? dv(g.s, 'aimHelp') 
 function light(g, h) { const S = T.strikes[h.id], i = h.chainT > g.s.t ? h.chain : 0; const f = aimAt(g, h, S.reach + 1.6), lunge = f && dist(f, h) > S.reach ? 5 : 1.5; h.act = { k: 'light', i, t: 0, d: S.gap + .12, hit: S.gap * .55, aim: 1, push: [Math.sin(h.face) * lunge, Math.cos(h.face) * lunge] }; h.chain = (i + 1) % S.light.length; h.chainT = g.s.t + S.gap + .55; g.ev('swing', { id: h.id, i }); }
 function heavy(g, h) { const H = T.strikes[h.id].heavy; aimAt(g, h, (H.range || H.reach || H.radius) + 1); h.act = { k: 'heavy', t: 0, d: H.wind + .3, hit: H.wind, slow: .1, aim: 1, root: true }; g.ev('windup', { id: h.id }); }
 function gift(g, h, k) {
+  if (g.def.noFlame && (k === 'spark' || k === 'littleSun') && g.def.noFlame(g, h)) { h.cd[k] = .6; g.ev('noflame', { id: h.id }); return; }
   if (!knows(g, k) || h.cd[k] > 0) { if (knows(g, k)) g.ev('notyet', { id: h.id, k }); return; } const G = T.gifts[k]; h.cd[k] = G.cooldown || .3; g.ev('gift', { id: h.id, k, x: h.x, y: h.y, z: h.z, face: h.face });
   if (k === 'dash') { const f = aimAt(g, h, G.dist); h.act = { k, t: 0, d: G.time, push: [Math.sin(h.face) * G.dist / G.time, Math.cos(h.face) * G.dist / G.time], safe: G.time + .1, hits: [] }; if (h.vy < 0) h.vy = 0; }
   else if (k === 'spark') { const f = aimAt(g, h, G.range); h.act = { k, t: 0, d: .3, hit: .12, slow: .5, aim: 1 }; }

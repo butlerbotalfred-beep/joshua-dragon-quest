@@ -19,6 +19,7 @@ export class Bot {
     if (s.scene && s.scene.lock) { inp.skip = this.skips ? 1 : 0; return inp; }
     if (this.press) { const q = this.press; q.t -= dt; if (q.t > 0) { if (q.b) inp[q.b] = 1; if (q.face !== undefined && q.t > q.len - .05) { inp.mx = Math.sin(q.face) * .16; inp.mz = Math.cos(q.face) * .16; } if (q.go) { inp.mx = q.go[0]; inp.mz = q.go[1]; } return inp; } this.press = null; }
     if (this.idle > 0) { this.idle -= dt; return inp; }
+    if (this.want && this.t > this.want.until) { (this.gaveUp = this.gaveUp || []).push(this.want.id); this.want = null; }
     const up = g.def.way && !g.fighting() && !s.scene && !this.want && g.def.way(g, h); if (up) { this.go(g, h, up.x, up.z, inp, .05); return inp; }   // back up to where the family is, for somebody who has come down
     const c = g.heroes.find((o) => o.caught && !o.taken && dist(o, h) < 9 && Math.abs(o.y - h.y) < 2.5); if (c && !h.caught) { if (dist(c, h) < 1.9) inp.rb = 1; else this.go(g, h, c.x, c.z, inp); return inp; }
     if (g.fighting()) { if (!s.boss) this.wait = this.o.wait; const b = g.def.beats[s.beat.i]; if (b.bot) { const r = b.bot(g, h, inp, this); if (r) return inp; } if (s.boss) { const w = clearOf(g, h, this.kind === 'child' ? .5 : .75); if (w && this.r() < this.o.dodge + .4) { inp.mx = w[0]; inp.mz = w[1]; if (s.boss.wind - s.boss.t < .22 && !this.press) this.hit('b', .06); return inp; } if (b.steps && !s.foes.some((f) => !f.gone && !f.hidden && dist(f, h) < 4.5)) return this.solve(g, h, b, inp); } return this.fight(g, h, inp); }
@@ -26,7 +27,7 @@ export class Bot {
     return this.walk(g, h, b, inp);
   }
   hit(b, len = .07, face) { this.press = { b, t: len, len, face }; }
-  go(g, h, x, z, inp, near = .35) { const dx = x - h.x, dz = z - h.z, d = Math.hypot(dx, dz); if (d < near) return true; const k = Math.min(1, d) * this.o.pace; inp.mx = dx / d * k; inp.mz = dz / d * k; const sp = Math.hypot(h.vx, h.vz); this.stuck = sp < .8 && h.on ? (this.stuck || 0) + 1 / 60 : 0; if (this.stuck > .4) { inp.a = 1; if (this.stuck > .7) { this.stuck = 0; this.press = { t: .35, len: .35, go: [Math.cos(this.r() * 6.28), Math.sin(this.r() * 6.28)] }; } } return false; }
+  go(g, h, x, z, inp, near = .35) { const dx = x - h.x, dz = z - h.z, d = Math.hypot(dx, dz); if (d < near) return true; const k = Math.min(1, d) * this.o.pace; inp.mx = dx / d * k; inp.mz = dz / d * k; const sp = Math.hypot(h.vx, h.vz); this.stuck = sp < .8 && h.on ? (this.stuck || 0) + 1 / 60 : 0; if (this.stuck > .4) { if (this.stuck < .43) this.press = { b: 'a', t: .32, len: .32, go: [dx / d, dz / d] }; if (this.stuck > .7) { this.stuck = 0; this.press = { t: .35, len: .35, go: [Math.cos(this.r() * 6.28), Math.sin(this.r() * 6.28)] }; } } return false; }
   // things to find beside the road: a child sees some, a family looks for them, a teenager only needs the goal
   seek(g, h, inp) {
     if (!this.o.explore && !(this.o.wander && this.r() < .3) || g.s.scene) return false; const q = this.want && g.s.parts[this.want.id].st === this.want.st ? this.want : null;

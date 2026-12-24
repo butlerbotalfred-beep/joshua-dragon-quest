@@ -7,13 +7,15 @@ import { groundAt, waterAt } from './world.js';
 import { moveOf, windOf } from './foes.js';
 import { clearOf } from './boss.js';
 const SLOT = { joshua: 1.6, daniel: 2.4, vanessa: 3.2, michael: 4 };
+const loose = (q) => q.surf === 'ice' && (!q.solid || q.solid.k === 'ice');      // ice that drifts or melts
 // a place with floor all round it, so that three people can stand there after each other
-const firm = (g, h) => [[.5, 0], [-.5, 0], [0, .5], [0, -.5]].every(([a, c]) => h.y - groundAt(g.world, g.s, h.x + a, h.z + c, h.y + .6).y < .9);
+const firm = (g, h) => !loose(groundAt(g.world, g.s, h.x, h.z, h.y + .3)) && [[.5, 0], [-.5, 0], [0, .5], [0, -.5]].every(([a, c]) => h.y - groundAt(g.world, g.s, h.x + a, h.z + c, h.y + .6).y < .9);
 export function stepTrail(g) { const s = g.s, l = g.leader(), tr = s.trail, q = tr[tr.length - 1]; if (!q || Math.hypot(q[0] - l.x, q[2] - l.z) > .6 || Math.abs(q[1] - l.y) > 1) { if (!q || l.on && firm(g, l)) { tr.push([l.x, l.y, l.z]); if (tr.length > 44) tr.shift(); } } }
 export function mind(g, h, dt) {
   const s = g.s, A = h.ai, inp = blank(), l = g.leader(); A.t = (A.t || 0) - dt; A.wait = Math.max(0, (A.wait || 0) - dt); if (A.q) { const q = A.q; q[1] -= dt; inp[q[0]] = q[1] > 0 ? 1 : 0; if (q[1] <= -.05) A.q = null; }
   const go = (x, z, near = .5, fast = 1) => { const dx = x - h.x, dz = z - h.z, d = Math.hypot(dx, dz); if (d < near) return d; const k = Math.min(1, d / 1.2) * fast; inp.mx = dx / d * k; inp.mz = dz / d * k; return d; };
   if (h.caught || s.scene && s.scene.lock) return inp;
+  if (s.beast && !s.boss && !s.fight) { const off = clearOf(g, h, .3 + .5 * dv(s, 'familyThink')); if (off) { inp.mx = off[0]; inp.mz = off[1]; return inp; } }
   if (A.asked) { const a = A.asked; if (a.x !== undefined) { if (go(a.x, a.z, .35) < .5) inp.mx = inp.mz = 0; } h.ai.hop = 0; return unstick(g, h, inp, dt, a); }
   // somebody is caught: nothing matters more
   const c = g.heroes.find((o) => o.caught && !o.taken && !(o.ai.saver && o.ai.saver !== h.id && s.heroes[o.ai.saver] && !s.heroes[o.ai.saver].caught && !g.isPlayer(o.ai.saver))); if (c) { if (!c.ai.saver || g.isPlayer(c.ai.saver) || s.heroes[c.ai.saver].caught) { const free = g.heroes.filter((o) => !o.caught && !g.isPlayer(o.id)).sort((a, b) => dist(a, c) - (a.id === 'joshua' ? 6 : 0) - dist(b, c) + (b.id === 'joshua' ? 6 : 0)); c.ai.saver = free[0] ? free[0].id : ''; } if (c.ai.saver === h.id) { if (go(c.x, c.z, 1.6) < 1.9) { inp.mx = inp.mz = 0; inp.rb = 1; } return inp; } }
@@ -22,20 +24,20 @@ export function mind(g, h, dt) {
   if (g.fighting()) return fight(g, h, dt, inp, go, l);
   // follow where the leader has really walked, so that every jump is one that worked
   const tr = s.trail, want = SLOT[h.id] * (s.hold && s.hold.on ? .35 : 1); h.ai.hop = 1; const D = dist(h, l);
-  if (D > want) { let k = tr.length - 1, acc = 0; while (k > 0) { acc += Math.hypot(tr[k][0] - tr[k - 1][0], tr[k][2] - tr[k - 1][2]); if (acc >= want) break; k--; } let bi = -1, bd = 1e9; for (let i = 0; i <= k; i++) { const e = Math.hypot(tr[i][0] - h.x, tr[i][2] - h.z) + Math.abs(tr[i][1] - h.y) * .6; if (e <= bd) { bd = e; bi = i; } } const to = tr[Math.min(k, bi + (bd < 1.4 ? 2 : 0))] || [l.x, l.y, l.z]; const side = { joshua: -.7, daniel: .9, vanessa: -1.25, michael: 1.5 }[h.id]; const a = Math.atan2(l.x - h.x, l.z - h.z), narrow = g.narrow(h) ? 0 : 1; go(to[0] + Math.cos(a) * side * narrow, to[2] - Math.sin(a) * side * narrow, .3, D > want + 2.5 ? 1 : .8); if (to[1] > h.y + .5 && h.on) inp.a = 1; }
+  if (D > want) { let k = tr.length - 1, acc = 0; while (k > 0) { acc += Math.hypot(tr[k][0] - tr[k - 1][0], tr[k][2] - tr[k - 1][2]); if (acc >= want) break; k--; } let bi = -1, bd = 1e9; for (let i = 0; i <= k; i++) { const e = Math.hypot(tr[i][0] - h.x, tr[i][2] - h.z) + Math.abs(tr[i][1] - h.y) * .6; if (e <= bd) { bd = e; bi = i; } } const side = { joshua: -.7, daniel: .9, vanessa: -1.25, michael: 1.5 }[h.id]; const a = Math.atan2(l.x - h.x, l.z - h.z), narrow = g.narrow(h) ? 0 : 1; let i = Math.min(k, bi + (bd < 2.3 ? 2 : 0)); while (i < k && i >= 0 && Math.hypot(tr[i][0] + Math.cos(a) * side * narrow - h.x, tr[i][2] - Math.sin(a) * side * narrow - h.z) < .6) i++; const to = tr[i] || [l.x, l.y, l.z]; go(to[0] + Math.cos(a) * side * narrow, to[2] - Math.sin(a) * side * narrow, .3, D > want + 2.5 ? 1 : .8); if (to[1] > h.y + .5 && h.on) inp.a = 1; }
   return unstick(g, h, inp, dt, null, l, D);
 }
 function unstick(g, h, inp, dt, ask, l, D) {
-  const A = h.ai, moving = Math.hypot(inp.mx, inp.mz) > .3; if (moving && Math.hypot(h.vx, h.vz) < 1 && h.on) A.stuck = (A.stuck || 0) + dt; else A.stuck = Math.max(0, (A.stuck || 0) - dt * 2);
+  const A = h.ai; if (g.s.vars.quiet && !ask) { const m = Math.hypot(inp.mx, inp.mz); if (m > .4) { inp.mx *= .4 / m; inp.mz *= .4 / m; } } const moving = Math.hypot(inp.mx, inp.mz) > .3; if (moving && Math.hypot(h.vx, h.vz) < 1 && h.on) A.stuck = (A.stuck || 0) + dt; else A.stuck = Math.max(0, (A.stuck || 0) - dt * 2);
   // nobody in the family walks into deep water: they stop at the edge, and are fetched if the way is no longer there
   if (moving && h.on && h.wet < .35) { const m = Math.hypot(inp.mx, inp.mz), x = h.x + inp.mx / m * .9, z = h.z + inp.mz / m * .9, y = groundAt(g.world, g.s, x, z, h.y + .5).y; if (waterAt(g.world, g.s, x, z) - y > .8) { inp.mx = inp.mz = 0; A.stuck = (A.stuck || 0) + dt * 3; } }
   if (A.stuck > .5 && A.stuck < .8 && h.on) inp.a = 1;
-  const far = l && (D > T.family.teleportBehind || Math.abs(l.y - h.y) > 5 && D > 5); if (A.stuck > 2.2 || far && l.on) { A.stuck = 0; if (ask) { h.x = ask.x; h.z = ask.z; h.y = ask.y ?? g.world.height(ask.x, ask.z); } else if (l) { const p = g.s.trail[Math.max(0, g.s.trail.length - 5 - { joshua: 0, daniel: 1, vanessa: 2, michael: 3 }[h.id])]; h.x = p[0]; h.y = p[1] + .05; h.z = p[2]; } h.vx = h.vz = h.vy = 0; h.safe = { x: h.x, y: h.y, z: h.z }; g.ev('caughtup', { id: h.id }); }
+  const far = l && (D > T.family.teleportBehind || Math.abs(l.y - h.y) > 5 && D > 5); A.fetched = Math.max(0, (A.fetched || 0) - dt); if ((A.stuck > 2.2 || far && l.on) && !A.fetched) { A.fetched = 1.6; A.stuck = 0; if (ask) { h.x = ask.x; h.z = ask.z; h.y = ask.y ?? g.world.height(ask.x, ask.z); } else if (l) { const p = g.s.trail[Math.max(0, g.s.trail.length - 5 - { joshua: 0, daniel: 1, vanessa: 2, michael: 3 }[h.id])]; h.x = p[0]; h.y = p[1] + .05; h.z = p[2]; } h.vx = h.vz = h.vy = 0; h.safe = { x: h.x, y: h.y, z: h.z }; g.ev('caughtup', { id: h.id }); }
   return inp;
 }
 const press = (A, b, t = .06) => { if (!A.q) A.q = [b, t]; };
 function fight(g, h, dt, inp, go, l) {
-  const s = g.s, A = h.ai, foes = s.foes.filter((f) => !f.gone && !f.hidden && !f.noHit); h.ai.hop = 0; const off = s.boss && clearOf(g, h, .3 + .5 * dv(s, 'familyThink')); if (off) { inp.mx = off[0]; inp.mz = off[1]; return inp; } if (!foes.length) { if (dist(h, l) > 4) go(l.x, l.z, 3); return inp; }
+  const s = g.s, A = h.ai, foes = s.foes.filter((f) => !f.gone && !f.hidden && !f.noHit); h.ai.hop = 0; const off = (s.boss || s.beast) && clearOf(g, h, .3 + .5 * dv(s, 'familyThink')); if (off) { inp.mx = off[0]; inp.mz = off[1]; return inp; } if (!foes.length) { if (dist(h, l) > 4) go(l.x, l.z, 3); return inp; }
   // danger first: step out of the way of whatever is about to land
   for (const f of foes) { const mv = !f.boss && moveOf(f); if (f.st === 'wind' && mv) { const left = windOf(g, f, mv) - f.t, D = dist(f, h), aimed = f.tgt === h.id || mv.shape === 'ring' && D < mv.reach + 1; if (aimed && D < (mv.range || 4) + 1.5 && left < .16 && left > 0 && !A.dodged) { A.dodged = .8; if (g.rnd('f') < dv(s, 'familyThink')) { if (h.id === 'michael') { h.face = yawTo(h.x, h.z, f.x, f.z); press(A, 'b', .5); } else { inp.mx = Math.cos(f.face) * f.side; inp.mz = -Math.sin(f.face) * f.side; press(A, 'b'); } return inp; } } } }
   if (A.dodged) A.dodged = Math.max(0, A.dodged - dt);
