@@ -6,7 +6,7 @@ import { say } from '../sim/beats.js';
 import { dist } from '../core/math.js';
 const PI = Math.PI, S = (g, id) => g.s.parts[id].st;
 export default chapter('6.3', (c) => {
-  c.look('river-shore'); c.skyline = false; c.ground = 'wetstone'; c.world.voidY = -40; c.world.fall = 400;
+  c.look('river-shore'); c.skyline = false; c.ground = 'rivershore'; c.cast = ['baker', 'fiddler', 'townsman', 'townswoman']; c.world.voidY = -40; c.world.fall = 400;
   // the shore, the long drift, a second shore with a sluice across the water, a raft among wreckage, and the rapids
   const pts = [[0, 0, 0, 5], [0, 10, 0, 7], [0, 30, 0, 8], [0, 36, -.6, 7]], LEN1 = 420, LEN2 = 500, A = 40; let z = A, x = 0;
   for (let i = 1; i <= 21; i++) { z += 19.4; x = 17 * Math.sin(i / 21 * PI * 3) * Math.sin(i / 21 * PI); pts.push([x, z, -.6, 6.6 + 1.6 * Math.sin(i * 1.3)]); }
@@ -15,7 +15,7 @@ export default chapter('6.3', (c) => {
   c.route(pts, { kind: 'wall', rise: 8, from: .5, to: 3 }); const D = (v) => { let lo = 0, hi = c.length; for (let i = 0; i < 28; i++) { const m = (lo + hi) / 2; if (c.world.at(m).z < v) lo = m; else hi = m; } return lo; }, L = (a, b = a) => c.lines('6.3p', a, b);
   const SL = { x: X + 17.5, z: B + 24 }, CH = [X + 7, X + 14.4], WL = -.3;   // the sluice, the water in between, and how high it stands
   c.shape((px, pz, n, h) => { if (pz > B + 9 && pz < B + 39 && px > CH[0] - 1 && px < SL.x + 4.5) { if (px < CH[0]) return 0; if (px < CH[1]) return Math.min(0, Math.max(-3.4, -(px - CH[0]) * 5, -(CH[1] - px) * 5)); return pz > B + 14 && pz < B + 34 ? 0 : -3.4; } if (Math.abs(pz - POOL) < 10 && Math.abs(px - X) < 12) { const e = Math.abs(px - X), u = Math.abs(pz - POOL); if (e < 4.6 && u < 5) return 0; if (e < 8.2) return u < 9 && !(e < 4.4 && pz < POOL) ? -3.4 : h; return u < 8 ? .3 : h; } return h; });
-  c.water({ x: 0, z: A + 205, yaw: 0 }, 40, 214, WL, { see: 'blackwater', flow: 1 }); c.water({ x: (CH[0] + SL.x + 4) / 2, z: B + 24, yaw: 0 }, (SL.x + 4 - CH[0]) / 2, 15.4, WL, { see: 'blackwater', flow: 1 }); c.water({ x: X, z: POOL, yaw: 0 }, 11, 10, WL, { see: 'blackwater', flow: 1 });
+  c.water({ x: 0, z: A + 205, yaw: 0 }, 40, 214, WL, { see: 'blackwater', flow: 1, look: { color: 0x0c0a1c, deep: 0x020207, alpha: .8, flow: [0, .5], foam: .1 } }); c.water({ x: (CH[0] + SL.x + 4) / 2, z: B + 24, yaw: 0 }, (SL.x + 4 - CH[0]) / 2, 15.4, WL, { see: 'blackwater', flow: 1, look: { color: 0x0c0a1c, deep: 0x020207, alpha: .8, flow: [0, .5], foam: .1 } }); c.water({ x: X, z: POOL, yaw: 0 }, 11, 10, WL, { see: 'blackwater', flow: 1, look: { color: 0x0c0a1c, deep: 0x020207, alpha: .8, flow: [0, .5], foam: .1 } });
 
   // ---- a raft: six old doors, ice under the corners, and frost for rope
   const RAFT = { x: 0, z: 27 }, K = [{ x: -1.7, z: 25.4, yaw: 0, fy: 0 }, { x: 1.7, z: 25.4, yaw: 0, fy: 0 }];
@@ -57,7 +57,8 @@ export default chapter('6.3', (c) => {
   const T2 = [], a2 = add(T2), rock = (d, px, r = .95, o) => a2(d, 'rock', { x: px, r, see: 'riverrock', ...o }); a2(0, 'mark'); a2(2, 'say', { l: L(7, 10) }); rock(34, 1.4); rock(52, -1.8); a2(74, 'ramp', { len: 4, v: 6.4 }); rock(100, 0); a2(118, 'beam', { see: 'lowcrystal' }); a2(136, 'ask', { who: 'michael', len: 30, call: 'pole' }); rock(154, 2); rock(166, -2); a2(180, 'mark'); a2(196, 'gap', { len: 4, see: 'whirl' }); a2(214, 'berry', { x: -2.4, id: 'berry1' }); a2(232, 'ask', { who: 'vanessa', len: 30, call: 'bank' }); rock(250, -.4, 1.2); a2(268, 'beam', { see: 'lowcrystal' }); a2(290, 'ramp', { len: 4, v: 7 }); rock(318, 1.8); rock(330, -1.6); a2(344, 'mark'); a2(352, 'gap', { len: 4.4, see: 'whirl' }); a2(372, 'island', { x: 0, w: 1.2, len: 16, see: 'wreckisle' }); a2(404, 'ask', { who: 'joshua', len: 30, call: 'branch' }); rock(420, 0, 1.1); a2(436, 'beam', { see: 'lowcrystal' }); a2(456, 'ramp', { len: 5, v: 8 });
   const R2 = ride(c, 'rapids', { kind: 'raft', from: D(POOL + 6), len: LEN2 - 10, up: .45, sit: .14, off: 14, steer: 6.6, drift: .5, seats: SEATS, speed: [[0, 4], [24, 8], [90, 9.4], [180, 8.6], [290, 10], [440, 11], [474, 6]], things: T2 });
   c.beat({ k: 'ride', d: D(POOL), trig: 99, goal: 3, music: 'chase', ...R2 }); c.part('blanket', 'prop', { x: 2.8, z: END + 26, yaw: PI, fy: undefined }, { r: 0, see: 'smallblanket' });
+  c.world.hide = (d, x, pz) => (pz > A + 3 && pz < B - 2) || (pz > C - 2 && pz < END - 1);
   c.lights = [[0, 'river-shore'], [D(A + 10), 'river-dreams'], [D(C + 60), 'river-rapids'], [D(END - 10), 'river-end']];
   c.dress('blackriver', { A, B, C, X, POOL, END, EY, SL, CH, WL, RAFT, D });
-  c.view('wide', { d: D(A) + 96, back: 0, up: 1.5, side: -3.4, look: [D(A) + 122, 2.6, 1], fam: [D(A) + 104, 0], cast: {}, ride: 104 }); c.view('play', { d: D(A) + 225, fam: [D(A) + 230, 0], cast: {}, ride: 230 });
+  c.view('wide', { d: D(A) + 96, back: 0, up: 1.5, side: -3.4, look: [D(A) + 122, 2.6, 1], fam: [D(A) + 104, 0], cast: {}, ride: 104 }); c.view('play', { d: D(A) + 223, up: 2.3, back: 0, side: .6, fam: [D(A) + 230, 0], look: [D(A) + 243, 2.2, 0], cast: {}, ride: 230 });
 });
