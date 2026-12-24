@@ -54,6 +54,6 @@ export default chapter('5.3', (c) => {
   c.beat({ k: 'set', d: DA(A1) + 3, trig: 200, s: 25, music: 'none', start: (g) => { g.ev('lastnote', {}); }, step: (g, t) => { const v = g.s.vars; if (t.t > 9 && !v.hum) { v.hum = 1; g.ev('humming', { x: 0, y: TOP + 1, z: M.z + 11 }); } if (t.t > 14 && !v.echo) { v.echo = 1; say(g, c.lines('5.3p', 5, 6)); } } });
   c.part('fork', 'treasure', on(PI - .2, 10.4, TOP), { keepsake: 'fork' }); c.part('berry0', 'berry', { x: 6, z: 12, yaw: 0, fy: 0 }, {}); c.part('berry1', 'berry', on(PI - .4, 11, L1), {});
   c.dress('belltower', { M, R, TOP, L1, G2, G3, WH, PEND, PLATE }); c.lights = [[0, 'crag-clock'], [DA(A1) - 6, 'crag-bells', 8]];
-  c.view('wide', { d: 14, back: 0, up: 2.4, side: 2, look: [D(44, L1), 1], fam: [20.6, 0], cast: {} }); c.view('play', { d: DA(A1) + 4, back: 3, up: 2.4, side: 1, look: [DA(A1) + 12, 0], fam: [DA(A1) + 10, 0], cast: {} });
+  c.view('wide', { road: 1, d: D(37.4, L1), back: 0, up: 2.3, side: -6.4, look: [D(52, L1), 4.2, 3.4], fam: [D(44.6, L1), -1], cast: {}, fov: 66 }); c.view('play', { road: 1, d: DA(A1) - 1, back: 0, up: 2.6, side: 1.8, look: [DA(A1) + 13, 1.2], fam: [DA(A1) + 5.2, .2], cast: {}, fov: 58 });
 });
 
