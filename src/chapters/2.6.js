@@ -29,11 +29,14 @@ export default chapter('2.6', (c) => {
     if (i > 2) return; const k = 1 - near(g); steps.forEach(([, , q], j) => { const p = s.parts['coil' + j], to = q * 3.4 * k * k * (3 - 2 * k); p.vx = (to - p.ox) / dt; p.ox = to; p.vz = 0; }); for (const id of ['up1', 'up2']) { const p = s.parts[id]; if (id === 'up2' && p.st !== 'roped') p.st = k < .3 ? 'bare' : 'away'; } });
   const beyond = (z, y, n) => (g) => (g.s.vars.up || 0) > n || g.leader().on && g.leader().z > z && g.leader().y > y - .5 && (g.s.vars.up = n + 1) > n, pass = (n) => (g) => { g.s.vars.up = Math.max(g.s.vars.up || 0, n + 1); };
   const thrown = (id, foot) => (g, h, inp, bot) => { const st = S(g, id); if (st === 'roped') return bot.go(g, h, 0, foot.z + 4, inp, .3); if (h.id !== 'michael' && h.id !== 'joshua') { inp.pick = 'michael'; return; } if (dist(h, foot) > 1) return bot.go(g, h, foot.x, foot.z, inp, .5); if (st === 'bare' && !(g.s.cdT.upYouGo > 0)) bot.hit('rb', .07); };
-  c.beat({ k: 'puzzle', d: Z(34), goal: 0, past: Z(93), say: c.lines('2.6q', 4), steps: [
+  const stair = [
     { who: 'michael', act: 'upYouGo', at: lift1, done: beyond(39.5, 10, 0), skip: (g) => { pass(0)(g); g.s.parts.up1.st = 'roped'; }, bot: thrown('up1', lift1) },
     { act: 'go', at: { x: 0, z: 60 }, done: beyond(58.6, 12, 1), skip: pass(1), bot: (g, h, inp, bot) => { if (h.z < 45 && (near(g) < .95 || br(g) > 1.6)) { bot.go(g, h, 0, 44.6, inp, .3); return; } if (h.z > 46 && near(g) < .9 && br(g) > IN) return; bot.go(g, h, 0, 60, inp, .2); } },
     { who: 'joshua', act: 'windRun', at: { x: 0, z: 81 }, done: beyond(81.3, 12, 2), skip: pass(2), bot: (g, h, inp, bot) => { if (h.id !== 'joshua') { inp.pick = 'joshua'; return; } if (h.run > 0 || h.z > 63 && Math.cos(h.face) > .97 && !(h.cd.windRun > 0)) { inp.mz = 1; if (!(h.run > 0) && h.on) bot.press = { b: 'y', t: .34, len: .34, go: [0, 1] }; return; } bot.go(g, h, 0, h.z > 63 ? 62 : 64, inp, .1); } },
-    { who: 'michael', act: 'upYouGo', at: lift2, done: beyond(89.6, Y, 3), skip: (g) => { pass(3)(g); g.s.parts.up2.st = 'roped'; }, bot: thrown('up2', lift2) }] });
+    { who: 'michael', act: 'upYouGo', at: lift2, done: beyond(89.6, Y, 3), skip: (g) => { pass(3)(g); g.s.parts.up2.st = 'roped'; }, bot: thrown('up2', lift2) }];
+  c.beat({ k: 'puzzle', d: Z(34), goal: 0, past: Z(93), say: c.lines('2.6q', 4), steps: stair });
+  // somebody who has gone back down does that part of the stair again
+  c.way = (g, h) => { const i = g.s.beat.i, up = g.s.vars.up || 0; if (i < 1 || i > 2 || !h.on && !(h.run > 0)) return null; const n = h.z > 37 && h.y < 9 && h.z < 41 ? 0 : h.z > 40 && h.z < 58.6 ? 1 : h.z > 58.5 && h.z < 81.3 ? 2 : h.z > 81.2 && h.z < 91 && h.y < Y - 1 ? 3 : 9; return n < up || i === 2 && n < 4 ? stair[n].bot : null; };
   c.beat({ k: 'scene', d: Z(107), trig: 4, stage: { ahead: 3.5 } });
 
   // act one, Hold On: four arms take hold of the floor and pull it down. Two people cut the thread on an arm, and it lets go
