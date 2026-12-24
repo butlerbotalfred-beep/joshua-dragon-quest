@@ -63,8 +63,9 @@ MADE = {"joshua": (40, "ready. Drawn with Fish Audio. The coat is darker than em
  "bear": (49, "ready, with a four-legged skeleton, walk and run"), "vine": (44, "needs a skeleton for head and arms from our own code"), "golem": (49, "ready. The glow in the cracks is only painted: make it in the shader. No little fingers"), "yeti": (49, "ready"),
  "gargoyle": (58, "one wing follows the arm and tears: give the wings joints of their own. Glow in the eyes from the shader"), "wolf": (49, "ready, with a four-legged skeleton, walk and run"), "library-1": (120, "ready: motion/movements.glb. Multiply the position of the hips by hip height / 1.017")}
 for i, c in dict(tickler=44, owl=44, clinker=49, snowling=49, guard=49, archer=49, baker=49, fiddler=49, townswoman=49, townsman=49, wheel=44, lantern=44).items(): MADE[i] = (c, "made as the first of batch 2, see cast-batch2.jpg")
+MADE["biscuit"] = (49, "made as the first of batch 2, with a skeleton")
 for r in rows:
-    if r["id"] in MADE and r.get("batch") in (1, 2): r["made"] = dict(folder="motion/" if r["id"] == "library-1" else r["id"] + "/", spent=MADE[r["id"]][0], state=MADE[r["id"]][1])
+    if r["id"] in MADE and r.get("batch") in (1, 2): r["made"] = dict(folder={"library-1": "motion/", "biscuit": "horse/"}.get(r["id"], r["id"] + "/"), spent=MADE[r["id"]][0], state=MADE[r["id"]][1])
 json.dump(dict(about="Written by tools/make-assets.py. Credits are Meshy credits before second tries. Rows with made exist.", rows=rows), open(os.path.join(HERE, "..", "data", "assets.json"), "w"), indent=1, ensure_ascii=False)
 by = collections.Counter(); need = collections.Counter(); kinds = collections.Counter()
 for r in rows: by[r.get("batch", 0)] += r["credits"]; need[r["need"]] += r["credits"]; kinds[r["kind"]] += r.get("count", 1)

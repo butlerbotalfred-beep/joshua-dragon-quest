@@ -458,7 +458,12 @@
    "triangles": 30000,
    "fallback": "the cart is pulled by nobody, and Biscuit is a voice behind the hedge",
    "batch": 2,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "horse/",
+    "spent": 49,
+    "state": "made as the first of batch 2, with a skeleton"
+   }
   },
   {
    "id": "guard",

@@ -86,7 +86,7 @@ Twelve pieces, designed now so that nobody pads later. Each has an idea that is 
 
 | | Has | Needs | If it runs out |
 | --- | --- | --- | --- |
-| Meshy credits | 1,680 on December 23, of which 1,558 are spent: 941 on the main cast and 617 on the first things after it. So about 120 are left, unless the plan has refilled | About 620 for everything still marked A, and 1,060 more for everything marked B or C, both with second tries | The free fallback in each row of `data/assets.json` |
+| Meshy credits | 1,680 on December 23, of which 1,558 are spent: 941 on the main cast and 617 on the first things after it. So about 120 are left, unless the plan has refilled | About 620 for everything still marked A, and 1,000 more for everything marked B or C, both with second tries | The free fallback in each row of `data/assets.json` |
 | Fish Audio credits | 250,000, and it seems to refill each month | 229,000 | Free library, fewer second takes |
 | Suno downloads | 0 | 0 | |
 | Anything else | | Nothing | **Nothing may be bought without asking** |

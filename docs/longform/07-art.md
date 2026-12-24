@@ -92,7 +92,7 @@ The game is about this one material, so it is made first and made well.
 
 ### Where they come from
 
-**The main cast exists:** six people, six dragons, five guardians and the wolf. On December 24 a separate thread made those 18 characters and 40 movements with Meshy, for 941 credits, and looked at each from all sides. They are in `/mnt/project-files/longform-plan/cast/`: `cast.jpg` shows everybody, `cast.md` says what is good and what is not, and the `made` part of each row in `data/assets.json` says what is still to be done to it. The family, the Keeper and the Bear have been drawn in the woods straight from those files, the people in the middle of their own walk (`art/target-family.jpg`). They hold up. The other twelve have only been looked at on a plain background. **Twelve things of batch 2 were made the same day** (`cast-batch2.jpg`): tickler, owl, clinker, snowling, guard, archer, baker, fiddler, townswoman, townsman, wheel and lantern. The other townspeople, creatures and things to hold do not exist yet (every row of `data/assets.json` without `made`).
+**The main cast exists:** six people, six dragons, five guardians and the wolf. On December 24 a separate thread made those 18 characters and 40 movements with Meshy, for 941 credits, and looked at each from all sides. They are in `/mnt/project-files/longform-plan/cast/`: `cast.jpg` shows everybody, `cast.md` says what is good and what is not, and the `made` part of each row in `data/assets.json` says what is still to be done to it. The family, the Keeper and the Bear have been drawn in the woods straight from those files, the people in the middle of their own walk (`art/target-family.jpg`). They hold up. The other twelve have only been looked at on a plain background. **Thirteen things of batch 2 were made the same day**: tickler, owl, clinker, snowling, guard, archer, baker, fiddler, townswoman, townsman, wheel and lantern (`cast-batch2.jpg`), and Biscuit (`horse/`). The other townspeople, creatures and things to hold do not exist yet (every row of `data/assets.json` without `made`).
 
 | Who | Still to do before they can act |
 | --- | --- |
@@ -182,15 +182,15 @@ Everything was checked against Meshy's own pages on December 23, 2026: [move to 
 - **API v2 only.** Every v1 call that has a v2 stops on March 15, 2027, and the key is limited to v2 anyway. Meshy's own coding-agent and MCP setup uses v1 with full access, so it is not used. `art/meshy/meshy.mjs` calls v2 directly.
 - **The key** is a network secret for `api.meshy.ai` in the cloud environment `joshua-dragon-quest`. It can read tasks, create tasks and download files. It cannot delete, or read the balance or usage. So the tally is kept from the `consumed_credits` returned with each task, with a cap set in the job list. Never ask for the key, print it, or put it in a file.
 - **Three days.** Files and skeletons can only be used for three days. Download at once, and order all movements in the same sitting as the skeleton. The skeletons of the new cast take new movements until **December 27, 00:31 UTC**. After that a character needs a new skeleton first: 5 credits, with our own GLB sent along, up to 100 MB. A movement is 3.
-- **Credits.** On December 23 Michael reported 1,680, of which 1,000 lapse on December 24. The cast took 941, the first twelve things of batch 2 took 568, and a horse that is not on the list took 49. So about 120 are left, unless the plan has refilled. Unused monthly credits do not carry over; [they are refilled on the plan's reset date](https://help.meshy.ai/en/articles/9991991-when-will-my-credits-reset) if the plan renews. The build may spend what is there. **It may not buy credits or renew the plan. Ask first.**
+- **Credits.** On December 23 Michael reported 1,680, of which 1,000 lapse on December 24. The cast took 941 and the first thirteen things of batch 2 took 617. So about 120 are left, unless the plan has refilled. Unused monthly credits do not carry over; [they are refilled on the plan's reset date](https://help.meshy.ai/en/articles/9991991-when-will-my-credits-reset) if the plan renews. The build may spend what is there. **It may not buy credits or renew the plan. Ask first.**
 
 | | Credits | When |
 | --- | ---: | --- |
 | Batch 1: the cast and 40 movements | 941 spent | Done |
-| Batch 2, first twelve things, and the horse | 617 spent | Done |
-| Batch 2, the rest: creatures, Hollows, townspeople, things held in the hand | 675 | During the first two places. Rows marked A first. If the plan has not renewed, only what is left (about 120) |
+| Batch 2, the first thirteen things | 617 spent | Done |
+| Batch 2, the rest: creatures, Hollows, townspeople, things held in the hand | 626 | During the first two places. Rows marked A first. If the plan has not renewed, only what is left (about 120) |
 | Batch 3: props and pictures for the later places | 784 | As each place is dressed |
-| All that is still to make | 1,459 | About 1,680 with second tries |
+| All that is still to make | 1,410 | About 1,620 with second tries |
 | **Only what is needed (rows marked A)** | **538** | **About 620 with second tries** |
 
 So what is left pays for about a fifth of what is needed. What had to come first is made. Now look whether the plan has renewed. If it has not, the rest uses its fallback.
