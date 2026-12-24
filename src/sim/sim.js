@@ -10,7 +10,7 @@ import { stepShots } from './combat.js';
 import { stepFoes } from './foes.js';
 import { mind, stepTrail } from './family.js';
 import { stepBeats, stepScene, again, playScene } from './beats.js';
-import { offer } from './together.js';
+import { offer, stepComet } from './together.js';
 import { groundAt } from './world.js';
 import { planOf } from './chapter.js';
 import { chapters as PLAN } from '../../data/all.js';
@@ -29,7 +29,7 @@ export class Game {
   }
   fresh(o) {
     const def = this.def, seed = (o.seed ?? 1) | 0, a = def.start, known = o.known || [...learnedBefore(def.id), ...(def.data.knownAtStart || [])];
-    this.s = { v: 1, chapter: def.id, t: 0, n: 0, seed, rf: seedOf('f' + seed), rp: seedOf('p' + seed), diff: o.diff || 'medium', sliders: o.sliders || {}, players: Array.from({ length: o.players || 1 }, (_, i) => ({ hero: (o.heroes || ['joshua', 'michael', 'vanessa', 'daniel'])[i], lb: 0, lt: 0 })), heroes: {}, foes: [], shots: [], blocks: [], ice: [], suns: [], clouds: [], lines: [], parts: {}, known, magic: 0, royal: 0, stance: 'attack', cdT: {}, trail: [], nextId: 1, prog: 0, off: 0, far: 0, beat: { i: 0, st: 'before', t: 0 }, fired: [], times: {}, goal: 0, hint: { n: 0, t: 0 }, fight: null, scene: null, saying: null, queue: [], said: [], heard: [], cp: { n: 0, x: a.x, y: a.y, z: a.z, yaw: a.yaw || 0 }, found: { ...(o.found || {}) }, worn: o.worn || {}, lessons: o.lessons || {}, hold: { on: 0 }, stats: {}, count: { foes: 0, reactions: 0, together: 0, rescues: 0, caught: 0, falls: 0, restarts: 0, hints: 0, hurt: {} }, over: 0, vars: {} };
+    this.s = { v: 1, chapter: def.id, t: 0, n: 0, seed, rf: seedOf('f' + seed), rp: seedOf('p' + seed), diff: o.diff || 'medium', sliders: o.sliders || {}, players: Array.from({ length: o.players || 1 }, (_, i) => ({ hero: (o.heroes || ['joshua', 'michael', 'vanessa', 'daniel'])[i], lb: 0, lt: 0 })), heroes: {}, foes: [], shots: [], blocks: [], ice: [], suns: [], clouds: [], lines: [], parts: {}, known, magic: 0, royal: 0, stance: 'attack', cdT: {}, trail: [], nextId: 1, prog: 0, off: 0, far: 0, beat: { i: 0, st: 'before', t: 0 }, fired: [], times: {}, goal: 0, comet: null, hint: { n: 0, t: 0 }, fight: null, scene: null, saying: null, queue: [], said: [], heard: [], cp: { n: 0, x: a.x, y: a.y, z: a.z, yaw: a.yaw || 0 }, found: { ...(o.found || {}) }, worn: o.worn || {}, lessons: o.lessons || {}, hold: { on: 0 }, stats: {}, count: { foes: 0, reactions: 0, together: 0, rescues: 0, caught: 0, falls: 0, restarts: 0, hints: 0, hurt: {} }, over: 0, vars: {} };
     HEROES.forEach((id, i) => { this.s.heroes[id] = makeHero(id, { x: a.x - i * .7 * Math.sin(a.yaw || 0) + (i % 2 ? .8 : -.8) * Math.cos(a.yaw || 0), y: a.y + .4, z: a.z - i * .7 * Math.cos(a.yaw || 0) - (i % 2 ? .8 : -.8) * Math.sin(a.yaw || 0), yaw: a.yaw }); });
     for (const p of Object.values(def.parts)) this.s.parts[p.id] = makePart(p, this.s.found[def.id + '/' + p.id] ? FOUND[p.k] || p.foundState : undefined);
     for (const b of def.blocks || []) this.s.blocks.push({ id: b.id, k: b.k || 'stone', x: b.x, y: b.y ?? this.world.height(b.x, b.z), z: b.z, vx: 0, vy: 0, vz: 0, r: b.r || .5, h: b.h || .9, w: b.w || 3, life: 1e9, home: [b.x, b.y ?? this.world.height(b.x, b.z), b.z] });
@@ -72,8 +72,8 @@ export class Game {
     const holding = !!(first.rb && s.known.includes('holdHands') && this.leader().held.rb > .3 && !this.fighting()); if (holding !== !!s.hold.on) { s.hold.on = holding ? 1 : 0; this.ev('hands', { on: s.hold.on }); }
     s.players.forEach((p, i) => { const inp = inputs[i] || blank(); this.choose(p, inp); });
     stepTrail(this);
-    for (const h of this.heroes) { const i = s.players.findIndex((p) => p.hero === h.id); stepHero(this, h, i >= 0 ? inputs[i] || blank() : mind(this, h, dt), dt); }
-    if (s.players.length > 1 && !s.scene) this.fetchSecond(dt);
+    for (const h of this.heroes) { const cm = s.comet; if (cm && h.id === 'daniel') continue; const i = s.players.findIndex((p) => p.hero === (cm && h.id === 'joshua' ? cm.by : h.id)); stepHero(this, h, i >= 0 ? inputs[i] || blank() : mind(this, h, dt), dt); }
+    stepComet(this, dt); if (s.players.length > 1 && !s.scene) this.fetchSecond(dt);
     this.apart(); stepFoes(this, dt); if (s.boss && this.def.boss) this.def.boss.step(this, s.boss, dt); stepShots(this, dt); this.things(dt); stepParts(this, dt); for (const f of this.def.hooks) f(this, dt); stepBeats(this, dt);
   }
   choose(p, inp) { const s = this.s; let to = ''; if (inp.pick && inp.pick !== p.hero) to = inp.pick; else if (inp.lb && !p.lb) { let i = HEROES.indexOf(p.hero); for (let k = 0; k < 4; k++) { i = (i + 1) % 4; if (!s.heroes[HEROES[i]].caught && !this.isPlayer(HEROES[i])) { to = HEROES[i]; break; } } } p.lb = inp.lb ? 1 : 0; if (to && !s.heroes[to].caught && !this.isPlayer(to) && !(s.scene && s.scene.lock) && !(this.def.only && this.def.only(this))) { s.heroes[p.hero].ai = {}; if (s.heroes[p.hero].act && s.heroes[p.hero].act.k === 'brace') s.heroes[p.hero].act = null; p.hero = to; s.heroes[to].ai = {}; this.ev('swap', { id: to }); s.trail = [...s.trail.slice(-8), [s.heroes[to].x, s.heroes[to].y, s.heroes[to].z]]; this.refreshNear(); }

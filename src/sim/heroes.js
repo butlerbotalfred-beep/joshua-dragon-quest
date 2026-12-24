@@ -18,12 +18,13 @@ export function stepHero(g, h, inp, dt) {
   const back = dv(s, 'vigorBack'); if (h.calm > 4 && back && h.vigor < t.vigor) h.vigor = Math.min(t.vigor, h.vigor + back * dt);
   // presses and holds
   const press = {}, let_ = {}, held = h.held; for (const k of ['a', 'b', 'x', 'y', 'rb', 'rt']) { press[k] = !!inp[k] && !h.was[k]; let_[k] = !inp[k] && h.was[k] ? held[k] : 0; held[k] = inp[k] ? held[k] + dt : 0; h.was[k] = inp[k] ? 1 : 0; }
-  let mx = inp.mx, mz = inp.mz, m = Math.hypot(mx, mz), stroll = 1; if (m > 1) { mx /= m; mz /= m; }
+  h.sx = inp.mx; h.sz = inp.mz; let mx = inp.mx, mz = inp.mz, m = Math.hypot(mx, mz), stroll = 1; if (m > 1) { mx /= m; mz /= m; }
   const acting = s.scene && s.scene.lock, locked = acting || h.still > 0, early = locked && !acting && press.a; if (locked) { mx = mz = m = 0; for (const k in press) press[k] = false; const q = s.scene && s.scene.marks && s.scene.marks[h.id]; if (q) { const dx = q[0] - h.x, dz = q[1] - h.z, d = Math.hypot(dx, dz); if (d > .18 && s.scene.t < 4.5) { m = Math.min(1, d * 1.4 + .25); mx = dx / d * m; mz = dz / d * m; stroll = .42; } else h.face = turn(h.face, q[2], 4 * dt); } }
   if (!locked) { if (player && press.x && (s.simple > 0 || s.simple !== -1 && dv(s, 'simpleControls'))) simple(g, h, press); buttons(g, h, press, held, let_, inp, mx, mz, dt); }
   // moving
   const a = h.act, slow = a ? (a.slow ?? .25) : h.carry ? T.gifts.lift.carrySpeed / t.run : s.hold && s.hold.on ? .62 : stroll; let top = t.run * slow * (g.speedOf ? g.speedOf(h) : 1);
   if (h.run > 0) { h.run -= dt; top = T.gifts.windRun.speed; if (m < .2) { mx = Math.sin(h.face); mz = Math.cos(h.face); } g.touchNear('windRun', h, .6); if (h.run <= 0) { h.run = 0; h.vy = 0; } }
+  const cm = h.id === 'joshua' && s.comet; if (cm) { top = T.together.comet.speed * (h.mire || 1); if (m < .2 && g.fighting() && !s.boss) { mx = Math.sin(h.face); mz = Math.cos(h.face); } }
   if (a && a.push) { h.vx = a.push[0]; h.vz = a.push[1]; }
   else { const acc = t.accel * (h.on ? (h.surf === 'ice' ? .35 : 1) : .55) * dt, tx = mx * top, tz = mz * top, dx = tx - h.vx, dz = tz - h.vz, l = Math.hypot(dx, dz); if (l <= acc) { h.vx = tx; h.vz = tz; } else { h.vx += dx / l * acc; h.vz += dz / l * acc; } }
   if (m > .12 && !(a && a.aim !== undefined)) h.face = turn(h.face, Math.atan2(mx, mz), 13 * dt);
@@ -46,7 +47,7 @@ function autoHop(g, h, mx, mz, m) {
   if (g.dv('jumpHelp') === 'ledge magnet and auto-hop' || h.ai.hop) { if (h.y - f.y > .8) for (const e of [1.6, 2.4, 3.1]) { const q = groundAt(g.world, g.s, h.x + ux * e, h.z + uz * e, h.y + .9); if (Math.abs(q.y - h.y) < .9) { h.vy = T.heroes[h.id].jump * .86; h.on = false; h.hop = 0; break; } } }
 }
 // ladders, ropes and vines: walking into one goes up
-function climb(g, h, mx, mz, dt) { for (const v of g.world.volumes) { if (v.k !== 'climb' || (v.when && !v.when.slice(1).includes(g.s.parts[v.when[0]].st))) continue; if (Math.abs(h.x - v.x) > v.r || Math.abs(h.z - v.z) > v.r || h.y > v.top + .3 || h.y < v.y - .6) continue; const into = mx * Math.sin(v.yaw) + mz * Math.cos(v.yaw); if (into < .2) { if (into < -.3 && !h.on) h.vy = -3; continue; } h.climbing = .15; h.vy = 4.2; h.on = false; if (h.y > v.top - .15) { h.y = v.top + .06; h.vx = Math.sin(v.yaw) * 4; h.vz = Math.cos(v.yaw) * 4; h.x += Math.sin(v.yaw) * .35; h.z += Math.cos(v.yaw) * .35; h.vy = 0; } } if (h.climbing > 0) h.climbing -= dt; }
+function climb(g, h, mx, mz, dt) { for (const v of g.world.volumes) { if (v.k !== 'climb' || (v.when && !v.when.slice(1).includes(g.s.parts[v.when[0]].st))) continue; if (Math.abs(h.x - v.x) > v.r || Math.abs(h.z - v.z) > v.r || h.y > v.top + .3 || h.y < v.y - .6) continue; const into = mx * Math.sin(v.yaw) + mz * Math.cos(v.yaw); if (into < .2) { if (into < -.3 && !h.on) h.vy = -3; continue; } h.climbing = .15; h.vy = 4.2; h.on = false; if (v.free) { const u = (h.x - v.x) * Math.sin(v.yaw) + (h.z - v.z) * Math.cos(v.yaw); if (u > .1) { h.x -= Math.sin(v.yaw) * (u - .1); h.z -= Math.cos(v.yaw) * (u - .1); } } if (h.y > v.top - .15) { h.y = v.top + .06; h.vx = Math.sin(v.yaw) * 4; h.vz = Math.cos(v.yaw) * 4; h.x += Math.sin(v.yaw) * .35; h.z += Math.cos(v.yaw) * .35; h.vy = 0; } } if (h.climbing > 0) h.climbing -= dt; }
 
 // Simple controls: X does the sensible thing
 function simple(g, h, press) { if (nearestFoe(g, h, 6)) return; const u = g.usable(h); if (u) { press.x = false; press.rb = true; return; } for (const d of g.near.parts) { const p = g.s.parts[d.id], t = onTable(d, p.st); if (!t || (d.x + p.ox - h.x) ** 2 + (d.z + p.oz - h.z) ** 2 > 49) continue; const gift = giftOf[h.id].find((k) => t[k] && knows(g, k)); if (gift) { h.face = yawTo(h.x, h.z, d.x, d.z); press.x = false; press.y = true; return; } } }
@@ -55,6 +56,7 @@ function buttons(g, h, press, held, let_, inp, mx, mz, dt) {
   const s = g.s, G = T.gifts, [tap, hold] = giftOf[h.id], busy = h.act && !h.act.free;
   if (press.rb) { const c = g.heroes.find((o) => o.caught && !o.taken && dist(o, h) < 2.2); if (!c) { if (h.carry) return drop(g, h); const u = g.usable(h); if (u) { use(g, h, u); return; } if (!busy && !(g.def.still && g.def.still(g, h)) && together(g, h)) return; } }
   if (inp.rb) { const c = g.heroes.find((o) => o.caught && !o.taken && dist(o, h) < 2.2); if (c) { h.hand = (h.hand || 0) + dt; h.act = h.act && h.act.k === 'hand' ? h.act : { k: 'hand', t: 0, d: 9, slow: 0, who: c.id }; if (h.hand >= dv(s, 'handTime')) { h.hand = 0; h.act = null; free(g, c, h); } return; } } else { h.hand = 0; if (h.act && h.act.k === 'hand') h.act = null; }
+  if (s.comet && h.id === 'joshua') return;       // his arms are full of brother
   if (g.def.still && g.def.still(g, h)) return;       // hands are for holding on now, not for anything else
   if (inp.rt && inp.lt && allTogether(g, h)) return;
   if (press.rt) dragonGift(g, h);
@@ -87,7 +89,7 @@ function gift(g, h, k) {
   else if (k === 'lift') { const b = liftable(g, h); if (b) { b.held = 1; h.carry = b.id; g.ev('lift', { id: h.id, b: b.id }); } else { h.cd.lift = 0; gift(g, h, 'slam'); } }
 }
 export const liftable = (g, h) => g.s.blocks.find((b) => b.k !== 'ice' && !b.held && !b.stuck && Math.abs(b.y - h.y) < 1.5 && dist(b, h) < 2.4);
-function drop(g, h) { const b = g.s.blocks.find((q) => q.id === h.carry); h.carry = 0; if (b) { b.held = 0; b.x = h.x + Math.sin(h.face) * (b.r + h.r + .25); b.z = h.z + Math.cos(h.face) * (b.r + h.r + .25); b.vy = 0; g.ev('putdown', { id: h.id, b: b.id }); } }
+function drop(g, h) { const b = g.s.blocks.find((q) => q.id === h.carry); h.carry = 0; if (b) { b.held = 0; b.x = h.x + Math.sin(h.face) * (b.r + h.r + .25); b.z = h.z + Math.cos(h.face) * (b.r + h.r + .25); b.vy = 0; b.rest = 0; g.ev('putdown', { id: h.id, b: b.id }); } }
 function toss(g, h) { const b = g.s.blocks.find((q) => q.id === h.carry); h.carry = 0; if (!b) return; b.held = 0; const v = T.gifts.lift.throw; b.vx = Math.sin(h.face) * v; b.vz = Math.cos(h.face) * v; b.vy = 4; b.thrown = h.id; g.ev('throw', { id: h.id, b: b.id }); }
 function endGrow(g, h) { const G = T.gifts.littleSun, k = clamp(h.act.t / G.grow, .25, 1); h.act = null; const x = h.x + Math.sin(h.face) * .8, z = h.z + Math.cos(h.face) * .8; g.s.suns.push({ x, y: h.y + 1.1, z, r: G.light * k, life: g.def.sunLife || 16 }); if (g.s.suns.length > 2) g.s.suns.shift(); areaHit(g, { x, y: h.y, z }, G.radius * k, G.damage * k, 'littleSun', h.id, 'burning'); touch(g, 'littleSun', { x, y: h.y, z }, 1.5 + 2 * k, h.id); g.ev('sun', { id: h.id, x, y: h.y + 1.1, z, k }); }
 function use(g, h, u) { const t = onTable(u, g.s.parts[u.id].st); setPart(g, u.id, t.use, h.id); h.face = yawTo(h.x, h.z, u.x, u.z); g.ev('use', { id: h.id, part: u.id }); if (u.did) u.did(g, h.id, 'use'); }
