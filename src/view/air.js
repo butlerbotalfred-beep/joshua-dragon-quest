@@ -1,0 +1,67 @@
+// Light and air. Every material in the game shares these numbers, so a chapter's light can change while playing.
+// The air is a height fog that takes its color from the direction you look: cool away from the sun, warm toward it.
+import * as THREE from 'three';
+import { looks as LOOKS } from '../../data/all.js';
+const v3 = () => ({ value: new THREE.Vector3() });
+export const AIR = { aSun: v3(), aCool: v3(), aWarm: v3(), aHigh: v3(), aFog: { value: new THREE.Vector4(.02, .085, 0, 1) }, aTime: { value: 0 }, aWind: { value: new THREE.Vector3(.7, .4, 1) }, aFeet: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, -99, 0, 0)) } };
+export const AIR_PARS = `uniform vec3 aSun, aCool, aWarm, aHigh; uniform vec4 aFog;
+vec3 fogTint(vec3 dir){ float s=max(dot(dir,aSun),0.0); vec3 base=mix(aCool,aHigh,smoothstep(-.25,.45,dir.y)); return base+aWarm*(pow(s,3.0)*.42+pow(s,14.0)*.95); }
+float fogAmount(vec3 p, float L){ float hh=exp(-max(p.y-aFog.z,0.0)*aFog.y); return clamp(1.0-exp(-pow(L*aFog.x*(.45+.75*hh),1.35)),0.0,1.0)*aFog.w; }`;
+const C = THREE.ShaderChunk;
+C.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vFW;\n#endif';
+C.fog_vertex = `#ifdef USE_FOG\n{ vec4 fw=vec4(transformed,1.0);\n#ifdef USE_BATCHING\nfw=batchingMatrix*fw;\n#endif\n#ifdef USE_INSTANCING\nfw=instanceMatrix*fw;\n#endif\nvFW=(modelMatrix*fw).xyz; }\n#endif`;
+C.fog_pars_fragment = `#ifdef USE_FOG\nvarying vec3 vFW;\n${AIR_PARS}\n#endif`;
+C.fog_fragment = `#ifdef USE_FOG\n{ vec3 v=vFW-cameraPosition; float L=length(v); vec3 dir=v/max(L,1e-4); float f=fogAmount(vFW,L);\n#ifdef FOG_ADD\ngl_FragColor.rgb*=1.0-f;\n#else\ngl_FragColor.rgb=mix(gl_FragColor.rgb,fogTint(dir),f);\n#endif\n}\n#endif`;
+export const share = (s) => { Object.assign(s.uniforms, AIR); };
+// materials that say nothing else still get the shared air
+THREE.Material.prototype.onBeforeCompile = function (s) { share(s); };
+// add to a material's shader without losing the air: patch(material, (shader) => ..., 'name')
+export function patch(m, f, key) { const old = m.userData.patches || []; m.userData.patches = [...old, f]; m.onBeforeCompile = (s, r) => { share(s); for (const q of m.userData.patches) q(s, r); }; const k = (m.userData.key || '') + '|' + key; m.userData.key = k; m.customProgramCacheKey = () => k; return m; }
+
+const raw = (hex, k = 1) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16 & 255) / 255 * k, (n >> 8 & 255) / 255 * k, (n & 255) / 255 * k]; };
+// how the sky looks over each place, where one can see it: zenith color, clouds, stars
+const SKY = { park: [[.10, .24, .50], .55, 0], sky: [[.09, .22, .48], .5, 0], forest: [[.20, .30, .30], .1, 0], dawn: [[.16, .22, .42], .45, .15], sunrise: [[.17, .22, .44], .5, .1], sunset: [[.14, .15, .34], .5, .1], night: [[.012, .02, .055], .22, 1], none: [[.01, .01, .02], 0, 0] };
+export const lookOf = (id) => LOOKS[id] || LOOKS['woods-day'];
+
+export class Light {
+  constructor(scene, renderer) {
+    this.scene = scene; this.renderer = renderer; this.envs = {}; this.id = '';
+    const sun = this.sun = new THREE.DirectionalLight(0xffffff, 1); sun.castShadow = true; sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.shadow.radius = 3; scene.add(sun, sun.target);
+    const fill = this.fill = new THREE.DirectionalLight(0x9cc4ff, .5); scene.add(fill, fill.target);
+    this.hemi = new THREE.HemisphereLight(0xbcd4ff, 0x403828, .25); scene.add(this.hemi); scene.fog = new THREE.FogExp2(0xffffff, .02);
+    this.lamps = []; for (let i = 0; i < 4; i++) { const l = new THREE.PointLight(0xffb060, 0, 14, 1.7); scene.add(l); this.lamps.push(l); }
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(380, 40, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { ...AIR, sZen: v3(), sCloud: { value: 0 }, sStar: { value: 0 }, sOpen: { value: 0 }, sAur: { value: 0 } },
+      vertexShader: 'varying vec3 d; void main(){ d=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.0); gl_Position=p.xyww; }',
+      fragmentShader: AIR_PARS + `varying vec3 d; uniform vec3 sZen; uniform float sCloud,sStar,sOpen,sAur,aTime;
+      float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+      float fb(vec2 p){ float s=0.0,a=.5; for(int i=0;i<5;i++){ s+=a*n(p); p=p*2.03+7.1; a*=.5; } return s; }
+      void main(){ vec3 r=normalize(d); vec3 c=fogTint(r); float up=smoothstep(.02,.55,r.y)*sOpen; vec3 z=mix(aHigh*1.1,sZen,smoothstep(.05,.7,r.y)); float s=max(dot(r,aSun),0.0); z+=aWarm*(pow(s,5.0)*.25+pow(s,60.0)*.8); 
+        if(sStar>0.0&&r.y>0.0){ vec2 q=r.xz/(r.y+.35)*70.0; float k=h(floor(q)); vec2 f=fract(q)-.5; z+=vec3(.9,.95,1.1)*sStar*step(.965,k)*smoothstep(.16,.0,length(f))*(.6+.4*sin(aTime*1.7+k*90.0)); }
+        if(sAur>0.0&&r.y>0.0){ vec2 q=r.xz/(r.y+.25); float b=fb(vec2(q.x*1.1+aTime*.012,q.y*.5)); float w=smoothstep(.09,.0,abs(b-.5+.12*sin(q.x*1.7+aTime*.05)))*smoothstep(.02,.35,r.y); z+=sAur*w*mix(vec3(.10,.75,.45),vec3(.35,.25,.85),smoothstep(.2,.8,r.y)); }
+        if(sCloud>0.0&&r.y>0.0){ vec2 q=r.xz/(r.y+.18)*1.05; float cl=fb(q+aTime*.004); float m=smoothstep(.52,.78,cl)*sCloud*1.6; float lit=.5+.5*smoothstep(.45,.75,fb(q+aSun.xz*.22)); vec3 cc=mix(aHigh*1.7+aWarm*.35,aHigh*.75,lit*.8)+aWarm*pow(s,8.0)*.8; z=mix(z,cc,clamp(m,0.0,.92)); }
+        c=mix(c,z,up); c=mix(c,vec3(dot(c,vec3(.3))),0.0); gl_FragColor=vec4(c,1.0); }` }));
+    this.sky.frustumCulled = false; this.sky.renderOrder = -10; scene.add(this.sky);
+  }
+  async env(name) {
+    if (this.envs[name]) return this.envs[name]; if (name === 'none') return null; const file = name === 'sky' ? 'park' : name;
+    const [{ EXRLoader }, m] = await Promise.all([import('three/addons/loaders/EXRLoader.js'), import(`../../vendor/sky/${file}.exr.js`)]); const e = await new EXRLoader().loadAsync(m.default); e.mapping = THREE.EquirectangularReflectionMapping; const pm = new THREE.PMREMGenerator(this.renderer); const t = pm.fromEquirectangular(e).texture; pm.dispose(); e.dispose(); this.envs[name] = t; return t;
+  }
+  // yaw: which way the route runs where this light begins; the sun's side is counted from there
+  async set(id, yaw = 0, quick = false) {
+    const L = lookOf(id); this.id = id; this.look = L; this.yaw = yaw; const e = L.sunHeight * Math.PI / 180, a = yaw - (L.sunSide || 0) * Math.PI / 180, d = this.dir = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)); AIR.aSun.value.copy(d);
+    const lightDir = this.lightDir = d.clone(); if (lightDir.y < .22) { lightDir.y = .22; lightDir.normalize(); }
+    this.sun.color.set(L.sun); this.sun.intensity = L.sunPower; this.fill.color.set(L.fill || '#9cc4ff'); this.fill.intensity = L.fillPower ?? .55; this.fogD = L.fogDensity;
+    AIR.aCool.value.fromArray(raw(L.fogColor)); AIR.aWarm.value.fromArray(raw(L.fogTowardSun)); const c = AIR.aCool.value, sk = SKY[L.sky] || SKY.forest; AIR.aHigh.value.set(c.x * 2.5 + .03, c.y * 2.1 + .02, c.z * 1.9 + .01).multiplyScalar(L.sky === 'night' || L.sky === 'none' ? .55 : 1); AIR.aFog.value.set(L.fogDensity, L.fogHeight ?? .085, 0, 1);
+    const S = this.sky.material.uniforms; S.sZen.value.fromArray(L.zenith ? raw(L.zenith) : sk[0]); S.sCloud.value = L.clouds ?? sk[1]; S.sStar.value = L.stars ?? sk[2]; S.sOpen.value = L.open ?? (L.sky === 'forest' ? .25 : L.sky === 'none' ? 0 : 1); S.sAur.value = L.aurora || 0;
+    this.hemi.color.setRGB(...raw(L.fogColor, 2.6).map((v) => Math.min(1, v + .12))); this.hemi.groundColor.set(L.ground || '#3c3226'); this.hemi.intensity = L.hemi ?? .3;
+    this.scene.environmentIntensity = L.skyPower; if (!quick) this.scene.environment = await this.env(L.sky) || await this.env('night');
+    if (this.onLook) this.onLook(L);
+  }
+  shadows(size, reach) { const s = this.sun.shadow; if (size !== s.mapSize.x) { s.mapSize.set(size, size); if (s.map) { s.map.dispose(); s.map = null; } } this.reach = reach; Object.assign(s.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 5, far: 190 }); s.camera.updateProjectionMatrix(); this.sun.castShadow = size > 0; }
+  // the shadow's square follows the player, in whole steps of its own dots so that edges don't crawl
+  follow(at, look, dt) {
+    const D = this.lightDir, r = this.reach || 40, cx = at.x + look.x * r * .55, cz = at.z + look.z * r * .55, S = this.sun; const step = 2 * r / S.shadow.mapSize.x; const right = R_.crossVectors(UP, D).normalize(), up = U_.crossVectors(D, right); const p = P_.set(cx, at.y, cz), a = Math.round(p.dot(right) / step) * step, b = Math.round(p.dot(up) / step) * step, c = p.dot(D); p.copy(right).multiplyScalar(a).addScaledVector(up, b).addScaledVector(D, c);
+    S.target.position.copy(p); S.position.copy(p).addScaledVector(D, 95); S.target.updateMatrixWorld(); this.fill.target.position.copy(p); this.fill.position.copy(p).add(R_.set(-D.x * 14, 9, -D.z * 14)); this.fill.target.updateMatrixWorld(); this.sky.position.copy(at); AIR.aTime.value += dt;
+  }
+}
+const UP = new THREE.Vector3(0, 1, 0), R_ = new THREE.Vector3(), U_ = new THREE.Vector3(), P_ = new THREE.Vector3();

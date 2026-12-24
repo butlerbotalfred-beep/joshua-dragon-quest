@@ -8,7 +8,7 @@ Milestone 0, nearly finished. Milestone 1 next: the first finished scene.
 
 ## Done and checked
 
-- **Rules engine** (`src/sim`, `src/core`): four heroes, all gifts, six reactions, six Together Moves, All Together, 16 kinds of foe, companions, beats, checkpoints, scenes. `npm test`: 52 tests, 49 passed on `c86b2ce`. The three that failed were changed afterwards and have to be run again (one was a real fault in the saves: a newer copy in a place that could not be read for a moment could win over the newest one).
+- **Rules engine** (`src/sim`, `src/core`): four heroes, all gifts, six reactions, six Together Moves, All Together, 16 kinds of foe, companions, beats, checkpoints, scenes. `npm test`: 52 of 52 on `7e32e75`. (On the first run three failed; one was a real fault in the saves: a newer copy in a place that could not be read for a moment could win over the newest one).
 - **Speed without pictures:** four heroes and six foes at 288 times real time (limit 200).
 - **1.1 in gray:** the child, family and teen bots finish it on Easy, Medium and Hard.
 

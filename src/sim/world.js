@@ -26,7 +26,7 @@ export class World {
   build(shape = null, margin = 34, seed = 7) {
     const R = this.route; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of [...R, ...this.areas]) { const r = p.r || 0; x0 = Math.min(x0, p.x - r); x1 = Math.max(x1, p.x + r); z0 = Math.min(z0, p.z - r); z1 = Math.max(z1, p.z + r); }
     this.x0 = Math.floor(x0 - margin); this.z0 = Math.floor(z0 - margin); this.nx = Math.ceil((x1 + margin - this.x0) / CELL) + 1; this.nz = Math.ceil((z1 + margin - this.z0) / CELL) + 1;
-    const { nx, nz } = this, H = this.H = new Float32Array(nx * nz), S = this.S = new Uint8Array(nx * nz), O = this.off = new Float32Array(nx * nz).fill(1e9), I = new Int32Array(nx * nz);
+    const { nx, nz } = this, H = this.H = new Float32Array(nx * nz), S = this.S = new Uint8Array(nx * nz), O = this.off = new Float32Array(nx * nz).fill(1e9), V = this.over = new Float32Array(nx * nz), I = this.near_ = new Int32Array(nx * nz);
     // nearest route point by sweeping outward from the line (two passes are enough here)
     for (let i = 0; i < R.length; i++) { const c = Math.round((R[i].x - this.x0) / CELL), r = Math.round((R[i].z - this.z0) / CELL); for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const k = (r + b) * nx + c + a; const e = Math.hypot(this.x0 + (c + a) * CELL - R[i].x, this.z0 + (r + b) * CELL - R[i].z); if (e < O[k]) { O[k] = e; I[k] = i; } } }
     const relax = (k, j, x, z) => { if (O[j] > 1e8) return; const p = R[I[j]], e = Math.hypot(x - p.x, z - p.z); if (e < O[k]) { O[k] = e; I[k] = I[j]; } };
@@ -35,7 +35,7 @@ export class World {
       for (let r = nz - 1; r >= 0; r--) for (let c = nx - 1; c >= 0; c--) { const k = r * nx + c, x = this.x0 + c * CELL, z = this.z0 + r * CELL; if (c < nx - 1) relax(k, k + 1, x, z); if (r < nz - 1) relax(k, k + nx, x, z); if (r < nz - 1 && c < nx - 1) relax(k, k + nx + 1, x, z); if (r < nz - 1 && c) relax(k, k + nx - 1, x, z); }
     }
     const b = this.bank;
-    for (let r = 0; r < nz; r++) for (let c = 0; c < nx; c++) { const k = r * nx + c, x = this.x0 + c * CELL, z = this.z0 + r * CELL, p = R[I[k]], over = O[k] - p.w; let y = p.y;
+    for (let r = 0; r < nz; r++) for (let c = 0; c < nx; c++) { const k = r * nx + c, x = this.x0 + c * CELL, z = this.z0 + r * CELL, p = R[I[k]], over = V[k] = O[k] - p.w; let y = p.y;
       if (over > 0) { const t = smooth(0, b.to - b.from, over - b.from + 1); y += b.kind === 'drop' ? -Math.max(0, over) * 3 : b.kind === 'wall' ? smooth(b.from - .6, b.from + 1.2, over) * b.rise + fbm2(x * .2, z * .2, seed, 3) * t * 2 : t * b.rise + Math.max(0, over - b.to) * .12; }
       y += fbm2(x * .12, z * .12, seed, 3) * (.12 + 1.1 * smooth(1, 12, over)) * (b.kind === 'drop' ? .3 : 1);
       for (const a of this.areas) { const e = Math.hypot(x - a.x, z - a.z); if (e < a.r + a.soft) y = lerp(a.y, y, smooth(a.r, a.r + a.soft, e)); }
@@ -46,6 +46,9 @@ export class World {
   }
   area(x, z, r, y, soft = 5) { this.areas.push({ x, z, r, y, soft }); return this; }
   height(x, z) { const fx = clamp((x - this.x0) / CELL, 0, this.nx - 1.001), fz = clamp((z - this.z0) / CELL, 0, this.nz - 1.001), c = fx | 0, r = fz | 0, u = fx - c, v = fz - r, k = r * this.nx + c, H = this.H; return (H[k] * (1 - u) + H[k + 1] * u) * (1 - v) + (H[k + this.nx] * (1 - u) + H[k + this.nx + 1] * u) * v; }
+  // meters beyond the edge of the way (negative on it), and how far along the route the nearest part of it is
+  edge(x, z) { const c = clamp(Math.round((x - this.x0) / CELL), 0, this.nx - 1), r = clamp(Math.round((z - this.z0) / CELL), 0, this.nz - 1); return this.over[r * this.nx + c]; }
+  along(x, z) { const c = clamp(Math.round((x - this.x0) / CELL), 0, this.nx - 1), r = clamp(Math.round((z - this.z0) / CELL), 0, this.nz - 1); return this.route[this.near_[r * this.nx + c]].d; }
   slope(x, z) { const e = .5; return [(this.height(x + e, z) - this.height(x - e, z)), (this.height(x, z + e) - this.height(x, z - e))]; }
 
   // ---- solids. box: hx, hz half sizes, turned by yaw. cyl: r. y is the bottom, h the height. ramp: y rises by h along its own +z.
