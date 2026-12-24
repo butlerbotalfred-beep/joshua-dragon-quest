@@ -5,3 +5,4 @@ assets/jobs/
 node_modules/
 __pycache__/
 *.pyc
+evidence/perf/timed-*.json
