@@ -81,7 +81,7 @@ function sing(s, T, dt, bars, { k = .7, voices, gap = 0, once = 0 }) {
 const A = melody('A'), B = melody('B'), WRONG = melody('A', 'wrong'), HERS = A.slice(0, -1), WHOLE = [...melody('A', 'hers'), ...B];
 // everything down here that goes by itself
 export function deep(s, g, dt) {
-  const S = g.s, id = g.def.id; if (id[0] !== '6' || !S.beat || S.scene && S.scene.film === 'castle') return; const T = s.deep && s.deep.g === g ? s.deep : (s.deep = { g, wait: 1.2, bar: 0, breath: 2, far: 6, beat: 0, wing: 0, fall: 1, i: -1 }), i = S.beat.i, b = g.def.beats[i] || {}, v = S.vars, m = S.mount, every = (k, f) => { if ((T[k] -= dt) > 0) return; T[k] = f(); }, R = Math.random;
+  const S = g.s, id = g.def.id; if (id[0] !== '6' || !S.beat || S.scene && S.scene.film === 'castle') return; if (!s.deep || s.deep.g !== g) s.holds = s.inside = 0; const T = s.deep && s.deep.g === g ? s.deep : (s.deep = { g, wait: 1.2, bar: 0, breath: 2, far: 6, beat: 0, wing: 0, fall: 1, i: -1 }), i = S.beat.i, b = g.def.beats[i] || {}, v = S.vars, m = S.mount, every = (k, f) => { if ((T[k] -= dt) > 0) return; T[k] = f(); }, R = Math.random;
   if (T.i !== i) { T.i = i; T.bar = 0; T.wait = .8; if (id === '6.4' || id === '6.8') s.holds = s.inside = 0; } mute(s, id === '6.8' ? (s.inside ? -14 : 0) : id === '6.7' ? (i === 5 ? 2 : -5) : id === '6.4' && i > 2 ? -8 : 0);
   // a music box behind a door. It has the tune, and closes it, and that is the mistake
   if (id === '6.1' && b.music === 'family' && !S.scene) sing(s, T, dt, WRONG, { k: .72, voices: [['box', 12, .2]], gap: 5 });

@@ -1,0 +1,303 @@
+{
+ "at": "2026-12-24T18:28:38.289Z",
+ "commit": "340eb60+",
+ "runs": [
+  {
+   "id": "2.3",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.02,
+   "wall": 0.63,
+   "speed": 288,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 18.2,
+    "1": 13.7,
+    "2": 18,
+    "3": 28.8,
+    "4": 27,
+    "5": 34,
+    "6": 13.9,
+    "7": 9.1,
+    "8": 11.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 2,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 47,
+   "hash": 1883203582,
+   "cps": [
+    [
+     2,
+     32
+    ],
+    [
+     4,
+     78.7
+    ],
+    [
+     5,
+     112.3
+    ],
+    [
+     6,
+     146.3
+    ],
+    [
+     7,
+     160.2
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "line": 18,
+    "part": 23,
+    "found": 1,
+    "beatdone": 9,
+    "learned": 1,
+    "together": 2,
+    "step": 10,
+    "lampnote": 4,
+    "caughtup": 8,
+    "solved": 3,
+    "checkpoint": 5,
+    "village": 1,
+    "watch": 2,
+    "cometend": 1,
+    "watched": 2,
+    "goal": 3,
+    "elders": 5,
+    "swap": 2,
+    "gift": 1,
+    "shot": 1,
+    "shotend": 1,
+    "use": 6,
+    "eldermove": 2,
+    "chime": 3,
+    "chord": 1,
+    "placed": 4,
+    "scene": 1,
+    "letterask": 4,
+    "letterturn": 4,
+    "letterpick": 4,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "2.3",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.53,
+   "wall": 0.7,
+   "speed": 218,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 14.4,
+    "1": 11.8,
+    "2": 18,
+    "3": 18.4,
+    "4": 16.2,
+    "5": 31.3,
+    "6": 18.1,
+    "7": 7.8,
+    "8": 11.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 2,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 36,
+   "hash": 3094745525,
+   "cps": [
+    [
+     2,
+     26.2
+    ],
+    [
+     4,
+     62.7
+    ],
+    [
+     5,
+     82.8
+    ],
+    [
+     6,
+     114.1
+    ],
+    [
+     7,
+     132.3
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "line": 18,
+    "part": 39,
+    "found": 3,
+    "land": 2,
+    "caughtup": 10,
+    "beatdone": 9,
+    "learned": 1,
+    "together": 2,
+    "step": 10,
+    "lampnote": 8,
+    "solved": 3,
+    "checkpoint": 5,
+    "village": 1,
+    "watch": 2,
+    "cometend": 1,
+    "watched": 2,
+    "jump": 9,
+    "goal": 3,
+    "elders": 5,
+    "swap": 2,
+    "gift": 1,
+    "shot": 1,
+    "shotend": 1,
+    "use": 9,
+    "eldermove": 2,
+    "chime": 3,
+    "chord": 1,
+    "placed": 4,
+    "scene": 1,
+    "letterask": 4,
+    "letterturn": 4,
+    "letterpick": 4,
+    "sceneEnd": 1,
+    "toss": 3,
+    "tosshit": 3,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "2.3",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.12,
+   "wall": 0.56,
+   "speed": 227,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 13.2,
+    "1": 10.7,
+    "2": 18,
+    "3": 12,
+    "4": 10.5,
+    "5": 31.3,
+    "6": 8.8,
+    "7": 7.1,
+    "8": 11.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 2,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 31,
+   "hash": 328384569,
+   "cps": [
+    [
+     2,
+     23.9
+    ],
+    [
+     4,
+     54
+    ],
+    [
+     5,
+     68.2
+    ],
+    [
+     6,
+     99.5
+    ],
+    [
+     7,
+     108.3
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "line": 18,
+    "part": 31,
+    "found": 1,
+    "caughtup": 15,
+    "beatdone": 9,
+    "learned": 1,
+    "together": 2,
+    "step": 10,
+    "lampnote": 8,
+    "solved": 3,
+    "checkpoint": 5,
+    "village": 1,
+    "watch": 2,
+    "cometend": 1,
+    "watched": 2,
+    "jump": 15,
+    "land": 3,
+    "goal": 3,
+    "elders": 5,
+    "swap": 2,
+    "gift": 1,
+    "shot": 1,
+    "shotend": 1,
+    "use": 6,
+    "eldermove": 2,
+    "chime": 3,
+    "chord": 1,
+    "placed": 4,
+    "scene": 1,
+    "letterask": 4,
+    "letterturn": 4,
+    "letterpick": 4,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import { chapter } from '../sim/chapter.js';
 import { setPart } from '../sim/parts.js';
 import { say } from '../sim/beats.js';
 import { along, turnTo } from '../sim/canopy.js';
+import { acornToss } from '../sim/festival.js';
 import { dist, yawTo } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st;
 export default chapter('2.3', (c) => {
@@ -48,9 +49,7 @@ export default chapter('2.3', (c) => {
   c.beat({ k: 'scene', d: Z(194), trig: 30, goal: 2, stage: { at: { x: 0, z: 194, y: Y2, yaw: 0 } }, choices: [[1, 2], [3, 4], [5, 6], [7, 8]], keeps: 'letter', owl: { at: [.9, 2.1, .02], from: [7, 14, 6] } });
 
   // the village with its lamps lit: an acorn toss run by a very serious owlet, a rope loop, two lost owlets
-  const stand = { x: 6.6, z: 206, yaw: 1.2, fy: Y2 }, bask = { x: 12.6, z: 208.4, yaw: 0 }; c.part('toss', 'prop', stand, { st: 'ready', on: { ready: { use: 'thrown' } }, after: { thrown: [.9, 'ready'] }, use: true, r: 1.5, see: 'tossstand' }); c.part('tossbasket', 'prop', bask, { y: Y2 + .6, r: 0, see: 'tossbasket' }); c.part('berry4', 'berry', { x: 7.6, z: 203.6, yaw: 0 }, { y: Y2, off: (g) => (g.s.vars.hits || 0) < 3 });
-  c.parts.toss.did = (g, by) => { g.s.vars.flight = .7; g.ev('toss', { id: by }); };
-  c.step((g, dt) => { const s = g.s, v = s.vars, p = s.parts.tossbasket; if (s.prog < Z(186) || s.beat.i < 6) return; p.oz = Math.sin(s.t * { easy: .9, medium: 1.3, hard: 1.8 }[s.diff]) * 2.4; if (v.flight > 0 && (v.flight -= dt) <= 0) { const hit = Math.abs(p.oz) < { easy: 1.3, medium: .95, hard: .7 }[s.diff]; if (hit) v.hits = (v.hits || 0) + 1; g.ev(hit ? 'tosshit' : 'tossmiss', { n: v.hits || 0, x: bask.x, y: Y2 + 1, z: bask.z + p.oz }); } });
+  const stand = { x: 6.6, z: 206, yaw: 1.2, fy: Y2 }, bask = { x: 12.6, z: 208.4, yaw: 0 }; acornToss(c, { stand, basket: bask, y: Y2, while: (g) => g.s.prog >= Z(186) && g.s.beat.i >= 6 }); c.part('berry4', 'berry', { x: 7.6, z: 203.6, yaw: 0 }, { y: Y2, off: (g) => (g.s.vars.hits || 0) < 3 });
   const loop = [[-10.8, 205, 9.9], [-13.6, 208.6, 10.6], [-13.8, 213, 11.3], [-10.8, 216.4, 11.9]]; loop.forEach(([x, z, y], i) => c.cyl({ x, z, yaw: 0 }, i === 3 ? 1.5 : 1.05, .4, { y: y - .4, see: 'ropestep', surf: 'wood', seed: i })); c.part('berry3', 'berry', { x: -10.8, z: 216.4, yaw: 0 }, { y: 11.9 });
   const nest = { x: 14, z: 222, yaw: 0 }; c.box({ x: 11, z: 221, yaw: 1.4 }, 1.1, .4, 4, { y: Y2 - .4, see: 'plankbridge', surf: 'wood' }); c.cyl(nest, 2, .5, { y: Y2 - .5, see: 'ropestep', surf: 'wood', seed: 9 }); c.part('owlets', 'friend', nest, { y: Y2 });
   c.part('spectacles', 'treasure', { x: -7.6, z: 190, yaw: 0 }, { y: Y2, keepsake: 'spectacles' });
