@@ -7,7 +7,7 @@ import { say } from '../sim/beats.js';
 import { dist } from '../core/math.js';
 const PI = Math.PI, S = (g, id) => g.s.parts[id].st;
 export default chapter('6.2', (c) => {
-  c.look('under-stair'); c.world.voidY = -60; c.skyline = false; c.ground = 'flags'; c.cast = ['golem'];
+  c.look('under-stair'); c.world.voidY = -60; c.skyline = false; c.ground = 'cragfloor'; c.world.hide = () => true; c.cast = ['golem'];
   const F = -27, GATE = 116, HALL = { x: 22, z: 147 }, X = 22;
   c.route([[0, 0, 0, 2.6], [0, 7, 0, 2.6], [0, 20, -5.4, 2.4], [2, 25, -5.8, 3], [8, 29, -6.4, 2.6], [17, 31, -11, 2.4], [21.4, 35, -11.8, 3], [X, 40, -12.4, 2.6], [X, 54, -18.6, 2.6], [X, 60, -19, 4.6], [X, 66, -19, 4.6], [X, 86, F, 4.4], [X, 94, F, 7.5], [X, GATE - 1, F, 8], [X, GATE + 1, F, 2.4], [X, 120, F, 4.6], [X, 126, F, 4.6], [X, 129, F, 3], [X, 133, F, 13.5], [X, 162, F, 13.5], [X, 166, F, 3], [X, 176, F, 3], [X - 6, 190, F - 1, 3.4], [X - 8, 206, F - 2, 3], [X, 222, F - 3, 3.4], [X + 6, 238, F - 4, 3], [X + 4, 256, F - 5, 5], [X + 4, 276, F - 5.4, 7]], { kind: 'wall', rise: 10, from: .4, to: 2.4 });
   const D = (z) => { let lo = 0, hi = c.length; for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; if (c.world.at(m).z < z) lo = m; else hi = m; } return lo; }, L = (a, b = a) => c.lines('6.2p', a, b);
