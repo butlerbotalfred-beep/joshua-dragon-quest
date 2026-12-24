@@ -37,6 +37,7 @@ import { Nestlings } from './hatchling.js';
 import { Director } from './director.js';
 import { Moments } from './moments.js';
 import { Castle } from './castle.js';
+import './opening.js';
 import { warm } from './warm.js';
 import { shell } from './glass.js';
 import { lineText } from '../sim/chapter.js';

@@ -12,7 +12,7 @@ export default chapter('0', (c) => {
   // a brook across the road, and past the last wall the hill falls away to the valley
   c.shape((x, z, n, y) => { if (n.d > L - 3) { const u = (x - END.x) * Math.sin(END.yaw) + (z - END.z) * Math.cos(END.yaw); if (u > -2) { const t = Math.min(1, (u + 2) / 26); y = y * (1 - t) + (n.y - 24) * t; } } if (n.d > BROOK[0] && n.d < BROOK[1]) { const e = Math.min(n.d - BROOK[0], BROOK[1] - n.d); return Math.min(y, n.y + .1 - Math.min(1.6, e * 1.15 + .15) + Math.max(0, n.off - 14) * .5); } return y; });
   const br = c.at((BROOK[0] + BROOK[1]) / 2); c.water(br, 24, 2.4, br.y - .35); [[60.9, -.5], [62.3, .55], [63.7, -.35]].forEach(([d, s], i) => { const p = c.at(d, s); c.cyl(p, .72, 1.5, { y: p.y - 1.4, see: 'stepstone', seed: i, surf: 'stone' }); });
-  c.beat({ k: 'scene', d: 0, goal: 0, stage: { stay: 1 }, film: 'night' });
+  c.beat({ k: 'scene', d: 0, goal: 0, stage: { stay: 1 }, film: 'castle', s: 50, lead: 9.4, rests: { '0a-01': 4.6, '0a-02': 4.8, '0a-03': 9.8, '0a-04': 7.6 } });
   // four baskets, four people
   const bk = (id, at, who, o = {}) => c.part('basket-' + id, 'basket', at, { who: [who], on: { empty: { use: 'full' } }, r: 1.8, ...o });
   bk('joshua', c.at(70, 3.2), 'joshua'); const wall = c.at(96, 6.6); c.box(wall, .5, 1.9, 6, { see: 'gardenwall' }); bk('vanessa', wall, 'vanessa', { y: undefined, r: 2.4, high: 1.9 }); bk('michael', c.at(126, -1.6), 'michael', { off: (g) => g.s.parts.cart.st !== 'open' }); bk('daniel', c.at(163.6, 1.4), 'daniel');

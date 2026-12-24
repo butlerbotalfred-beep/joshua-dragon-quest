@@ -181,7 +181,7 @@ export const CASTLE = Object.keys(FILM);
 export const addFilm = (id, o) => { FILM[id] = o; };
 
 export class Castle {
-  static models(c) { return c.beats.some((b) => b.film === 'castle') ? ['dragon', 'renee', 'baker', 'fiddler', 'townsman', 'townswoman', 'guard', 'archer', 'clinker', 'snowling', ...c.beats.flatMap((b) => (b.film && FILM[b.id] && FILM[b.id].models) || [])] : []; }
+  static models(c) { const own = c.beats.map((b) => b.film && FILM[b.id]).find((o) => o && o.only); if (own) return own.only; return c.beats.some((b) => b.film === 'castle') ? ['dragon', 'renee', 'baker', 'fiddler', 'townsman', 'townswoman', 'guard', 'archer', 'clinker', 'snowling', ...c.beats.flatMap((b) => (b.film && FILM[b.id] && FILM[b.id].models) || [])] : []; }
   constructor(view) { this.v = view; this.on = false; this.lamps = []; const b = view.g.def.beats.find((q) => q.film === 'castle'); this.id = b.id; this.o = FILM[b.id] || null; }
   async build() {
     const o = this.o, v = this.v; if (!o) return; const k = this.k = new Kit({ id: 'castle' + this.id, world: { height: () => 0, solids: [], volumes: [], waters: [], length: 1 } }, v.scene, { level: v.screen.level }); k.fx = v.fx; k.models = v.M; k.eye = v.cam3.position; if (o.set) SETS[o.set](this); this.all = []; this.by = {};
@@ -195,7 +195,7 @@ export class Castle {
   get hand() { const s = this.v.g.s.scene; return s && s.hand; }
   events(list) { if (!this.o) return; for (const e of list) { if (e.e === 'scene' && e.id === this.id) this.enter(); else if (this.on && e.e === 'line') { this.n = (this.n ?? -1) + 1; const f = (this.o.line || {})[this.n]; if (f) f(this); } else if (this.on && (e.e === 'sceneEnd' || e.e === 'skipped')) this.leave(); else if (this.on && e.e === 'handon') { const sh = this.o.shots[e.k + (e.i || '')]; if (sh) this.v.director.pending = sh; if (this.o.start) this.o.start(this, e.k); } else if (this.on && e.e === 'handdone' && this.o.done) this.o.done(this, e.k); } }
   enter() {
-    const v = this.v, L = v.light; this.on = true; this.n = -1; this.t = 0; this.dark = 1; this.was = { look: L.look, dir: L.dir, env: v.scene.environment, hid: [] }; const keep = new Set([this.k.root, v.fx.root, L.sky, L.sun, L.sun.target, L.fill, L.fill.target, L.hemi, v.store]); for (const o of v.scene.children) if (!keep.has(o) && !o.isLight && o.visible) { o.visible = false; this.was.hid.push(o); }
+    const v = this.v, L = v.light; this.on = true; this.n = -1; this.t = 0; this.dark = 1 + (this.o.black || 0); this.was = { look: L.look, dir: L.dir, env: v.scene.environment, hid: [] }; const keep = new Set([this.k.root, v.fx.root, L.sky, L.sun, L.sun.target, L.fill, L.fill.target, L.hemi, v.store]); for (const o of v.scene.children) if (!keep.has(o) && !o.isLight && o.visible) { o.visible = false; this.was.hid.push(o); }
     this.k.root.visible = true; L.set(this.o.look, 0, true); v.scene.environment = L.envs[this.o.look === 'castle-dusk' ? 'dawn' : 'night'] || v.scene.environment; L.mistY = undefined;
   }
   // to another part of a film that has several, on the cut
@@ -203,7 +203,7 @@ export class Castle {
   leave() { const v = this.v, w = this.was; this.on = false; this.aside = ''; this.now = ''; this.k.root.visible = false; for (const o of w.hid) o.visible = true; v.light.put(w.look, w.dir); v.scene.environment = w.env; if (v.light.onLook) v.light.onLook(w.look); v.zkey = ''; v.light.mistY = undefined; v.screen.grade.uniforms.fade.value = 0; v.snap(); }
   // the picture while the castle is on: nothing of the chapter moves, only this room
   update(dt) {
-    const v = this.v, d = this.d, a = this.by.dragon, o = this.o; this.t += dt; const s = v.g.s.scene, end = !s || s.hands && s.hands.length ? 9 : (s.closed ? s.closed + 5 : s.len) - s.t; this.dark = Math.max(0, this.dark - dt * 1.1); v.screen.grade.uniforms.fade.value = Math.max(this.dark, s && s.n >= s.lines.length - 1 ? clamp(1 - end / .7) : 0);
+    const v = this.v, d = this.d, a = this.by.dragon, o = this.o; this.t += dt; const s = v.g.s.scene, end = !s || s.hands && s.hands.length ? 9 : (s.closed ? s.closed + 5 : s.len) - s.t; this.dark = Math.max(0, this.dark - dt * 1.1); v.screen.grade.uniforms.fade.value = Math.max(Math.min(1, this.dark), s && s.n >= s.lines.length - 1 ? clamp(1 - end / .7) : 0);
     if (this.aside) { if (o.tick) o.tick(this, dt, this.hand); return; }
     if (d) { d.jaw = a.jaw; const h = this.hand; if (!(h && h.k === 'turn')) d.look = this.gaze || a.look; d.heat = this.heat || 0; d.lids = this.lids || 0; d.update(dt, this.move || {}); } for (const p of this.all) if (p.update) p.update(v.g, dt); if (o.tick) o.tick(this, dt, this.hand); for (const f of this.k.ticks) f(v.g, dt, v.cam3.position);
     v.light.mist(0, dt); const c = v.cam3.position, q = v.cam3.getWorldDirection(V); q.y = 0; q.normalize(); v.light.follow(o.places ? { x: c.x + q.x * 6, y: 0, z: c.z + q.z * 6 } : { x: c.x * .3, y: 0, z: c.z * .3 }, q, dt);

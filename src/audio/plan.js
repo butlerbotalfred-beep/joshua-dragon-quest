@@ -3,7 +3,7 @@
 import { SIDE_PLAN } from './sides.js';
 const W = 'level1_great_woods', C = 'level2_treetop_canopy', L = 'level3_scorched_caverns', F = 'level4_frostpeak_ridge', K = 'level5_craglands', U = 'level6_beneath_the_castle', B = 'guardian_encounter', H = 'hatching';
 export const PLAN = {
-  0: { track: 'prologue_festival_morning', beds: ['woods-air'], echo: 'none', score: ['box'] }, 1.1: { track: W, fight: B, beds: ['woods-day'], echo: 'woods', score: ['harp', 'flute'], sources: [['waterfall', 156.75, 7, 9], ['woods-water', 152, -3, 7]], birds: 1 },
+  0: { track: 'prologue_festival_morning', beds: ['woods-air'], also: ['storm', 'campfire'], echo: 'none', score: ['box'] }, 1.1: { track: W, fight: B, beds: ['woods-day'], echo: 'woods', score: ['harp', 'flute'], sources: [['waterfall', 156.75, 7, 9], ['woods-water', 152, -3, 7]], birds: 1 },
   1.2: { track: W, fight: B, beds: ['woods-day'], echo: 'woods', score: ['harp', 'box'], birds: 1 }, 1.3: { track: null, fight: B, beds: ['woods-water', 'woods-air'], echo: 'woods', score: ['harp', 'low'], birds: .4 }, 1.4: { track: W, fight: B, beds: ['woods-water'], echo: 'woods', score: ['harp', 'flute'], birds: .7 },
   1.5: { track: null, fight: null, beds: ['woods-night'], echo: 'woods', score: ['harp'], sparse: 1 }, 1.6: { track: null, fight: B, beds: ['woods-air'], echo: 'woods', score: ['harp', 'low'], birds: .6 }, 1.7: { track: null, fight: B, beds: ['woods-day'], echo: 'woods', score: ['harp', 'flute'], birds: 1 },
   // the Canopy: air first. The track is the climb; the village and the garden are left to the small score

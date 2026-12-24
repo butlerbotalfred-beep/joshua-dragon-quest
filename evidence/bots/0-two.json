@@ -1,0 +1,385 @@
+{
+ "at": "2026-12-24T22:06:15.760Z",
+ "commit": "d1de9a3+",
+ "runs": [
+  {
+   "id": "0",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 6.03,
+   "wall": 1.29,
+   "speed": 280,
+   "beats": 10,
+   "of": 10,
+   "times": {
+    "0": 47.9,
+    "1": 36.7,
+    "2": 9.3,
+    "3": 45,
+    "4": 33.1,
+    "5": 15,
+    "6": 103,
+    "7": 31.9,
+    "8": 4.8,
+    "9": 25
+   },
+   "count": {
+    "foes": 1,
+    "reactions": 3,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {
+    "0F1": {
+     "tries": 0,
+     "t": 4.8,
+     "dp": 35,
+     "dc": 18,
+     "combos": 3,
+     "caught": 0
+    }
+   },
+   "gap": 103,
+   "hash": 3925762979,
+   "cps": [
+    [
+     1,
+     47.9
+    ],
+    [
+     4,
+     149.1
+    ],
+    [
+     5,
+     182.1
+    ],
+    [
+     6,
+     197.2
+    ],
+    [
+     7,
+     300.2
+    ],
+    [
+     8,
+     332.1
+    ]
+   ],
+   "ev": {
+    "beat": 10,
+    "scene": 4,
+    "line": 67,
+    "sceneEnd": 4,
+    "beatdone": 10,
+    "checkpoint": 6,
+    "climbup": 2,
+    "land": 29,
+    "jump": 30,
+    "splash": 1,
+    "fell": 1,
+    "caughtup": 2,
+    "part": 12,
+    "use": 2,
+    "swap": 4,
+    "solved": 2,
+    "goal": 4,
+    "placed": 10,
+    "hush": 1,
+    "dragonpass": 1,
+    "dragonland": 1,
+    "roar": 1,
+    "streaks": 1,
+    "binding": 1,
+    "holdon": 1,
+    "wave": 1,
+    "learned": 4,
+    "gift": 12,
+    "step": 4,
+    "slam": 2,
+    "shot": 5,
+    "shotend": 5,
+    "fight": 1,
+    "foe": 1,
+    "mark": 4,
+    "hit": 8,
+    "warn": 1,
+    "strike": 1,
+    "reaction": 3,
+    "crack": 2,
+    "mended": 1,
+    "shatter": 1,
+    "fightWon": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "0",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.57,
+   "wall": 1.46,
+   "speed": 229,
+   "beats": 10,
+   "of": 10,
+   "times": {
+    "0": 47.9,
+    "1": 29,
+    "2": 5.8,
+    "3": 45,
+    "4": 29.3,
+    "5": 15,
+    "6": 103,
+    "7": 18.8,
+    "8": 7.1,
+    "9": 25
+   },
+   "count": {
+    "foes": 1,
+    "reactions": 5,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 4.95,
+     "michael": 9,
+     "vanessa": 9
+    }
+   },
+   "stats": {
+    "0F1": {
+     "tries": 0,
+     "t": 7.1,
+     "dp": 38,
+     "dc": 29,
+     "combos": 5,
+     "caught": 0
+    }
+   },
+   "gap": 103,
+   "hash": 164308994,
+   "cps": [
+    [
+     1,
+     47.9
+    ],
+    [
+     4,
+     135.8
+    ],
+    [
+     5,
+     165.2
+    ],
+    [
+     6,
+     180.2
+    ],
+    [
+     7,
+     283.2
+    ],
+    [
+     8,
+     302
+    ]
+   ],
+   "ev": {
+    "beat": 10,
+    "scene": 4,
+    "line": 67,
+    "sceneEnd": 4,
+    "beatdone": 10,
+    "checkpoint": 6,
+    "climbup": 3,
+    "jump": 32,
+    "land": 30,
+    "splash": 1,
+    "fell": 1,
+    "caughtup": 4,
+    "part": 12,
+    "use": 2,
+    "swap": 6,
+    "solved": 2,
+    "goal": 4,
+    "placed": 11,
+    "hush": 1,
+    "dragonpass": 1,
+    "dragonland": 1,
+    "roar": 1,
+    "streaks": 1,
+    "binding": 1,
+    "holdon": 1,
+    "wave": 1,
+    "learned": 4,
+    "gift": 18,
+    "step": 4,
+    "slam": 2,
+    "shot": 7,
+    "shotend": 7,
+    "fight": 1,
+    "foe": 1,
+    "mark": 6,
+    "hit": 16,
+    "reaction": 5,
+    "warn": 1,
+    "swing": 10,
+    "dodge": 1,
+    "strike": 1,
+    "hurt": 3,
+    "crack": 2,
+    "mended": 1,
+    "shatter": 1,
+    "fightWon": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "0",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.4,
+   "wall": 1.38,
+   "speed": 235,
+   "beats": 10,
+   "of": 10,
+   "times": {
+    "0": 47.9,
+    "1": 26.8,
+    "2": 3.8,
+    "3": 45,
+    "4": 28.8,
+    "5": 15,
+    "6": 103,
+    "7": 11.4,
+    "8": 10.2,
+    "9": 25
+   },
+   "count": {
+    "foes": 3,
+    "reactions": 9,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 23.715,
+     "michael": 15.299999999999999
+    }
+   },
+   "stats": {
+    "0F1": {
+     "tries": 0,
+     "t": 10.2,
+     "dp": 147,
+     "dc": 41,
+     "combos": 9,
+     "caught": 0
+    }
+   },
+   "gap": 103,
+   "hash": 3891241511,
+   "cps": [
+    [
+     1,
+     47.9
+    ],
+    [
+     4,
+     130.8
+    ],
+    [
+     5,
+     159.6
+    ],
+    [
+     6,
+     174.6
+    ],
+    [
+     7,
+     277.6
+    ],
+    [
+     8,
+     289.1
+    ]
+   ],
+   "ev": {
+    "beat": 10,
+    "scene": 4,
+    "line": 67,
+    "sceneEnd": 4,
+    "beatdone": 10,
+    "checkpoint": 6,
+    "climbup": 3,
+    "caughtup": 4,
+    "jump": 32,
+    "part": 12,
+    "use": 2,
+    "land": 32,
+    "swap": 7,
+    "solved": 2,
+    "goal": 4,
+    "placed": 10,
+    "hush": 1,
+    "dragonpass": 1,
+    "dragonland": 1,
+    "roar": 1,
+    "streaks": 1,
+    "binding": 1,
+    "holdon": 1,
+    "wave": 1,
+    "learned": 4,
+    "gift": 27,
+    "step": 4,
+    "slam": 3,
+    "shot": 12,
+    "notyet": 1,
+    "shotend": 12,
+    "fight": 1,
+    "foe": 3,
+    "mark": 12,
+    "hit": 37,
+    "reaction": 9,
+    "swing": 24,
+    "warn": 4,
+    "dodge": 3,
+    "strike": 3,
+    "hurt": 3,
+    "crack": 4,
+    "shatter": 3,
+    "jumpfire": 1,
+    "mended": 1,
+    "fightWon": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

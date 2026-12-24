@@ -68,7 +68,7 @@ export const TUNES = { frost: { track: 1, v: -3 }, waltz: { score: 3, with: ['bo
 // everything here that goes by itself: skates, the two notes in the storm, chimes in the wood, her tune, and how much wind there is
 const RUN = [0, 1, 2];
 export function cold(s, g, dt) {
-  const S = g.s, id = g.def.id, film = S.scene && S.scene.film === 'castle' && id !== '7.1', T = s.cold && s.cold.g === g ? s.cold : (s.cold = { g, skate: 0, two: 1, wood: 2, sigh: 3, tune: 1.5, n: 0 }), l = g.leader(), m = S.mount;
+  const S = g.s, id = g.def.id, film = S.scene && S.scene.film === 'castle' && id !== '7.1' && id !== '0', T = s.cold && s.cold.g === g ? s.cold : (s.cold = { g, skate: 0, two: 1, wood: 2, sigh: 3, tune: 1.5, n: 0 }), l = g.leader(), m = S.mount;
   if (film || id === '4.35' && S.beat && (g.def.beats[S.beat.i] || {}).music === 'dragon') { if ((T.tune -= dt) <= 0) { const M = melody('A'), k = film ? 1.05 : .5; let t = 0; for (const i of RUN) for (const [n, d] of M[i]) { free(s, 'low', n - 12, t * k, d * k * .96, film ? .2 : .22); t += d; } T.tune = film ? 11 : t * k + .5; T.n++; } } else T.tune = Math.min(T.tune, 1.5);
   if (s.room) s.room.g.gain.setTargetAtTime(film ? .5 : 0, s.mix.now(), .8);
   if (film) { mute(s, -40); return; } if (id[0] !== '4') { if (id[0] !== '6') mute(s, 0); return; }

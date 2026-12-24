@@ -12,6 +12,7 @@ import { cragged, CRAG_PART, CRAG_TUNES, city } from './craglands.js';
 import { deepened, DEEP_PART, DEEP_TUNES, deep } from './beneath.js';
 import { festive, YARD_PART, YARD_TUNES, evening } from './festival.js';
 import { sided, aside } from './sides.js';
+import { opening } from './opening.js';
 import { HEROES, T } from '../sim/tune.js';
 const COARSE = globalThis.matchMedia && matchMedia('(pointer:coarse)').matches;
 // four hatchlings on a kitchen floor: quick, light, and a little scratchy
@@ -73,7 +74,7 @@ export class Sound {
   jaw() { const v = this.saying; if (!v) return 0; const l = this.mix.voices[v.id]; if (!l || !l.j) return 0; const x = (this.mix.now() - v.t0) * 20, i = Math.floor(x), q = (n) => (parseInt(l.j[n] || '0', 36) || 0) / 35; return q(i) + (q(i + 1) - q(i)) * (x - i); }
   // ---- a chapter
   async chapter(id, plan) {
-    const m = this.mix, P = this.plan = planFor(id, plan || {}); await m.index(); if (!m.ctx) { this.unlock(); if (!m.ctx) return; } m.drop(/^(voice|bed)\//); const mine = Object.keys(m.voices).filter((k) => new RegExp(`^${id.replace('.', '\\.')}[a-z]`).test(k)); await Promise.all([m.load(m.effects()), m.load(P.beds.concat([P.rush || 'rush', 'binding'], P.slide ? ['slide'] : [], 'indoors', P.sources.map((s) => s[0]), P.falls ? ['waterfall'] : []).map((b) => 'bed/' + b)), m.load(mine.slice(0, 24).map((k) => 'voice/' + k))]); m.load([...mine.slice(24), ...Object.keys(m.voices).filter((k) => /^b\./.test(k))].map((k) => 'voice/' + k), 3); m.echo(P.echo);
+    const m = this.mix, P = this.plan = planFor(id, plan || {}); await m.index(); if (!m.ctx) { this.unlock(); if (!m.ctx) return; } m.drop(/^(voice|bed)\//); const mine = Object.keys(m.voices).filter((k) => new RegExp(`^${id.replace('.', '\\.')}[a-z]`).test(k)); await Promise.all([m.load(m.effects()), m.load(P.beds.concat([P.rush || 'rush', 'binding'], P.also || [], P.slide ? ['slide'] : [], 'indoors', P.sources.map((s) => s[0]), P.falls ? ['waterfall'] : []).map((b) => 'bed/' + b)), m.load(mine.slice(0, 24).map((k) => 'voice/' + k))]); m.load([...mine.slice(24), ...Object.keys(m.voices).filter((k) => /^b\./.test(k))].map((k) => 'voice/' + k), 3); m.echo(P.echo);
   }
   start(g) {
     this.g = g; this.held = 0; this.hot = 0; this.tr = {}; const m = this.mix, P = this.plan || planFor(g.def.id); this.feet = {}; this.barks = new Barks(this.set); this.state = ''; this.after = 0; this.berry = Object.keys(g.s.found || {}).length; if (!m.ctx) return; this.beds = P.beds.map((n) => ({ ...m.bed(n), vol: -7 })); for (const b of this.beds) { b.g.gain.setTargetAtTime(dB(b.vol), m.now(), 1); } this.bind = m.bed('binding'); this.rush = m.bed(P.rush || 'rush'); this.beds.push(this.bind, this.rush); this.bedV = 0; this.slide = P.slide ? m.bed('slide') : null; if (this.slide) this.beds.push(this.slide); this.room = g.def.beats.some((b) => b.film === 'castle') ? m.bed('indoors') : null; if (this.room) this.beds.push(this.room); this.places = (P.sources || []).map(([n, d, side, ref]) => { const p = g.world.at(d, side), b = m.bed(n); return { b, ref, p: { x: p.x, y: g.world.height(p.x, p.z) + 1, z: p.z } }; });
@@ -97,7 +98,7 @@ export class Sound {
   }
   who(id) { return this.whoOf ? this.whoOf(id) : ''; }
   update(g, dt, view) {
-    this.clock += dt; const m = this.mix, s = g.s, P = this.plan || {}; if (view) { m.listen(view.cam3); const e = view.cam3.matrixWorld.elements; this.fwd = { x: -e[8], z: -e[10] }; } this.steps(g, dt); tread(this, g, dt); heart(this, g, dt); cold(this, g, dt); city(this, g, dt); deep(this, g, dt); evening(this, g, dt); aside(this, g, dt);
+    this.clock += dt; const m = this.mix, s = g.s, P = this.plan || {}; if (view) { m.listen(view.cam3); const e = view.cam3.matrixWorld.elements; this.fwd = { x: -e[8], z: -e[10] }; } this.steps(g, dt); tread(this, g, dt); heart(this, g, dt); cold(this, g, dt); city(this, g, dt); deep(this, g, dt); evening(this, g, dt); aside(this, g, dt); opening(this, g, dt);
     const talking = this.clock < (this.storyTill || 0) || !!this.saying && !/^b\./.test(this.saying.id); const b = this.barks.step(g, this.pending || [], dt, talking || s.queue.length > 0); this.pending = null; if (b) { const len = (this.durations[b.id] || 1.6) + .2; this.barks.spoke(len); this.voice(b.id, s.heroes[b.who]); if (this.onBark) this.onBark(b.id, len); }
     if (!m.ctx) return; this.turnBack(); this.score.update(); little(this, g, dt, view && view.nest, talking); this.air(g); for (const q of this.places) { const h = m.hear(q.p, q.ref), v = q.off ? 0 : h.g * .5; q.b.g.gain.setTargetAtTime(v, m.now(), .25); q.b.p.pan.value = h.pan; q.b.f.frequency.value = 2500 + 15000 * h.g; }
     this.follow(g, dt, P); if (P.birds && !g.fighting() && Math.random() < dt * .09 * P.birds) { const a = Math.random() * 6.28; this.at('bird', { x: m.at.x + Math.sin(a) * 14, y: m.at.y + 5, z: m.at.z + Math.cos(a) * 14 }, -17, .85 + Math.random() * .4); }

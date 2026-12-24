@@ -24,7 +24,7 @@ export class Person {
   talk(len) { this.b.play('Talk_with_Hands_Open', { tag: 'do', from: .4, to: Math.min(3.8, .6 + len), speed: .8, fade: .4, out: .5, weight: .55 }); }
   on(e) { if (e.e === 'line') this.talk(e.len); }
   update(g, dt) {
-    const b = this.b; this.show += Math.max(-dt * .8, Math.min(dt * .8, this.want - this.show)); const on = this.show > .01; b.root.visible = on; if (this.cape) this.cape.mesh.visible = on; if (!on) return; this.u.uShow.value = this.show; b.shadow(this.show > .5); let sp = 0;
+    const b = this.b; this.show += Math.max(-dt * .8, Math.min(dt * .8, this.want - this.show)); const on = this.show > .01; b.root.visible = on; if (this.cape) this.cape.mesh.visible = on; if (!on) return; this.u.uShow.value = this.show; b.shadow(this.show > .5); let sp = this.pace || 0;
     if (this.to) { const dx = this.to[0] - this.x, dz = this.to[1] - this.z, d = Math.hypot(dx, dz); if (d > .12) { sp = Math.min(1.5, .4 + d); const s = Math.min(1, sp * dt / d); this.x += dx * s; this.z += dz * s; this.y += (groundAt(g.world, g.s, this.x, this.z, this.y + 1.2).y - this.y) * Math.min(1, dt * 10); this.f = turn(this.f, Math.atan2(dx, dz), Math.min(1, dt * 6)); } else if (this.to[2] !== undefined) this.f = turn(this.f, this.to[2], Math.min(1, dt * 3)); }
     b.root.position.set(this.x, this.y, this.z); b.root.rotation.y = this.f; b.look = this.look; b.update(dt, { speed: sp }); b.root.updateMatrixWorld(true); this.face.update(dt, this); if (this.cape) { this.cape.floor = this.y + .03; this.cape.update(dt, 1); }
   }
