@@ -46,6 +46,8 @@ export class Hero {
     if (e.e === 'hurt') { P('Hit_Reaction', { from: .2, to: .85, speed: 1.5, fade: .05 }); this.hurt = .3; }
     if (e.e === 'caught') { b.stop(); b.play('Pull_Radish', { tag: 'caught', from: 1.15, to: 1.9, speed: .25, hold: true, legs: 1, fade: .35 }); }
     if (e.e === 'taken') { b.stop(); b.play(...{ michael: ['Jump_and_Grab_Wall', { from: .5, to: .55 }], daniel: ['Sit_Cross_Legged', { from: 2, to: 5, speed: .4 }], vanessa: ['Listening_Gesture', { from: .6, to: 3, speed: .35 }] }[this.id].map((q, i) => (i ? { ...q, tag: 'taken', hold: true, legs: 1, fade: .2 } : q))); }
+    // the heaviest thing in the world, held up on two hands, and then on one knee
+    if (e.e === 'bears') { b.stop('bears', .5); if (e.st === 'up') b.play('Jump_and_Grab_Wall', { tag: 'bears', from: .5, to: .55, hold: true, legs: 1, fade: .3 }); if (e.st === 'kneel') b.play('Kneel_on_One_Knee_and_Stand', { tag: 'bears', from: 0, to: .75, speed: .4, hold: true, legs: 1, fade: .4 }); }
     if (e.e === 'released') { b.stop('taken', .4); P('Kneel_on_One_Knee_and_Stand', { from: .5, to: 1.6, speed: 1.4, legs: 1 }); }
     if (e.e === 'freed') { b.stop('caught', .3); P('Kneel_on_One_Knee_and_Stand', { from: .5, to: 1.6, speed: 1.6, legs: 1 }); }
     if (e.e === 'jump') { this.up = b.play('Run_and_Leap', { tag: 'air', from: 1.72, to: 2.02, speed: 1, hold: true, legs: 1, fade: .1, weight: .85 }); }
