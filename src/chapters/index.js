@@ -1,4 +1,4 @@
 // Which chapters exist in the build so far. Loaded one at a time.
-export const READY = ['1.1'];
+export const READY = ['0', '1.1', '1.2', '1.3'];
 export const load = async (id) => (await import(`./${id}.js`)).default;
 export const LABS = ['lab'];

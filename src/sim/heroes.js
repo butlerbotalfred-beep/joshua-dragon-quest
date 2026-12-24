@@ -14,7 +14,7 @@ export const knows = (g, move) => g.s.known.includes(move);
 export function stepHero(g, h, inp, dt) {
   const t = T.heroes[h.id], s = g.s, player = g.isPlayer(h.id);
   for (const k in h.cd) if (h.cd[k] > 0) h.cd[k] -= dt; if (h.invuln > 0) h.invuln -= dt; if (h.still > 0) h.still -= dt; h.calm += dt;
-  if (h.caught) { h.vx = h.vz = 0; h.act = null; h.held = { a: 0, b: 0, x: 0, y: 0, rb: 0, rt: 0 }; h.was = {}; moveBody(g, h, dt); return; }
+  if (h.caught) { h.vx = h.vz = 0; h.act = null; h.held = { a: 0, b: 0, x: 0, y: 0, rb: 0, rt: 0 }; h.was = {}; if (!h.taken) moveBody(g, h, dt); return; }
   const back = dv(s, 'vigorBack'); if (h.calm > 4 && back && h.vigor < t.vigor) h.vigor = Math.min(t.vigor, h.vigor + back * dt);
   // presses and holds
   const press = {}, let_ = {}, held = h.held; for (const k of ['a', 'b', 'x', 'y', 'rb', 'rt']) { press[k] = !!inp[k] && !h.was[k]; let_[k] = !inp[k] && h.was[k] ? held[k] : 0; held[k] = inp[k] ? held[k] + dt : 0; h.was[k] = inp[k] ? 1 : 0; }
@@ -53,14 +53,14 @@ function simple(g, h, press) { if (nearestFoe(g, h, 6)) return; const u = g.usab
 
 function buttons(g, h, press, held, let_, inp, mx, mz, dt) {
   const s = g.s, G = T.gifts, [tap, hold] = giftOf[h.id], busy = h.act && !h.act.free;
-  if (press.rb) { const c = g.heroes.find((o) => o.caught && dist(o, h) < 2.2); if (!c) { if (h.carry) return drop(g, h); const u = g.usable(h); if (u) { use(g, h, u); return; } if (!busy && together(g, h)) return; } }
-  if (inp.rb) { const c = g.heroes.find((o) => o.caught && dist(o, h) < 2.2); if (c) { h.hand = (h.hand || 0) + dt; h.act = h.act && h.act.k === 'hand' ? h.act : { k: 'hand', t: 0, d: 9, slow: 0, who: c.id }; if (h.hand >= dv(s, 'handTime')) { h.hand = 0; h.act = null; free(g, c, h); } return; } } else { h.hand = 0; if (h.act && h.act.k === 'hand') h.act = null; }
+  if (press.rb) { const c = g.heroes.find((o) => o.caught && !o.taken && dist(o, h) < 2.2); if (!c) { if (h.carry) return drop(g, h); const u = g.usable(h); if (u) { use(g, h, u); return; } if (!busy && together(g, h)) return; } }
+  if (inp.rb) { const c = g.heroes.find((o) => o.caught && !o.taken && dist(o, h) < 2.2); if (c) { h.hand = (h.hand || 0) + dt; h.act = h.act && h.act.k === 'hand' ? h.act : { k: 'hand', t: 0, d: 9, slow: 0, who: c.id }; if (h.hand >= dv(s, 'handTime')) { h.hand = 0; h.act = null; free(g, c, h); } return; } } else { h.hand = 0; if (h.act && h.act.k === 'hand') h.act = null; }
   if (inp.rt && inp.lt && allTogether(g, h)) return;
   if (press.rt) dragonGift(g, h);
   if (h.carry) { if (press.x || press.y) toss(g, h); return; }
   if (press.b && h.cd.dodge <= 0 || press.b && h.cd.dodge === undefined) { if (h.id !== 'michael') { const d = T.heroes[h.id].dodge, m = Math.hypot(mx, mz), ux = m > .2 ? mx / m : -Math.sin(h.face), uz = m > .2 ? mz / m : -Math.cos(h.face); if (h.on) { h.act = { k: 'dodge', t: 0, d: d.time, push: [ux * d.dist / d.time, uz * d.dist / d.time], safe: dv(s, 'dodgeSafe') }; h.cd.dodge = d.time + d.cooldown; g.ev('dodge', { id: h.id }); return; } } }
   if (h.id === 'michael') { if (inp.b && (!h.act || h.act.k === 'brace')) { if (!h.act) { h.act = { k: 'brace', t: 0, d: 99, slow: .3, free: true }; g.ev('brace', { id: h.id }); } } else if (h.act && h.act.k === 'brace') h.act = null; }
-  if (busy) { if (press.x) h.act.again = true; if (h.act.k === 'grow') { if (!inp.y) endGrow(g, h); } else if (h.act.k === 'draw' && !inp.y) h.act = null; return; }
+  if (busy) { if (!h.act) return; if (press.x) h.act.again = true; if (h.act.k === 'grow') { if (!inp.y) endGrow(g, h); } else if (h.act.k === 'draw' && !inp.y) h.act = null; return; }
   // strikes: tap for the chain, keep holding for the heavy
   if (press.x) { light(g, h); return; }
   if (inp.x && held.x > .3 && !h.act) { heavy(g, h); return; }

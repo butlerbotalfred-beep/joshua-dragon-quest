@@ -2,7 +2,7 @@
 import { T, F, dv } from './tune.js';
 import { dist, yawTo, turn, clamp } from '../core/math.js';
 import { moveBody } from './bodies.js';
-import { hurtHero, shoot } from './combat.js';
+import { hurtHero, shoot, shatter } from './combat.js';
 const SIZE = { runner: [.45, 1.0], tickler: [.5, .9], wolf: [.5, 1.05], moths: [.7, 1.4], guard: [.55, 2.05], archer: [.4, 1.8], snapper: [.6, 2], weaver: [.5, 1.9], clinker: [.5, .95], bellman: [.7, 2.2], snowling: [.42, 1.0], rider: [.6, 2.3], ledgeling: [.45, 1.15], choir: [.4, 2], giant: [1.7, 6.2], twin: [.35, 1.6] };
 // shape: lunge = body goes forward; arc, ring = a place is struck; bolt = something flies
 const M = {
@@ -51,7 +51,7 @@ export function stepFoes(g, dt) {
     else if (f.st === 'strike') { const mv = M[f.kind][f.mv % M[f.kind].length]; if (mv.shape === 'lunge') { mx = Math.sin(f.aim) * mv.speed / v; mz = Math.cos(f.aim) * mv.speed / v; for (const o of g.heroes) if (!f.hits.includes(o.id) && dist(o, f) < f.r + o.r + .25 && Math.abs(o.y - f.y) < 1.8) { f.hits.push(o.id); hurtHero(g, o, d.damage, f); } if (f.t > mv.time || f.hitWall && f.t > .12) rest(f, mv); } else if (f.t > .22) rest(f, mv); }
     else if (f.st === 'rest') { if (f.cracked && h) { const a = yawTo(h.x, h.z, f.x, f.z); mx = Math.sin(a) * .25; mz = Math.cos(a) * .25; } if (f.t > (f.after || 1)) { f.st = 'roam'; f.t = 0; f.mv++; if (f.mv % 2 === 0) f.tgt = ''; } }
     const m = Math.hypot(mx, mz), lunge = f.st === 'strike', acc = lunge ? 90 : f.slideUntil > s.t ? 1 : 22, k = m > 1 && !lunge ? 1 / m : 1, tx = mx * k * v, tz = mz * k * v; f.vx += clamp(tx - f.vx, -acc * dt, acc * dt); f.vz += clamp(tz - f.vz, -acc * dt, acc * dt);
-    const A = s.fight && s.fight.arena; if (A) { const e = Math.hypot(f.x - A.x, f.z - A.z); if (e > A.r) { f.vx -= (f.x - A.x) / e * 8 * dt * (e - A.r + 1); f.vz -= (f.z - A.z) / e * 8 * dt * (e - A.r + 1); } if (e > A.r + 4 || f.y < A.y - 8) { f.x = A.x + (f.x - A.x) / e * A.r * .8; f.z = A.z + (f.z - A.z) / e * A.r * .8; f.y = A.y + .5; f.vy = 0; } }
+    const A = s.fight && s.fight.arena; if (A) { const e = Math.hypot(f.x - A.x, f.z - A.z); if (e > A.r) { f.vx -= (f.x - A.x) / e * 8 * dt * (e - A.r + 1); f.vz -= (f.z - A.z) / e * 8 * dt * (e - A.r + 1); } if (s.fight.pit && f.y < A.y - s.fight.pit && f.st !== 'enter') { shatter(g, f, f.last || g.leader().id, true); g.ev('overboard', { id: f.id }); continue; } if (e > A.r + 4 || f.y < A.y - 8) { f.x = A.x + (f.x - A.x) / e * A.r * .8; f.z = A.z + (f.z - A.z) / e * A.r * .8; f.y = A.y + .5; f.vy = 0; } }
     moveBody(g, f, dt, { step: .6 }); if (f.moving !== m > .1) f.moving = m > .1;
   }
   if (s.foes.some((f) => f.gone > 2)) s.foes = s.foes.filter((f) => !(f.gone > 2));

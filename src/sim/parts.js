@@ -13,6 +13,10 @@ export const KINDS = {
   lever:   { st: 'off', on: { off: { use: 'on' }, on: { use: 'off' } }, r: 1.6, use: true },
   lamp:    { st: 'dark', on: { dark: { spark: 'lit', littleSun: 'lit', comet: 'lit', greatFlame: 'lit' } }, r: 1.4 },
   knot:    { st: 'tight', on: { tight: { any: 'loose' } }, after: { loose: [1.4, 'tight'] }, r: 1.5, knot: true },
+  // two different people, one after the other before it draws tight again
+  bond:    { st: 'tight', on: { tight: { any: 'loose' }, loose: { any: 'open' } }, after: { loose: [1.4, 'tight'] }, r: 1.7, knot: true, two: true },
+  // a place where a carried stone belongs: it settles there by itself
+  slot:    { st: 'empty', on: {}, r: 1.5 },
   crawl:   { st: 'here', on: {}, r: 1.2 },
   crate:   { st: 'here', on: { here: { slam: 'open', throw: 'open', dash: 'open', heavy: 'open', strike: 'open', spark: 'open' } }, r: 1.1 },
   plate:   { st: 'up', on: {}, r: 1.3 },
@@ -41,15 +45,17 @@ export function touch(g, kind, at, radius, by) {
   for (const def of g.near.parts) { const p = parts[def.id]; if (!p || def.off && def.off(g)) continue; const t = onTable(def, p.st); if (!t) continue; const to = t[kind] || (t.any && kind !== 'use' && kind !== 'reach' ? t.any : null); if (!to) continue;
     const r = (def.r ?? KINDS[def.k].r) + radius, dy = def.y + (p.oy || 0) - at.y; if ((def.x + p.ox - at.x) ** 2 + (def.z + p.oz - at.z) ** 2 > r * r || Math.abs(dy) > (def.tall || 4)) continue;
     if (def.who && !def.who.includes(by)) { g.ev('notyou', { id: def.id, by }); continue; }
-    if (def.k === 'knot' && kind !== 'spanned') p.by2 = by;
+    if (KINDS[def.k].two && p.st === 'loose' && p.by2 === by) continue; if (KINDS[def.k].knot && kind !== 'spanned') p.by2 = by;
     setPart(g, def.id, to, by); hits++; if (def.did) def.did(g, by, kind); }
   return hits;
 }
 export function stepParts(g, dt) {
   const ps = g.s.parts, plates = g.def.plates;
   for (const id in ps) { const p = ps[id], def = g.def.parts[id]; p.t += dt; const a = (def.after || KINDS[def.k].after || NO)[p.st]; if (a && p.t >= a[0] * (def.clock ? g.dv('timers') : 1)) setPart(g, id, a[1]); }
+  for (const def of g.def.slots) if (ps[def.id].st === 'empty') { const b = g.s.blocks.find((q) => !q.held && !q.stuck && !(q.vx * q.vx + q.vz * q.vz > 9) && (q.x - def.x) ** 2 + (q.z - def.z) ** 2 < def.r * def.r && q.y > def.y - 1.6 && q.y < def.y + 2.6); if (b) fillSlot(g, def.id, b); }
   for (const def of plates) { const p = ps[def.id], r = def.r ?? 1.3; let w = 0; for (const h of g.heroes) if (!h.caught && Math.abs(h.y - def.y) < .8 && (h.x - def.x) ** 2 + (h.z - def.z) ** 2 < r * r) w += WEIGHT[h.id]; for (const b of g.s.blocks) if (!b.held && Math.abs(b.y - def.y) < .8 && (b.x - def.x) ** 2 + (b.z - def.z) ** 2 < (r + .4) ** 2) w += b.w || 3; p.load = w; setPart(g, def.id, w >= (def.need || 1) ? 'down' : 'up'); }
 }
+export function fillSlot(g, id, b) { const d = g.def.parts[id]; b = b || g.s.blocks.find((q) => !q.stuck && q.k !== 'ice'); if (!b || g.s.parts[id].st === 'filled') return; b.x = d.x; b.y = d.y; b.z = d.z; b.vx = b.vy = b.vz = 0; b.stuck = 1; b.held = 0; b.rest = 1; for (const h of g.heroes) if (h.carry === b.id) h.carry = 0; setPart(g, id, 'filled', 'michael'); }
 const NO = {};
 export const WEIGHT = { joshua: 1, daniel: 1, vanessa: 2, michael: 3 };
 export const learnedOf = (move) => (T.gifts[move] || T.together[move] || T.dragons[move] || {}).learned;

@@ -15,7 +15,7 @@ export function hurtFoe(g, f, dmg, kind, by, mark) {
   if (f.cracked) { const c = f.cracked, other = c.by !== by, how = dv(s, 'sameHeroFinish'); let ok = false; if (c.t < .12) return true;
     if (other) ok = player || c.t > 1.5; else if (how === 'at once') ok = c.t > .35; else if (how === 'heavy only') ok = HEAVY[kind] && kind !== 'slam'; else ok = ++c.hits >= 3;
     if (ok) shatter(g, f, by, other); return true; }
-  const was = f.shell; f.shell -= dmg; if (fight) { const d = Math.min(was, dmg); if (player) fight.dp += d; else fight.dc += d; }
+  f.last = by; const was = f.shell; f.shell -= dmg; if (fight) { const d = Math.min(was, dmg); if (player) fight.dp += d; else fight.dc += d; }
   g.ev('hit', { id: f.id, by, kind, dmg: Math.round(dmg), x: f.x, y: f.y + (f.h || 1) * .6, z: f.z, heavy: !!HEAVY[kind] });
   if (h && !f.big && (HEAVY[kind] || dmg > 5)) { const a = yawTo(h.x, h.z, f.x, f.z), k = HEAVY[kind] ? 5 : 2.2; f.vx += Math.sin(a) * k; f.vz += Math.cos(a) * k; if (HEAVY[kind] && f.st === 'wind') { f.st = 'rest'; f.t = -.5; } else if (f.st === 'wind' && f.flinch !== 0) f.t -= .08; }
   if (f.shell <= 0) crack(g, f, by);
