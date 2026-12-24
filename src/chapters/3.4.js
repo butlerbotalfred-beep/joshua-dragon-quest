@@ -16,7 +16,7 @@ export default chapter('3.4', (c) => {
   const e = rail[N], W = { x: e[0], z: e[1] + 22, y: e[2] }, P0 = W.z + 15, TOP = W.y + 20;
   c.route([[0, 0, 0, 5], [0, 12, 0, 9], [0, 40, 0, 9], [0, 47, 0, 4], ...rail, [W.x, W.z - 12, W.y, 6], [W.x, W.z, W.y, 11], [W.x, W.z + 11, W.y, 5], [W.x, P0, W.y, 1.7], [W.x, P0 + 9, W.y + 3, 1.7], [W.x, P0 + 10, W.y + 8, 1.7], [W.x, P0 + 20, W.y + 11, 1.7], [W.x, P0 + 21, W.y + 17, 1.7], [W.x, P0 + 31, TOP, 1.7], [W.x, P0 + 36, TOP, 5], [W.x + 6, P0 + 60, TOP + 1, 4], [W.x - 2, P0 + 86, TOP + 1, 4.5], [W.x, P0 + 120, TOP + 1, 5]], { kind: 'wall', rise: 8, from: .6, to: 4 });
   const L = c.length, Z = (zz, y, xx = 0) => c.world.progress(xx, zz, -1, y ?? c.world.height(xx, zz)).d, FROM = c.world.progress(0, R0, -1, 0).d, END = c.world.progress(e[0], e[1], -1, e[2]).d, ZW = (dz, y = W.y) => c.world.progress(W.x, W.z + dz, END, y).d;
-  c.lights = [[0, 'cavern-rails'], [FROM + 480, 'cavern-crystal', 40], [FROM + 1010, 'cavern-rails', 30], [END - 6, 'cavern-dark', 10], [ZW(48, TOP), 'cavern-door', 10]];
+  c.lights = [[0, 'cavern-rails'], [FROM + 598, 'cavern-crystal', 32], [FROM + 952, 'cavern-rails', 26], [END - 6, 'cavern-dark', 10], [ZW(48, TOP), 'cavern-door', 10]];
 
   // ---- three turntables. Every lever turns two of them by a third; the boiler has to be on the cart first
   const T = [18, 27, 36].map((q) => ({ x: 0, z: q, yaw: 0, fy: 0 })), LV = [[-6.4, 17.4], [6.4, 27], [-6.4, 36.6]].map(([a, b]) => ({ x: a, z: b, yaw: a < 0 ? PI / 2 : -PI / 2, fy: 0 })), TURNS = [[0, 1], [1, 2], [2, 0]];
@@ -44,7 +44,9 @@ export default chapter('3.4', (c) => {
   // steam for the gap: the boiler wants Daniel, a wheel wants Michael, and there is no track at all for the last twenty metres
   add(1072, 'mark'); add(1096, 'ask', { who: 'daniel', len: 28, call: 'stoke' }); post(1112, 1); post(1126, -1); hole(1146); add(1172, 'ask', { who: 'daniel', len: 26, call: 'stoke' }); duck(1192); duck(1202); add(1226, 'ask', { who: 'michael', len: 26, call: 'shove', see: 'fallenbeam' }); post(1246, 1); post(1258, 1); hole(1280, 3.6); add(1304, 'mark'); add(1308, 'say', { l: c.lines('3.4p', 5, 6) }); add(1326, 'ask', { who: 'daniel', len: 24, call: 'stoke' }); add(1372, 'ask', { who: 'vanessa', len: 34, call: 'rail', f: (g, m, ok) => { g.s.vars.rail = 1; if (ok) say(g, c.lines('3.4p', 7)); } });
   duck(1420); post(1440, -1); post(1454, 1); duck(1470); hole(1484, 3.4);
-  const R = ride(c, 'cart', { kind: 'cart', from: FROM, len: LEN, up: .5, sit: .15, off: 6, steer: 6.4, drift: .5, speed: [[0, 5], [30, 8.6], [400, 10], [486, 8], [562, 9.4], [940, 8.2], [1072, 10], [1304, 11.4]], things: T1, each: (g, m) => { if (m.ask && m.ask.call === 'stoke') m.steam = 1; } });
+  // at the points the rails go apart, eighteen meters from each other, and come together again behind the mountain
+  const ease = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }, APART = 9, bend = (d, f) => f * APART * ease(562, 590, d) * (1 - ease(928, 948, d)); c.world.hide = (d) => d > FROM + 3 && d < END - 6;
+  const R = ride(c, 'cart', { kind: 'cart', bend, hang: 1.25, from: FROM, len: LEN, up: .5, sit: .15, off: 6, steer: 6.4, drift: .5, speed: [[0, 5], [30, 8.6], [400, 10], [486, 8], [562, 9.4], [940, 8.2], [1072, 10], [1304, 11.4]], things: T1, each: (g, m) => { if (m.ask && m.ask.call === 'stoke') m.steam = 1; } });
   c.beat({ k: 'ride', d: FROM, trig: 4, goal: 1, ...R, start: (g) => { setPart(g, 'barrier', 'open'); R.start(g); }, end: (g) => { R.end(g); g.ev('wreck', { x: W.x, y: W.y, z: W.z }); } }); c.only = null;
 
   // ---- upside down, one lantern under a cart, and runners that go by what they hear
@@ -60,5 +62,7 @@ export default chapter('3.4', (c) => {
   c.way = (g, h) => { if (g.s.beat.i !== 4) return null; const i = PUFF.findIndex((p) => h.z < p.z && h.z > p.z - 2.6 && Math.abs(h.y - p.y) < 1.8), T0 = ON + OFF[g.s.diff]; return i >= 0 && (puffs(g, i) || (g.s.t + i * 1.1 + 1.1) % T0 < ON + .2 && h.z < PUFF[i].z - 1.3) ? () => {} : null; };
   c.beat({ k: 'climb', d: ZW(14), to: c.world.progress(W.x, P0 + 33, END, TOP).d, goal: 2 }); c.beat({ k: 'talk', d: c.world.progress(W.x, P0 + 37, END, TOP).d }); c.beat({ k: 'walk', d: c.world.progress(W.x, P0 + 42, END, TOP).d, to: L - 3 });
   c.part('brake', 'treasure', { x: W.x + 8.4, z: W.z + 3, yaw: 0, fy: W.y }, { keepsake: 'brake' });
-  c.view('wide', { d: FROM + 1290, back: 0, up: 2, side: 0, look: [FROM + 1350, 0], fam: [FROM + 1300] }); c.view('play', { d: 9, back: 0, up: 2.2, side: 1.4, look: [Z(30, 0), 1], fam: [15] });
+  c.camera = (g) => (g.s.mount ? { pitch: .3, up: 1.9, dist: 8.8 } : null); c.moreLooks = ['cavern-forge']; c.lookFor = (g, n) => (n === 'cavern-crystal' && g.s.vars.fork === 1 ? 'cavern-forge' : n);
+  c.dress('rails', { from: FROM, len: LEN, bend, things: T1, W, P0, TOP, apart: APART, tables: T.map((p) => p.z) });
+  c.view('wide', { d: FROM + 1322, back: 0, up: 5, side: 1.6, look: [FROM + 1352, 1], ride: 1331, fov: 58 }); c.view('play', { d: 9, back: 0, up: 2.2, side: 1.4, look: [Z(30, 0), 1], fam: [15] });
 });
