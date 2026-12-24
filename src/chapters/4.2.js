@@ -7,7 +7,7 @@ import { curling, river, by, IDS } from '../sim/frostpeak.js';
 import { dist, yawTo, smooth } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st, PI = Math.PI;
 export default chapter('4.2', (c) => {
-  c.look('frost-river'); c.world.fall = 9; c.world.voidY = -60; c.ground = 'snow'; c.skyline = false;
+  c.look('frost-river'); c.world.fall = 9; c.world.voidY = -60; c.ground = 'river'; c.skyline = false;
   // three stretches to learn on, a pool, a rink, a straight reach, a gate of ice, and eleven hundred metres of canyon
   const pts = [[0, 0, 0, 3.4], [0, 10, 0, 4.4]]; let x = 0, z = 10; const go = (len, bend, w, y = 0) => { const n = Math.ceil(len / 14), a0 = go.a || 0; for (let i = 1; i <= n; i++) { const a = a0 + bend * Math.sin(i / n * PI); x += Math.sin(a) * len / n; z += Math.cos(a) * len / n; pts.push([x, z, y, w]); } };
   go(100, .5, 4.6); go(14, 0, 5); go(100, -.42, 4.6); go(14, 0, 5); go(110, 0, 4.6); const X = x, P1 = z; go(8, 0, 5); const POOL = { x: X + 14.5, z: z + 16, yaw: 0, fy: 0 }, PR = 10.5; go(34, 0, 4); const LOCK = z; go(6, 0, 3); go(14, 0, 5); const RZ = z, RINK = { x: X, z: RZ, y: 0 }, RL = 25; go(RL + 4, 0, 4); go(16, 0, 7); const F0 = z; go(180, 0, 7.5); const F1 = z; go(16, 0, 7); go(12, 0, 5); const GATE = z - 2; go(10, 0, 4.4); const R0 = z;
@@ -43,7 +43,7 @@ export default chapter('4.2', (c) => {
   // ---- curling. Straight on; round a post and off the wall; and through a crowd
   const C = curling(c, { at: RINK, half: 3.7, len: RL, while: (g) => g.s.beat.i === 3, help: { easy: .3, medium: .12, hard: .05 }, shots: { easy: 3, medium: 3, hard: 2 }, rounds: [{ stones: [[0, 9]], plate: [0, 17, 1.5] }, { stones: [[0, 9]], pegs: [[0, 4.6, 1.1]], plate: [0, 15.5, 1.6] }, { stones: [[0, 7.5], [0, 12]], plate: [0, 17, 1.6] }] });
   c.dress('river', { rink: { ...RINK, half: 3.7, len: RL }, pool: c.pool, loop: c.loop, runs: [R1, R2, R3], F0, F1, gate: GATE, ride: R0 }); c.gate('rinkgate', 'prop', D(RZ + RL + 1), { st: 'shut', on: {}, wide: 8, see: 'portcullis', shut: ['shut'] });
-  c.beat({ k: 'puzzle', d: D(RZ - 3), trig: 5, goal: 2, steps: C.steps, end: (g) => setPart(g, 'rinkgate', 'open') });
+  c.beat({ k: 'puzzle', d: D(RZ - 3), trig: 5, goal: 2, steps: C.steps, end: (g) => setPart(g, 'rinkgate', 'open'), skipTo: (g) => { g.s.parts.rinkgate.st = 'open'; } });
 
   // ---- nobody can stop
   const FA = { x: X, z: F0 + 4, yaw: 0, fy: 0 }; river(c, { while: (g) => g.s.beat.i === 4, to: F1 - 8, speed: 3.6 });

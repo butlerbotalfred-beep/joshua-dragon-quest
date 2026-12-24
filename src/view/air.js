@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { looks as LOOKS } from '../../data/all.js';
 const v3 = () => ({ value: new THREE.Vector3() });
-export const AIR = { aSun: v3(), aCool: v3(), aWarm: v3(), aHigh: v3(), aFog: { value: new THREE.Vector4(.02, .085, 0, 1) }, aMist: { value: new THREE.Vector4(0, 0, 0, 0) }, aTime: { value: 0 }, aWind: { value: new THREE.Vector3(.7, .4, 1) }, aFeet: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, -99, 0, 0)) } };
+export const AIR = { aSun: v3(), aLit: v3(), aCool: v3(), aWarm: v3(), aHigh: v3(), aFog: { value: new THREE.Vector4(.02, .085, 0, 1) }, aMist: { value: new THREE.Vector4(0, 0, 0, 0) }, aTime: { value: 0 }, aWind: { value: new THREE.Vector3(.7, .4, 1) }, aFeet: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, -99, 0, 0)) } };
 export const AIR_PARS = `uniform vec3 aSun, aCool, aWarm, aHigh; uniform vec4 aFog, aMist;
 float mh(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float mn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mh(i),mh(i+vec2(1,0)),f.x),mix(mh(i+vec2(0,1)),mh(i+vec2(1,1)),f.x),f.y); }
 // mist that lies on the ground: how much of the way from the eye runs below its surface. It has no edges, whatever stands in it. aMist: top, wandering, thickness, softness
@@ -54,7 +54,7 @@ const AS = {
   'canopy-vine': ['canopy-crown', { sun: '#ffdc9a', sunPower: 6.8, sunHeight: 52, sunSide: 38, fogColor: '#3c5444', fogTowardSun: '#8a7434', fogDensity: .0085, fogHeight: .02, high: .8, zenith: '#4f86b4', sky: 'forest', skyPower: 1.05, fill: '#cfe6c4', fillPower: 1, clouds: .5, open: .9, bloom: .3, exposure: 1.1, saturation: 1.12, ground: '#4a4a2c' }], 'canopy-heart': ['canopy-crown', { fogColor: '#41564a', fogTowardSun: '#7a5a2c', fogDensity: .0062, sunHeight: 44, sunSide: 60, sunPower: 6, skyPower: 1.15, fillPower: 1, fill: '#ffe2b4', sky: 'forest', zenith: '#8a8f6a', high: .8, bloom: .26, exposure: 1.08 }], 'canopy-high': ['canopy-crown', { sunHeight: 34, sunSide: 40, fogColor: '#3f6496', fogTowardSun: '#6a5030', zenith: '#1b4fa8', sunPower: 5.6, clouds: .8 }], oak: ['woods-day', { fogDensity: .019, fogColor: '#2c3a40', fogTowardSun: '#f2c890', sunHeight: 62, skyPower: .62, fillPower: .7, bloom: .4 }], creek: ['woods-fog', { fogDensity: .0165, fogColor: '#37494f', fogTowardSun: '#3a3f38', high: .8, sunPower: 4.6, sunHeight: 30, skyPower: .62, fogHeight: .12, clouds: .5, mist: [.7, .065, .7] }], mill: ['woods-gold', GOLD], 'mill-gold': ['woods-gold', GOLD], hollow: ['woods-night', { ...MOON, mist: [.45, .06, .6] }], 'hollow-night': ['woods-night', { ...MOON, mist: [.45, .06, .6] }], dawn: ['woods-dawn', DAWN], stones: ['woods-dawn', { ...DAWN, mist: [.6, .06, .8] }], 'mist-morning': ['woods-dawn', { ...DAWN, sunHeight: 14, fogDensity: .0068, mist: [.6, .06, .8] }], woods: ['woods-day', {}] };
 for (const k in AS) if (!PLAN[k]) MORE[k] = { ...PLAN[AS[k][0]], ...AS[k][1] };
 export const lookOf = (id) => PLAN[id] || MORE[id] || PLAN['woods-day'];
-export const addLook = (id, l) => { MORE[id] = l; };
+export const addLook = (id, l) => { if (PLAN[id]) PLAN[id] = { ...PLAN[id], ...l }; else MORE[id] = l; };
 
 export class Light {
   constructor(scene, renderer) {
@@ -90,7 +90,7 @@ export class Light {
     this.sun.shadow.radius = 3 + .1 * (L.shade ?? { forest: .45, night: .55, dawn: .5 }[L.sky] ?? 1);
     this.look = L; this.dir = d; AIR.aSun.value.copy(d);
     const lightDir = this.lightDir = d.clone(); if (lightDir.y < .22) { lightDir.y = .22; lightDir.normalize(); }
-    this.sun.color.set(L.sun); this.sun.intensity = L.sunPower; this.fill.color.set(L.fill || '#9cc4ff'); this.fill.intensity = L.fillPower ?? .55; this.fogD = L.fogDensity;
+    this.sun.color.set(L.sun); this.sun.intensity = L.sunPower; AIR.aLit.value.set(this.sun.color.r, this.sun.color.g, this.sun.color.b).multiplyScalar(L.sunPower); this.fill.color.set(L.fill || '#9cc4ff'); this.fill.intensity = L.fillPower ?? .55; this.fogD = L.fogDensity;
     AIR.aCool.value.fromArray(raw(L.fogColor)); AIR.aWarm.value.fromArray(raw(L.fogTowardSun)); const c = AIR.aCool.value, sk = SKY[L.sky] || SKY.forest; AIR.aHigh.value.set(c.x * 2.5 + .03, c.y * 2.1 + .02, c.z * 1.9 + .01).multiplyScalar(L.high ?? (L.sky === 'night' || L.sky === 'none' ? .55 : 1)); AIR.aFog.value.set(L.fogDensity, L.fogHeight ?? .085, 0, 1); const mi = L.mist || [0, 0, 1]; this.mistUp = mi[0]; AIR.aMist.value.z = mi[1]; AIR.aMist.value.w = mi[2] ?? .5;
     const S = this.sky.material.uniforms; S.sZen.value.fromArray(L.zenith ? raw(L.zenith) : sk[0]); S.sCloud.value = L.clouds ?? sk[1]; S.sStar.value = L.stars ?? sk[2]; S.sOpen.value = L.open ?? (L.sky === 'forest' ? .25 : L.sky === 'none' ? 0 : 1); S.sAur.value = L.aurora || 0;
     this.hemi.color.setRGB(...raw(L.fogColor, 2.6).map((v) => Math.min(1, v + .12))); this.hemi.groundColor.set(L.ground || '#3c3226'); this.hemi.intensity = L.hemi ?? .3;

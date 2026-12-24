@@ -9,7 +9,7 @@ import { snowfight, by } from '../sim/frostpeak.js';
 import { dist } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st;
 export default chapter('4.1', (c) => {
-  c.look('frost-noon'); c.world.fall = 9; c.world.voidY = -30; c.ground = 'snow';
+  c.look('frost-noon'); c.world.fall = 9; c.world.voidY = -30; c.ground = 'deepsnow';
   // out of the mountain into a bowl of snow; a plain with nothing on it; a hollow full of drifts; a village up to its chimneys; and a ridge
   const BOWL = { x: 0, z: 27, yaw: 0, fy: 0 }, F = { x: 6, z: 156, yaw: 0, fy: 0 }, UP = 5, WAY = [[5, 62], [14, 73], [11, 86], [0, 96], [-13, 106], [-16, 120], [-5, 132]];
   c.route([[0, 0, 0, 2.6], [0, 7, 0, 3.4], [0, 14, 0, 12], [0, 40, 0, 12], [0, 50, 0, 7], ...WAY.map(([x, z]) => [x, z, 0, 9]), [4, 143, 0, 8], [6, 150, 0, 11], [6, 164, 0, 9], [6, 169, 0, 2], [6, 173, 0, 4], [6, 180, 0, 4], [6.4, 182, UP, 3], [6, 189, UP, 5], [3, 195, UP, 3], [2, 197, 0, 2.4], [1.5, 204, 0, 3.4], [1.5, 208, 0, 1.4], [1.5, 215, 0, 1.4], [1.5, 218, 0, 3.4], [1.5, 226, 0, 3], [1.5, 228, UP, 2], [2, 234, UP, 5], [10, 262, UP + 4, 4], [2, 292, UP + 9, 3.6], [-8, 322, UP + 13, 3.6], [-4, 352, UP + 18, 3.6], [0, 370, UP + 20, 6]], { kind: 'hill', rise: 3, from: 1.6, to: 13 });
@@ -43,6 +43,9 @@ export default chapter('4.1', (c) => {
   c.step((g, dt) => { const v = g.s.vars; if (v.lie && (v.lie.t -= dt) <= 0) { g.ev('howl', { x: v.lie.x, y: 1, z: v.lie.z, lie: 1 }); v.lie = null; } });
   // whoever walks out into the white is standing at the last pole again, and does not know how
   c.step((g) => { const s = g.s, n = at(g); if (s.beat.i !== 2 || s.beat.st !== 'on' || s.off < by(g, { easy: 8, medium: 9.5, hard: 11 })) return; const p = n ? P[n - 1] : c.at(D(0, 52)), y = c.world.height(p.x, p.z), q = P[Math.min(n, P.length - 1)]; g.place(p.x, y, p.z, Math.atan2(q.x - p.x, q.z - p.z)); s.vars.howl = Math.min(s.vars.howl || 0, 1.5); g.ev('goneround', { x: p.x, y, z: p.z }); });
+  // the pack: a grey shape and two behind it, just where one can still see, and gone on when you come
+  c.creatures = ['gray', 'wolf']; c.step((g, dt) => { const v = g.s.vars, p = c.packAt(g); if (!p || g.s.beat.i !== 2) { v.pack = null; return; } const q = v.pack || (v.pack = { x: p.x, z: p.z + 2, f: 0, v: 0 }), dx = p.x - q.x, dz = p.z + 2 - q.z, d = Math.hypot(dx, dz); q.v = d > .5 ? Math.min(7.5, 2 + d) : 0; if (q.v) { q.x += dx / d * q.v * dt; q.z += dz / d * q.v * dt; q.f = Math.atan2(dx, dz); } else { const l = g.leader(); q.f = Math.atan2(l.x - q.x, l.z - q.z); } });
+  c.beasts = (g) => { const q = g.s.vars.pack; return q ? [['gray', 0, 0], ['wolf', 1.8, 1.3], ['wolf2', -1.7, 1.9]].map(([id, x, z]) => ({ id, x: q.x + x, y: c.world.height(q.x + x, q.z + z), z: q.z + z, f: q.f, v: q.v })) : []; };
   const toward = (i) => (g, h, inp, bot) => { const n = at(g), p = P[n]; if (!p || n >= PACK && !g.s.vars.heard && dist(h, p) > 6) return; bot.go(g, h, p.x, p.z, inp, .4); };
   c.beat({ k: 'puzzle', d: D(3, 56), trig: 4, goal: 1, music: 'none', past: D(4, 146), steps: [PACK, PACK + 2, PACK + 3, PACK + 4].map((n, i) => ({ act: 'go', at: P[Math.min(n, P.length - 1)], done: (g) => at(g) >= n, skip: (g) => { g.s.vars.way = Math.max(at(g), n); }, bot: toward(i) })) });
 
@@ -65,11 +68,12 @@ export default chapter('4.1', (c) => {
   c.beat({ k: 'explore', d: D(6, 185, UP), to: D(2, 233, UP) }); c.say(D(1.5, 208), '4.1q', 1); c.say(D(1.5, 201), '4.1q', 2); c.say(D(1.5, 219), '4.1q', 3); c.say(D(1.5, 224), '4.1q', 4);
   c.beat({ k: 'talk', d: D(4, 240, UP) }); c.beat({ k: 'walk', d: D(6, 248, UP), to: L - 4 });
   c.step((g) => { const v = g.s.vars; if (!v.torn && g.s.prog > D(10, 262, UP + 4)) { v.torn = 1; v.white = 0; g.ev('cloudtears', {}); } });
-  for (const [k, x, z, o] of [['shepherd', 3.4, 173.4], ['stove', 8.9, 178.4], ['cradle', -1.4, 202.6], ['checkers', 4.2, 221], ['boots', -1.8, 224]]) c.box({ x, z, yaw: 0, fy: 0 }, k === 'shepherd' ? .35 : .6, k === 'boots' ? .3 : .8, .5, { see: k });
+  c.part('shepherd', 'sleeper', { x: 3.4, z: 175.6, yaw: 2.4, fy: 0 }, { who: 'father', see: 'sleeper', seed: 1, pose: ['Listening_Gesture', 2] }); c.sleepers = true;
+  for (const [k, x, z] of [['stove', 8.9, 178.4], ['cradle', -1.4, 202.6], ['checkers', 4.2, 221], ['boots', -1.8, 224]]) c.box({ x, z, yaw: 0, fy: 0 }, k === 'cradle' ? .5 : .6, k === 'boots' ? .3 : .8, .5, { see: k });
   c.part('mitten', 'treasure', { x: -4.6, z: 121, yaw: 0, fy: undefined }, { keepsake: 'mitten' }); c.part('garden', 'stone', { x: 8.6, z: 176.9, yaw: 0, fy: 0 }, {});
   c.part('berry0', 'berry', { x: -9.6, z: 31, yaw: 0, fy: undefined }, {}); c.part('berry1', 'berry', { x: 4.8, z: 198.4, yaw: 0, fy: 0 }, {}); c.part('berry2', 'berry', c.at(D(2, 292, UP + 9), -3), {});
   c.lights = [[0, 'frost-noon'], [D(1, 53), 'frost-white', 5], [D(6, 170), 'frost-room', 3], [D(6, 183, UP), 'frost-white', 3], [D(2, 199), 'frost-room', 3], [D(1.5, 228, UP), 'frost-white', 3], [D(10, 262, UP + 4), 'frost-ridge', 14]];
   c.minds = (g, h, inp, go) => (g.s.beat.i === 0 && g.s.beat.st === 'on' ? c.snowMind(g, h, inp, go) : null);
   c.dress('snowvillage', { rooms: ROOM, dug: DUG, UP, bowl: BOWL, hollow: F });
-  c.view('wide', { d: 9, back: 3, up: 3, side: 2, look: [D(0, 44), 6], fam: [13] }); c.view('play', { d: D(1.5, 199), back: 1, up: 2.4, look: [D(1.5, 207), 1], fam: [D(1.5, 202)] });
+  c.view('wide', { d: 9, back: 3, up: 3, side: 2, look: [D(0, 44), 6], fam: [13] }); c.view('play', { d: D(1.5, 226), back: 0, up: 2.3, side: 2.6, look: [D(1.5, 217), 1.1], fam: [D(1.5, 220)] });
 });
