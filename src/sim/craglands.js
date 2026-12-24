@@ -3,6 +3,7 @@ import { dist, yawTo, wrap } from '../core/math.js';
 import { startFight, stepFight } from './beats.js';
 import { inCloud } from './foes.js';
 import { setPart } from './parts.js';
+import { groundAt } from './world.js';
 export { by, pressed, off, look, IDS, noise } from './frostpeak.js';
 
 // ---- a small fight inside another beat. L[id] = { at(g), r, foes: { easy, medium, hard }, won(g), place }
@@ -21,3 +22,41 @@ export const placesOf = (R) => { const out = []; for (let r = 0; r < R.rows; r++
 export const nearOne = (R, h) => { let m = 99; for (const [x, z] of R.at) { const e = Math.hypot(h.x - x, h.z - z); if (e < m) m = e; } return m; };
 export const unseen = (g, h) => g.s.clouds.length > 0 && inCloud(g, h);
 export { setPart, dist, yawTo, wrap };
+
+// ---- a stair that goes round and round a tall room: bots and errands follow the stair instead of the air in the middle
+// w = { from, to, low }: where on the road the stair begins and ends, and how high the floor under it is
+export function onStair(c, w) { return (g, h, d, inp, bot, near = 1.5) => { const p = c.world.progress(h.x, h.z, g.s.prog, h.y).d, foot = c.at(w.from); if (h.y < w.low + .9 && d > w.from + 4 && Math.hypot(h.x - foot.x, h.z - foot.z) > 1.4 && !(p > w.from && p < w.from + 14 && h.y > w.low + .25)) { bot.go(g, h, foot.x, foot.z, inp, .3); return false; } if (Math.abs(p - d) < near) return true; const q = c.at(p + Math.max(-2.4, Math.min(2.4, d - p))); bot.go(g, h, q.x, q.z, inp, .1); return false; }; }
+
+// ---- somebody got across by themselves: the others found a way round while nobody was looking, and are here too
+export function gather(g, far = 7) { const l = g.leader(), Y = Math.sin(l.face), Z = Math.cos(l.face); for (const [i, h] of g.heroes.filter((q) => !g.isPlayer(q.id) && !q.caught).entries()) { if (dist(h, l) + Math.abs(h.y - l.y) < far) continue; const e = (i - 1) * 1.1; for (const b of [1.4, .8, -1.2]) { const x = l.x - Y * b + Z * e, z = l.z - Z * b - Y * e, y = groundAt(g.world, g.s, x, z, l.y + .8).y; if (Math.abs(y - l.y) > .7) continue; h.x = x; h.y = y + .05; h.z = z; h.vx = h.vy = h.vz = 0; h.act = null; h.safe = { x, y, z }; h.ai = {}; g.ev('caughtup', { id: h.id }); break; } } }
+
+// ---- scales. Two pans hang from one beam: what stands on one lifts the other. People weigh what they weigh, and ice weighs four until it has melted
+export const HEAVY = { joshua: 1, daniel: 1, vanessa: 2, michael: 3 };
+// o: { id, z, y, x (how far the pans hang to the side), hx, hz, rise (metres to one unit of difference), max, fixed: [left, right], easy: how far off still counts as level, up: it has to go up instead }
+export function scale(c, o) {
+  const P = [-1, 1].map((s) => ({ s, x: s * (o.x || 4.6), z: o.z, hx: o.hx || 3, hz: o.hz || 4 })), fix = o.fixed || [0, 0], id = (i) => 'pan' + o.id + i; o.pans = P;
+  P.forEach((p, i) => { c.part(id(i), 'prop', { x: p.x, z: p.z, yaw: 0, fy: o.y }, { st: 'x', r: 0, see: 'scalepan', scale: o, side: p.s }); c.solid({ x: p.x, z: p.z, y: o.y - 1.3, yaw: 0, hx: p.hx, hz: p.hz, h: 1.3, surf: 'stone', mover: id(i), see: false }); });
+  const over = (p, b, q, y) => Math.abs(b.x - p.x) < p.hx + .1 && Math.abs(b.z - p.z) < p.hz + .1 && Math.abs(b.y - o.y - q.oy) < y;
+  c.loads = c.loads || {}; const load = c.loads[o.id] = (g) => P.map((p, i) => { const q = g.s.parts[id(i)]; let w = fix[i]; for (const h of g.heroes) if (!(h.caught && !h.busy) && over(p, h, q, .5)) { w += HEAVY[h.id]; if (h.carry) w += 3; } for (const b of g.s.blocks) if (!b.held && over(p, b, q, .7)) w += b.k === 'ice' ? 4 : b.w || 3; return w; });
+  c.step((g, dt) => { const s = g.s, l = g.leader(); if (Math.abs(l.z - o.z) > 26) return; const w = load(g), d = Math.max(o.up ? 0 : -o.max, Math.min(o.max, (w[1] - w[0]) * o.rise)), v = s.vars['w' + o.id] || (s.vars['w' + o.id] = { even: 0, was: 0 });
+    // ice that comes sliding on stays on: the pan has a rim. And it melts, sooner the harder the game
+    for (const b of s.blocks) if (b.k === 'ice') P.forEach((p, i) => { const q = s.parts[id(i)], top = o.y + q.oy; if (Math.abs(b.x - p.x) < p.hx + 1 && Math.abs(b.z - p.z) < p.hz + 1 && Math.abs(b.y - top) < 1 && b.y < top) b.y = top + .02; if (!over(p, b, q, 1)) return; const m = Math.min(p.hx - Math.abs(b.x - p.x), p.hz - Math.abs(b.z - p.z)); if (m < 1.6 || Math.hypot(b.vx, b.vz) < 5) { b.vx *= 1 - Math.min(1, 9 * dt); b.vz *= 1 - Math.min(1, 9 * dt); } b.x += (p.x + p.s * 1.7 - b.x) * Math.min(1, 1.6 * dt); b.z += (p.z + 1.6 - b.z) * Math.min(1, 1.6 * dt); if (!b.weighed) { b.weighed = 1; b.life = Math.min(b.life, { easy: 90, medium: 45, hard: 24 }[s.diff]); g.ev('weighed', { x: b.x, y: b.y, z: b.z }); } });
+    P.forEach((p, i) => { const q = s.parts[id(i)], to = p.s < 0 ? d : -d, k = to - q.oy, st = Math.max(-1.5 * dt, Math.min(1.5 * dt, k * Math.min(1, 3 * dt))); q.vx = q.vz = 0; q.vy = st / dt; q.oy += st; for (const b of s.blocks) if (over(p, b, q, 1.2) && !b.held) { b.y = o.y + q.oy; b.vy = 0; } });
+    const off_ = Math.abs(w[1] - w[0]), ok = off_ <= (o.easy || 0) && w[0] + w[1] > fix[0] + fix[1]; v.even = ok ? v.even + dt : 0; if (off_ !== v.was) { v.was = off_; g.ev('scalemoves', { id: o.id, x: 0, y: o.y, z: o.z, off: off_ }); } if (v.even > 1.2 && !v.done && !o.up) { v.done = 1; g.ev('scaleeven', { id: o.id, x: 0, y: o.y, z: o.z }); if (o.done) o.done(g); } });
+  // whoever was asked to stand there hops up on a pan that hangs a little high
+  c.step((g) => { for (const h of g.heroes) if (h.ai.asked && h.on && !h.act && Math.abs(h.z - o.z) < P[0].hz + 1.2) P.forEach((p, i) => { const up = o.y + g.s.parts[id(i)].oy - h.y, a = h.ai.asked; if (up > .2 && up < 1.1 && Math.abs(a.x - p.x) < p.hx && Math.abs(a.z - p.z) < p.hz && Math.abs(h.x - p.x) < p.hx + .7 && Math.abs(h.z - p.z) < p.hz + .7) { h.vy = Math.sqrt(52 * (up + .3)); h.on = false; } }); });
+  // places where somebody may be asked to stand
+  (o.spots || []).forEach(([i, who, dx, dz], n) => c.part('spot' + o.id + n, 'prop', { x: P[i].x + dx, z: P[i].z + dz, yaw: 0, fy: o.y }, { st: 'x', r: 1, stand: 1, best: who, see: false }));
+  return { over, load, id, P, even: (g) => !!(s_(g, o.id).done) };
+}
+const s_ = (g, id) => g.s.vars['w' + id] || {};
+// a bot that has worked it out: first the ice, then everybody who has a place, then itself. plan: { ice: side, who: { name: side }, me: side or undefined }
+export function weighBot(c, o, plan) {
+  return (g, h, inp, bot) => {
+    const P = o.pans, on = (q, i) => Math.abs(q.x - P[i].x) < P[i].hx && Math.abs(q.z - P[i].z) < P[i].hz, two = g.s.players.length > 1, me = (n) => g.isPlayer(n), wait = { x: 0, z: o.z - (o.hz || 4) - 4.6 };
+    const there = Object.entries(plan.who).every(([n, i]) => me(n) || on(g.s.heroes[n], i));
+    if (plan.ice !== undefined && (!plan.last || there) && !g.s.blocks.some((b) => b.k === 'ice' && on(b, plan.ice) && b.life > 3)) { if (bot.p && !(h.id === 'vanessa' || h.id === 'michael')) return void bot.go(g, h, wait.x, wait.z, inp, 1); if (h.id !== 'vanessa' && h.id !== 'michael') { inp.pick = me('vanessa') ? 'michael' : 'vanessa'; if (!two) return; } const p = P[plan.ice], w = plan.last ? { x: P[1 - plan.ice].x * .4, z: p.z - .4 } : { x: p.x * .28, z: p.z - p.hz - 1.8 }, a = { x: p.x, z: p.z - .4 }; if (dist(h, w) > .5) return void bot.go(g, h, w.x, w.z, inp, .3); if (Math.abs(wrap(yawTo(h.x, h.z, a.x, a.z) - h.face)) > .12) { const y = yawTo(h.x, h.z, a.x, a.z); inp.mx = Math.sin(y) * .2; inp.mz = Math.cos(y) * .2; return; } if (!(g.s.cdT.iceBlock > 0)) bot.hit('rb', .07); return; }
+    const mine = plan.who[h.id]; if (bot.p) { const i = mine ?? plan.me; if (i === undefined) return void bot.go(g, h, wait.x + 1, wait.z, inp, 1); return void bot.go(g, h, P[i].x + .6, P[i].z + .9, inp, .5); }
+    if (mine !== undefined && !two) { inp.pick = ['joshua', 'daniel', 'vanessa'].find((n) => plan.who[n] === undefined) || 'joshua'; if (inp.pick !== h.id) return; }
+    const need = Object.entries(plan.who).find(([n, i]) => !me(n) && !g.s.heroes[n].ai.asked); if (need) { const spot = Object.values(c.parts).find((d) => d.stand && d.id.startsWith('spot' + o.id) && d.best === need[0]); if (dist(h, spot) > 2.4) return void bot.go(g, h, spot.x, spot.z, inp, .3); if (bot.t > (bot.next || 0)) { bot.next = bot.t + .8; bot.hit('lt', .07); } return; }
+    if (plan.me !== undefined || mine !== undefined) { const i = mine ?? plan.me; return void bot.go(g, h, P[i].x + .5, P[i].z + .6, inp, .5); } bot.go(g, h, wait.x, wait.z, inp, .6); }; }
