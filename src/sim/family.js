@@ -6,6 +6,8 @@ import { KINDS } from './parts.js';
 import { groundAt, waterAt } from './world.js';
 import { moveOf, windOf } from './foes.js';
 import { clearOf } from './boss.js';
+// where a part is just now: some of them hang on somebody who moves
+const spot = (s, d) => ({ x: d.x + s.parts[d.id].ox, z: d.z + s.parts[d.id].oz });
 const SLOT = { joshua: 1.6, daniel: 2.4, vanessa: 3.2, michael: 4 };
 const loose = (q) => q.surf === 'ice' && (!q.solid || q.solid.k === 'ice');      // ice that drifts or melts
 // a place with floor all round it, so that three people can stand there after each other
@@ -22,7 +24,7 @@ export function mind(g, h, dt) {
   // a chapter may have something particular for them to do
   const own = g.def.minds && g.def.minds(g, h, inp, go, (b, t) => press(A, b, t)); if (own) return own;
   // a double knot has been loosened by somebody else: whoever stands nearest takes the other end
-  const two = g.near.parts.find((d) => KINDS[d.k].two && s.parts[d.id].st === 'loose' && s.parts[d.id].by2 !== h.id && Math.abs(d.y - h.y) < 1.6); if (two && !g.heroes.some((o) => o !== h && !o.caught && !g.isPlayer(o.id) && o.id !== s.parts[two.id].by2 && dist(o, two) < dist(h, two))) { if (go(two.x, two.z, 1.5) < 2 && !h.act && !A.q) { h.face = yawTo(h.x, h.z, two.x, two.z); press(A, 'x'); } return inp; }
+  const two = g.near.parts.find((d) => KINDS[d.k].two && s.parts[d.id].st === 'loose' && s.parts[d.id].by2 !== h.id && Math.abs(d.y - h.y) < 1.6); if (two && !g.heroes.some((o) => o !== h && !o.caught && !g.isPlayer(o.id) && o.id !== s.parts[two.id].by2 && dist(o, spot(s, two)) < dist(h, spot(s, two)))) { const q = s.parts[two.id], x = two.x + q.ox, z = two.z + q.oz; if (go(x, z, 1.5) < 2 && !h.act && !A.q) { h.face = yawTo(h.x, h.z, x, z); press(A, 'x'); } return inp; }
   // a fight on another floor is no fight of theirs: first to where the leader is
   const level = (f) => Math.abs(f.y - h.y) < 2.2, calm = (s.boss || s.fight) && !s.foes.some((f) => !f.gone && !f.hidden && !f.noHit) && dist(h, l) > 4; if (calm) { const off = clearOf(g, h, .3 + .5 * dv(s, 'familyThink')); if (off) { inp.mx = off[0]; inp.mz = off[1]; return mindful(g, h, inp); } }   // nobody to hit, and the leader is somewhere else: go after them by the way they took
   if (g.fighting() && !calm && !(Math.abs(l.y - h.y) > 2 && dist(l, h) < 12 && !s.foes.some((f) => !f.gone && !f.hidden && dist(f, h) < 3 && level(f)))) return mindful(g, h, fight(g, h, dt, inp, go, l));

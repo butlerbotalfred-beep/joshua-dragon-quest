@@ -30,7 +30,7 @@ export function makeFoe(g, kind, at, o = {}) {
   if (kind === 'guard') f.block = 1; if (kind === 'giant') { f.block = 1; } delete f.shellMul; g.s.foes.push(f); g.ev('foe', { id: f.id, kind }); return f;
 }
 const alone = (g, h) => { let m = 99; for (const o of g.heroes) if (o !== h && !o.caught) m = Math.min(m, dist(o, h)); return m; };
-function pickTarget(g, f) { let b = null, bs = 1e9; const rule = g.s.fight && g.s.fight.want; for (const h of g.heroes) { if (h.caught || h.hiddenIn) continue; let v = dist(h, f) - (g.isPlayer(h.id) ? 1.5 : 0); if (rule === 'alone') v -= Math.min(12, alone(g, h)) * 2.2; if (rule === h.id) v -= 20; if (h.id === 'michael' && h.act && h.act.k === 'brace') v -= 2; if (v < bs) { bs = v; b = h; } } return b; }
+function pickTarget(g, f) { let b = null, bs = 1e9; const rule = g.s.fight && g.s.fight.want; for (const h of g.heroes) { if (h.caught || h.hiddenIn || rule === 'sound' && f.kind === 'runner' && !(h.loud > 0)) continue; let v = dist(h, f) - (g.isPlayer(h.id) ? 1.5 : 0); if (rule === 'alone') v -= Math.min(12, alone(g, h)) * 2.2; if (rule === h.id) v -= 20; if (h.id === 'michael' && h.act && h.act.k === 'brace') v -= 2; if (v < bs) { bs = v; b = h; } } return b; }
 export const inCloud = (g, o) => g.s.clouds.some((c) => dist(c, o) < c.r);
 
 export function stepFoes(g, dt) {
