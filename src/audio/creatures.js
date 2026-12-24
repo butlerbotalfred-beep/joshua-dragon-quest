@@ -1,14 +1,15 @@
 // How the guardians and the great moments sound. Creatures sound big and tired, never hurt: no growl of pain, no bones.
 // Each guardian has a drum of its own in its steps, and every warning is heard before anything lands.
 import { VINE } from './canopy.js';
+import { GOLEM } from './caverns.js';
 // one guardian: what is heard when it gathers itself, when it strikes, when it runs, when it is stopped, and its step
 export const GUARDIANS = {
-  vine: VINE,
+  vine: VINE, golem: GOLEM,
   bear: { wind: (s, p, w) => { s.at('bear-huff', p, -9); s.at('bear-groan', p, -13, 1.1, 'world', w * .35); }, strike: (s, p) => { s.at('whoosh', p, -9, .6, 'sudden'); s.at('boom', p, -8, 1, 'sudden', .08); }, run: (s, p) => s.at('bear-roar', p, -6, 1, 'sudden'), stop: (s, p) => s.at('bear-groan', p, -9), stride: 2.5, foot: ['thump', -9, .72], open: 'bear-roar', breath: 'bear-huff' },
   oldlady: { wind: (s, p, w) => { s.at('thread', p, -9, .55); s.at('creak', p, -12, .8, 'world', w * .3); }, strike: (s, p, e) => { s.at('branch', p, -9, 1.1, 'sudden'); s.at(e.web ? 'web' : 'thump', p, -10, .8, 'sudden', .05); }, stop: (s, p) => s.at('creak', p, -9, .6), stride: 1.4, foot: ['knock', -20, 1.4], open: 'creak', breath: 'creak' },
 };
 // before a guardian is met, his place already sounds like him
-const HOME = { 1: 'bear', 2: 'vine' }, who = (s) => (s.g.s.boss && s.g.s.boss.id) || (s.g.s.beast && s.g.s.beast.id) || HOME[s.g.def.id[0]] || 'bear', G = (s) => GUARDIANS[who(s)] || GUARDIANS.bear;
+const HOME = { 1: 'bear', 2: 'vine', 3: 'golem' }, who = (s) => (s.g.s.boss && s.g.s.boss.id) || (s.g.s.beast && s.g.s.beast.id) || HOME[s.g.def.id[0]] || 'bear', G = (s) => GUARDIANS[who(s)] || GUARDIANS.bear;
 const it = (s) => s.g.s.boss || s.g.s.beast || null;
 export const MOMENTS = {
   boss: (s) => { s.clear(); s.at(G(s).open, it(s), -6, .92, 'sudden', .2); s.at('rumble', it(s), -10, 1, 'world', .3); },
@@ -41,7 +42,7 @@ export function tread(s, g, dt) {
 }
 
 // ---- anything that is ridden: the air goes by, and everything it does is heard once
-const MOVE = { leaf: 'splash', glide: 'gust', sledge: 'step-snow', cart: 'clink', boat: 'splash' };
+const MOVE = { leaf: 'splash', glide: 'gust', sledge: 'step-snow', cart: 'cart-clack', boat: 'splash' };
 export const RIDES = {
   aboard: (s) => s.at('body', null, -13, 1.2), ridefast: (s) => { s.at('gust', null, -7, 1.3); s.at('chime', null, -15, 1.33); }, rideduck: (s) => s.at('whoosh', null, -11, .8), rideedge: (s) => s.at(MOVE[kind(s)] || 'creak', null, -13, 1.2), ridefork: (s) => s.at('chime', null, -16, 1.5), ridejump: (s) => { s.at('whoosh', null, -9, .8); s.at(MOVE[kind(s)] || 'body', null, -12, 1.1); }, rideramp: (s) => s.at('dash', null, -9, .85), ridelost: (s) => { s.clear(); s.at('plunge', null, -7, .8, 'sudden'); },
   rideland: (s, e) => { const w = Math.min(1, (e.v || 4) / 12); s.at('body', null, -14 + 8 * w, .8, 'sudden'); s.at(MOVE[kind(s)] || 'thump', null, -13 + 6 * w, .9); }, ridehit: (s) => { s.at('branch', null, -7, .9, 'sudden'); s.at('body', null, -8, .8, 'sudden'); }, rideknock: (s, e) => { s.at(e.off ? 'whoosh' : 'thump', e, -9, .9); if (e.off) s.at('glass-hit', e, -12); },

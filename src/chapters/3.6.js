@@ -114,5 +114,5 @@ export default chapter('3.6', (c) => {
     if (B.act === 3) { if (sits(g, h.id)) { go(SEAT[h.id].x, SEAT[h.id].z, .3, .45); } return inp; } return null; };
   c.part('berry0', 'berry', { x: 5.2, z: 74, yaw: 0, fy: 0 }, {});
   c.world.keep = (x, z) => Math.hypot(x - O.x, z - O.z) < 23.4; c.dress('golemhall', { O });
-  c.view('wide', { d: Z(105), back: 0, up: 3.4, side: 1.6, look: [Z(123), 18.4], fam: [Z(111), 0] }); c.view('play', { d: Z(48), back: 0, up: 2.2, side: 1.4, look: [Z(70), 2], fam: [Z(53)] });
+  c.view('wide', { d: Z(101), back: 0, up: 2.7, side: 2.2, look: [Z(123), 17.2], fam: [Z(109), 0] }); c.view('play', { d: Z(48), back: 0, up: 2.2, side: 1.4, look: [Z(70), 2], fam: [Z(53)] });
 });

@@ -6,6 +6,7 @@ import { Barks } from './barks.js';
 import { planFor } from './plan.js';
 import { MOMENTS, RIDES, tread, little, gifted } from './creatures.js';
 import { CANOPY } from './canopy.js';
+import { CAVERNS, CAVERN_PART, heart } from './caverns.js';
 import { HEROES, T } from '../sim/tune.js';
 const COARSE = globalThis.matchMedia && matchMedia('(pointer:coarse)').matches;
 const FEET = { joshua: { v: -23, r: 1.16, n: 1.9 }, daniel: { v: -26, r: 1.3, n: 1.55 }, vanessa: { v: -23, r: 1, n: 2.1 }, michael: { v: -19, r: .84, n: 2.4 } };
@@ -25,7 +26,7 @@ const HEAR = {
   together: (s) => { s.clear(); s.score.family(); }, fight: () => {}, fightWon: (s) => s.at('gold', null, -17, .9), beast: (s, e, p) => s.at('roar', p || (e.x !== undefined ? e : null), -10, .8), found: (s) => s.at('gold', null, -12, 1.1), checkpoint: (s) => { s.at('flame', null, -17, 1.2); s.at('chime', null, -15); }, hint: (s) => s.at('chirp', null, -18), solved: (s) => s.at('chime', null, -14, 1.12), step: (s) => s.at('chime', null, -17, 1.33), turned: (s) => s.at('swap', null, -16, .7), again: (s) => s.at('swap', null, -16, .7), chapterEnd: (s) => s.at('level_done', null, -13), frozen: () => {},
   land: (s, e, p) => { const f = FEET[e.id]; if (!p) return; const w = Math.min(1, (e.v - 5) / 14); s.at('step-' + (STEP[e.surf] || 'earth'), p, (f ? f.v + 7 : -16) + 8 * w, f ? f.r * .9 : .9); if (w > .45) s.at('thump', p, -20 + 8 * w, f ? f.r : 1); }, part: (s, e, p, d) => s.part(e, d),
 };
-Object.assign(HEAR, MOMENTS, RIDES, CANOPY); const BIG = /^(bear-|great-|splinter|stonecrack|logdrop|howl|pup|whinny|rumble|vine-|leaves-|gust|owls)/;      // what is very large is heard from far away
+Object.assign(HEAR, MOMENTS, RIDES, CANOPY, CAVERNS); const BIG = /^(bear-|great-|splinter|stonecrack|logdrop|howl|pup|whinny|rumble|vine-|leaves-|gust|owls|golem-|stone-|rockfall|bigbell|heart)/;      // what is very large is heard from far away
 const PART = {
   bramble: { burning: ['fire', -9], open: ['step-leaves', -16] }, web: { burning: ['fire', -13, 1.3], open: ['web', -16] }, boulder: { breaking: ['slam', -8], open: ['rumble', -12] }, falls: { freezing: ['ice', -7, .8], frozen: ['crack', -12, 1.3] }, pool: { freezing: ['ice', -9, .9], frozen: ['crack', -13, 1.2] }, drip: { freezing: ['ice', -13, 1.2] }, span: { frozen: ['ice', -12, 1.1] }, lever: { on: ['lever', -11], off: ['lever', -13, .9] }, lamp: { lit: ['flame', -10] }, knot: { loose: ['thread', -11], done: ['thread-snap', -9] },
   crate: { open: ['knock', -9, .8] }, plate: { down: ['latch', -11, .8], up: ['latch', -15] }, culvert: { falling: ['creak', -8, .8], fallen: ['body', -7, .8] }, log: { falling: ['creak', -9], down: ['body', -7, .7] }, basket: { taken: ['berry', -14] }, stone: { up: ['rumble', -15, 1.3] }, treasure: { taken: ['gold', -11], open: ['latch', -10] },
@@ -65,10 +66,10 @@ export class Sound {
   jaw() { const v = this.saying; if (!v) return 0; const l = this.mix.voices[v.id]; if (!l || !l.j) return 0; const x = (this.mix.now() - v.t0) * 20, i = Math.floor(x), q = (n) => (parseInt(l.j[n] || '0', 36) || 0) / 35; return q(i) + (q(i + 1) - q(i)) * (x - i); }
   // ---- a chapter
   async chapter(id, plan) {
-    const m = this.mix, P = this.plan = planFor(id, plan || {}); await m.index(); if (!m.ctx) { this.unlock(); if (!m.ctx) return; } m.drop(/^(voice|bed)\//); const mine = Object.keys(m.voices).filter((k) => new RegExp(`^${id.replace('.', '\\.')}[a-z]`).test(k)); await Promise.all([m.load(m.effects()), m.load(P.beds.concat(['rush', 'binding'],P.sources.map((s) => s[0]), P.falls ? ['waterfall'] : []).map((b) => 'bed/' + b)), m.load(mine.slice(0, 24).map((k) => 'voice/' + k))]); m.load([...mine.slice(24), ...Object.keys(m.voices).filter((k) => /^b\./.test(k))].map((k) => 'voice/' + k), 3); m.echo(P.echo);
+    const m = this.mix, P = this.plan = planFor(id, plan || {}); await m.index(); if (!m.ctx) { this.unlock(); if (!m.ctx) return; } m.drop(/^(voice|bed)\//); const mine = Object.keys(m.voices).filter((k) => new RegExp(`^${id.replace('.', '\\.')}[a-z]`).test(k)); await Promise.all([m.load(m.effects()), m.load(P.beds.concat([P.rush || 'rush', 'binding'],P.sources.map((s) => s[0]), P.falls ? ['waterfall'] : []).map((b) => 'bed/' + b)), m.load(mine.slice(0, 24).map((k) => 'voice/' + k))]); m.load([...mine.slice(24), ...Object.keys(m.voices).filter((k) => /^b\./.test(k))].map((k) => 'voice/' + k), 3); m.echo(P.echo);
   }
   start(g) {
-    this.g = g; this.held = 0; this.hot = 0; this.tr = {}; const m = this.mix, P = this.plan || planFor(g.def.id); this.feet = {}; this.barks = new Barks(this.set); this.state = ''; this.after = 0; this.berry = Object.keys(g.s.found || {}).length; if (!m.ctx) return; this.beds = P.beds.map((n) => ({ ...m.bed(n), vol: -7 })); for (const b of this.beds) { b.g.gain.setTargetAtTime(dB(b.vol), m.now(), 1); } this.bind = m.bed('binding'); this.rush = m.bed('rush'); this.beds.push(this.bind, this.rush); this.places = (P.sources || []).map(([n, d, side, ref]) => { const p = g.world.at(d, side), b = m.bed(n); return { b, ref, p: { x: p.x, y: g.world.height(p.x, p.z) + 1, z: p.z } }; });
+    this.g = g; this.held = 0; this.hot = 0; this.tr = {}; const m = this.mix, P = this.plan || planFor(g.def.id); this.feet = {}; this.barks = new Barks(this.set); this.state = ''; this.after = 0; this.berry = Object.keys(g.s.found || {}).length; if (!m.ctx) return; this.beds = P.beds.map((n) => ({ ...m.bed(n), vol: -7 })); for (const b of this.beds) { b.g.gain.setTargetAtTime(dB(b.vol), m.now(), 1); } this.bind = m.bed('binding'); this.rush = m.bed(P.rush || 'rush'); this.beds.push(this.bind, this.rush); this.places = (P.sources || []).map(([n, d, side, ref]) => { const p = g.world.at(d, side), b = m.bed(n); return { b, ref, p: { x: p.x, y: g.world.height(p.x, p.z) + 1, z: p.z } }; });
     if (P.falls) for (const d of Object.values(g.def.parts)) if (d.k === 'falls') this.places.push({ b: m.bed('waterfall'), ref: 5, p: { x: d.x, y: (d.y ?? g.world.height(d.x, d.z)) + 1.5, z: d.z } });
     this.score.with = P.score; this.where = 'play';
   }
@@ -78,7 +79,7 @@ export class Sound {
   }
   seen(f) { const a = this.mix.at, c = this.fwd || { x: 0, z: 1 }, x = f.x - a.x, z = f.z - a.z; return (x * c.x + z * c.z) / (Math.hypot(x, z) || 1) > .35; }
   part(e, d) {
-    if (!d) return; if (d.k === 'berry' && e.st === 'taken') { this.at('berry', d, -19); this.score.one(this.berry++); return; } const r = (PART[d.k] || {})[e.st]; if (r) this.at(r[0], d, r[1], r[2] || 1, r[1] > -9 ? 'sudden' : 'world'); else if (d.k === 'knot' && e.st === 'tight') this.at('wrong', d, -22); if (d.k === 'falls' || d.k === 'pool') for (const q of this.places) if (Math.hypot(q.p.x - d.x, q.p.z - d.z) < (this.plan.falls ? 3 : 14)) { if (e.st === 'frozen') q.off = 1; else if (e.st !== 'freezing') q.off = 0; }
+    if (!d) return; if (d.k === 'berry' && e.st === 'taken') { this.at('berry', d, -19); this.score.one(this.berry++); return; } const r = (CAVERN_PART[d.see] || PART[d.k] || {})[e.st]; if (r) this.at(r[0], d, r[1], r[2] || 1, r[1] > -9 ? 'sudden' : 'world'); else if (d.k === 'knot' && e.st === 'tight') this.at('wrong', d, -22); if (d.k === 'falls' || d.k === 'pool') for (const q of this.places) if (Math.hypot(q.p.x - d.x, q.p.z - d.z) < (this.plan.falls ? 3 : 14)) { if (e.st === 'frozen') q.off = 1; else if (e.st !== 'freezing') q.off = 0; }
   }
   events(g, ev) {
     this.g = g; for (const e of ev) {
@@ -89,7 +90,7 @@ export class Sound {
   }
   who(id) { return this.whoOf ? this.whoOf(id) : ''; }
   update(g, dt, view) {
-    this.clock += dt; const m = this.mix, s = g.s, P = this.plan || {}; if (view) { m.listen(view.cam3); const e = view.cam3.matrixWorld.elements; this.fwd = { x: -e[8], z: -e[10] }; } this.steps(g, dt); tread(this, g, dt);
+    this.clock += dt; const m = this.mix, s = g.s, P = this.plan || {}; if (view) { m.listen(view.cam3); const e = view.cam3.matrixWorld.elements; this.fwd = { x: -e[8], z: -e[10] }; } this.steps(g, dt); tread(this, g, dt); heart(this, g, dt);
     const talking = this.clock < (this.storyTill || 0) || !!this.saying && !/^b\./.test(this.saying.id); const b = this.barks.step(g, this.pending || [], dt, talking || s.queue.length > 0); this.pending = null; if (b) { const len = (this.durations[b.id] || 1.6) + .2; this.barks.spoke(len); this.voice(b.id, s.heroes[b.who]); if (this.onBark) this.onBark(b.id, len); }
     if (!m.ctx) return; this.turnBack(); this.score.update(); little(this, g, dt, view && view.nest, talking); this.air(g); for (const q of this.places) { const h = m.hear(q.p, q.ref), v = q.off ? 0 : h.g * .5; q.b.g.gain.setTargetAtTime(v, m.now(), .25); q.b.p.pan.value = h.pan; q.b.f.frequency.value = 2500 + 15000 * h.g; }
     this.follow(g, dt, P); if (P.birds && !g.fighting() && Math.random() < dt * .09 * P.birds) { const a = Math.random() * 6.28; this.at('bird', { x: m.at.x + Math.sin(a) * 14, y: m.at.y + 5, z: m.at.z + Math.cos(a) * 14 }, -17, .85 + Math.random() * .4); }
