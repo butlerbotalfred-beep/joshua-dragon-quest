@@ -71,7 +71,7 @@ export default chapter('1.4', (c) => {
   c.part('berry0', 'berry', c.at(30, 3.4), {}); c.part('berry1', 'berry', { x: -12, z: 100, yaw: 0 }, {}); c.part('berry2', 'berry', { x: -5.5, z: 128, yaw: 0 }, { y: P2 }); c.part('berry3', 'berry', c.at(Z(252), -4.2), {});
   c.part('biscuit-low', 'knot', { x: -11.5, z: 88, yaw: 0 }, { on: { tight: { any: 'open' } } }); c.part('biscuit-high', 'knot', { x: -14, z: 91, yaw: 0 }, { on: { tight: { any: 'open' } } }); c.part('biscuit', 'friend', { x: -13, z: 88.5, yaw: 1 }, { on: {}, r: 2.2 }); c.step((g) => { if (S(g, 'biscuit') === 'lost' && S(g, 'biscuit-low') === 'open' && S(g, 'biscuit-high') === 'open') setPart(g, 'biscuit', 'found'); });
   c.part('apron', 'treasure', c.at(L - 4, 4.4), { keepsake: 'apron' });
-  c.trees(0, 50, { step: 7 }); c.trees(Z(66), Z(112), { step: 9, near: 8, far: 24 }); c.trees(Z(240), L, { step: 7, near: 2 });
+  c.trees(0, 50, { step: 7 }); c.trees(Z(66), Z(112), { step: 9, near: 8, far: 24 }); c.trees(Z(114), Z(168), { step: 6, near: 13, far: 34, seed: 5 }); c.trees(Z(240), L, { step: 7, near: 2 });
   c.creatures = ['biscuit']; c.beasts = (g) => { const p = c.parts.biscuit, ok = S(g, 'biscuit') === 'found', k = ok ? Math.min(1, g.s.parts.biscuit.t / 7) : 0; return [{ id: 'biscuit', x: p.x - k * 3, y: c.world.height(p.x - k * 3, p.z + k * 13), z: p.z + k * 13, f: ok ? -.22 : 1, pose: ok ? 'stand' : 'look', free: 1 }]; };
   c.dress('mill', {}); c.view('wide', { d: Z(48), back: 0, up: 4.6, look: [Z(120), 4], fam: [Z(60.6), 0], cast: {} }); c.view('play', { d: Z(82), back: 0, up: 2, look: [Z(118), 5.2], fov: 54, fam: [Z(82) + 6.8, -0.5], cast: {}, pace: 2.6 });
 });
