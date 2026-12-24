@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T17:36:44.493Z",
- "commit": "354121a+",
+ "at": "2026-12-24T23:43:34.980Z",
+ "commit": "ee6d6e6+",
  "runs": [
   {
    "id": "6.6",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.73,
-   "wall": 2.81,
-   "speed": 80,
+   "wall": 0.36,
+   "speed": 625,
    "beats": 6,
    "of": 6,
    "times": {
@@ -44,7 +44,7 @@
     }
    },
    "gap": 76,
-   "hash": 3757881549,
+   "hash": 1364027471,
    "cps": [
     [
      2,
@@ -85,6 +85,7 @@
     "knotcloses": 4,
     "knot": 8,
     "swap": 6,
+    "boon": 16,
     "swing": 44,
     "together": 2,
     "slam": 2,
@@ -119,8 +120,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.55,
-   "wall": 3.42,
-   "speed": 80,
+   "wall": 0.51,
+   "speed": 533,
    "beats": 6,
    "of": 6,
    "times": {
@@ -141,9 +142,9 @@
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "daniel": 62.7,
-     "joshua": 29.700000000000003,
-     "michael": 18
+     "daniel": 48.7,
+     "joshua": 25.6,
+     "michael": 4
     }
    },
    "stats": {
@@ -158,7 +159,7 @@
     }
    },
    "gap": 70,
-   "hash": 2594075296,
+   "hash": 1807005824,
    "cps": [
     [
      2,
@@ -190,16 +191,17 @@
     "boss": 3,
     "bosswarn": 25,
     "dodge": 17,
-    "brace": 24,
+    "brace": 26,
     "hatchshield": 2,
     "bossstrike": 25,
     "flinch": 2,
     "gift": 4,
     "knotcloses": 8,
     "knot": 8,
-    "hurt": 17,
+    "hurt": 10,
     "stuckfast": 6,
     "swap": 7,
+    "boon": 28,
     "caughtup": 3,
     "swing": 54,
     "perfect": 2,
@@ -234,14 +236,14 @@
    "seed": 1,
    "done": true,
    "minutes": 4.72,
-   "wall": 3.53,
-   "speed": 80,
+   "wall": 0.55,
+   "speed": 515,
    "beats": 6,
    "of": 6,
    "times": {
     "0": 23.4,
     "1": 45,
-    "2": 55.3,
+    "2": 54.9,
     "3": 82.1,
     "4": 61.5,
     "5": 16
@@ -256,15 +258,14 @@
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "joshua": 118.83000000000001,
-     "daniel": 43.010000000000005,
-     "vanessa": 74.28999999999999,
-     "michael": 0
+     "joshua": 104.83000000000001,
+     "daniel": 29.010000000000005,
+     "vanessa": 29.689999999999998
     }
    },
    "stats": {
     "boss2": {
-     "t": 55.3
+     "t": 54.9
     },
     "boss3": {
      "t": 82.1
@@ -274,7 +275,7 @@
     }
    },
    "gap": 82,
-   "hash": 2099513485,
+   "hash": 1463260234,
    "cps": [
     [
      2,
@@ -282,15 +283,15 @@
     ],
     [
      3,
-     123.7
+     123.4
     ],
     [
      4,
-     205.9
+     205.5
     ],
     [
      5,
-     267.4
+     267.1
     ]
    ],
    "ev": {
@@ -312,12 +313,14 @@
     "flinch": 3,
     "gift": 4,
     "knotcloses": 8,
-    "hurt": 19,
+    "hurt": 14,
     "brace": 29,
     "stuckfast": 5,
     "knot": 8,
     "swap": 7,
-    "swing": 68,
+    "boon": 27,
+    "swing": 67,
+    "perfect": 1,
     "together": 7,
     "melted": 3,
     "jump": 6,

@@ -17,7 +17,7 @@ export const HERO = { joshua: 'Joshua', daniel: 'Daniel', vanessa: 'Vanessa', mi
 export const FACE = { KEEPER: 'keeper', NARRATOR: 'keeper', RENEE: 'renee', DRAGON: 'dragon', JOSHUA: 'joshua', DANIEL: 'daniel', VANESSA: 'vanessa', MICHAEL: 'michael', BAKER: 'baker', FIDDLER: 'fiddler', GIRL: 'townswoman', 'GIRLS FATHER': 'townsman', PAINTER: 'painter' };
 export const SAID = { KEEPER: 'The Keeper', NARRATOR: 'The Keeper', RENEE: 'Renee', DRAGON: 'The Dragon', JOSHUA: 'Joshua', DANIEL: 'Daniel', VANESSA: 'Mama', MICHAEL: 'Dad', BAKER: 'The baker', FIDDLER: 'The fiddler', GIRL: 'The girl', 'GIRLS FATHER': 'Her father', PAINTER: 'The painter' };
 // the button to press, drawn like the thing in the player's hands
-const PADS = { a: ['A', 'g'], b: ['B', 'r'], x: ['X', 'b'], y: ['Y', 'y'], lb: ['LB', ''], rb: ['RB', ''], lt: ['LT', ''], rt: ['RT', ''], way: ['R3', ''], map: ['View', ''], pause: ['Menu', ''], move: ['L', ''], look: ['R', ''], pick: ['✚', ''] };
+const PADS = { a: ['A', 'gr'], b: ['B', 'r'], x: ['X', 'b'], y: ['Y', 'y'], lb: ['LB', ''], rb: ['RB', ''], lt: ['LT', ''], rt: ['RT', ''], way: ['R3', ''], map: ['View', ''], pause: ['Menu', ''], move: ['L', ''], look: ['R', ''], pick: ['✚', ''] };
 const KEY = { Space: 'Space', ShiftLeft: 'Shift', ShiftRight: 'Shift', Mouse0: 'Click', Mouse2: 'Right click', Escape: 'Esc', ArrowUp: '↑' };
 const TOUCH = { a: 'jump', b: 'dodge', x: 'strike', y: 'spark', rb: 'hand', lb: 'paw', lt: 'paw', rt: 'egg', way: 'way', map: 'map', pause: 'pause' };
 export function button(input, act) {

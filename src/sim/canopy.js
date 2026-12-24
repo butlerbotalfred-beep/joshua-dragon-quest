@@ -5,7 +5,7 @@ import { groundAt } from './world.js';
 import { hurtHero } from './combat.js';
 const S = (g, id) => g.s.parts[id].st;
 export const along = (g, d, side = 0) => { const p = g.world.at(d, side); return { x: p.x, z: p.z, yaw: p.yaw }; };
-export const turnTo = (h, p, inp) => { const a = yawTo(h.x, h.z, p.x, p.z), e = Math.abs(((a - h.face + 9.42477) % 6.28318) - 3.14159); if (e < .12) return true; inp.mx = Math.sin(a) * .2; inp.mz = Math.cos(a) * .2; return false; };
+export const turnTo = (h, p, inp) => { const a = yawTo(h.x, h.z, p.x, p.z), e = Math.abs(((a - h.face + 9.42477) % 6.28318) - 3.14159); if (e < .12 || Math.hypot(h.x - p.x, h.z - p.z) < .5) return true; inp.mx = Math.sin(a) * .24; inp.mz = Math.cos(a) * .24; return false; };
 // bots: Michael or Joshua goes to the foot of a ledge and presses the family button, then up the rope
 export const throwUp = (c, id) => (g, h, inp, bot) => { const d = c.parts[id], st = S(g, id); if (st === 'roped') return bot.go(g, h, d.tx, d.tz, inp, .3); if (h.id !== 'michael' && h.id !== 'joshua') { inp.pick = 'michael'; return; } if (dist(h, d) > 1.2) return bot.go(g, h, d.x, d.z, inp, .5); if (st === 'bare' && !(g.s.cdT.upYouGo > 0)) bot.hit('rb', .07); };
 
@@ -19,8 +19,8 @@ export function twoPlaces(c, id, at, o = {}) {
     const pl = s.players.map((p) => s.heroes[p.hero]).filter((h) => !h.caught), near = pl.map((h) => (dist(h, at[0]) < dist(h, at[1]) ? 0 : 1)); if (!v.on) { if (!pl.some((h, i) => dist(h, at[near[i]]) < (o.call || 9))) return; v.on = 1; g.ev('split', { id }); }
     const need = [2, 2]; near.forEach((i) => need[i]--); const go = P.map((p, i) => { const q = P[1 - i]; return (q.st === 'loose' && q.t > .3 || q.st === 'open') && !pl.some((h, j) => near[j] === i && dist(h, at[i]) < 5); }); let n = 0;
     for (const h of g.heroes) { if (g.isPlayer(h.id) || h.caught) continue; const i = need[near[0]] > 0 && (n || need[1 - near[0]] <= 0 || dist(h, at[near[0]]) < dist(h, at[1 - near[0]]) || h.ai.side === near[0]) && h.ai.side !== 1 - near[0] ? near[0] : need[1 - near[0]] > 0 ? 1 - near[0] : near[0]; need[i]--; n++; const k = need[i] > 0 ? 0 : 1; const w = spot(i, k), v = o.road && o.road(h, w); h.ai = { ...h.ai, side: i, asked: { ...w, ...(v || {}), bond: ids[i], go: go[i] && k === 0 || go[i] && P[i].t > .4 } }; } });
-  const step = (i) => ({ act: 'strike', at: at[i], done: (g) => S(g, ids[i]) === 'open' && S(g, ids[1 - i]) === 'open', skip: (g) => { g.s.parts[ids[i]].st = 'open'; }, bot: (g, h, inp, bot) => { const j = dist(h, at[0]) < dist(h, at[1]) ? 0 : 1, p = at[j], d = dist(h, p); if (d > 1.5) { const w = o.road && o.road(h, p); return bot.go(g, h, (w || p).x, (w || p).z, inp, .4); } if (g.s.players.length < 2 && g.heroes.some((q) => q !== h && q.ai.side === 1 - j && dist(q, at[1 - j]) > 2.4)) return; if (S(g, ids[j]) !== 'tight') return; if (turnTo(h, p, inp)) bot.hit('x', .06); } });
-  return { ids, puzzle: { steps: [step(0), step(1)] } };
+  const step = (i) => ({ act: 'strike', at: at[i], done: (g) => S(g, ids[i]) === 'open' && S(g, ids[1 - i]) === 'open', skip: (g) => { g.s.parts[ids[i]].st = 'open'; }, bot: (g, h, inp, bot) => { const j = g.s.players.length > 2 ? bot.p % 2 : dist(h, at[0]) < dist(h, at[1]) ? 0 : 1, p = at[j], d = dist(h, p); if (d > 1.5) { const w = o.road && o.road(h, p); return bot.go(g, h, (w || p).x, (w || p).z, inp, .4); } if (g.s.players.length < 2 && g.heroes.some((q) => q !== h && q.ai.side === 1 - j && dist(q, at[1 - j]) > 2.4)) return; if (S(g, ids[j]) !== 'tight') return; if (turnTo(h, p, inp)) bot.hit('x', .06); } });
+  return { ids, puzzle: { wide: 1, steps: [step(0), step(1)] } };
 }
 
 // a wall of shields across a tunnel. It walks. Somebody has to come down behind it

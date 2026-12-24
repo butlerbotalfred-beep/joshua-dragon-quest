@@ -1,0 +1,16 @@
+// More than one person at once, for the test players: each entry gives the buttons of the heroes and of the fireflies for one step.
+import { Bot } from '../src/sim/bot.js'; import { addHelper, smallHands } from '../src/sim/firefly.js'; import { maker } from '../src/core/rng.js'; import { HEROES } from '../src/sim/tune.js';
+const all = (g, bots, log) => { const s = g.s, l = g.leader(), b = g.def.beats[s.beat.i], wide = b && b.wide; let far = 0; for (const p of s.players.slice(1)) { const h = s.heroes[p.hero]; if (!h.caught && !h.taken && Math.hypot(h.x - l.x, h.z - l.z) + Math.abs(h.y - l.y) * 2 > (wide ? 44 : 24)) far = 1; } log.t1 = far && !(b && b.alone) && !s.scene ? (log.t1 || 0) + 1 / 60 : 0; log.lone = Math.max(log.lone || 0, log.t1); return bots.slice(0, s.players.length).map((q) => q.think(g)); };
+const room = (g) => !(g.def.only && g.def.only(g)) && !g.def.guise, free = (g) => HEROES.find((h) => !g.isPlayer(h) && !g.s.heroes[h].caught);
+export const company = {
+  // comes and goes every quarter of a minute, also in the middle of a fight or a scene
+  join(g, bots, log) { const s = g.s, n = Math.floor(s.t / 15) % 2; log.come = log.come || 0; if (n && s.players.length > 1) { s.heroes[s.players[1].hero].ai = {}; s.players.length = 1; } else if (!n && s.players.length === 1 && room(g) && free(g)) { s.players.push({ hero: free(g), lb: 1, lt: 0 }); log.come++; } log.note = `came ${log.come} times`; return [all(g, bots, log), []]; },
+  // both press for the same hero, every four seconds, but not while somebody has to stand still for longer than that
+  same(g, bots, log) { const l = all(g, bots, log), slow = g.def.beats[g.s.beat.i] && g.def.beats[g.s.beat.i].k === 'puzzle', k = Math.floor(g.s.t / (slow ? 45 : 4)); if (log.k !== k) { log.k = k; for (const i of l) i.pick = HEROES[k % 4]; } if (g.s.players.length > 1 && g.s.players[0].hero === g.s.players[1].hero) log.errors.push('two players have the same hero'); return [l, []]; },
+  // the second one walks away from the first for twenty seconds in every forty
+  apart(g, bots, log) { const l = all(g, bots, log), s = g.s; if (l[1] && !s.scene && !g.fighting() && s.t % 40 < 20) { const a = g.leader(), h = s.heroes[s.players[1].hero], d = Math.hypot(h.x - a.x, h.z - a.z) || 1; Object.assign(l[1], { mx: (h.x - a.x) / d, mz: (h.z - a.z) / d, a: 0, rb: 0, x: 0, y: 0, lb: 0, pick: undefined }); } return [l, []]; },
+  helper(g, bots, log) { if (!g.s.helpers || !g.s.helpers.length) { addHelper(g); } bots.fly = bots.fly || smallHands(maker(7)); const f = g.s.helpers[0], l = g.leader(); if (Math.hypot(f.x - l.x, f.z - l.z) > 9.6) { if (++log.gone > 30) log.errors.push('the firefly was lost'); } else log.gone = 0; log.note = `shone ${g.s.count.shone || 0} times`; return [all(g, bots, log), [bots.fly(g)]]; },
+  three: (g, bots, log) => [all(g, bots, log), []], four: (g, bots, log) => [all(g, bots, log), []],
+  // bedtime: a grown-up takes over on Hard, and gives it back at the next lantern
+  pass(g, bots, log) { const s = g.s; if (s.t > 60 && !log.was) { log.was = s.diff; log.cp = s.cp.n; s.diff = 'hard'; bots[0] = new Bot('teen', 1, 0); } else if (log.was && !log.back && s.cp.n !== log.cp) { log.back = 1; s.diff = log.was; bots[0] = new Bot('family', 1, 0); } log.note = log.back ? 'given back' : 'not given back'; return [all(g, bots, log), []]; },
+};

@@ -1,0 +1,65 @@
+[
+ {
+  "evidence": "evidence/bots/players.json",
+  "commit": "ee6d6e6",
+  "at": "2026-12-24T23:42:14.359Z",
+  "row": "players/join",
+  "status": "pass",
+  "by": "bot",
+  "value": 3
+ },
+ {
+  "evidence": "evidence/bots/players.json",
+  "commit": "ee6d6e6",
+  "at": "2026-12-24T23:42:14.359Z",
+  "row": "players/same",
+  "status": "pass",
+  "by": "bot",
+  "value": 2
+ },
+ {
+  "evidence": "evidence/bots/players.json",
+  "commit": "ee6d6e6",
+  "at": "2026-12-24T23:42:14.359Z",
+  "row": "players/apart",
+  "status": "pass",
+  "by": "bot",
+  "value": 3
+ },
+ {
+  "evidence": "evidence/bots/players.json",
+  "commit": "ee6d6e6",
+  "at": "2026-12-24T23:42:14.359Z",
+  "row": "players/helper",
+  "status": "pass",
+  "by": "bot",
+  "value": 8
+ },
+ {
+  "evidence": "evidence/bots/players.json",
+  "commit": "ee6d6e6",
+  "at": "2026-12-24T23:42:14.359Z",
+  "row": "players/three",
+  "status": "pass",
+  "by": "bot",
+  "value": 6
+ },
+ {
+  "evidence": "evidence/bots/players.json",
+  "commit": "ee6d6e6",
+  "at": "2026-12-24T23:42:14.359Z",
+  "row": "players/four",
+  "status": "pass",
+  "by": "bot",
+  "value": 6
+ },
+ {
+  "evidence": "evidence/bots/players.json",
+  "commit": "ee6d6e6",
+  "at": "2026-12-24T23:42:14.359Z",
+  "row": "players/pass",
+  "status": "pass",
+  "by": "bot",
+  "value": 2
+ }
+]

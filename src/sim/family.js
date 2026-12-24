@@ -39,6 +39,8 @@ function bring(g, h, p) { h.x = p[0]; h.y = p[1] + .05; h.z = p[2]; h.vx = h.vz 
 function beside(g, l, id) { const t0 = l.face + { joshua: 2.2, daniel: -2.2, vanessa: 2.9, michael: -2.9 }[id]; for (const r of [1.3, 1.9, .9]) for (let i = 0; i < 8; i++) { const a = t0 + i * .785, x = l.x + Math.sin(a) * r, z = l.z + Math.cos(a) * r, y = groundAt(g.world, g.s, x, z, l.y + .6).y; if (Math.abs(y - l.y) < .5 && !g.heroes.some((q) => Math.hypot(q.x - x, q.z - z) < .5 && Math.abs(q.y - y) < 1)) return { x, y, z }; } return null; }
 function unstick(g, h, inp, dt, ask, l, D) {
   const A = h.ai; if (g.s.vars.quiet && !ask) { const m = Math.hypot(inp.mx, inp.mz); if (m > .4) { inp.mx *= .4 / m; inp.mz *= .4 / m; } } const moving = Math.hypot(inp.mx, inp.mz) > .3; if (moving && Math.hypot(h.vx, h.vz) < 1 && h.on) A.stuck = (A.stuck || 0) + dt; else A.stuck = Math.max(0, (A.stuck || 0) - dt * 2);
+  // to and fro between two places on the leader's way, where they once turned round: that counts as being stuck too
+  if (!ask && l && moving && D > 7) { if (!A.pace || Math.hypot(A.pace[0] - h.x, A.pace[1] - h.z) > 1.4) A.pace = [h.x, h.z, 0]; else if ((A.pace[2] += dt) > 3) { A.pace = null; A.stuck = 9; } } else if (A.pace) A.pace = null;
   // nobody in the family walks into deep water: they stop at the edge, and are fetched if the way is no longer there
   if (moving && h.on && h.wet < .35) { const m = Math.hypot(inp.mx, inp.mz), x = h.x + inp.mx / m * .9, z = h.z + inp.mz / m * .9, y = groundAt(g.world, g.s, x, z, h.y + .5).y; if (waterAt(g.world, g.s, x, z) - y > .8) { inp.mx = inp.mz = 0; A.stuck = (A.stuck || 0) + dt * 3; } }
   if (A.stuck > .5 && A.stuck < .8 && h.on) inp.a = 1;

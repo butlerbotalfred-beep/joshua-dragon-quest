@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T19:23:27.729Z",
- "commit": "61600cf+",
+ "at": "2026-12-24T23:43:35.211Z",
+ "commit": "ee6d6e6+",
  "runs": [
   {
    "id": "s1",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.1,
-   "wall": 0.44,
-   "speed": 428,
+   "wall": 0.14,
+   "speed": 1289,
    "beats": 7,
    "of": 7,
    "times": {
@@ -35,7 +35,7 @@
    },
    "stats": {},
    "gap": 45,
-   "hash": 3750459428,
+   "hash": 1625600220,
    "cps": [
     [
      2,
@@ -94,8 +94,8 @@
    "seed": 1,
    "done": true,
    "minutes": 2.9,
-   "wall": 0.52,
-   "speed": 335,
+   "wall": 0.14,
+   "speed": 1259,
    "beats": 7,
    "of": 7,
    "times": {
@@ -120,7 +120,7 @@
    },
    "stats": {},
    "gap": 42,
-   "hash": 1918022838,
+   "hash": 48941677,
    "cps": [
     [
      2,
@@ -178,8 +178,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.08,
-   "wall": 0.61,
-   "speed": 305,
+   "wall": 0.14,
+   "speed": 1323,
    "beats": 7,
    "of": 7,
    "times": {
@@ -204,7 +204,7 @@
    },
    "stats": {},
    "gap": 44,
-   "hash": 1557860988,
+   "hash": 3562114791,
    "cps": [
     [
      2,

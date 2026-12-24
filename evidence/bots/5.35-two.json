@@ -1,0 +1,259 @@
+{
+ "at": "2026-12-24T23:43:34.348Z",
+ "commit": "ee6d6e6+",
+ "runs": [
+  {
+   "id": "5.35",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 6.2,
+   "wall": 0.46,
+   "speed": 809,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 8.2,
+    "1": 25.2,
+    "2": 91.6,
+    "3": 75.7,
+    "4": 57.7,
+    "5": 75.4,
+    "6": 37.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 92,
+   "hash": 1786806314,
+   "cps": [
+    [
+     2,
+     33.5
+    ],
+    [
+     3,
+     125.1
+    ],
+    [
+     4,
+     200.8
+    ],
+    [
+     5,
+     258.5
+    ],
+    [
+     6,
+     333.9
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "beatdone": 7,
+    "placed": 3,
+    "scene": 2,
+    "line": 7,
+    "sceneEnd": 2,
+    "checkpoint": 5,
+    "memory": 2,
+    "jump": 91,
+    "sheslides": 3,
+    "land": 38,
+    "wolflooks": 1,
+    "owlsmove": 1,
+    "shetakes": 1,
+    "step": 3,
+    "shepuffs": 1,
+    "lanternlit": 1,
+    "hint": 1,
+    "solved": 1,
+    "gate535": 8,
+    "gatefalls": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "5.35",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.53,
+   "wall": 0.39,
+   "speed": 842,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 6.5,
+    "1": 25.2,
+    "2": 74.6,
+    "3": 69,
+    "4": 44.4,
+    "5": 74.3,
+    "6": 37.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 75,
+   "hash": 2258784930,
+   "cps": [
+    [
+     2,
+     31.7
+    ],
+    [
+     3,
+     106.3
+    ],
+    [
+     4,
+     175.3
+    ],
+    [
+     5,
+     219.7
+    ],
+    [
+     6,
+     294
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "part": 1,
+    "found": 1,
+    "use": 1,
+    "beatdone": 7,
+    "placed": 3,
+    "scene": 2,
+    "line": 7,
+    "sceneEnd": 2,
+    "checkpoint": 5,
+    "memory": 2,
+    "jump": 80,
+    "land": 40,
+    "sheslides": 3,
+    "wolflooks": 1,
+    "owlsmove": 1,
+    "shetakes": 1,
+    "step": 3,
+    "shepuffs": 1,
+    "lanternlit": 1,
+    "solved": 1,
+    "gate535": 8,
+    "gatefalls": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "5.35",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.13,
+   "wall": 0.38,
+   "speed": 816,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 5.7,
+    "1": 25.2,
+    "2": 66.8,
+    "3": 61.3,
+    "4": 36.6,
+    "5": 74,
+    "6": 37.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 74,
+   "hash": 4045546008,
+   "cps": [
+    [
+     2,
+     30.9
+    ],
+    [
+     3,
+     97.7
+    ],
+    [
+     4,
+     159
+    ],
+    [
+     5,
+     195.7
+    ],
+    [
+     6,
+     269.7
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "beatdone": 7,
+    "placed": 3,
+    "scene": 2,
+    "line": 7,
+    "sceneEnd": 2,
+    "checkpoint": 5,
+    "memory": 2,
+    "jump": 71,
+    "land": 39,
+    "sheslides": 3,
+    "wolflooks": 1,
+    "owlsmove": 1,
+    "shetakes": 1,
+    "step": 3,
+    "shepuffs": 1,
+    "lanternlit": 1,
+    "solved": 1,
+    "gate535": 8,
+    "gatefalls": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

@@ -15,6 +15,7 @@ import { groundAt } from './world.js';
 import { stepGuise } from './guise.js';
 import { fit, stepBoons, whistle, landed } from './boons.js';
 import { planOf } from './chapter.js';
+import { stepHelpers } from './firefly.js';
 import { chapters as PLAN } from '../../data/all.js';
 export const DT = T.world.step;
 const ORDER = PLAN.map((c) => c.id);
@@ -79,20 +80,20 @@ export class Game {
     if (dist(free, to) >= 14) { const q = p === this.s.players[0] ? [to.x, to.y, to.z] : this.s.trail[Math.max(0, this.s.trail.length - 4)]; free.x = q[0]; free.y = q[1] + .05; free.z = q[2]; free.vx = free.vy = free.vz = 0; free.safe = { x: q[0], y: q[1], z: q[2] }; }
     p.hero = free.id; free.ai = {}; h.ai = { asked: { x: def.x, z: def.z, y: def.y } }; this.ev('swap', { id: free.id }); this.ev('asked', { id: h.id, part: def.id }); if (p === this.s.players[0]) { this.s.trail = [[free.x, free.y, free.z]]; this.refreshNear(); } return true;
   }
-  fetchSecond(dt) { const l = this.leader(), b = this.def.beats[this.s.beat.i]; if (b && b.alone) return; for (const p of this.s.players.slice(1)) { const h = this.s.heroes[p.hero]; p.away = !h.caught && l.on && Math.hypot(h.x - l.x, h.z - l.z) + Math.abs(h.y - l.y) * 2 > 24 ? (p.away || 0) + dt : 0; if (p.away > 2.5) { if (this.leavePost(p, h, l) || this.leavePost(this.s.players[0], l, h)) { p.away = 0; continue; } const q = this.s.trail[Math.max(0, this.s.trail.length - 4)]; p.away = 0; h.x = q[0]; h.y = q[1] + .05; h.z = q[2]; h.vx = h.vy = h.vz = 0; h.act = null; h.safe = { x: q[0], y: q[1], z: q[2] }; this.ev('caughtup', { id: h.id }); } } }
+  fetchSecond(dt) { const l = this.leader(), b = this.def.beats[this.s.beat.i]; if (b && b.alone) return; for (const p of this.s.players.slice(1)) { const h = this.s.heroes[p.hero]; p.away = !h.caught && Math.hypot(h.x - l.x, h.z - l.z) + Math.abs(h.y - l.y) * 2 > (b && b.wide ? 44 : 24) ? (p.away || 0) + dt : 0; if (p.away > 2.5 && l.on) { if (this.leavePost(p, h, l) || this.leavePost(this.s.players[0], l, h)) { p.away = 0; continue; } let q = this.s.trail[Math.max(0, this.s.trail.length - 4)]; if (!q || Math.hypot(q[0] - l.x, q[2] - l.z) > 12) q = [l.x, l.y, l.z]; p.away = 0; h.x = q[0]; h.y = q[1] + .05; h.z = q[2]; h.vx = h.vy = h.vz = 0; h.act = null; h.safe = { x: q[0], y: q[1], z: q[2] }; this.ev('caughtup', { id: h.id }); } } }
 
-  step(inputs = []) {
+  step(inputs = [], small = []) {
     const s = this.s, dt = DT; s.n++; s.t = s.n * dt; if (s.n % 12 === 0) this.refreshNear(); s.mu = Math.floor(s.t * 2);
     for (const k in s.cdT) if (s.cdT[k] > 0) s.cdT[k] -= dt; if (s.royal > 0) s.royal -= dt; if (s.allCaught > 0) { s.allCaught -= dt; if (s.allCaught <= 0) again(this); }
     // something is being shown: nobody has to do anything until it is over, or until somebody has seen enough
     if (s.watch > 0) { s.watch = inputs.some((i) => i && (i.skip || i.next)) && s.watchT > 1 ? 0 : s.watch - dt; s.watchT += dt; if (s.watch <= 0) { s.watch = 0; this.ev('watched', {}); } inputs = inputs.map(() => blank()); }
     if (this.def.guise && !inputs.length) inputs = [blank()]; if (this.def.hands) inputs = this.def.hands(this, inputs);   // two people may have one pair of hands between them
-    const first = inputs[0] || blank(); stepScene(this, dt, !!first.skip && (!inputs[1] || !!inputs[1].skip || s.players.length < 2), inputs.some((i) => i && i.next), (inputs.find((i) => i && i.choose) || first).choose || 0, Math.max(0, ...inputs.map((i) => (i ? Math.hypot(i.mx || 0, i.mz || 0) : 0))), angleOf(inputs));
+    const first = inputs[0] || blank(); stepScene(this, dt, !!first.skip && inputs.slice(0, s.players.length).every((i) => !i || i.skip), inputs.some((i) => i && i.next), (inputs.find((i) => i && i.choose) || first).choose || 0, Math.max(0, ...inputs.map((i) => (i ? Math.hypot(i.mx || 0, i.mz || 0) : 0))), angleOf(inputs));
     const holding = !!(!this.def.guise && first.rb && s.known.includes('holdHands') && this.leader().held.rb > .3 && !this.fighting()); if (holding !== !!s.hold.on) { s.hold.on = holding ? 1 : 0; this.ev('hands', { on: s.hold.on }); }
     s.players.forEach((p, i) => { const inp = inputs[i] || blank(); this.choose(p, inp); });
     stepTrail(this);
     if (this.def.guise) stepGuise(this, inputs, dt); else for (const h of this.heroes) { const cm = s.comet; if (cm && h.id === 'daniel') continue; const i = s.players.findIndex((p) => p.hero === (cm && h.id === 'joshua' ? cm.by : h.id)); stepHero(this, h, i >= 0 ? inputs[i] || blank() : mind(this, h, dt), dt); }
-    stepComet(this, dt); if (s.players.length > 1 && !s.scene && !this.def.guise) this.fetchSecond(dt);
+    stepHelpers(this, small, dt); stepComet(this, dt); if (s.players.length > 1 && !s.scene && !this.def.guise) this.fetchSecond(dt);
     if (!this.def.guise) this.apart(); stepFoes(this, dt); if (s.boss && this.def.boss) this.def.boss.step(this, s.boss, dt); stepShots(this, dt); stepBoons(this, dt); this.things(dt); stepParts(this, dt); for (const f of this.def.hooks) f(this, dt); stepBeats(this, dt);
   }
   choose(p, inp) { const s = this.s; let to = ''; if (inp.pick && inp.pick !== p.hero) to = inp.pick; else if (inp.lb && !p.lb) { let i = HEROES.indexOf(p.hero); for (let k = 0; k < 4; k++) { i = (i + 1) % 4; if (!s.heroes[HEROES[i]].caught && !this.isPlayer(HEROES[i])) { to = HEROES[i]; break; } } } p.lb = inp.lb ? 1 : 0; if (to && !s.heroes[to].caught && !this.isPlayer(to) && !(s.scene && s.scene.lock) && !(this.def.only && this.def.only(this))) { s.heroes[p.hero].ai = {}; if (s.heroes[p.hero].act && s.heroes[p.hero].act.k === 'brace') s.heroes[p.hero].act = null; p.hero = to; s.heroes[to].ai = {}; this.ev('swap', { id: to }); s.trail = [...s.trail.slice(-8), [s.heroes[to].x, s.heroes[to].y, s.heroes[to].z]]; this.refreshNear(); }

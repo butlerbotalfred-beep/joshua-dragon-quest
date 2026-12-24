@@ -15,17 +15,19 @@ export const empty = () => ({ mx: 0, my: 0, lx: 0, ly: 0, ...Object.fromEntries(
 
 export class Input {
   constructor({ win = globalThis.window, pads = () => (globalThis.navigator && navigator.getGamepads ? [...navigator.getGamepads()] : []), settings = {} } = {}) {
-    this.keys = new Set(); this.pads = pads; this.set = settings; this.last = 'keys'; this.touch = empty(); this.touching = false; this.mouse = { x: 0, y: 0 }; this.join = []; this.lost = ''; this.players = [{ dev: 'any' }]; this.was = []; this.rep = []; this.toggled = {}; this.fresh = {};
+    this.keys = new Set(); this.pads = pads; this.touchable = !!(globalThis.navigator && navigator.maxTouchPoints > 0); this.set = settings; this.last = 'keys'; this.touch = empty(); this.touching = false; this.mouse = { x: 0, y: 0 }; this.join = []; this.lost = ''; this.players = [{ dev: 'any' }]; this.was = []; this.rep = []; this.toggled = {}; this.fresh = {};
     if (win) this.listen(win);
   }
   listen(win) {
-    win.addEventListener('keydown', (e) => { if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName || '')) return; this.keys.add(e.code); this.last = 'keys'; if (/^(Space|Tab|Arrow)/.test(e.code)) e.preventDefault(); });
+    win.addEventListener('keydown', (e) => { if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName || '')) return; this.keys.add(e.code); if (!this.claimed('keys')) this.last = 'keys'; if (/^(Space|Tab|Arrow)/.test(e.code)) e.preventDefault(); });
     win.addEventListener('keyup', (e) => this.keys.delete(e.code)); win.addEventListener('blur', () => { this.keys.clear(); this.touch = empty(); });
     win.addEventListener('contextmenu', (e) => e.preventDefault());
-    win.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.target && e.target.tagName === 'CANVAS') { this.keys.add('Mouse' + e.button); this.last = 'keys'; } });
+    win.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.target && e.target.tagName === 'CANVAS') { this.keys.add('Mouse' + e.button); if (!this.claimed('keys')) this.last = 'keys'; } });
     win.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') this.keys.delete('Mouse' + e.button); });
     win.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && (e.buttons & 4 || globalThis.document && document.pointerLockElement)) { this.mouse.x += e.movementX; this.mouse.y += e.movementY; } });
   }
+  // the keys and the screen belong to the first player until somebody else has asked for them
+  claimed(dev) { return this.players.some((p, n) => n && p.dev === dev); }
   bind(dev, act) { const own = this.set.binds && this.set.binds[dev]; const h = HANDS[this.set.hand]; return (own && own[act]) || (h && h[dev][act]) || (dev === 'pad' ? PAD : KEYS)[act] || []; }
   // two actions on one button is allowed, and shown
   clashes(dev) { const by = {}, out = []; for (const a of Object.keys(dev === 'pad' ? PAD : KEYS)) for (const b of this.bind(dev, a)) (by[b] = by[b] || []).push(a); for (const b in by) if (by[b].length > 1) out.push({ on: b, acts: by[b] }); return out; }
@@ -41,13 +43,13 @@ export class Input {
   }
   // once for each frame drawn; returns one entry for each player who has joined
   poll(dt) {
-    const pads = this.pads().filter((p) => p && p.connected !== false), out = []; this.join = [];
-    const busy = (r) => r.mx || r.my || r.lx || r.ly || ACTIONS.some((a) => r[a]); const read = pads.map((p) => ({ i: p.index, r: this.readPad(p) })); for (const q of read) if (busy(q.r)) this.last = 'pad';
-    const claimed = this.players.slice(1).map((p) => p.dev), add = (a, b) => { if (Math.hypot(b.mx, b.my) > Math.hypot(a.mx, a.my)) { a.mx = b.mx; a.my = b.my; } a.lx += b.lx; a.ly += b.ly; for (const k of ACTIONS) a[k] = a[k] || b[k]; a.enter = a.enter || b.enter; };
-    this.players.forEach((pl, n) => { const r = empty(); if (n === 0) { add(r, this.readKeys()); if (this.touching) { add(r, this.touch); this.touch.lx = this.touch.ly = 0; this.last = 'touch'; } const mine = read.filter((q) => !claimed.includes('pad' + q.i)); if (mine.length) { if (pl.pad === undefined || !mine.some((q) => q.i === pl.pad)) { const b = mine.find((q) => busy(q.r)); if (b) pl.pad = b.i; } const q = mine.find((q) => q.i === pl.pad); if (q) add(r, q.r); } } else { const q = read.find((q) => 'pad' + q.i === pl.dev); if (q) add(r, q.r); } out.push(this.finish(r, n, dt)); });
-    // somebody else presses A: they would like to play
-    for (const q of read) if (q.r.a && this.players[0].pad !== undefined && q.i !== this.players[0].pad && !claimed.includes('pad' + q.i)) this.join.push('pad' + q.i);
-    const gone = this.players.filter((p) => p.pad !== undefined && !read.some((q) => q.i === p.pad) || p.dev !== 'any' && !read.some((q) => 'pad' + q.i === p.dev)); if (gone.length && this.last === 'pad') this.lost = 'pad'; else if (!gone.length) this.lost = ''; if (gone.length) for (const p of gone) if (p.dev === 'any') p.pad = undefined;
+    const pads = this.pads().filter((p) => p && p.connected !== false), out = []; this.join = []; this.padCount = pads.length;
+    const busy = (r) => r.mx || r.my || r.lx || r.ly || ACTIONS.some((a) => r[a]); const read = pads.map((p) => ({ i: p.index, r: this.readPad(p) })); const claimed = this.players.slice(1).map((p) => p.dev); for (const q of read) if (busy(q.r) && !claimed.includes('pad' + q.i)) this.last = 'pad';
+    const add = (a, b) => { if (Math.hypot(b.mx, b.my) > Math.hypot(a.mx, a.my)) { a.mx = b.mx; a.my = b.my; } a.lx += b.lx; a.ly += b.ly; for (const k of ACTIONS) a[k] = a[k] || b[k]; a.enter = a.enter || b.enter; };
+    this.players.forEach((pl, n) => { const r = empty(); if (n === 0) { if (!claimed.includes('keys')) add(r, this.readKeys()); if (this.touching && !claimed.includes('touch')) { add(r, this.touch); this.touch.lx = this.touch.ly = 0; this.last = 'touch'; } const mine = read.filter((q) => !claimed.includes('pad' + q.i)); if (mine.length) { if (pl.pad === undefined || !mine.some((q) => q.i === pl.pad)) { const b = mine.find((q) => busy(q.r)); if (b) pl.pad = b.i; } const q = mine.find((q) => q.i === pl.pad); if (q) add(r, q.r); } } else if (pl.dev === 'keys') add(r, this.readKeys()); else if (pl.dev === 'touch') { add(r, this.touch); this.touch.lx = this.touch.ly = 0; } else { const q = read.find((q) => 'pad' + q.i === pl.dev); if (q) add(r, q.r); } out.push(this.finish(r, n, dt)); });
+    // somebody else presses A: they would like to play. X or Y: they would like to be the firefly
+    for (const q of read) if ((q.r.a || q.r.x || q.r.y) && this.players[0].pad !== undefined && q.i !== this.players[0].pad && !claimed.includes('pad' + q.i)) this.join.push({ dev: 'pad' + q.i, as: q.r.a ? 'hero' : 'fly' });
+    const gone = this.players.filter((p) => p.pad !== undefined && !read.some((q) => q.i === p.pad) || /^pad/.test(p.dev) && !read.some((q) => 'pad' + q.i === p.dev)); if (gone.length && this.last === 'pad') this.lost = 'pad'; else if (!gone.length) this.lost = ''; if (gone.length) for (const p of gone) if (p.dev === 'any') p.pad = undefined;
     return out;
   }
   finish(r, n, dt) {
@@ -57,7 +59,7 @@ export class Input {
     for (const k in now) { if (now[k] && !was[k]) { r.menu[k] = 1; rep[k] = .42; } else if (now[k] && /up|down|left|right/.test(k)) { rep[k] -= dt; if (rep[k] <= 0) { r.menu[k] = 1; rep[k] = .13; } } }
     this.was[n] = { ...now, _b: r._b, _rb: r._rb }; return r;
   }
-  addPlayer(dev) { if (this.players.length < 4 && !this.players.some((p) => p.dev === dev)) { this.players.push({ dev }); return this.players.length - 1; } return -1; }
+  addPlayer(dev, as = 'hero') { if (this.players.length < 4 && !this.players.some((p) => p.dev === dev)) { this.players.push({ dev, as }); return this.players.length - 1; } return -1; }
   dropPlayer(n) { if (n > 0) { this.players.splice(n, 1); this.was.splice(n, 1); this.rep.splice(n, 1); } }
   rumble(n, strong, weak, ms) { const k = this.set.rumble ?? .8; if (!k) return; const pl = this.players[n] || {}, i = pl.dev === 'any' ? pl.pad : +String(pl.dev).slice(3), p = this.pads().find((q) => q && q.index === i), v = p && p.vibrationActuator; if (v && v.playEffect) try { const q = v.playEffect('dual-rumble', { duration: ms, strongMagnitude: strong * k, weakMagnitude: weak * k }); if (q && q.catch) q.catch(() => {}); } catch { /* not offered here */ } }
 }

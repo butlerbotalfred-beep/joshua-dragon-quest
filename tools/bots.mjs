@@ -1,10 +1,17 @@
-// npm run bots -- 1.1 [1.2 ...] | all   [--reload] [--nuisance] [--players 2]
+// npm run bots -- 1.1 [1.2 ...] | all | players   [--reload] [--nuisance] [--players 2]
 // People made of rules play whole chapters without pictures. Their times are "model times": they say nothing about real people.
 import os from 'node:os'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url';
 import { play } from './play.mjs'; import { READY, load } from '../src/chapters/index.js'; import { record } from './record.mjs'; import { chapters } from '../data/all.js';
 const file = fileURLToPath(import.meta.url);
 export async function many(jobs, n = Math.min(4, os.cpus().length)) { const out = []; let next = 0; const one = () => new Promise((ok, no) => { const w = new Worker(file, { workerData: 'bot' }); let i = -1; const more = () => { if (next >= jobs.length) { w.terminate(); return ok(); } i = next++; w.postMessage(jobs[i]); }; w.on('message', (r) => { out[i] = r; more(); }); w.on('error', no); more(); }); await Promise.all(Array.from({ length: Math.min(n, jobs.length) }, one)); return out; }
 if (!isMainThread && workerData === 'bot') parentPort.on('message', async ([id, o]) => { try { const { g, ...r } = await play(id, o); parentPort.postMessage(r); } catch (e) { parentPort.postMessage({ id, ...o, done: false, errors: [String(e.stack).slice(0, 400)], beats: 0 }); } });
+// people who come and go, want the same hero, walk off, are the firefly, are three or four, or hand the game over at bedtime
+export async function players() {
+  const first = ['1.1', '2.1', '3.1', '4.1', '5.1', '6.1'], PLAN = { join: ['1.4', '3.3', '5.2'], same: ['1.4', '2.2'], apart: ['1.3', '2.2', '4.3'], helper: ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '2.5'], three: first, four: first, pass: ['1.4', '3.1'] }, jobs = Object.entries(PLAN).flatMap(([how, l]) => l.map((id) => [id, { how, players: { three: 3, four: 4, helper: 1, pass: 1 }[how] || 2, bot: 'family', diff: 'medium' }])), res = await many(jobs), rows = []; let bad = 0;
+  for (const how of Object.keys(PLAN)) { const l = res.filter((r, i) => jobs[i][1].how === how), ok = l.every((r) => r.done && !r.errors.length && !(r.lone > 10)); if (!ok) bad++; rows.push({ row: `players/${how}`, status: ok ? 'pass' : 'fail', by: 'bot', value: l.length }); for (const r of l) console.log(`${r.done && !r.errors.length && !(r.lone > 10) ? 'ok ' : 'NO '} ${how.padEnd(6)} ${r.id.padEnd(4)} ${r.minutes} min model time, farthest apart for ${(r.lone || 0).toFixed(1)} s, ${r.note || ''} ${r.stuck ? 'STUCK ' + r.stuck : ''} ${r.errors[0] || ''}`); }
+  record('bots/players', { runs: res }, rows); return bad;
+}
+if (!isMainThread) { /* a worker: it has been told what to do above */ } else if (process.argv[1] === file && process.argv[2] === 'players') process.exitCode = await players() ? 1 : 0;
 else if (process.argv[1] === file) {
   const a = process.argv.slice(2), flag = (f) => a.includes(f), players = a.includes('--players') ? +a[a.indexOf('--players') + 1] : 1; let ids = a.filter((x) => /^(s?\d|all)/.test(x) && x !== String(players)); if (!ids.length || ids[0] === 'all') ids = [...READY];
   const kinds = [['child', 'easy'], ['family', 'medium'], ['teen', 'hard']], jobs = []; for (const id of ids) if (flag('--nuisance')) jobs.push([id, { bot: 'nuisance', diff: 'medium', nonsense: true, seed: 1 }], [id, { bot: 'nuisance', diff: 'medium', nonsense: true, seed: 2 }], [id, { bot: 'nuisance', diff: 'medium', nonsense: true, seed: 3 }], [id, { bot: 'nuisance', diff: 'medium', nonsense: true, seed: 4 }]); else for (const [bot, diff] of kinds) jobs.push([id, { bot, diff, players, reload: flag('--reload') }]);
