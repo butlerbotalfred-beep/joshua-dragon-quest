@@ -20,7 +20,7 @@ export default chapter('1.1', (c) => {
   c.water(pool, 11, 3.9, -.25, { part: 'pool' }); c.box(pool, 11, .3, 3.9, { y: -.5, when: ['pool', 'frozen'], surf: 'ice', see: 'ice' });
   for (let i = 0; i < 7; i++) { const p = c.at(154.9 + i * .42); c.box(p, 2.6 - i * .08, .36 * (i + 1), .5, { y: -.3, when: ['falls', 'frozen'], surf: 'ice', see: 'icestep' }); }
   c.box(c.at(149.9), 12, 3, .3, { y: -.6, when: ['pool', 'wet', 'freezing'], see: false });      // nobody walks into the brook by accident
-  c.beat({ k: 'puzzle', d: 150, goal: 1, steps: [
+  c.beat({ k: 'puzzle', d: 150, past: 164, goal: 1, steps: [
     { who: 'vanessa', act: 'frost', at: { ...falls }, from: c.at(148.7), done: (g) => g.s.parts.falls.st === 'frozen', skip: (g) => { g.s.parts.falls.st = 'frozen'; } },
     { who: 'vanessa', act: 'frost', at: { ...pool }, from: c.at(148.7), done: (g) => g.s.parts.pool.st === 'frozen', skip: (g) => { g.s.parts.pool.st = 'frozen'; } }] });
   // the market green
@@ -34,7 +34,7 @@ export default chapter('1.1', (c) => {
   const w0 = c.at(246.5, 9.2), w1 = c.at(250, 9.2), w2 = c.at(259.2, 9.2);
   c.box(w0, .7, 1.05, .8, { see: 'crate' }); c.box(w1, .55, 2.05, 2.6, { see: 'gardenwall' }); c.box(w2, .55, 2.05, 1.2, { see: 'gardenwall' }); c.part('end-ridge', 'mark', w2, { y: undefined, r: 1.1, tall: 5, ridge: true });
   const ends = ['end-bramble', 'end-drip', 'end-chimney', 'end-ridge'], ok = (g, i) => ['open', 'done'].includes(g.s.parts[ends[i]].st);
-  c.gate('string', 'wall', 268, { shut: ['shut'], string: ends });
+  c.gate('string', 'wall', 268, { shut: ['shut'], string: ends, wide: 17, high: 9 });
   c.step((g) => { if (g.s.parts.string.st === 'shut' && ends.every((e, i) => ok(g, i))) setPart(g, 'string', 'open'); });
   const step = (i, who, act, at, more = {}) => ({ who, act, at, done: (g) => ok(g, i), skip: (g) => { g.s.parts[ends[i]].st = i === 3 ? 'done' : 'open'; }, ...more });
   c.beat({ k: 'puzzle', d: 246, trig: 3, say: c.lines('1.1q', 4, 6), steps: [step(0, 'daniel', 'spark', e1), step(1, 'vanessa', 'frost', e2), step(2, 'michael', 'slam', e3), step(3, 'joshua', 'run', w2, { path: [c.at(244.4, 9.2), { ...w0, up: 1 }, { ...c.at(251.6, 9.2), up: 1 }, { ...w2, leap: 1 }] })], end: (g) => g.s.parts.string.st = 'open', skipTo: (g) => { g.s.parts.string.st = 'open'; } });

@@ -12,7 +12,7 @@ export function chapter(id, write, plan = null) {
     const data = plan || planOf(id); if (!data) throw Error('no plan for chapter ' + id);
     const w = new World(), later = []; w.fall = 14;
     const c = {
-      id, data, world: w, parts: {}, plates: [], beats: [], extras: [], says: [], dressing: [], views: {}, sets: [], lookId: '', start: null, hooks: [], goals: (LINES.goals[id] || { why: '', steps: [] }), rnd: maker(seedOf(id)),
+      id, data, world: w, parts: {}, plates: [], beats: [], extras: [], says: [], dressing: [], views: {}, sets: [], shuts: [], lookId: '', start: null, hooks: [], goals: (LINES.goals[id] || { why: '', steps: [] }), rnd: maker(seedOf(id)),
       route: (pts, opt) => { w.setRoute(pts, opt); return c; }, at: (d, side = 0, up = 0) => { const p = w.at(d, side); p.y += up; return p; }, get length() { return w.length; },
       area: (at, r, o = {}) => { w.area(at.x, at.z, r, o.y ?? at.y, o.soft); return c; }, shape: (f) => { c.shapeFn = f; }, floor: (f) => { w.floorOf = f; },
       solid: (o) => { const s = { k: 'box', yaw: 0, h: 1, surf: 'stone', ...o }; later.push(s); return s; },
@@ -23,7 +23,7 @@ export function chapter(id, write, plan = null) {
       climb: (at, y, top, o = {}) => w.volumes.push({ k: 'climb', x: at.x, z: at.z, yaw: at.yaw || 0, y, top, r: 1, ...o }),
       part: (pid, k, at, o = {}) => { if (c.parts[pid]) throw Error('part twice: ' + pid); const p = { id: pid, k, x: at.x, y: o.y ?? at.fy, z: at.z, yaw: at.yaw || 0, ...o }; if (!KINDS[k]) throw Error('no such part ' + k); c.parts[pid] = p; if (k === 'plate') c.plates.push(p); return p; },
       // a gate stands right across the way: a part, and a wall that is there until it opens
-      gate: (pid, k, d, o = {}) => { const at = w.at(d, o.side || 0); const p = c.part(pid, k, at, o); const shut = o.shut || ['shut', 'burning', 'breaking', 'flowing', 'wet', 'whole', 'up']; later.push({ k: 'box', x: at.x, z: at.z, yaw: at.yaw, hx: o.wide || at.w + 5, hz: o.thick || .7, h: o.high || 6, when: [pid, ...shut], see: false, surf: 'wood' }); return p; },
+      gate: (pid, k, d, o = {}) => { const at = w.at(d, o.side || 0); const p = c.part(pid, k, at, o); const shut = o.shut || ['shut', 'burning', 'breaking', 'flowing', 'wet', 'whole', 'up']; if (!o.side && !o.loose) c.shuts.push({ id: pid, d, shut }); later.push({ k: 'box', x: at.x, z: at.z, yaw: at.yaw, hx: o.wide || at.w + 5, hz: o.thick || .7, h: o.high || 6, when: [pid, ...shut], see: false, surf: 'wood' }); return p; },
       beat: (o) => { c.beats.push(o); return c; },
       say: (d, scene, a = 1, b = a) => { const l = []; for (let i = a; i <= b; i++) l.push(`${scene}-${String(i).padStart(2, '0')}`); c.says.push({ d, l }); }, lines: (scene, a = 1, b = a) => { const l = []; for (let i = a; i <= b; i++) l.push(`${scene}-${String(i).padStart(2, '0')}`); return l; },
       // trees along the way, standing where nobody has to walk: o.r how thick, o.near and o.far how far from the edge

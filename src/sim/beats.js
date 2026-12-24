@@ -8,13 +8,15 @@ import { setPart } from './parts.js';
 export const secondsOf = (g, id) => { const d = g.durations && g.durations[id]; if (d) return d + .25; const l = lineText(id); return l && l.text ? Math.max(1.3, .55 + l.text.split(/\s+/).length * .34) : 1; };
 
 export function stepBeats(g, dt) {
-  const s = g.s, B = g.def.beats; if (s.over) return; const l = g.leader(), pr = g.world.progress(l.x, l.z, s.prog, l.y); s.prog = pr.d; s.off = pr.off; if (pr.d > s.far) s.far = pr.d;
+  const s = g.s, B = g.def.beats; if (s.over) return; const l = g.leader(), pr = g.world.progress(l.x, l.z, s.prog, l.y); s.prog = pr.d; s.off = pr.off; if (pr.d > s.far) s.far = pr.d; if (l.on && notPast(g, pr.d)) return;
   const b = B[s.beat.i], t = s.beat; t.t += dt;
   if (t.st === 'before') { if (s.prog >= b.d - (b.trig ?? TRIG[b.k] ?? 4) && (!b.ready || b.ready(g))) begin(g, b); }
   else { const R = RUN[b.k]; if (b.step) b.step(g, t, dt); if (R && R(g, b, t, dt)) finish(g, b); }
   for (const y of g.def.says) if (!s.said.includes(y.l[0]) && s.prog >= y.d) { s.said.push(y.l[0]); say(g, y.l); }
   talkStep(g, dt);
 }
+// a closed way is closed: whoever finds a way over the hill beside it is brought back, so that nothing can be left undone behind them
+function notPast(g, d) { const s = g.s; for (const q of g.def.shuts) if (d > q.d + 1.6 && q.shut.includes(s.parts[q.id].st)) { const p = g.world.at(q.d - 4.5), y = groundAt(g.world, s, p.x, p.z, p.y + 2.5).y; g.place(p.x, y, p.z, p.yaw); g.ev('turned', { id: q.id }); return true; } return false; }
 const TRIG = { walk: 0, climb: 0, talk: 1, scene: 3, gate: 9, puzzle: 9, fight: 2, set: 2, explore: 4, boss: 3, ride: 2, rest: 3 };
 function begin(g, b) { const s = g.s; s.beat = { i: b.i, st: 'on', t: 0 }; s.fired.push(b.i); g.ev('beat', { i: b.i, k: b.k }); if (b.goal !== undefined && b.goal !== s.goal) { s.goal = b.goal; g.ev('goal', { n: b.goal }); } s.hint = { n: 0, t: 0 }; if (b.say) say(g, b.say); if (START[b.k]) START[b.k](g, b); if (b.start) b.start(g, s.beat); }
 function finish(g, b) { const s = g.s; if (b.end) b.end(g, s.beat); if (b.after) say(g, b.after); g.ev('beatdone', { i: b.i, k: b.k, t: s.beat.t }); s.times[b.i] = Math.round(s.beat.t * 10) / 10; if (b.k === 'puzzle' || b.k === 'gate') g.ev('solved', { i: b.i }); const n = b.i + 1; if (n >= g.def.beats.length) { s.over = 1; g.ev('chapterEnd', {}); return; } s.beat = { i: n, st: 'before', t: 0 }; if (g.def.checkpoints.includes(n)) checkpoint(g, n); const nx = g.def.beats[n]; if (nx.goal !== undefined && nx.goal !== s.goal) { s.goal = nx.goal; g.ev('goal', { n: nx.goal }); } }
@@ -29,7 +31,7 @@ const RUN = {
   walk: (g, b) => g.s.prog >= b.to, climb: (g, b) => g.s.prog >= b.to, talk: () => true,
   explore: (g, b, t, dt) => t.t > 1 && (b.done ? b.done(g, t) : g.s.prog >= (b.to ?? b.d + 10)),
   gate: (g, b, t, dt) => { hints(g, b, dt); return b.done ? b.done(g, t) : (b.open || OPEN).includes(g.s.parts[b.part].st); },
-  puzzle: (g, b, t, dt) => { hints(g, b, dt); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('step', { i: b.i, n, of: b.steps.length }); } return b.solved ? b.solved(g, t) : n === b.steps.length; },
+  puzzle: (g, b, t, dt) => { hints(g, b, dt); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('step', { i: b.i, n, of: b.steps.length }); } return b.past && g.leader().on && g.s.prog >= b.past || (b.solved ? b.solved(g, t) : n === b.steps.length); },   // past: whoever got to the other side in a way of their own has solved it
   scene: (g) => !g.s.scene, rest: (g) => !g.s.scene,
   set: (g, b, t) => b.done ? b.done(g, t) : t.t >= (b.s || 5),
   fight: (g, b, t, dt) => stepFight(g, b, dt), boss: (g, b, t) => b.done(g, t), ride: (g, b, t) => b.done(g, t),
