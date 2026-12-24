@@ -73,5 +73,5 @@ export default chapter('1.4', (c) => {
   c.part('apron', 'treasure', c.at(L - 4, 4.4), { keepsake: 'apron' });
   c.trees(0, 50, { step: 7 }); c.trees(Z(66), Z(112), { step: 9, near: 8, far: 24 }); c.trees(Z(240), L, { step: 7, near: 2 });
   c.creatures = ['biscuit']; c.beasts = (g) => { const p = c.parts.biscuit, ok = S(g, 'biscuit') === 'found', k = ok ? Math.min(1, g.s.parts.biscuit.t / 7) : 0; return [{ id: 'biscuit', x: p.x - k * 3, y: c.world.height(p.x - k * 3, p.z + k * 13), z: p.z + k * 13, f: ok ? -.22 : 1, pose: ok ? 'stand' : 'look', free: 1 }]; };
-  c.dress('mill', {}); c.view('wide', { d: Z(56), back: 0, up: 4.2, look: [Z(120), 5], fam: [Z(62)] }); c.view('play', { d: Z(84), back: 0, up: 2, look: [Z(118), 4], fam: [Z(92)] });
+  c.dress('mill', {}); c.view('wide', { d: Z(48), back: 0, up: 4.6, look: [Z(120), 4], fam: [Z(61.4)] }); c.view('play', { d: Z(82), back: 0, up: 2, look: [Z(118), 5.2], fov: 54, fam: [Z(92)] });
 });

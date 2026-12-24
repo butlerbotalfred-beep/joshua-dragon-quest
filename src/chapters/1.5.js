@@ -39,5 +39,5 @@ export default chapter('1.5', (c) => {
   c.beat({ k: 'rest', d: L - 9, goal: 3, stage: { at: c.at(L - 8) } });
   c.part('berry0', 'berry', c.at(40, 3.6), {}); c.part('berry1', 'berry', c.at(Z(96), -4), {}); c.part('berry2', 'berry', c.at(Z(214), 8), {}); c.part('door', 'stone', c.at(Z(112), 4.6), {}); c.part('thimble', 'treasure', c.at(Z(251), 2.7), { keepsake: 'thimble' });
   c.creatures = ['bear']; c.beasts = (g) => (g.s.prog > 150 ? [{ id: 'bear', x: bear.x, y: Y, z: bear.z, f: bear.yaw + Math.PI + .5, pose: 'sleep', look: null, breath: 1 }] : []);
-  c.dress('hollow', {}); c.view('wide', { d: Z(130), back: 3, up: 2, look: [Z(184), 0], fam: [Z(137)] }); c.view('play', { d: Z(231), back: 0, up: 2.2, look: [Z(249), 1.3, 3], fam: [Z(240), -2.6] });
+  c.dress('hollow', {}); c.view('wide', { d: Z(130), back: 3, up: 2, look: [Z(184), 0], fam: [Z(137)] }); c.view('play', { d: Z(231), back: 0, up: 2.2, look: [Z(249), 1.3, 3], fam: [Z(241), -1.2] });
 });

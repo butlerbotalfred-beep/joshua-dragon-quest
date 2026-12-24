@@ -42,5 +42,5 @@ export default chapter('1.6', (c) => {
   c.beat({ k: 'scene', d: L - 14, stage: { at: den } });
   c.part('berry0', 'berry', c.at(132, -3.6), {}); c.part('berry1', 'berry', c.at(Z(690), 3.6), {});
   c.trees(20, Z(392), { step: 9, near: 1 }); c.trees(Z(566), Z(880), { step: 9, near: 1 });
-  c.creatures = ['bear']; c.dress('woods', { to: Z(392), shafts: .5 }); c.dress('gates', { a: Z(444), b: Z(560) }); c.dress('woods', { from: Z(566), to: L - 26, shafts: .5 }); c.dress('den', {}); c.view('wide', { d: Z(466), back: 0, up: 1.6, look: [Z(447), 3], fam: [Z(462)] }); c.view('play', { d: L - 20, back: 0, up: 1.7, side: -1.6, look: [L - 4, 1.6], fam: [L - 14] });
+  c.creatures = ['bear']; c.dress('woods', { to: Z(392), shafts: .5 }); c.dress('gates', { a: Z(444), b: Z(560) }); c.dress('woods', { from: Z(566), to: L - 26, shafts: .5 }); c.dress('den', {}); c.view('wide', { d: Z(474), back: 0, up: 2.1, side: 1.5, look: [Z(447), 2.4], fam: [Z(463.5)] }); c.view('play', { d: L - 20, back: 0, up: 1.7, side: -1.6, look: [L - 4, 1.6], fam: [L - 14] });
 });
