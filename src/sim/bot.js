@@ -22,7 +22,7 @@ export class Bot {
   }
   decide(g) {
     const s = g.s, inp = blank(), dt = 1 / 60; this.t += dt; if (s.over) return inp; const h = s.heroes[s.players[this.p].hero]; if (this.o.mad) return this.mad(g, h, inp);
-    if (s.scene && s.scene.lock) { inp.skip = this.skips ? 1 : 0; return inp; }
+    if (s.scene && s.scene.lock) { inp.skip = this.skips ? 1 : 0; if (s.scene.pend && s.scene.pend.t > 1.5) { inp.choose = (s.scene.pend.i + this.p + this.o.gifts) % 2 ? 1 : -1; inp.next = s.scene.pend.t > 2.5 ? 1 : 0; } return inp; }
     if (this.press) { const q = this.press; q.t -= dt; if (q.t > 0) { if (q.b) inp[q.b] = 1; if (q.face !== undefined && q.t > q.len - .05) { inp.mx = Math.sin(q.face) * .16; inp.mz = Math.cos(q.face) * .16; } if (q.go) { inp.mx = q.go[0]; inp.mz = q.go[1]; } return inp; } this.press = null; }
     if (this.idle > 0) { this.idle -= dt; return inp; }
     if (this.want && this.t > this.want.until) { (this.gaveUp = this.gaveUp || []).push(this.want.id); this.want = null; }
