@@ -1,0 +1,600 @@
+{
+  "about": "Everything the game says in writing about where the player is. goals: why (journal page) and steps (HUD, at most eight words, always with an icon and a light in the world). recaps: spoken by the Keeper when a saved game is continued at that chapter. skips: one line of text after a scene is skipped.",
+  "goals": {
+    "0": {
+      "why": "The Lantern Festival is tonight and the lanterns need berries.",
+      "steps": [
+        "Fill four baskets with gold berries",
+        "Bring everyone to the blanket",
+        "Get to your family",
+        "Try all four gifts",
+        "Crack it, then somebody else break it"
+      ]
+    },
+    "1.1": {
+      "why": "The nearest egg is west. The way there starts in the woods.",
+      "steps": [
+        "Follow the festival road",
+        "Find a way over the ford",
+        "Free the four ends of the string",
+        "Reach the big trees"
+      ]
+    },
+    "1.2": {
+      "why": "From the top of the Old Oak we can see where to go.",
+      "steps": [
+        "Cut Joshua loose",
+        "Climb the inside of the oak",
+        "Free the Old Lady",
+        "Look out from the top"
+      ]
+    },
+    "1.3": {
+      "why": "The wolves are the Keeper's friends, and something has them tied.",
+      "steps": [
+        "Get to the island",
+        "Follow the small prints",
+        "Take the pup home"
+      ]
+    },
+    "1.4": {
+      "why": "The mill's sack-lift is the only way up to the hollow.",
+      "steps": [
+        "Cross the pond",
+        "Let the water into the mill",
+        "Clear the flour loft",
+        "Start the great wheel"
+      ]
+    },
+    "1.5": {
+      "why": "It is getting dark, and the hollow is on the other side of it.",
+      "steps": [
+        "Hold hands",
+        "Light the lantern",
+        "Tiptoe past the Bear",
+        "Make camp"
+      ]
+    },
+    "1.6": {
+      "why": "Joshua woke the Bear.",
+      "steps": [
+        "Run!",
+        "Get the old gates in his way",
+        "Hold the third gate",
+        "Find where he went"
+      ]
+    },
+    "1.7": {
+      "why": "Nobody that angry is only angry.",
+      "steps": [
+        "Let him charge the stones",
+        "Climb up and pull the threads",
+        "Hold his paw",
+        "Pull when he breathes out"
+      ]
+    },
+    "2.1": {
+      "why": "The green egg is at the top. So is everything else.",
+      "steps": [
+        "Throw Joshua to the ledge",
+        "Climb the root-face",
+        "Send Daniel up the sap lift",
+        "Break both knots at once"
+      ]
+    },
+    "2.2": {
+      "why": "The village is on the far side of the bridges.",
+      "steps": [
+        "Cross between the gusts",
+        "Get everyone over the broken bridge",
+        "Ride the basket across"
+      ]
+    },
+    "2.3": {
+      "why": "Owls can get a letter to Renee.",
+      "steps": [
+        "Light all nine lamps",
+        "Seat the three Elders",
+        "Send a letter",
+        "Look through the telescope"
+      ]
+    },
+    "2.4": {
+      "why": "The road up comes out of a waterfall.",
+      "steps": [
+        "Climb the falls",
+        "Fill the basin",
+        "Ride the leaf"
+      ]
+    },
+    "2.5": {
+      "why": "The garden takes hold of anybody it thinks might leave.",
+      "steps": [
+        "Find Daniel",
+        "Find Mommy",
+        "Find Dad",
+        "Get out together"
+      ]
+    },
+    "2.6": {
+      "why": "Old Vine is squeezing the tree, and he thinks he is saving it.",
+      "steps": [
+        "Climb when he breathes in",
+        "Stay off the edges",
+        "Climb the coils to three knots",
+        "Unwind him slowly"
+      ]
+    },
+    "2.7": {
+      "why": "The green egg is at the very end of the very last branch.",
+      "steps": [
+        "Stay ahead of the thread",
+        "Jump",
+        "Learn to glide",
+        "Fly down to the Warm Door"
+      ]
+    },
+    "3.1": {
+      "why": "The second egg is under the mountain, where the fire lives.",
+      "steps": [
+        "Open the door together",
+        "Cross the Hall of the Hearth",
+        "Ride the lift down"
+      ]
+    },
+    "3.2": {
+      "why": "The way to the works is up a hill that will not keep still.",
+      "steps": [
+        "Find the rock under the ash",
+        "Make one big geyser",
+        "Outrun the slope"
+      ]
+    },
+    "3.3": {
+      "why": "Nothing down here will cool until the Works are running.",
+      "steps": [
+        "Make steam together",
+        "Send the breath to each room",
+        "Hide from the Watcher",
+        "Start the great fan"
+      ]
+    },
+    "3.4": {
+      "why": "The rails go to the forge. The brake does not.",
+      "steps": [
+        "Point the rails the right way",
+        "Hold on",
+        "Climb out through the boiler"
+      ]
+    },
+    "3.5": {
+      "why": "The sealed door needs a smith, and so does the wheel.",
+      "steps": [
+        "Mend the wheel",
+        "Break the iron seal",
+        "Tune the four bells",
+        "Bring down the Giant"
+      ]
+    },
+    "3.6": {
+      "why": "The Golem is too hot to come near, and too upset to cool down.",
+      "steps": [
+        "Cross in the shade of the ice",
+        "Open three vents",
+        "Break the knots",
+        "Breathe with him"
+      ]
+    },
+    "3.7": {
+      "why": "It is dark. Somebody in here is humming.",
+      "steps": [
+        "Follow Daniel",
+        "Listen for the way",
+        "Go through the crack",
+        "Light the cavern"
+      ]
+    },
+    "4.1": {
+      "why": "The third egg is at the top of the mountain, in the storm.",
+      "steps": [
+        "Win the snowball fight",
+        "Follow the flags",
+        "Follow the howls",
+        "Reach the ridge"
+      ]
+    },
+    "4.2": {
+      "why": "The river runs all the way to the foot of the hall.",
+      "steps": [
+        "Learn to skate together",
+        "Fetch the key, very quietly",
+        "Knock the block onto the plate",
+        "Open the river gate"
+      ]
+    },
+    "4.3": {
+      "why": "The road up is marked by fires, and they are all out.",
+      "steps": [
+        "Keep the flame alive",
+        "Light the braziers",
+        "Quiet the big pipe",
+        "Light the beacon"
+      ]
+    },
+    "4.35": {
+      "why": "Somebody else saw the beacons.",
+      "steps": [
+        "Cover the lantern",
+        "Cross between her looks",
+        "Run!",
+        "Keep still"
+      ]
+    },
+    "4.4": {
+      "why": "The way to the summit is through the Ice Hall.",
+      "steps": [
+        "Turn the light to the mirrors",
+        "Dance across the floor",
+        "Climb to the balcony"
+      ]
+    },
+    "4.5": {
+      "why": "There is a sledge. There is also an avalanche.",
+      "steps": [
+        "Build one good sledge out of six",
+        "Stay in front of the snow",
+        "Shake off the riders",
+        "Find out what is ringing"
+      ]
+    },
+    "4.6": {
+      "why": "He only wants it to be quiet.",
+      "steps": [
+        "Cross the wood without a sound",
+        "Freeze the bells before they ring",
+        "Cut the great bell loose",
+        "Put everything down"
+      ]
+    },
+    "4.7": {
+      "why": "Loud voices will not reach this egg.",
+      "steps": [
+        "Go up through the ring of wind",
+        "Reach the egg",
+        "Freeze the snowfall and climb",
+        "Cross the sky"
+      ]
+    },
+    "5.1": {
+      "why": "The last egg is in the Watch City, behind an army.",
+      "steps": [
+        "Get past three hundred Hollows",
+        "Bridge the chasm",
+        "Open the gatehouse"
+      ]
+    },
+    "5.2": {
+      "why": "Three great lamps open the inner city. This is the first.",
+      "steps": [
+        "Keep an eye on the statues",
+        "Bring the light down the tower",
+        "Light the great lamp"
+      ]
+    },
+    "5.3": {
+      "why": "The second lamp is above the bells.",
+      "steps": [
+        "Climb through the clock",
+        "Quiet the Choir",
+        "Ring the four bells"
+      ]
+    },
+    "5.35": {
+      "why": "Somebody is humming behind the clock.",
+      "steps": [
+        "Find out who is humming"
+      ]
+    },
+    "5.4": {
+      "why": "The third lamp hangs over the scales.",
+      "steps": [
+        "Balance the floor",
+        "Balance the three scales",
+        "Hold up the beam"
+      ]
+    },
+    "5.5": {
+      "why": "Somebody has made a family to stop ours.",
+      "steps": [
+        "Use your reflections",
+        "Get past the other family",
+        "Go up the stair"
+      ]
+    },
+    "5.55": {
+      "why": "The whole army has turned around.",
+      "steps": [
+        "Hold the fountain",
+        "Hold on",
+        "Clear the roofs",
+        "Ask the street for help"
+      ]
+    },
+    "5.6": {
+      "why": "He has been on duty for two hundred years.",
+      "steps": [
+        "Climb the stair under his light",
+        "Fight side by side on the wall",
+        "Take his place"
+      ]
+    },
+    "5.7": {
+      "why": "One egg left, and the walls want it too.",
+      "steps": [
+        "Open the three doors",
+        "Hold the hall until Dad is ready",
+        "Push out through the walls",
+        "Find the candle"
+      ]
+    },
+    "6.1": {
+      "why": "The way down is inside our own house.",
+      "steps": [
+        "Get in through the cat door",
+        "Act as if you belong",
+        "Go to the boys' room",
+        "Look under the bed"
+      ]
+    },
+    "6.2": {
+      "why": "Somebody small once tried to get through this door.",
+      "steps": [
+        "Turn the stone gate",
+        "Get past the two Giants",
+        "Follow the smell of water"
+      ]
+    },
+    "6.3": {
+      "why": "The river goes where the thread comes from.",
+      "steps": [
+        "Build a raft",
+        "Turn the river",
+        "Hold the raft",
+        "Reach the landing"
+      ]
+    },
+    "6.4": {
+      "why": "Somebody lives here.",
+      "steps": [
+        "Look around",
+        "Do what the list says"
+      ]
+    },
+    "6.5": {
+      "why": "The spell knows that we are here.",
+      "steps": [
+        "Keep going",
+        "Break through",
+        "Hold the door for each other",
+        "Go back for everyone"
+      ]
+    },
+    "6.6": {
+      "why": "There she is.",
+      "steps": [
+        "Walk past",
+        "Face the dragon",
+        "Get to her back",
+        ""
+      ]
+    },
+    "6.7": {
+      "why": "",
+      "steps": []
+    },
+    "6.8": {
+      "why": "Out.",
+      "steps": [
+        "Hold on tight",
+        "Fly"
+      ]
+    },
+    "7.1": {
+      "why": "The gate.",
+      "steps": [
+        "Open it",
+        "Stay as long as you like"
+      ]
+    },
+    "s1": {
+      "why": "Nineteen doorsteps. Nobody must know.",
+      "steps": [
+        "Leave the honey",
+        "Ring the bell",
+        "Be a hill"
+      ]
+    },
+    "s2": {
+      "why": "One letter left, for the highest window.",
+      "steps": [
+        "Follow the lamps",
+        "Sort the post",
+        "Fly to the candle"
+      ]
+    },
+    "s3": {
+      "why": "It is bedtime, and eleven cousins are out.",
+      "steps": [
+        "Roll",
+        "Pick up everybody",
+        "Go home"
+      ]
+    },
+    "s4": {
+      "why": "",
+      "steps": []
+    },
+    "s5": {
+      "why": "Daniel would like some milk.",
+      "steps": [
+        "Get down the stairs",
+        "Do not be seen",
+        "Bring back the milk"
+      ]
+    }
+  },
+  "recaps": {
+    "1.1": "We had the last of the berries, and then we had no kingdom. Four gifts, four eggs, and one road into the woods.",
+    "1.2": "The big trees had begun, and Joshua, I am sorry to say, was a good way in front.",
+    "1.3": "They had met the Old Lady and learned to lift. From the top of the oak they heard a wolf.",
+    "1.4": "The Gray Mother had her pup again, and that will matter later. Down the creek there was a mill.",
+    "1.5": "The mill was turning and the lift was going up. The sun, unhelpfully, was going down.",
+    "1.6": "They had slept, in a manner of speaking, beside a Bear. One of them was awake before the others.",
+    "1.7": "He had chased them through three gates and broken two. He was limping when he left.",
+    "2.1": "The Bear was himself again, with a sore paw. He carried them west, to a tree that did not appear to have a top.",
+    "2.2": "Joshua had discovered being thrown. After that it was hard to interest him in stairs.",
+    "2.3": "They were over the bridges. Ahead there was a village with every lamp out and a great many eyes.",
+    "2.4": "A letter was on its way to Renee, and the owls had stopped arguing, or at any rate had sat down to do it.",
+    "2.5": "They came down the outside of the tree on a leaf. They landed in a garden that did not like people to leave.",
+    "2.6": "Joshua had gone back three times, and made a promise. Above them something enormous was holding very tight.",
+    "2.7": "Old Vine had let go, and the tree was still there. That left one branch, and a small green light at the end of it.",
+    "3.1": "Now there were five of them, and one could fly. Below was a warm wind, and a door in the mountain.",
+    "3.2": "They had come down into the hearth of the world, and somebody had turned it up too high.",
+    "3.3": "The slope had tried to swallow them. The works that should have cooled the mountain were standing still.",
+    "3.4": "The great fan was turning. Beyond it there were rails, and a cart, and what turned out to be the remains of a brake.",
+    "3.5": "They had survived the railway. Everyone but Vanessa wished to do it again.",
+    "3.6": "They had found a nest with five hollows, and had been too polite to ask. Beyond the forge it was as bright as noon.",
+    "3.7": "He was only warm now, and he slept. When he slept, every light in the mountain slept too. All but one.",
+    "4.1": "There were six of them, and two could breathe trouble. One star was left overhead, and they climbed toward it.",
+    "4.2": "A wolf had led them home through the white, and that is why one returns a pup.",
+    "4.3": "They skated until there was no river left. Then the storm came down, and I could not reach them any more.",
+    "4.35": "Every beacon on the mountain was lit, and Michael's arms were empty. You could see those fires from anywhere. That was the trouble.",
+    "4.4": "She had put the mitten back. Nobody could think why, except Vanessa, who had begun to.",
+    "4.5": "They had danced, and one of them had seen a painting of a gate and stopped talking.",
+    "4.6": "The avalanche was behind them, and it was as quiet as anywhere has ever been. Then a bell rang.",
+    "4.7": "The Yeti had his silence. He had pointed up, at a ring of wind, and put a finger to his lips.",
+    "5.1": "Seven of them now. I had told a boy something I had told nobody, and he had said something back. East was the city.",
+    "5.2": "They were inside the walls, and one sandwich short.",
+    "5.3": "One lamp was lit and I could hear them again. The bells were next.",
+    "5.35": "The bells had rung, and somebody a long way down had hummed along. It came from behind the clock.",
+    "5.4": "Two lamps. They had seen the drawings, and Michael had hardly said a word since.",
+    "5.5": "He had said, Help me. The third lamp was lit, and the great door was open.",
+    "5.55": "They had met themselves, and had not enjoyed it. They came out into the square, and it was full.",
+    "5.6": "Four old friends stood in the square, looking up. At the top of the last tower somebody was still on duty.",
+    "5.7": "The old sentinel was asleep at last. Below him, behind three doors, was the last egg.",
+    "6.1": "Four eggs, four dragons, and no candle in the window. They came home at a run.",
+    "6.2": "The way down was under the bed. Daniel would like it remembered that he had said so.",
+    "6.3": "Behind the stone gate they had found a great many scratches, none of them high.",
+    "6.4": "They had come down the black river beneath everybody's dreams. There was a landing, and a low door.",
+    "6.5": "They had sat at her table. Now all the doors were coming down.",
+    "6.6": "They were through, all four. And then the humming, quite close.",
+    "6.7": "One boy was left. He had put down his sword.",
+    "6.8": "The roof was coming in, and she had two beats to the open sky.",
+    "7.1": "She had landed outside the gate, and said that she would wait there, as she generally did."
+  },
+  "skips": {
+    "0a": "Long ago the Keeper carried four eggs through a storm, and went back for something.",
+    "0b": "Lanterns come in pairs. The gates are shut at dusk. Daniel says there is a thing under his bed.",
+    "0c": "Renee threw four dragon eggs to safety. The spell takes whoever is alone. Each hero has a gift.",
+    "0d": "First through the woods. An old friend of the Keeper's is not himself.",
+    "1.1a": "The people in the crystals are asleep and dreaming.",
+    "1.1b": "A letter by owl: Renee is safe, and keeping the dragon company.",
+    "1.2a": "Joshua ran ahead into a web. It takes two to get out of one.",
+    "1.2b": "The Old Lady was only cross because of the string. There are wolves to the west.",
+    "1.3a": "The pup needs taking home.",
+    "1.3b": "The Gray Mother has her pup. She will remember.",
+    "1.4a": "No flame in the flour loft, not even the Keeper's.",
+    "1.4b": "The lift goes up as the sun goes down.",
+    "1.5a": "When it is dark, we hold hands.",
+    "1.5b": "Renee lights a candle every evening. The Keeper would not say if he ever lost an egg.",
+    "1.6a": "Joshua wanted to see the Bear. The Bear woke up.",
+    "1.6b": "Joshua said sorry. The Bear is limping.",
+    "1.7a": "The Great Bear does not know who anybody is.",
+    "1.7b": "The Bear is free. When somebody growls, look for the thorn. The first egg is west and very high.",
+    "i1": "At the castle, Renee offered the dragon tea.",
+    "2.1a": "Daniel is higher than anybody.",
+    "2.2a": "If nobody stays, nobody gets across.",
+    "2.3a": "The family wrote Renee a letter. Daniel sent a message to the thing under his bed.",
+    "2.3b": "Through the telescope, the dragon is looking at the lamps.",
+    "2.4a": "There is only one way down, and Mommy is already sitting on it.",
+    "2.5a": "Joshua turned around and nobody was there.",
+    "2.5b": "Joshua came back for Daniel.",
+    "2.5c": "Joshua promised not to leave anyone behind.",
+    "2.6a": "The walls of the green room are Old Vine.",
+    "2.6b": "Vine let go, and the tree held him. Hold on tight, but not too tight.",
+    "2.7a": "The egg shines brighter when Joshua is near.",
+    "2.7b": "The green egg hatched for Joshua. His name is Speedy.",
+    "i2": "At the castle, the dragon heard a happy sound and asked what it was.",
+    "3.1a": "This is the hearth of the kingdom, and it is much too hot.",
+    "3.2a": "The clinker child would like to be carried.",
+    "3.3a": "Vanessa made Michael drink some water.",
+    "3.4a": "The brake came off.",
+    "3.4b": "Joshua would like to do that again.",
+    "3.5a": "The Golem once made a nest for the eggs. It has five hollows.",
+    "3.6a": "The Golem is not angry. It is all too much for him.",
+    "3.6b": "He is only warm now. Big feelings need company. The third egg is at the summit.",
+    "3.7a": "Every light is out but Daniel's.",
+    "3.7b": "The red egg hatched for Daniel. Her name is Ember.",
+    "3.7c": "Daniel asked what happens if an egg hatches and nobody is there. The Keeper could not answer.",
+    "i3": "At the castle, the dragon practiced saying hello to a cushion.",
+    "4.1a": "The storm came down. Somewhere ahead, a wolf is calling.",
+    "4.1b": "The shepherd's map says the Yeti is not himself.",
+    "4.2a": "Vanessa grew up on a frozen lake.",
+    "4.3a": "Michael stumbled. Vanessa took Daniel from him.",
+    "4.35a": "The dragon said good evening to the frozen dancers, and waited for an answer.",
+    "4.35b": "She put the mitten back.",
+    "4.4a": "The old paintings show the festival with the gate open, and then with the gate shut.",
+    "4.4b": "The Hollows were made to dance before they were made to fight.",
+    "4.5a": "It is very quiet, except for a bell.",
+    "4.6a": "The bell is tied to the Yeti, and it hurts him.",
+    "4.6b": "The Yeti has his quiet, and gave Daniel his rake. Sometimes the kindest thing is to stay and say nothing.",
+    "4.7a": "The blue egg hatched for Vanessa. Her name is Frosty.",
+    "4.7b": "There were five eggs. The Keeper went back for the last one, and he was too late.",
+    "i4": "At the castle, Renee read the dragon a story. She already knew the end of it.",
+    "5.1a": "An army of Hollows guards the road, facing the other way.",
+    "5.1b": "A ledgeling stole the sandwich.",
+    "5.2a": "The Keeper can hear us again.",
+    "5.35a": "Somebody has drawn the festival, every year for thirty years.",
+    "5.35b": "A small black dragon came to see the lights, and nobody asked her in.",
+    "5.4a": "Michael said that he could not hold it, and everybody held it.",
+    "5.5a": "The dragon made a family of Hollows that looks like ours.",
+    "5.5b": "The last two Hollows tried to hold hands.",
+    "5.5c": "Vanessa thinks the dragon wanted to see what a family looked like.",
+    "5.55a": "All three hundred have turned around.",
+    "5.55b": "The guardians came when they heard the bells. They would like you to bring their friend down.",
+    "5.6a": "The Gargoyle saluted.",
+    "5.6b": "His watch is over. You are allowed to rest. The sandwich came back.",
+    "5.7a": "The purple egg hatched for Michael. His name is Samson.",
+    "5.7b": "All four dragons are safe. There is no candle in Renee's window.",
+    "i5": "At the castle, the dragon sent Renee away to keep her safe, and shut the door behind herself.",
+    "6.1a": "Renee gave the dragon her candle, because the dragon is afraid of the dark.",
+    "6.1b": "A Hollow had the bedtime song nearly right. Vanessa showed it the rest.",
+    "6.1c": "There is a trapdoor under the bed. It used to be Michael's room.",
+    "6.2a": "The dragon tried to get up to the house when she was small.",
+    "6.3a": "Everybody is dreaming that the people they love are in the next room.",
+    "6.4a": "When Michael was six he saw a small dragon at the gate, and told his father there was a monster.",
+    "6.5a": "Somebody has to hold each door. Joshua goes on.",
+    "i6": "The dragon is asleep around Renee's candle, humming Vanessa's mother's song.",
+    "6.6a": "The dragon says the hatchlings were going to follow her.",
+    "6.6b": "Joshua put down his sword.",
+    "6.7a": "She only wanted a family. Vanessa asked her to stay.",
+    "6.7b": "Michael said he was sorry. The Keeper came at last. She was the fifth egg.",
+    "6.8a": "She could have flown away. She covered them instead.",
+    "6.8b": "She said she would wait outside.",
+    "7.1a": "The dragon said that she was sorry. The baker offered her a bun.",
+    "7.1b": "Renee always knew. The gifts are theirs to keep.",
+    "7.1c": "The dragon has a name.",
+    "7.1d": "She hung her second lantern outside the gate, for whoever is still out there.",
+    "7.1e": "There is nothing under the bed any more.",
+    "s1a": "Nobody knows who leaves the honey.",
+    "s1b": "Somebody left him a scarf.",
+    "s2a": "One letter left to deliver.",
+    "s2b": "There was nothing for the dragon, so Button gave her the string.",
+    "s3a": "Eleven cousins are not in bed.",
+    "s3b": "All twelve are home.",
+    "s4a": "The wind has been.",
+    "s4b": "There are two rakes now.",
+    "s5a": "Daniel would like some milk.",
+    "s5b": "The cook poured the milk."
+  }
+}
