@@ -1,0 +1,40 @@
+{
+ "what": "timed part",
+ "machine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36",
+ "screen": [
+  640,
+  360
+ ],
+ "rows": [
+  {
+   "id": "1.2",
+   "play": 321,
+   "pause": 0,
+   "beats": [
+    12,
+    34,
+    41,
+    52,
+    40,
+    18,
+    22,
+    15,
+    9,
+    39,
+    39
+   ],
+   "again": 0,
+   "down": 0,
+   "skipped": 0,
+   "done": true,
+   "at": "2026-12-24T17:00:55.707Z",
+   "model": 284,
+   "diff": "medium",
+   "players": 1,
+   "plan": 588
+  }
+ ],
+ "minutes": 5.3,
+ "plan": 9.8,
+ "whole": false
+}

@@ -7,7 +7,7 @@ import { say } from '../sim/beats.js';
 import { dist } from '../core/math.js';
 const PI = Math.PI, S = (g, id) => g.s.parts[id].st;
 export default chapter('6.5', (c) => {
-  c.look('doors-dark'); c.skyline = false; c.ground = 'ribfloor'; c.world.fall = 9; c.world.voidY = -40;
+  c.look('doors-dark'); c.skyline = false; c.ground = 'ribfloor'; c.world.fall = 9; c.world.voidY = -40; c.world.hide = () => true;
   const DZ = [44, 86, 134, 176, 216], GAP = [90, 100], ARENA = 262, HOLD = [306, 330, 354], RUN = 366, LEN = 330, END = RUN + LEN, BACK = [END - 26, END - 46, END - 66], LAST = END - 8;
   c.route([[0, 0, 0, 5], [0, 30, 0, 5], [0, 240, 0, 5], [0, 248, 0, 10.5], [0, 278, 0, 10.5], [0, 286, 0, 5], [0, END + 80, 0, 5]], { kind: 'wall', rise: 14, from: .2, to: 1.2 });
   c.shape((x, z, n, y) => (z > GAP[0] && z < GAP[1] && Math.abs(x) < 6 ? -16 : y)); const D = (z) => z, L = (a, b = a) => c.lines('6.5p', a, b), beat = (g) => g.s.beat.i;
@@ -39,6 +39,7 @@ export default chapter('6.5', (c) => {
     shots: { open: eye(HOLD[0], 1.6, 1.5, 6.4, 0, 1.3, 48), 0: eye(HOLD[0], -1.4, 1.5, 4.6, 0, 1.4), 1: eye(HOLD[0], 1.2, 1.5, -1.8, -.7, 1.1), 2: eye(HOLD[0], -1, 1.5, 3.2, 0, 1.5, 34), 3: eye(HOLD[1], 1.2, 1.4, 4.4, 0, 1.35), 4: eye(HOLD[2], 1.4, .95, 4.6, 0, .85, 46), 5: eye(HOLD[2], .7, .95, 2.9, 0, .85, 34), 6: eye(HOLD[2], .7, 1.1, -1.6, -.5, .95, 36), 7: eye(HOLD[2], -.5, .95, 2.3, 0, .85, 30) },
     end: (g) => { who.forEach((id, i) => setPart(g, 'hold' + i, 'held')); if (g.leader().id !== 'joshua') g.become('joshua'); who.forEach((id, i) => lend(g, id, { x: 0, y: 0, z: HOLD[i] })); V(g).alone = 1; const j = g.s.heroes.joshua; put(g, 'joshua', 0, RUN - 3); j.safe = { x: 0, y: 0, z: RUN - 3 }; } });
 
+  c.holds = (g, id) => { const i = who.indexOf(id), h = g.s.heroes[id]; return i >= 0 && [HOLD[i], BACK[2 - i]].some((z, j) => S(g, j ? 'back' + (2 - i) : 'hold' + i) === 'held' && Math.hypot(h.x, h.z - z) < .4); };
   // ---- the last door, a long way off, and one boy
   const alone = (g) => !!V(g).alone; c.only = (g) => alone(g); c.bare = alone; const T = [], add = (d, k, o = {}) => T.push({ k, d, ...o }), rib = (d, x, r = .8) => add(d, 'rock', { x, r, see: 'fallenrib' }), duck = (d) => add(d, 'beam', { see: 'dropdoor' }), hole = (d, len = 3.6) => add(d, 'gap', { len, see: 'hallgap' });
   add(0, 'mark'); rib(26, -1.6); duck(44); rib(60, 1.6); hole(76); add(98, 'ask', { who: 'joshua', len: 24, call: 'dash', f: (g, m) => { m.fast = 1.6; } }); duck(116); rib(130, 0, 1); hole(146); add(158, 'mark'); rib(172, 2); rib(180, -2); duck(194); add(206, 'ramp', { len: 4, v: 6.8 }); add(236, 'ask', { who: 'joshua', len: 26, call: 'gale', f: (g, m, ok) => { m.fast = ok ? 3 : 0; } }); rib(250, .4, 1); duck(320);

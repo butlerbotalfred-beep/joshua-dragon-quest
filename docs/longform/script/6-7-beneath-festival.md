@@ -323,15 +323,15 @@ JOSHUA: You wrote the instructions.
 DRAGON: I am AWARE of that.
 VANESSA: You can't force people to love you.
 > Another turn. Another. There is a great deal of it.
-VANESSA: But you can choose to be kind. You can choose how to treat others. And in return you'll find love, and friends, and maybe a family of your own.
+VANESSA: But you can choose to be kind, you can choose how to treat others, and in return you'll find love, friends, and maybe a family of your own.
 DRAGON: I don't think anyone could love me.
 VANESSA: Have you tried being kind to others?
 DRAGON: I said good evening to a cushion.
 VANESSA: How did it go?
 DRAGON: It came apart.
 > One wing. She does not seem to have noticed that she could fly.
-VANESSA: Why don't you stay? Come to the festival. Meet the people who live here. Spend time with the baby dragons.
-VANESSA: You might find you can have everything you want, when you treat others with kindness and respect.
+VANESSA: Why don't you stay? Come to the festival, meet the people who live here, spend time with the baby dragons.
+VANESSA: You might realize you can have everything you want when you treat others with kindness and respect.
 DRAGON: Stay.
 > She says it the way you say a word in somebody else's language.
 DRAGON: They will shut the gate. {gate}
@@ -443,11 +443,11 @@ BAKER (to Michael): You still owe me for yours.
 ### 7.1b · scene · Two cups
 > Around the side, by the kitchen step, not in the middle of anything. A kettle. Two cups.
 KEEPER: Renee. There is something that I ought to have told you. There were five. {fifth}
-RENEE: I have known since the first winter, my dear. I was waiting for you to come home and tell me. {fifth}
+RENEE: I have known since the first winter. I was waiting for you to tell me. {fifth}
 > He sits down. He seems to have run out of forest.
-KEEPER: The eggs and the family are safe, my dear. It's time for me to come home.
-RENEE: I have missed you, my love.
-> She pours. There are four people trying to look as though they are admiring a wall.
+RENEE: The eggs and the family are safe, my dear. It's time for me to come home.
+KEEPER: I have missed you, my love.
+> They embrace. The kettle can wait. There are four people trying to look as though they are admiring a wall.
 KEEPER (without turning around): You may come out.
 KEEPER: You have proved yourselves worthy. The gifts are yours to keep. But your best gift was always each other.
 JOSHUA: Can the dragons stay?
@@ -581,7 +581,7 @@ NARRATOR: I am still on my way. Leave a light on, if you have one. I am slow, bu
 
 ## Michael's own words
 
-The accepted ending, as he wrote it on 2026-11-22. The performed version above keeps his order and nearly all of his words, and lets the dragon answer in between. The closing narration is his, word for word. To go back to the original at any time, record these lines instead of the ones marked in 6.7a.
+The accepted ending, as he wrote it on 2026-11-22. The performed version above keeps his order and every one of his words, and lets the dragon answer in between (on 2026-12-24 he asked for his exact words back, and for Renee and the Keeper's reunion in 7.1b as he wrote it on November 23: she says it is time to come home, he answers, and they embrace). The closing narration is his, word for word.
 
 - **Dragon:** I only wanted a family of my own, I only wanted somewhere to live where I feel loved and wanted.
 - **Vanessa:** You can't force people to love you, but you can choose to be kind, you can choose how to treat others, and in return you'll find love, friends, and maybe a family of your own.

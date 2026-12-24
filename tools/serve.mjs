@@ -2,7 +2,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
-const SHOWN = ['index.html', 'bench.html', 'manifest.webmanifest', 'src', 'data', 'assets', 'vendor'];
+const SHOWN = ['index.html', 'timed.html', 'bench.html', 'manifest.webmanifest', 'src', 'data', 'assets', 'vendor'];
 const homeOnly = (a) => { const ip = String(a || '').replace('::ffff:', ''); return ip === '::1' || /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.)/.test(ip) || /^f[cde]/i.test(ip); };
 export function serve({ port = 8080, host = '0.0.0.0', root = ROOT, perf = path.join(root, 'evidence', 'perf'), saves = null, more = [] } = {}) {
   const small = new Map(), log = [];

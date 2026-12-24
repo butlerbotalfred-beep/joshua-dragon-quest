@@ -144,14 +144,14 @@
     },
     {
      "role": "RENEE",
-     "text": "I have known since the first winter, my dear. I was waiting for you to come home and tell me."
-    },
-    {
-     "role": "KEEPER",
-     "text": "The eggs and the family are safe, my dear. It's time for me to come home."
+     "text": "I have known since the first winter. I was waiting for you to tell me."
     },
     {
      "role": "RENEE",
+     "text": "The eggs and the family are safe, my dear. It's time for me to come home."
+    },
+    {
+     "role": "KEEPER",
      "text": "I have missed you, my love."
     },
     {

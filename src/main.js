@@ -26,4 +26,4 @@ async function debug() {
 }
 // an address with a chapter in it is a workbench; without one it is the game
 if (['ch', 'cp', 'at', 'eye', 'view', 't', 'bot'].some((k) => Q.has(k))) debug().catch((e) => { console.error(e.stack || e); window.done = true; });
-else import('./ui/app.js').then(({ App }) => { const app = window.app = new App({ canvas: $('#picture'), ui: $('#ui') }); app.start(Q.get('play')); });
+else import('./ui/app.js').then(({ App }) => { const app = window.app = new App({ canvas: $('#picture'), ui: $('#ui'), timed: Q.has('timed') }); app.start(Q.get('play')); });

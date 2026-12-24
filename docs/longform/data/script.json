@@ -8808,7 +8808,7 @@
    {
     "id": "6.7a-07",
     "who": "VANESSA",
-    "text": "But you can choose to be kind. You can choose how to treat others. And in return you'll find love, and friends, and maybe a family of your own."
+    "text": "But you can choose to be kind, you can choose how to treat others, and in return you'll find love, friends, and maybe a family of your own."
    },
    {
     "id": "6.7a-08",
@@ -8838,12 +8838,12 @@
    {
     "id": "6.7a-13",
     "who": "VANESSA",
-    "text": "Why don't you stay? Come to the festival. Meet the people who live here. Spend time with the baby dragons."
+    "text": "Why don't you stay? Come to the festival, meet the people who live here, spend time with the baby dragons."
    },
    {
     "id": "6.7a-14",
     "who": "VANESSA",
-    "text": "You might find you can have everything you want, when you treat others with kindness and respect."
+    "text": "You might realize you can have everything you want when you treat others with kindness and respect."
    },
    {
     "id": "6.7a-15",
@@ -9470,19 +9470,19 @@
    {
     "id": "7.1b-02",
     "who": "RENEE",
-    "text": "I have known since the first winter, my dear. I was waiting for you to come home and tell me.",
+    "text": "I have known since the first winter. I was waiting for you to tell me.",
     "tags": [
      "fifth"
     ]
    },
    {
     "id": "7.1b-03",
-    "who": "KEEPER",
+    "who": "RENEE",
     "text": "The eggs and the family are safe, my dear. It's time for me to come home."
    },
    {
     "id": "7.1b-04",
-    "who": "RENEE",
+    "who": "KEEPER",
     "text": "I have missed you, my love."
    },
    {
@@ -9520,7 +9520,7 @@
    },
    {
     "at": 4,
-    "text": "She pours. There are four people trying to look as though they are admiring a wall.",
+    "text": "They embrace. The kettle can wait. There are four people trying to look as though they are admiring a wall.",
     "tags": []
    },
    {

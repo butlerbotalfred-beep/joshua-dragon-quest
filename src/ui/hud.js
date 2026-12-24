@@ -26,7 +26,7 @@ export class Hud {
   put(k, v, f) { if (this.was[k] !== v) { this.was[k] = v; f(v); } }
   show(on) { this.put('on', on, (v) => this.e.classList.toggle('off', !v)); }
   update(g, dt, view) {
-    const s = g.s, me = s.players[0].hero, h = s.heroes[me], quiet = !!(s.scene && s.scene.lock) || !!(g.def.bare && g.def.bare(g)), dev = this.input ? this.input.last : 'pad'; this.put('quiet', quiet, (v) => this.e.classList.toggle('scene', v));
+    this.view_ = view; const s = g.s, me = s.players[0].hero, h = s.heroes[me], quiet = !!(s.scene && s.scene.lock) || !!(g.def.bare && g.def.bare(g)), dev = this.input ? this.input.last : 'pad'; this.put('quiet', quiet, (v) => this.e.classList.toggle('scene', v));
     for (const id of ORDER) { const o = s.heroes[id], p = this.p[id], n = s.players.findIndex((q) => q.hero === id), v = Math.max(0, Math.min(1, o.vigor / T.heroes[id].vigor)); this.put('v' + id, Math.round(v * 40), () => { p.v.style.strokeDashoffset = C * (1 - v); p.e.classList.toggle('low', v < .34); }); this.put('n' + id, n, () => { p.e.classList.toggle('me', n >= 0); p.tag.textContent = n >= 0 && s.players.length > 1 ? n + 1 : ''; }); this.put('c' + id, (o.caught && !o.busy) ? 1 : 0, (c) => p.e.classList.toggle('caught', !!c)); }
     const [a, b] = giftOf[me], wait = (k) => Math.max(0, Math.min(1, (h.cd[k] || 0) / ((T.gifts[k] && T.gifts[k].cooldown) || 1))), known = (k) => s.known.includes(k), d = dragonOf[me];
     this.put('g', me + known(a) + known(b) + known(d) + dev, () => { this.g1.innerHTML = known(a) ? icon(a) + button(this.input, 'y') : ''; this.g2.innerHTML = known(b) ? icon(b) + `<small>hold</small>` : ''; this.g3.innerHTML = known(d) ? icon(d) + button(this.input, 'rt') : ''; this.g1.hidden = !known(a); this.g2.hidden = !known(b); this.g3.hidden = !known(d); });
@@ -46,7 +46,7 @@ export class Hud {
   goalNow(t = 5) { this.goalT = t; }
   // a button is shown when the thing it does is wanted now and has not been done for a while
   lesson(g, dt, h, quiet) {
-    const s = g.s, b = g.def.beats[s.beat.i]; let t = null; const hd = s.scene && s.scene.hand; if (hd && hd.text) t = { act: hd.act, text: hd.text }; if (!quiet) { t = s.teach || null; if (!t && b && b.steps && s.beat.st === 'on' && !g.fighting() && (s.hint.n >= 1 || s.beat.t < 14 && b.stage === 'learn')) { const q = b.steps.find((x) => !x.done(g)); if (q && q.act && ACT[q.act]) t = { hero: q.who, act: ACT[q.act][0], hold: ACT[q.act][1], text: NAMES[q.act] || q.text || '' }; } }
+    const s = g.s, b = g.def.beats[s.beat.i]; let t = null; const hd = s.scene && s.scene.hand; if (hd && hd.text) t = { act: hd.act, text: hd.text }; if (!quiet) { t = this.first ? this.first.show(g, dt, this.view_) : s.teach || null; }
     const me = s.players[0].hero, sw = t && t.hero && t.hero !== me && !g.isPlayer(t.hero), key = t ? [t.hero, t.act, t.text, sw, this.input && this.input.last].join() : ''; this.put('teach', key, () => { this.teachE.classList.toggle('on', !!t); if (!t) return; this.teachE.innerHTML = sw ? `<span class="mini">${face(t.hero)}</span>${button(this.input, 'lb')}<span>${HERO[t.hero]}</span>` : `${button(this.input, t.act)}${t.icon ? icon(t.icon) : ''}<span>${t.hold ? 'Hold: ' : ''}${t.text}</span>`; }); this.put('glow', sw ? t.hero : '', (v) => { for (const id of ORDER) this.p[id].e.classList.toggle('glow', id === v); });
   }
   compass(g, view, quiet) {
@@ -76,5 +76,4 @@ export class Hud {
   way() { this.goalNow(6); }
   dispose() { this.e.remove(); }
 }
-const ACT = { spark: ['y'], frost: ['y'], dash: ['y'], slam: ['y'], littleSun: ['y', 1], icePath: ['y', 1], windRun: ['y', 1], lift: ['y', 1], use: ['rb'], iceBlock: ['rb'], upYouGo: ['rb'], comet: ['rb'], cloud: ['rb'], forge: ['rb'], skate: ['rb'], strike: ['x'], heavy: ['x', 1], stay: ['lt'], gale: ['rt'], greatFlame: ['rt'], greatFreeze: ['rt'], mightyPush: ['rt'], jump: ['a'] };
 export { el, face, ORDER };

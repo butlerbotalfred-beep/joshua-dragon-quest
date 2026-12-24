@@ -86,3 +86,9 @@ export function warmEdge(mat, k = .35, fill = 0) { return patch(mat, (s) => { s.
 // thighs forward, shins down: how anybody sits on a chair
 const SQ = new THREE.Quaternion(), SE = new THREE.Euler();
 export function seat(b, k = 1) { const B = b.bones, tw = (o, x, y = 0, z = 0) => { if (o) o.quaternion.multiply(SQ.setFromEuler(SE.set(x, y, z))); }; tw(B.LeftUpLeg, -1.48 * k, 0, .06 * k); tw(B.RightUpLeg, -1.48 * k, 0, -.06 * k); tw(B.LeftLeg, 1.45 * k); tw(B.RightLeg, 1.45 * k); }
+
+// both arms straight up and the weight of a door on them. Each bone is turned until it points where it should, whatever clip is under it
+const PA = new THREE.Vector3(), PB = new THREE.Vector3(), PQ = new THREE.Quaternion(), PW = new THREE.Quaternion(), PI_ = new THREE.Quaternion();
+export function point(bone, child, dir, k = 1) { if (!bone || !child) return; bone.updateWorldMatrix(true, false); child.updateWorldMatrix(false, false); PA.setFromMatrixPosition(bone.matrixWorld); PB.setFromMatrixPosition(child.matrixWorld).sub(PA).normalize(); PQ.setFromUnitVectors(PB, dir); PI_.identity().slerp(PQ, k); bone.parent.getWorldQuaternion(PW); bone.quaternion.premultiply(PW.clone().invert().multiply(PI_).multiply(PW)); }
+const UPW = new THREE.Vector3();
+export function overhead(b, yaw, k = 1) { const B = b.bones, c = Math.cos(yaw), s = Math.sin(yaw), go = (bone, child, x, y, z) => point(bone, child, UPW.set(x * c + z * s, y, -x * s + z * c).normalize(), k); for (const [S, e] of [['Left', 1], ['Right', -1]]) { go(B[S + 'Arm'], B[S + 'ForeArm'], e * .5, 1, .32); go(B[S + 'ForeArm'], B[S + 'Hand'], e * .02, 1, .02); go(B[S + 'Hand'], B[S + 'HandEnd'] || (B[S + 'Hand'] && B[S + 'Hand'].children.find((o) => o.isBone)), 0, .35, 1); } }

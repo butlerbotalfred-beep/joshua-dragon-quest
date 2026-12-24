@@ -1,0 +1,63 @@
+{
+ "what": "timed part",
+ "machine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36",
+ "screen": [
+  640,
+  360
+ ],
+ "rows": [
+  {
+   "id": "1.6",
+   "play": 312,
+   "pause": 0,
+   "beats": [
+    23,
+    70,
+    15,
+    30,
+    45,
+    12,
+    60,
+    15,
+    17,
+    25
+   ],
+   "again": 0,
+   "down": 0,
+   "skipped": 0,
+   "done": true,
+   "at": "2026-12-24T17:03:11.920Z",
+   "model": 305,
+   "diff": "medium",
+   "players": 1,
+   "plan": 546
+  },
+  {
+   "id": "1.7",
+   "play": 347,
+   "pause": 0,
+   "beats": [
+    7,
+    19,
+    39,
+    41,
+    37,
+    73,
+    48,
+    82
+   ],
+   "again": 0,
+   "down": 0,
+   "skipped": 0,
+   "done": true,
+   "at": "2026-12-24T17:03:48.765Z",
+   "model": 345,
+   "diff": "medium",
+   "players": 1,
+   "plan": 540
+  }
+ ],
+ "minutes": 11,
+ "plan": 18.1,
+ "whole": false
+}

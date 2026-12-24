@@ -10,6 +10,7 @@
     "check": "node tools/check.mjs",
     "test": "node --test --test-reporter=spec tests/sim/*.test.js",
     "bots": "node tools/bots.mjs",
+    "novice": "node tools/novice.mjs",
     "balance": "node tools/balance.mjs",
     "browser": "node tools/browser.mjs",
     "audio:check": "node tools/audio.mjs",

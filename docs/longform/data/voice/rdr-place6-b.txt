@@ -7,14 +7,14 @@ DRAGON: I only wanted somewhere to live where I feel loved and wanted. I made a 
 JOSHUA: You wrote the instructions.
 DRAGON: I am AWARE of that.
 VANESSA: You can't force people to love you.
-VANESSA: But you can choose to be kind. You can choose how to treat others. And in return you'll find love, and friends, and maybe a family of your own.
+VANESSA: But you can choose to be kind, you can choose how to treat others, and in return you'll find love, friends, and maybe a family of your own.
 DRAGON: I don't think anyone could love me.
 VANESSA: Have you tried being kind to others?
 DRAGON: I said good evening to a cushion.
 VANESSA: How did it go?
 DRAGON: It came apart.
-VANESSA: Why don't you stay? Come to the festival. Meet the people who live here. Spend time with the baby dragons.
-VANESSA: You might find you can have everything you want, when you treat others with kindness and respect.
+VANESSA: Why don't you stay? Come to the festival, meet the people who live here, spend time with the baby dragons.
+VANESSA: You might realize you can have everything you want when you treat others with kindness and respect.
 DRAGON: Stay.
 DRAGON: They will shut the gate.
 

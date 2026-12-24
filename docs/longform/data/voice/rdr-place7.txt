@@ -22,9 +22,9 @@ SCENE: 7.1b Two cups
 (Around the side, by the kitchen step, not in the middle of anything. A kettle. Two cups.)
 
 KEEPER: Renee. There is something that I ought to have told you. There were five.
-RENEE: I have known since the first winter, my dear. I was waiting for you to come home and tell me.
-KEEPER: The eggs and the family are safe, my dear. It's time for me to come home.
-RENEE: I have missed you, my love.
+RENEE: I have known since the first winter. I was waiting for you to tell me.
+RENEE: The eggs and the family are safe, my dear. It's time for me to come home.
+KEEPER: I have missed you, my love.
 KEEPER: [without turning around] You may come out.
 KEEPER: You have proved yourselves worthy. The gifts are yours to keep. But your best gift was always each other.
 JOSHUA: Can the dragons stay?

@@ -104,7 +104,7 @@ All three are planted early and paid off at the end. A builder must treat every 
 | 6.7 | She has carried it ever since | The black splinter over her heart, where the Binding comes from, is the missing piece of her own shell. Daniel fits it back |
 | 6.7 | They are her family and always were | He comes through the roots, thirty years late, and says so. "Somebody came back?" |
 | 6.8 | All of them are accounted for | By one candle, under her wings, he counts as he has every night: "One. Two. Three. Four." He puts his hand on the wing above him. "Five." |
-| 7.1 | Renee knew | "I have known since the first winter, my dear. I was waiting for you to come home and tell me." |
+| 7.1 | Renee knew | "I have known since the first winter. I was waiting for you to tell me." |
 
 ### What Michael saw
 
@@ -322,4 +322,4 @@ Kept: the title, the family, the four gifts and who has which, the four hatchlin
 | Between places | News by owl only | Six short scenes at the castle, as well as the owl | Skip them. Nothing else depends on them |
 | The climax | Four hatchlings calm her | The family loses the fight, then uses the five lessons. The hatchlings go to her at the end of it | None. This is the ending |
 | Her name | None | The player chooses one of four at the festival | Keep "the Great Black Dragon" |
-| Michael's ending lines | Word for word | The closing narration is still word for word. The conversation with Vanessa keeps his order and nearly all of his words, broken into shorter breaths with the dragon answering in between. His original is printed beside it in the script | Use the original wording |
+| Michael's ending lines | Word for word | The closing narration is still word for word. The conversation with Vanessa is his wording exactly, in his order, broken into shorter breaths with the dragon answering in between (restored on 2026-12-24 because he asked). His original is printed beside it in the script | |

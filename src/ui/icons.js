@@ -22,6 +22,6 @@ const KEY = { Space: 'Space', ShiftLeft: 'Shift', ShiftRight: 'Shift', Mouse0: '
 const TOUCH = { a: 'jump', b: 'dodge', x: 'strike', y: 'spark', rb: 'hand', lb: 'paw', lt: 'paw', rt: 'egg', way: 'way', map: 'map', pause: 'pause' };
 export function button(input, act) {
   const dev = input ? input.last : 'pad'; if (dev === 'touch') return `<b class="btn t">${icon(TOUCH[act] || 'use')}</b>`;
-  if (dev === 'keys') { if (act === 'move') return '<b class="btn k">W A S D</b>'; if (act === 'pick') return '<b class="btn k">1 – 4</b>'; const c = (input.bind('keys', act) || [])[0] || '?'; return `<b class="btn k">${KEY[c] || c.replace(/^(Key|Digit|Arrow)/, '')}</b>`; }
+  if (dev === 'keys') { if (act === 'move') return '<b class="btn k">W A S D</b>'; if (act === 'pick') return '<b class="btn k">1 – 4</b>'; if (act === 'look') return '<b class="btn k">Q R</b>'; const c = (input.bind('keys', act) || [])[0] || '?'; return `<b class="btn k">${KEY[c] || c.replace(/^(Key|Digit|Arrow)/, '')}</b>`; }
   const [t, c] = PADS[act] || ['?', '']; return `<b class="btn p ${c}">${t}</b>`;
 }
