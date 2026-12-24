@@ -34,5 +34,5 @@ export function tread(s, g, dt) {
   const S = g.s, T = s.tr = s.tr || {}, go = (k, o, len, name, v, r) => { if (!o || o.x === undefined) { T[k] = null; return; } const q = T[k] = T[k] || { x: o.x, z: o.z, d: 0, n: 0 }, d = Math.hypot(o.x - q.x, o.z - q.z); q.x = o.x; q.z = o.z; if (d > 3) return; q.d += d; if (q.d < len) return; q.d = 0; q.n++; s.at(name, { x: o.x, y: o.y ?? s.mix.at.y, z: o.z }, v, r * (q.n % 2 ? 1 : .93)); };
   const b = S.boss || S.beast, m = GUARDIANS[(b && b.id) || 'bear'] || GUARDIANS.bear; go('big', b, m.stride, ...m.foot); go('chase', S.chase, 2.3, 'thump', -6, .68);
   if (S.chase && (T.roar = (T.roar ?? 2) - dt) < 0) { T.roar = 5.5; s.at('bear-roar', { x: S.chase.x, y: S.chase.y, z: S.chase.z }, -9); } if (!S.chase) T.roar = 2;
-  if (S.mount) { const l = g.leader(); go('ride', l, 2.4, 'thump', -8, .7); }
+  if (S.mount && !S.mount.kind) { const l = g.leader(); go('ride', l, 2.4, 'thump', -8, .7); }
 }

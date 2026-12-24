@@ -42,7 +42,7 @@ export class Beasts {
   list(g) {
     const s = g.s, l = g.def.beasts ? g.def.beasts(g).filter(Boolean) : [], B = s.boss || s.beast, C = s.chase, m = s.mount;
     if (B && this.v.M[beastModel(B.id)]) { const st = B.st; l.push({ id: B.id, x: B.x, y: B.y, z: B.z, f: B.face, crack: B.act > 1 ? .35 : 0, pose: st === 'wind' ? 'wind' : st === 'dazed' ? 'dazed' : st === 'kneel' ? 'kneel' : st === 'lie' ? 'lie' : st === 'strike' && B.id === 'oldlady' ? 'wind' : 'stand', pitch: st === 'strike' ? .2 : 0, breath: 1 }); }
-    if (C && this.v.M.bear) l.push({ id: 'bear', x: C.x, y: C.y, z: C.z, f: C.yaw, v: Math.max(C.sp, 3), look: null, breath: 1 }); if (m && m.x !== undefined && this.v.M.bear) l.push({ id: 'bear', x: m.x, y: m.y, z: m.z, f: m.yaw, v: m.sp, free: 1, look: null }); return l;
+    if (C && this.v.M.bear) l.push({ id: 'bear', x: C.x, y: C.y, z: C.z, f: C.yaw, v: Math.max(C.sp, 3), look: null, breath: 1 }); if (m && !m.kind && m.x !== undefined && this.v.M.bear) l.push({ id: 'bear', x: m.x, y: m.y, z: m.z, f: m.yaw, v: m.sp, free: 1, look: null }); return l;
   }
   update(dt) {
     const g = this.v.g, l = this.list(g), on = new Set(); for (const o of l) { if (on.has(o.id)) continue; on.add(o.id); let b = this.m.get(o.id); if (!b) { const m = this.v.M[beastModel(o.id)]; if (!m) continue; b = new Beast(o, m, this.v.people); this.m.set(o.id, b); } b.update(g, o, dt, this.v.fx); } for (const [id, b] of this.m) if (!on.has(id)) b.root.visible = false; if (this.eyes) this.eyes.update(g, dt);
