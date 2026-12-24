@@ -22,7 +22,7 @@ const raw = (hex, k = 1) => { const n = parseInt(hex.slice(1), 16); return [(n >
 // how the sky looks over each place, where one can see it: zenith color, clouds, stars
 const SKY = { park: [[.10, .24, .50], .55, 0], sky: [[.09, .22, .48], .5, 0], forest: [[.20, .30, .30], .1, 0], dawn: [[.16, .22, .42], .45, .15], sunrise: [[.17, .22, .44], .5, .1], sunset: [[.14, .15, .34], .5, .1], night: [[.012, .02, .055], .22, 1], none: [[.01, .01, .02], 0, 0] };
 // further kinds of light that the build needed beside those of the plan
-const MORE = { lane: { sun: '#ffe3b4', sunPower: 5.6, sunHeight: 34, sunSide: -52, sky: 'park', skyPower: .75, fogDensity: .0075, fogColor: '#6f8b96', fogTowardSun: '#ffcf8c', exposure: .98, bloom: .24, tintShadows: '#e6f0ff', tintLights: '#fff2d8', saturation: 1.08, clouds: .6 } };
+const MORE = { lane: { sun: '#ffe3b4', sunPower: 5.6, sunHeight: 34, sunSide: -52, sky: 'park', skyPower: .75, fogDensity: .0052, fogColor: '#5f7f92', fogTowardSun: '#b98a50', high: .72, ground: '#4a4426', exposure: 1.02, bloom: .24, tintShadows: '#f3f4f2', tintLights: '#fff2d8', saturation: 1.1, clouds: .28 } };
 const PLAN = LOOKS.looks || LOOKS;
 export const lookOf = (id) => PLAN[id] || MORE[id] || PLAN['woods-day'];
 export const addLook = (id, l) => { MORE[id] = l; };
@@ -39,7 +39,7 @@ export class Light {
       fragmentShader: AIR_PARS + `varying vec3 d; uniform vec3 sZen; uniform float sCloud,sStar,sOpen,sAur,aTime;
       float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
       float fb(vec2 p){ float s=0.0,a=.5; for(int i=0;i<5;i++){ s+=a*n(p); p=p*2.03+7.1; a*=.5; } return s; }
-      void main(){ vec3 r=normalize(d); vec3 c=fogTint(r); float up=smoothstep(.02,.55,r.y)*sOpen; vec3 z=mix(aHigh*1.1,sZen,smoothstep(.05,.7,r.y)); float s=max(dot(r,aSun),0.0); z+=aWarm*(pow(s,5.0)*.25+pow(s,60.0)*.8); 
+      void main(){ vec3 r=normalize(d); vec3 c=fogTint(r); float up=smoothstep(-.02,.14,r.y)*sOpen; vec3 z=mix(aHigh*1.05,sZen*1.8,smoothstep(-.06,.34,r.y)); float s=max(dot(r,aSun),0.0); z+=aWarm*(pow(s,5.0)*.25+pow(s,60.0)*.8); 
         if(sStar>0.0&&r.y>0.0){ vec2 q=r.xz/(r.y+.35)*70.0; float k=h(floor(q)); vec2 f=fract(q)-.5; z+=vec3(.9,.95,1.1)*sStar*step(.965,k)*smoothstep(.16,.0,length(f))*(.6+.4*sin(aTime*1.7+k*90.0)); }
         if(sAur>0.0&&r.y>0.0){ vec2 q=r.xz/(r.y+.25); float b=fb(vec2(q.x*1.1+aTime*.012,q.y*.5)); float w=smoothstep(.09,.0,abs(b-.5+.12*sin(q.x*1.7+aTime*.05)))*smoothstep(.02,.35,r.y); z+=sAur*w*mix(vec3(.10,.75,.45),vec3(.35,.25,.85),smoothstep(.2,.8,r.y)); }
         if(sCloud>0.0&&r.y>0.0){ vec2 q=r.xz/(r.y+.18)*1.05; float cl=fb(q+aTime*.004); float m=smoothstep(.52,.78,cl)*sCloud*1.6; float lit=.5+.5*smoothstep(.45,.75,fb(q+aSun.xz*.22)); vec3 cc=mix(aHigh*1.7+aWarm*.35,aHigh*.75,lit*.8)+aWarm*pow(s,8.0)*.8; z=mix(z,cc,clamp(m,0.0,.92)); }
@@ -55,12 +55,12 @@ export class Light {
     const L = lookOf(id); this.id = id; this.yaw = yaw; this.put(L, sunDir(L, yaw)); if (!quick) this.scene.environment = await this.env(L.sky) || await this.env('night'); if (this.onLook) this.onLook(L);
   }
   // partly one light and partly another
-  mix(a, b, k, ya, yb) { const A = lookOf(a), B = lookOf(b), L = { ...(k < .5 ? A : B) }; for (const f of ['sunPower', 'skyPower', 'fogDensity', 'exposure', 'bloom', 'saturation', 'fogHeight', 'hemi', 'fillPower', 'clouds', 'stars', 'open', 'aurora', 'lantern']) if (A[f] !== undefined || B[f] !== undefined) { const x = A[f] ?? DEF[f] ?? B[f], y = B[f] ?? DEF[f] ?? A[f]; L[f] = x + (y - x) * k; } for (const f of ['sun', 'fill', 'fogColor', 'fogTowardSun', 'tintShadows', 'tintLights', 'zenith', 'ground']) { const x = A[f] || B[f], y = B[f] || A[f]; if (x && y) L[f] = '#' + C1.set(x).lerp(C2.set(y), k).getHexString(); } const d = sunDir(A, ya).lerp(sunDir(B, yb), k).normalize(); this.put(L, d); const e = this.envs[(k < .5 ? A : B).sky]; if (e) this.scene.environment = e; if (this.onLook) this.onLook(L); }
+  mix(a, b, k, ya, yb) { const A = lookOf(a), B = lookOf(b), L = { ...(k < .5 ? A : B) }; for (const f of ['sunPower', 'skyPower', 'fogDensity', 'exposure', 'bloom', 'saturation', 'fogHeight', 'hemi', 'fillPower', 'clouds', 'stars', 'open', 'aurora', 'lantern', 'high']) if (A[f] !== undefined || B[f] !== undefined) { const x = A[f] ?? DEF[f] ?? B[f], y = B[f] ?? DEF[f] ?? A[f]; L[f] = x + (y - x) * k; } for (const f of ['sun', 'fill', 'fogColor', 'fogTowardSun', 'tintShadows', 'tintLights', 'zenith', 'ground']) { const x = A[f] || B[f], y = B[f] || A[f]; if (x && y) L[f] = '#' + C1.set(x).lerp(C2.set(y), k).getHexString(); } const d = sunDir(A, ya).lerp(sunDir(B, yb), k).normalize(); this.put(L, d); const e = this.envs[(k < .5 ? A : B).sky]; if (e) this.scene.environment = e; if (this.onLook) this.onLook(L); }
   put(L, d) {
     this.look = L; this.dir = d; AIR.aSun.value.copy(d);
     const lightDir = this.lightDir = d.clone(); if (lightDir.y < .22) { lightDir.y = .22; lightDir.normalize(); }
     this.sun.color.set(L.sun); this.sun.intensity = L.sunPower; this.fill.color.set(L.fill || '#9cc4ff'); this.fill.intensity = L.fillPower ?? .55; this.fogD = L.fogDensity;
-    AIR.aCool.value.fromArray(raw(L.fogColor)); AIR.aWarm.value.fromArray(raw(L.fogTowardSun)); const c = AIR.aCool.value, sk = SKY[L.sky] || SKY.forest; AIR.aHigh.value.set(c.x * 2.5 + .03, c.y * 2.1 + .02, c.z * 1.9 + .01).multiplyScalar(L.sky === 'night' || L.sky === 'none' ? .55 : 1); AIR.aFog.value.set(L.fogDensity, L.fogHeight ?? .085, 0, 1);
+    AIR.aCool.value.fromArray(raw(L.fogColor)); AIR.aWarm.value.fromArray(raw(L.fogTowardSun)); const c = AIR.aCool.value, sk = SKY[L.sky] || SKY.forest; AIR.aHigh.value.set(c.x * 2.5 + .03, c.y * 2.1 + .02, c.z * 1.9 + .01).multiplyScalar(L.high ?? (L.sky === 'night' || L.sky === 'none' ? .55 : 1)); AIR.aFog.value.set(L.fogDensity, L.fogHeight ?? .085, 0, 1);
     const S = this.sky.material.uniforms; S.sZen.value.fromArray(L.zenith ? raw(L.zenith) : sk[0]); S.sCloud.value = L.clouds ?? sk[1]; S.sStar.value = L.stars ?? sk[2]; S.sOpen.value = L.open ?? (L.sky === 'forest' ? .25 : L.sky === 'none' ? 0 : 1); S.sAur.value = L.aurora || 0;
     this.hemi.color.setRGB(...raw(L.fogColor, 2.6).map((v) => Math.min(1, v + .12))); this.hemi.groundColor.set(L.ground || '#3c3226'); this.hemi.intensity = L.hemi ?? .3;
     this.scene.environmentIntensity = L.skyPower; 
@@ -73,5 +73,5 @@ export class Light {
   }
 }
 const sunDir = (L, yaw) => { const e = L.sunHeight * Math.PI / 180, a = yaw - (L.sunSide || 0) * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)); };
-const DEF = { fogHeight: .085, hemi: .3, fillPower: .55 }, C1 = new THREE.Color(), C2 = new THREE.Color();
+const DEF = { fogHeight: .085, hemi: .3, fillPower: .55, high: 1 }, C1 = new THREE.Color(), C2 = new THREE.Color();
 const UP = new THREE.Vector3(0, 1, 0), R_ = new THREE.Vector3(), U_ = new THREE.Vector3(), P_ = new THREE.Vector3();

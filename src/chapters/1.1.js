@@ -2,7 +2,7 @@
 import { chapter } from '../sim/chapter.js';
 import { setPart } from '../sim/parts.js';
 export default chapter('1.1', (c) => {
-  c.look('woods-day'); c.lights = [[0, 'lane'], [306, 'woods-day', 40]]; c.ground = 'woods'; c.skyline = { h: 46, base: 2 };
+  c.look('woods-day'); c.lights = [[0, 'lane'], [306, 'woods-day', 40]]; c.ground = { path: 'earth', ground: 'meadow', steep: 'rock', pathScale: .24, scale: .33, bare: 60, then: { at: 304, path: 'floor', ground: 'moss' } }; c.skyline = { h: 46, base: 2 };
   c.dress('lane', { from: 0, to: 296, gaps: [[147, 176], [176, 210], [208, 220], [222, 266, -1], [222, 268, 1], [264, 272], [288, 304]] }); c.dress('woods', { from: 306 }); c.dress('motes', { kind: 'pollen' }); c.dress('sign', { d: 8, side: 3.8, yaw: .4 });
   c.dress('crystals', { at: [[17, -4.4, 1, 1], [46, 4.6, .9, 2], [70, -4.8, 1.1, 3], [97, 4.4, 1, 4], [186, -9.5, 1.2, 5], [199, 9.4, 1.1, 6], [229, 7.5, .8, 7], [334, 4.6, .8, 8], [366, -4.8, 1, 9], [392, 5, .8, 10], [421, -4.6, 1.2, 11], [440, 9, 1.3, 12], [455, -8.6, 1.2, 13], [490, 4.6, .9, 14]] });
   c.route([[0, 0, 0, 3.4], [5, 45, 0, 3.4], [-4, 95, .4, 3], [-8, 130, .4, 2.8], [-4, 150, 0, 4], [-4, 170, 0, 4], [2, 192, 2.4, 9], [6, 214, 2.4, 3], [2, 236, 2.6, 6.5], [-4, 262, 2.6, 5], [-8, 288, 2.6, 2.6], [-6, 308, 2.6, 2.6], [6, 334, 2.2, 3.2], [16, 372, 1.6, 3], [10, 412, 1.2, 3], [4, 446, 1, 8], [10, 482, .6, 3], [18, 520, .4, 6]], { kind: 'hill', rise: 5.5, from: 1.5, to: 12 });
@@ -15,7 +15,7 @@ export default chapter('1.1', (c) => {
   // bramble arch
   c.gate('brambles', 'bramble', 118, { goal: 0 }); c.beat({ k: 'gate', d: 118, part: 'brambles', say: c.lines('1.1p', 1, 2) });
   // the ford
-  const pool = c.at(154), falls = c.at(157.6); pool.fy = -.25; falls.fy = 0;
+  const pool = c.at(154), falls = c.at(156.75); pool.fy = -.25; falls.fy = 0;
   c.part('pool', 'pool', pool, { r: 4, off: (g) => g.s.parts.falls.st !== 'frozen' }); c.part('falls', 'falls', falls, { r: 3 });
   c.water(pool, 11, 3.9, -.25, { part: 'pool' }); c.box(pool, 11, .3, 3.9, { y: -.5, when: ['pool', 'frozen'], surf: 'ice', see: 'ice' });
   for (let i = 0; i < 7; i++) { const p = c.at(154.9 + i * .42); c.box(p, 2.6 - i * .08, .36 * (i + 1), .5, { y: -.3, when: ['falls', 'frozen'], surf: 'ice', see: 'icestep' }); }
@@ -53,7 +53,7 @@ export default chapter('1.1', (c) => {
   c.sleepers.forEach(([d, side, who, yaw], i) => { const p = c.at(d, side); p.yaw += yaw; c.part('sleeper' + i, 'sleeper', p, { who, r: 1.7, seed: i, find: who }); c.cyl(p, .75, 2.6, { see: false }); });
   // hidden: a berry on the baker's tray, one in the garden, one by the path; a stone in the hollow behind the fall
   c.part('berry0', 'berry', c.at(14.5, 2.4), { y: undefined }); c.part('berry1', 'berry', c.at(232, 8.4)); c.part('berry2', 'berry', c.at(402, -4.6)); const hol = c.at(163, 8.6); c.part('stone-lantern', 'stone', hol, { stone: 'lantern' });
-  for (const [d, s, yaw] of [[226, -9.6, 1.57], [234, 10.4, -1.57], [240, -11, 1.57], [246, 12.4, -1.57], [251, -10.6, 1.57], [259, 13, -1.57]]) { const p = c.at(d, s); p.yaw += yaw; c.box(p, 2.6, 4, 2.4, { see: 'cottage', seed: d }); }
+  for (const [d, s, yaw] of [[226, -9.6, 1.57], [234, 10.4, -1.57], [240, -11, 1.57], [246, 12.4, -1.57], [251, -10.6, 1.57], [259, 13, -1.57]]) { const p = c.at(d, s); p.yaw += yaw; c.area(p, 4.6, { y: p.y + .1, soft: 5 }); c.box(p, 2.6, 4, 2.4, { see: 'cottage', seed: d }); }
   const wg = c.at(447, 4.5); wg.yaw += .5; c.box(wg, 1.1, 1.4, 2, { see: 'wagon' });
   c.view('wide', { d: 330, back: 7, up: 1.7, look: [352, 3.2] }); c.view('play', { d: 398, back: 5.6, up: 2.2, look: [412, 1.6] });
 });
