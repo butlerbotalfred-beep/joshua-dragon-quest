@@ -62,5 +62,5 @@ export default chapter('2.4', (c) => {
   c.beat({ k: 'walk', d: from + LEN, to: L - 3 });
   // hidden: a berry on a ledge for whoever is slow; an argument carved behind the second fall
   c.part('berry0', 'berry', { x: -32.6, z: 63, yaw: 0 }, { y: 6 }); c.cyl({ x: -32.6, z: 63, yaw: 0 }, 1.4, .4, { y: 5.6, see: 'ropestep', surf: 'wood' }); const nook = c.at(falls[1].d + 3, 4.6); c.box({ ...nook, yaw: nook.yaw }, 1.2, .4, 3, { y: 5.7, see: 'plankbridge', surf: 'wood' }); c.part('argument', 'stone', nook, { y: 6.1 });
-  c.dress('waterstair', { ride: 'leaf' }); c.view('wide', { d: 49.5, back: 0, up: 2.3, side: 1.5, look: [75, 5], fam: [55, 1] }); c.view('play', { d: 92, back: 0, up: 2.2, side: -1.5, look: [112, 2], fam: [98, -.8] });
+  c.dress('waterstair', { ride: 'leaf' }); c.view('wide', { d: 49.5, back: 0, up: 2.3, side: 1.5, look: [75, 5], fam: [55, 1] }); c.view('play', { d: 84, back: 0, up: 2.4, side: 1.2, look: [108, 4], fam: [90, -.4] });
 });

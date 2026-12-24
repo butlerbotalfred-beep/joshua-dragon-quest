@@ -20,7 +20,7 @@ addMaterial('hugebark', () => boughMaterial({ size: 8, bump: 1.3, up: [.4, 1], m
 addMaterial('rope', () => surface('cloth', { scale: 2.6, color: 0xb09a72 }));
 addMaterial('mistskirt', () => new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
 const BOUGH = { bough: 1, path: 'bark', ground: 'moss', steep: 'bark', pathScale: .3, scale: .4, only: (q) => q.w > 1.25 };
-GROUND.bough = BOUGH; GROUND.crown = { ...BOUGH, moss: -.25 };
+GROUND.bough = { litter: 'earth', ...BOUGH }; GROUND.crown = { litter: 'earth', ...BOUGH, moss: -.25 };
 // leaves in heaps: LEAF is what grows here, fresh green with gold in it
 const LEAF = { hue: [.17, .27], sat: [.35, .62], light: [.4, .64] };
 export const heap = (k, x, y, z, r, o = {}) => k.garden.blob(x, y, z, r, Math.round((o.n || 15) * r + 14), o.size || 1.5, { ...LEAF, d: o.d ?? k.w.along(x, z), ...o });
