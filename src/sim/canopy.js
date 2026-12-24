@@ -33,3 +33,15 @@ export function shieldWall(c, o) {
     if (w.over > .35 || L.some((f) => f.cracked)) { w.broken = 1; g.ev('wallbreak', { x: L[0].x, y: L[0].y, z: L[0].z }); for (const f of L) { f.wall = 0; f.st = 'rest'; f.t = -1.6; f.soft = s.t + 6; f.block = 1; f.mark = { k: 'spinning', by: 'joshua', until: s.t + 5 }; } } };
   c.wallBot = (g, h, inp, bot) => { const w = at(g); if (!w || w.broken || !g.s.foes.some((f) => f.wall && !f.gone)) return false; if (h.id !== 'michael' && h.id !== 'joshua') { inp.pick = 'michael'; return true; } const d = g.world.progress(h.x, h.z, g.s.prog, h.y).d, p = g.world.at(w.d - 3.4); if (g.s.cdT.upYouGo > 0) { const q = g.world.at(w.d - 4.5); bot.go(g, h, q.x, q.z, inp, .5); return true; } if (Math.abs(d - w.d + 3.4) > 1.6) { bot.go(g, h, p.x, p.z, inp, .4); return true; } if (turnTo(h, g.world.at(w.d), inp)) bot.hit('rb', .07); return true; };
 }
+
+// Gusts across a bridge. The leaves know first: two seconds of them, then the wind. Whoever stands still and small stays
+export function gusts(c, spans, o = {}) {
+  const EVERY = o.every || 6.4, WARN = 2, BLOW = 2.1, inSpan = (d) => spans.some(([a, b]) => d > a && d < b);
+  c.gust = (g) => { const v = g.s.vars.gust; return !v ? { k: 'calm', left: 9 } : v.t < EVERY - WARN ? { k: 'calm', left: EVERY - WARN - v.t, side: v.side } : v.t < EVERY ? { k: 'warn', left: EVERY - v.t, side: v.side } : { k: 'blow', left: EVERY + BLOW - v.t, side: v.side }; };
+  c.step((g, dt) => { const s = g.s, near = spans.some(([a, b]) => s.prog > a - 12 && s.prog < b + 4); if (!near || s.scene) { if (s.vars.gust) s.vars.gust.t = Math.min(s.vars.gust.t, 1); return; } const v = s.vars.gust || (s.vars.gust = { t: o.first ?? 2.6, side: 1, k: '' }); v.t += dt; if (v.t > EVERY + BLOW) { v.t = 0; v.side = -v.side; }
+    const q = c.gust(g); if (q.k !== v.k) { v.k = q.k; if (q.k !== 'calm') g.ev(q.k === 'warn' ? 'gustwarn' : 'gust', { side: q.side, time: q.left }); }
+    if (q.k !== 'blow') return; const push = { easy: 5, medium: 15, hard: 22 }[s.diff]; for (const h of g.heroes) { const at = g.world.progress(h.x, h.z, s.prog, h.y).d; if (h.caught || !inSpan(at) || h.run > 0) continue; const small = Math.hypot(h.vx, h.vz) < 1.2 && h.on || h.act && h.act.k === 'brace'; h.small = small ? 1 : 0; if (small) continue; const y = g.world.at(at).yaw; h.x += -Math.cos(y) * q.side * push * dt * .1; h.z += Math.sin(y) * q.side * push * dt * .1; h.vx += -Math.cos(y) * q.side * push * dt; h.vz += Math.sin(y) * q.side * push * dt; } });
+  // the family stands when it blows; a bot looks at the leaves
+  c.windy = (g, h) => { const q = c.gust(g), d = g.world.progress(h.x, h.z, g.s.prog, h.y).d; return q.k === 'blow' && inSpan(d) || q.k === 'warn' && q.left < .35 && inSpan(d); };
+  c.waitWind = (g, h) => { const q = c.gust(g), d = g.world.progress(h.x, h.z, g.s.prog, h.y).d; return c.windy(g, h) || q.k === 'warn' && !inSpan(d) && spans.some(([a]) => d > a - 2 && d <= a); };
+}

@@ -38,8 +38,8 @@ export class World {
     }
     const b = this.bank;
     for (let r = 0; r < nz; r++) for (let c = 0; c < nx; c++) { const k = r * nx + c, x = this.x0 + c * CELL, z = this.z0 + r * CELL, p = R[I[k]], over = V[k] = O[k] - p.w; let y = p.y;
-      if (over > 0) { const t = smooth(0, b.to - b.from, over - b.from + 1); y += b.kind === 'drop' ? -Math.max(0, over) * 3 : b.kind === 'wall' ? smooth(b.from - .6, b.from + 1.2, over) * b.rise + fbm2(x * .2, z * .2, seed, 3) * t * 2 : t * b.rise + Math.max(0, over - b.to) * .12; }
-      y += fbm2(x * .12, z * .12, seed, 3) * (.12 + 1.1 * smooth(1, 12, over)) * (b.kind === 'drop' ? .3 : 1);
+      if (over > 0) { const t = smooth(0, b.to - b.from, over - b.from + 1); y += b.kind === 'void' ? (over > .4 ? -18 : 0) : b.kind === 'drop' ? -Math.max(0, over) * 3 : b.kind === 'wall' ? smooth(b.from - .6, b.from + 1.2, over) * b.rise + fbm2(x * .2, z * .2, seed, 3) * t * 2 : t * b.rise + Math.max(0, over - b.to) * .12; }
+      y += fbm2(x * .12, z * .12, seed, 3) * (.12 + 1.1 * smooth(1, 12, over)) * (b.kind === 'drop' ? .3 : b.kind === 'void' ? 0 : 1);
       for (const a of this.areas) { const e = Math.hypot(x - a.x, z - a.z); if (e < a.r + a.soft) y = lerp(a.y, y, smooth(a.r, a.r + a.soft, e)); }
       if (shape) { const v = shape(x, z, { d: p.d, off: O[k], y: p.y, w: p.w }, y); if (v !== undefined) y = v; }
       H[k] = y; S[k] = 0; }
