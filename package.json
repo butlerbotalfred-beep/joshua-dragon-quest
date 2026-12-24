@@ -8,7 +8,7 @@
     "start": "node tools/serve.mjs",
     "data": "node tools/data.mjs",
     "check": "node tools/check.mjs",
-    "test": "node --test tests/sim/",
+    "test": "node --test --test-reporter=spec tests/sim/*.test.js",
     "bots": "node tools/bots.mjs",
     "balance": "node tools/balance.mjs",
     "browser": "node tools/browser.mjs",
