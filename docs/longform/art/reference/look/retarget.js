@@ -1,0 +1,19 @@
+// Play a clip made for one humanoid skeleton on another one. Works from bind poses, so the two rigs may have different axes, names and proportions.
+import * as THREE from 'three';
+const Q = () => new THREE.Quaternion(), V = () => new THREE.Vector3();
+export const MAP = { Hips: 'DEF-hips', Spine02: 'DEF-spine.001', Spine01: 'DEF-spine.002', Spine: 'DEF-spine.003', neck: 'DEF-neck', Head: 'DEF-head', LeftShoulder: 'DEF-shoulder.L', LeftArm: 'DEF-upper_arm.L', LeftForeArm: 'DEF-forearm.L', LeftHand: 'DEF-hand.L', RightShoulder: 'DEF-shoulder.R', RightArm: 'DEF-upper_arm.R', RightForeArm: 'DEF-forearm.R', RightHand: 'DEF-hand.R', LeftUpLeg: 'DEF-thigh.L', LeftLeg: 'DEF-shin.L', LeftFoot: 'DEF-foot.L', LeftToeBase: 'DEF-toe.L', RightUpLeg: 'DEF-thigh.R', RightLeg: 'DEF-shin.R', RightFoot: 'DEF-foot.R', RightToeBase: 'DEF-toe.R' };
+const NEXT = { Hips: 'Spine02', Spine02: 'Spine01', Spine01: 'Spine', Spine: 'neck', neck: 'Head', LeftShoulder: 'LeftArm', LeftArm: 'LeftForeArm', LeftForeArm: 'LeftHand', RightShoulder: 'RightArm', RightArm: 'RightForeArm', RightForeArm: 'RightHand', LeftUpLeg: 'LeftLeg', LeftLeg: 'LeftFoot', LeftFoot: 'LeftToeBase', RightUpLeg: 'RightLeg', RightLeg: 'RightFoot', RightFoot: 'RightToeBase' };
+const clean = (n) => n.replace(/[\[\].:\/]/g, '');   // three.js drops these characters from names when it loads a file
+export function bindOf(names, inverses) { const o = {}; names.forEach((n, i) => { const m = inverses[i].clone().invert(), p = V(), q = Q(), s = V(); m.decompose(p, q, s); o[n] = { p, q }; }); return o; }
+export function makeRetarget(srcBones, srcBind, dstBones, dstBind, arms = 1) {
+  const pairs = Object.entries(MAP).map(([d, s]) => [d, clean(s)]).filter(([d, s]) => dstBones[d] && srcBones[s]), A = {};
+  for (const [d, s] of pairs) { const nd = NEXT[d]; let q = Q(); if (nd) { const a = dstBind[nd].p.clone().sub(dstBind[d].p).normalize(), b = srcBind[clean(MAP[nd])].p.clone().sub(srcBind[s].p).normalize(); q.setFromUnitVectors(a, b); } A[d] = srcBind[s].q.clone().invert().multiply(q).multiply(dstBind[d].q); }
+  A.LeftHand = srcBind[clean(MAP.LeftHand)].q.clone().invert().multiply(new THREE.Quaternion().setFromUnitVectors(dstBind.LeftHand.p.clone().sub(dstBind.LeftForeArm.p).normalize(), srcBind[clean(MAP.LeftHand)].p.clone().sub(srcBind[clean(MAP.LeftForeArm)].p).normalize())).multiply(dstBind.LeftHand.q);
+  A.RightHand = srcBind[clean(MAP.RightHand)].q.clone().invert().multiply(new THREE.Quaternion().setFromUnitVectors(dstBind.RightHand.p.clone().sub(dstBind.RightForeArm.p).normalize(), srcBind[clean(MAP.RightHand)].p.clone().sub(srcBind[clean(MAP.RightForeArm)].p).normalize())).multiply(dstBind.RightHand.q);
+  const leg = (B, u, l, f) => B[u].p.distanceTo(B[l].p) + B[l].p.distanceTo(B[f].p), k = leg(dstBind, 'LeftUpLeg', 'LeftLeg', 'LeftFoot') / leg(srcBind, clean('DEF-thigh.L'), clean('DEF-shin.L'), clean('DEF-foot.L'));
+  // srcRoot and dstRoot are the objects the skins hang from; positions and turns are read relative to them
+  return (srcRoot, dstRoot) => { srcRoot.updateWorldMatrix(true, true); const inv = new THREE.Matrix4().copy(srcRoot.matrixWorld).invert(), m = new THREE.Matrix4(), p = V(), q = Q(), s = V(); const W = {};
+    for (const [d, sn] of pairs) { m.multiplyMatrices(inv, srcBones[sn].matrixWorld).decompose(p, q, s); W[d] = q.clone().multiply(A[d]); if (d === 'Hips') { const h = p.clone().sub(srcBind[sn].p).multiplyScalar(k).add(dstBind.Hips.p); dstBones.Hips.position.copy(h).divide(dstBones.Hips.parent.scale); } }
+    const done = {}; const wq = (b) => { if (!b || !b.isBone) return Q(); if (done[b.name]) return done[b.name]; const pw = wq(b.parent); if (W[b.name]) { b.quaternion.copy(pw.clone().invert().multiply(W[b.name])); done[b.name] = W[b.name].clone(); } else done[b.name] = pw.clone().multiply(b.quaternion); return done[b.name]; };
+    for (const n in dstBones) wq(dstBones[n]); dstRoot.updateMatrixWorld(true); };
+}

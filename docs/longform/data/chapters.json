@@ -1,0 +1,5371 @@
+[
+ {
+  "id": "0",
+  "name": "The Last Basket",
+  "place": "woods",
+  "hour": "clean spring morning, then a bruise-colored noon",
+  "music": "meadow, then none, then the Binding",
+  "learn": [
+   "dash",
+   "spark",
+   "frost",
+   "slam",
+   "rescue",
+   "pair-rule"
+  ],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "0a",
+    "s": 65,
+    "note": "opening film and title"
+   },
+   {
+    "k": "walk",
+    "m": 190,
+    "note": "berry race, four baskets, one per hero"
+   },
+   {
+    "k": "gate",
+    "needs": [
+     "crawl"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "under the thorn hedge"
+   },
+   {
+    "k": "scene",
+    "id": "0b",
+    "s": 45,
+    "note": "lunch"
+   },
+   {
+    "k": "set",
+    "s": 50,
+    "note": "the dragon passes over"
+   },
+   {
+    "k": "set",
+    "s": 40,
+    "note": "run to the family, hold hands"
+   },
+   {
+    "k": "scene",
+    "id": "0c",
+    "s": 85,
+    "note": "the Keeper, the gifts begin"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "learn",
+    "steps": 4,
+    "needs": [
+     "dash",
+     "spark",
+     "frost",
+     "slam"
+    ],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "try each gift",
+    "hints": [
+     "Go on. It will not break. Neither will you.",
+     "One gift each. Change hands and try the next."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "0F1",
+    "foes": {
+     "runner": 1
+    },
+    "twist": "nobody breaks it alone"
+   },
+   {
+    "k": "scene",
+    "id": "0d",
+    "s": 25,
+    "note": "set off"
+   }
+  ],
+  "extras": [],
+  "jobs": {
+   "joshua": "runs back to the family",
+   "daniel": "says the words that save them",
+   "vanessa": "makes the boys repeat the fire rule",
+   "michael": "takes the wheel"
+  },
+  "checkpoints": [
+   0,
+   1,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "id": "1.1",
+  "name": "The Quiet Road",
+  "place": "woods",
+  "hour": "late morning",
+  "music": "woods, thin",
+  "learn": [],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 110,
+    "note": "among the sleepers"
+   },
+   {
+    "k": "talk",
+    "id": "1.1a"
+   },
+   {
+    "k": "gate",
+    "needs": [
+     "spark"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "bramble arch"
+   },
+   {
+    "k": "puzzle",
+    "kind": "water",
+    "stage": "learn",
+    "steps": 2,
+    "needs": [
+     "frost"
+    ],
+    "who": [
+     "vanessa"
+    ],
+    "note": "the ford: freeze the fall for a stair, the pool for a floor",
+    "hints": [
+     "Water remembers being ice.",
+     "Vanessa. The fall first, then the pool."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "1.1F1",
+    "foes": {
+     "runner": 3
+    },
+    "twist": "one at a time, room to learn"
+   },
+   {
+    "k": "gate",
+    "needs": [
+     "slam"
+    ],
+    "who": [
+     "michael"
+    ],
+    "note": "milestone boulder"
+   },
+   {
+    "k": "explore",
+    "s": 60,
+    "note": "Thimble Row: doors open, lunch on the tables"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "practice",
+    "steps": 4,
+    "needs": [
+     "spark",
+     "frost",
+     "slam",
+     "dash"
+    ],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "the festival string: four ends, four gifts",
+    "hints": [
+     "It is all one string. Where does it end?",
+     "Four ends, and one of you for each."
+    ]
+   },
+   {
+    "k": "gate",
+    "needs": [
+     "dash"
+    ],
+    "who": [
+     "joshua"
+    ],
+    "note": "falling culvert"
+   },
+   {
+    "k": "set",
+    "s": 45,
+    "note": "the bend, first sight of the Great Woods"
+   },
+   {
+    "k": "walk",
+    "m": 120,
+    "note": "the redwood path"
+   },
+   {
+    "k": "fight",
+    "id": "1.1F2",
+    "foes": {
+     "runner": 5
+    },
+    "twist": "they only want whoever is alone"
+   },
+   {
+    "k": "walk",
+    "m": 60
+   },
+   {
+    "k": "scene",
+    "id": "1.1b",
+    "s": 40,
+    "note": "Button and Renee's first letter"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "lantern"
+   }
+  ],
+  "jobs": {
+   "joshua": "the culvert",
+   "daniel": "the brambles",
+   "vanessa": "the ford",
+   "michael": "the boulder"
+  },
+  "checkpoints": [
+   0,
+   4,
+   7,
+   8,
+   10,
+   12
+  ]
+ },
+ {
+  "id": "1.2",
+  "name": "The Old Oak",
+  "place": "woods",
+  "hour": "noon",
+  "music": "woods, plucked",
+  "learn": [
+   "lift"
+  ],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 60
+   },
+   {
+    "k": "scene",
+    "id": "1.2a",
+    "s": 30,
+    "note": "Joshua in the web, first rescue"
+   },
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "learn",
+    "steps": 2,
+    "needs": [
+     "lift"
+    ],
+    "who": [
+     "michael"
+    ],
+    "note": "root-stones for steps",
+    "hints": [
+     "That stone has been waiting for somebody your size.",
+     "Michael can carry it to the broken stair."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [
+     "spark",
+     "lift"
+    ],
+    "who": [
+     "daniel",
+     "michael"
+    ],
+    "note": "three hanging logs, top first",
+    "hints": [
+     "Look up. What would each one land on?",
+     "Daniel's fire, and begin with the highest."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "1.2F1",
+    "foes": {
+     "tickler": 4
+    },
+    "twist": "clear yourself a floor first"
+   },
+   {
+    "k": "climb",
+    "m": 45,
+    "note": "the spiral"
+   },
+   {
+    "k": "fight",
+    "id": "1.2F2",
+    "foes": {
+     "runner": 3,
+     "tickler": 2
+    },
+    "twist": "halfway up a stair, send them down the middle"
+   },
+   {
+    "k": "gate",
+    "needs": [
+     "crawl"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "barrel from the knot-hole"
+   },
+   {
+    "k": "climb",
+    "m": 30
+   },
+   {
+    "k": "boss",
+    "act": 1,
+    "s": 80,
+    "note": "the Old Lady, three knots",
+    "needs": [
+     "spark",
+     "lift"
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "1.2b",
+    "s": 35,
+    "note": "freed; the view; a wolf"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "friend",
+    "id": "owlet"
+   },
+   {
+    "k": "friend",
+    "id": "oldlady"
+   },
+   {
+    "k": "keepsake",
+    "id": "cricket"
+   }
+  ],
+  "jobs": {
+   "joshua": "gets caught so that everybody learns to rescue",
+   "daniel": "burns the webs and fits the knot-hole",
+   "vanessa": "keeps her temper upside down",
+   "michael": "learns to carry"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   6,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "1.3",
+  "name": "Wolf Creek",
+  "place": "woods",
+  "hour": "afternoon, fog",
+  "music": "wolves, low drum",
+  "learn": [
+   "icePath"
+  ],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 70
+   },
+   {
+    "k": "puzzle",
+    "kind": "water",
+    "stage": "practice",
+    "steps": 2,
+    "needs": [
+     "icePath"
+    ],
+    "who": [
+     "vanessa"
+    ],
+    "note": "draw a path over the bend",
+    "hints": [
+     "Not a bridge. A line, drawn by somebody certain.",
+     "Vanessa. Hold the gift, and draw where you wish to walk."
+    ]
+   },
+   {
+    "k": "walk",
+    "m": 90,
+    "note": "three channels, eyes on the bank"
+   },
+   {
+    "k": "fight",
+    "id": "1.3F1",
+    "foes": {
+     "wolf": 3
+    },
+    "twist": "the one in front is bait"
+   },
+   {
+    "k": "puzzle",
+    "kind": "path",
+    "stage": "learn",
+    "steps": 4,
+    "needs": [
+     "icePath",
+     "spark"
+    ],
+    "who": [
+     "vanessa",
+     "daniel"
+    ],
+    "note": "small prints to the tied pup, two knots across water",
+    "hints": [
+     "Those prints are very small, and they are going the wrong way.",
+     "One knot by ice, one by fire, together."
+    ]
+   },
+   {
+    "k": "talk",
+    "id": "1.3a"
+   },
+   {
+    "k": "walk",
+    "m": 80
+   },
+   {
+    "k": "fight",
+    "id": "1.3F2",
+    "foes": {
+     "wolf": 6
+    },
+    "twist": "her howl binds them again"
+   },
+   {
+    "k": "scene",
+    "id": "1.3b",
+    "s": 30,
+    "note": "mother to mother"
+   },
+   {
+    "k": "gate",
+    "needs": [
+     "frost"
+    ],
+    "who": [
+     "vanessa"
+    ],
+    "note": "behind the falls"
+   },
+   {
+    "k": "walk",
+    "m": 50
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "friend",
+    "id": "pup"
+   },
+   {
+    "k": "stone",
+    "id": "honey"
+   },
+   {
+    "k": "keepsake",
+    "id": "wolfcord"
+   }
+  ],
+  "jobs": {
+   "joshua": "reaches whoever the pack cuts off",
+   "daniel": "sees the small prints",
+   "vanessa": "draws the way, and meets another mother",
+   "michael": "stands behind everyone, for once"
+  },
+  "checkpoints": [
+   0,
+   2,
+   4,
+   5,
+   8
+  ]
+ },
+ {
+  "id": "1.4",
+  "name": "Mill Pond",
+  "place": "woods",
+  "hour": "late gold afternoon",
+  "music": "woods, warm",
+  "learn": [
+   "iceBlock"
+  ],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 60
+   },
+   {
+    "k": "puzzle",
+    "kind": "water",
+    "stage": "practice",
+    "steps": 2,
+    "needs": [
+     "iceBlock"
+    ],
+    "who": [
+     "vanessa",
+     "michael"
+    ],
+    "note": "a block for a step, then a block for a boat",
+    "hints": [
+     "She makes it. He moves it. Neither could do both.",
+     "Stand together and use the family button."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "water",
+    "stage": "mix",
+    "steps": 5,
+    "needs": [
+     "iceBlock",
+     "frost"
+    ],
+    "who": [
+     "vanessa",
+     "michael"
+    ],
+    "note": "three levels: float a block over the sill, then drop the water",
+    "hints": [
+     "Ice floats. What happens to it when the pond goes down?",
+     "Raise the water, float the block to the plate, then lower it."
+    ]
+   },
+   {
+    "k": "talk",
+    "id": "1.4a"
+   },
+   {
+    "k": "climb",
+    "m": 24,
+    "note": "among the turning gears"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [
+     "crawl",
+     "lift"
+    ],
+    "who": [
+     "daniel",
+     "michael"
+    ],
+    "note": "the flour loft, no flame allowed",
+    "hints": [
+     "What does Daniel still have, when the lantern is outside?",
+     "The chute is exactly his size."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "1.4F1",
+    "foes": {
+     "runner": 6
+    },
+    "twist": "single file on the dam, bowl them"
+   },
+   {
+    "k": "walk",
+    "m": 70
+   },
+   {
+    "k": "scene",
+    "id": "1.4b",
+    "s": 20,
+    "note": "up in the lift, sun going"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 4
+   },
+   {
+    "k": "friend",
+    "id": "biscuit"
+   },
+   {
+    "k": "keepsake",
+    "id": "apron"
+   }
+  ],
+  "jobs": {
+   "joshua": "runs between the sluices",
+   "daniel": "leaves his lantern outside, and goes in anyway",
+   "vanessa": "makes the blocks",
+   "michael": "moves them"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   6
+  ]
+ },
+ {
+  "id": "1.5",
+  "name": "Moonlit Hollow",
+  "place": "woods",
+  "hour": "night, moon",
+  "music": "night, almost nothing",
+  "learn": [
+   "holdHands",
+   "littleSun"
+  ],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 70
+   },
+   {
+    "k": "scene",
+    "id": "1.5a",
+    "s": 35,
+    "note": "the light goes out, hold hands"
+   },
+   {
+    "k": "walk",
+    "m": 50,
+    "note": "as a chain, led by sound"
+   },
+   {
+    "k": "puzzle",
+    "kind": "light",
+    "stage": "learn",
+    "steps": 1,
+    "needs": [
+     "littleSun"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "open the lantern, hold it open",
+    "hints": [
+     "It is waiting for you, Daniel. It always was.",
+     "Hold the gift, and do not let go when it frightens you."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "light",
+    "stage": "practice",
+    "steps": 4,
+    "needs": [
+     "littleSun"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "swing a shadow bridge from ledge to ledge",
+    "hints": [
+     "The bridge is broken. Its shadow is not.",
+     "Move the light, and watch where the dark lands."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "1.5F1",
+    "foes": {
+     "moths": 3,
+     "runner": 3
+    },
+    "twist": "your light is your ground, and it shrinks"
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "learn",
+    "steps": 3,
+    "needs": [],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "past the sleeping Bear",
+    "hints": [
+     "Quietly.",
+     "Push the stick as gently as you would touch his nose."
+    ]
+   },
+   {
+    "k": "rest",
+    "id": "1.5b",
+    "s": 110,
+    "note": "camp, the song, two questions"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "door"
+   },
+   {
+    "k": "keepsake",
+    "id": "thimble"
+   }
+  ],
+  "jobs": {
+   "joshua": "admits he is scared first",
+   "daniel": "opens the lantern",
+   "vanessa": "sings",
+   "michael": "nearly tells them something"
+  },
+  "checkpoints": [
+   0,
+   2,
+   4,
+   5,
+   7
+  ]
+ },
+ {
+  "id": "1.6",
+  "name": "The Charge",
+  "place": "woods",
+  "hour": "dawn",
+  "music": "the Bear, full drums",
+  "learn": [
+   "windRun"
+  ],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "1.6a",
+    "s": 30,
+    "note": "Joshua only wants to see"
+   },
+   {
+    "k": "ride",
+    "s": 80,
+    "m": 380,
+    "note": "chase one, toward the camera"
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "learn",
+    "steps": 2,
+    "needs": [
+     "windRun"
+    ],
+    "who": [
+     "joshua"
+    ],
+    "note": "the gorge wall",
+    "hints": [
+     "Run at the wall. Not into it. Along it.",
+     "Joshua, hold the gift, and do not think."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "practice",
+    "steps": 2,
+    "needs": [
+     "dash",
+     "frost"
+    ],
+    "who": [
+     "joshua",
+     "vanessa"
+    ],
+    "note": "gates one and two",
+    "hints": [
+     "He will go through anything. Stand in front of the right thing.",
+     "Ice the corner for him, Vanessa."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "1.6F1",
+    "foes": {
+     "runner": 6
+    },
+    "twist": "the Bear hits everybody"
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "press",
+    "steps": 2,
+    "needs": [
+     "lift",
+     "windRun"
+    ],
+    "who": [
+     "michael",
+     "joshua"
+    ],
+    "note": "gate three, hold it, let go",
+    "hints": [
+     "Not yet, Michael.",
+     "Hold it up until you can count his teeth."
+    ]
+   },
+   {
+    "k": "ride",
+    "s": 55,
+    "m": 260,
+    "note": "chase two"
+   },
+   {
+    "k": "walk",
+    "m": 60,
+    "note": "slow, following a limp"
+   },
+   {
+    "k": "explore",
+    "s": 70,
+    "note": "the den: nineteen honey pots, nineteen front doors"
+   },
+   {
+    "k": "scene",
+    "id": "1.6b",
+    "s": 25,
+    "note": "Joshua says sorry"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 2
+   }
+  ],
+  "jobs": {
+   "joshua": "starts it and has to finish it",
+   "daniel": "throws sparks to turn the Bear's head",
+   "vanessa": "ices the corner",
+   "michael": "holds the gate"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9
+  ]
+ },
+ {
+  "id": "1.7",
+  "name": "The Great Bear",
+  "place": "woods",
+  "hour": "early morning, mist",
+  "music": "the Bear, then birds",
+  "learn": [
+   "allTogether"
+  ],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 45
+   },
+   {
+    "k": "scene",
+    "id": "1.7a",
+    "s": 20,
+    "note": "he stands up"
+   },
+   {
+    "k": "boss",
+    "act": 1,
+    "s": 95,
+    "needs": [
+     "dash",
+     "windRun"
+    ],
+    "note": "four stones"
+   },
+   {
+    "k": "boss",
+    "act": 2,
+    "s": 105,
+    "needs": [
+     "iceBlock",
+     "spark",
+     "slam"
+    ],
+    "note": "on his back, three knots",
+    "foes": {
+     "runner": 4
+    }
+   },
+   {
+    "k": "boss",
+    "act": 3,
+    "s": 60,
+    "needs": [],
+    "note": "the thorn, four people, with his breath"
+   },
+   {
+    "k": "scene",
+    "id": "1.7b",
+    "s": 70,
+    "note": "freed; birds; the Keeper; All Together; Renee's news"
+   },
+   {
+    "k": "ride",
+    "s": 60,
+    "m": 300,
+    "note": "on the Bear's back to the Grandfather Tree"
+   },
+   {
+    "k": "scene",
+    "id": "i1",
+    "s": 75,
+    "note": "at the castle: Tea"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 1
+   }
+  ],
+  "jobs": {
+   "joshua": "runs up the arm",
+   "daniel": "sees the thorn",
+   "vanessa": "pins the paw",
+   "michael": "pulls, slowly"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "2.1",
+  "name": "The Climbing Roots",
+  "place": "canopy",
+  "hour": "late morning",
+  "music": "canopy, climbing",
+  "learn": [
+   "upYouGo"
+  ],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 60,
+    "note": "the tree has no top"
+   },
+   {
+    "k": "puzzle",
+    "kind": "climb",
+    "stage": "learn",
+    "steps": 2,
+    "needs": [
+     "upYouGo"
+    ],
+    "who": [
+     "michael",
+     "joshua"
+    ],
+    "note": "thrown to the ledge, drop the rope",
+    "hints": [
+     "That ledge is a long way up. Joshua is not very heavy.",
+     "Michael and Joshua, together. The family button."
+    ]
+   },
+   {
+    "k": "climb",
+    "m": 70,
+    "note": "three routes up the root-face"
+   },
+   {
+    "k": "fight",
+    "id": "2.1F1",
+    "foes": {
+     "guard": 3,
+     "runner": 2
+    },
+    "twist": "a walking wall of shields, go over it"
+   },
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [
+     "lift"
+    ],
+    "who": [
+     "michael",
+     "daniel"
+    ],
+    "note": "the sap lift, Daniel rides alone",
+    "hints": [
+     "Heavy goes down. Something else goes up.",
+     "Daniel in one bucket. Michael fills the other."
+    ]
+   },
+   {
+    "k": "talk",
+    "id": "2.1a"
+   },
+   {
+    "k": "puzzle",
+    "kind": "knots",
+    "stage": "learn",
+    "steps": 2,
+    "needs": [
+     "spark",
+     "frost"
+    ],
+    "who": [
+     "daniel",
+     "vanessa",
+     "joshua",
+     "michael"
+    ],
+    "note": "two knots, one on each side of the trunk",
+    "hints": [
+     "Both at once. It is no good if only one of you lets go of being cross.",
+     "Send two one way and two the other. Then count."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "2.1F2",
+    "foes": {
+     "runner": 4,
+     "guard": 1
+    },
+    "twist": "a root no wider than a cart, with a drop on both sides"
+   },
+   {
+    "k": "climb",
+    "m": 30
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "keepsake",
+    "id": "ropeknot"
+   }
+  ],
+  "jobs": {
+   "joshua": "is thrown",
+   "daniel": "goes up alone",
+   "vanessa": "says no, then counts to three",
+   "michael": "throws his son at a tree"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   7
+  ]
+ },
+ {
+  "id": "2.2",
+  "name": "The Swinging Bridges",
+  "place": "canopy",
+  "hour": "noon, mist",
+  "music": "canopy, wind",
+  "learn": [
+   "stay"
+  ],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "cross between gusts",
+    "hints": [
+     "Watch the leaves. They know first.",
+     "When they come, hold still and be small."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "2.2F1",
+    "foes": {
+     "archer": 3
+    },
+    "twist": "cross under fire behind the wheel"
+   },
+   {
+    "k": "puzzle",
+    "kind": "split",
+    "stage": "learn",
+    "steps": 4,
+    "needs": [
+     "icePath"
+    ],
+    "who": [
+     "michael",
+     "vanessa"
+    ],
+    "note": "Michael holds the broken bridge",
+    "hints": [
+     "He can hold it. He cannot hold it for ever.",
+     "Ice for the missing planks. And go back and help your father."
+    ]
+   },
+   {
+    "k": "talk",
+    "id": "2.2a"
+   },
+   {
+    "k": "puzzle",
+    "kind": "gears",
+    "stage": "learn",
+    "steps": 3,
+    "needs": [
+     "stay"
+    ],
+    "who": [
+     "joshua"
+    ],
+    "note": "the basket needs somebody at the crank",
+    "hints": [
+     "Somebody has to stay behind so that the others can go.",
+     "Ask one of them to stay. Then ride, and bring them after."
+    ]
+   },
+   {
+    "k": "walk",
+    "m": 90
+   },
+   {
+    "k": "fight",
+    "id": "2.2F2",
+    "foes": {
+     "guard": 2,
+     "archer": 3
+    },
+    "twist": "three swinging platforms, throw them off"
+   },
+   {
+    "k": "walk",
+    "m": 60
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "seed"
+   },
+   {
+    "k": "keepsake",
+    "id": "carabiner"
+   }
+  ],
+  "jobs": {
+   "joshua": "turns the crank",
+   "daniel": "calls the gusts",
+   "vanessa": "lays the planks",
+   "michael": "holds the bridge"
+  },
+  "checkpoints": [
+   0,
+   1,
+   3,
+   5,
+   7
+  ]
+ },
+ {
+  "id": "2.3",
+  "name": "Owl Village",
+  "place": "canopy",
+  "hour": "afternoon, amber",
+  "music": "owls",
+  "learn": [
+   "comet"
+  ],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 80,
+    "note": "eyes in the doorways"
+   },
+   {
+    "k": "puzzle",
+    "kind": "flame",
+    "stage": "learn",
+    "steps": 3,
+    "needs": [
+     "comet"
+    ],
+    "who": [
+     "joshua",
+     "daniel"
+    ],
+    "note": "nine lamps before the first goes out",
+    "hints": [
+     "The lamps want somebody quick and somebody warm.",
+     "Joshua and Daniel, together. Then run."
+    ]
+   },
+   {
+    "k": "set",
+    "s": 35,
+    "note": "the village lights up"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "practice",
+    "steps": 4,
+    "needs": [
+     "spark"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "seat the three Elders",
+    "hints": [
+     "Watch what each of them does when you change something.",
+     "The one who snores must not sit in the middle."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "sound",
+    "stage": "learn",
+    "steps": 3,
+    "needs": [],
+    "who": [
+     "vanessa",
+     "joshua"
+    ],
+    "note": "ring the chord for the castle pipe",
+    "hints": [
+     "Every house has its own tune. The castle's is painted on the wall.",
+     "Three chimes, low to high."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "2.3a",
+    "s": 60,
+    "note": "the letter to Renee, four choices"
+   },
+   {
+    "k": "explore",
+    "s": 150,
+    "note": "the village with its lamps lit: acorn toss, rope loop, the telescope"
+   },
+   {
+    "k": "walk",
+    "m": 40,
+    "note": "up to the telescope"
+   },
+   {
+    "k": "talk",
+    "id": "2.3b"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 5
+   },
+   {
+    "k": "friend",
+    "id": "owlets"
+   },
+   {
+    "k": "keepsake",
+    "id": "spectacles"
+   }
+  ],
+  "jobs": {
+   "joshua": "runs with his brother on his back",
+   "daniel": "is the fire, and writes the best line of the letter",
+   "vanessa": "hears the chord",
+   "michael": "holds the shutter for three ungrateful owls"
+  },
+  "checkpoints": [
+   0,
+   2,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "2.4",
+  "name": "The Waterfall Stair",
+  "place": "canopy",
+  "hour": "late afternoon",
+  "music": "canopy, water",
+  "learn": [],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 50
+   },
+   {
+    "k": "puzzle",
+    "kind": "water",
+    "stage": "practice",
+    "steps": 4,
+    "needs": [
+     "frost"
+    ],
+    "who": [
+     "vanessa"
+    ],
+    "note": "climb a freezing waterfall",
+    "hints": [
+     "It will hold for ten seconds. Be on it for nine.",
+     "Freeze, climb, turn, freeze again."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "2.4F1",
+    "foes": {
+     "snapper": 4
+    },
+    "twist": "they pull you toward the drop, pull back together"
+   },
+   {
+    "k": "puzzle",
+    "kind": "water",
+    "stage": "mix",
+    "steps": 4,
+    "needs": [
+     "iceBlock",
+     "frost"
+    ],
+    "who": [
+     "vanessa",
+     "michael"
+    ],
+    "note": "plug two channels to fill the basin",
+    "hints": [
+     "Three streams, and one of them is enough.",
+     "Block the other two. Quickly, they melt."
+    ]
+   },
+   {
+    "k": "climb",
+    "m": 26
+   },
+   {
+    "k": "fight",
+    "id": "2.4F2",
+    "foes": {
+     "runner": 5
+    },
+    "twist": "leaves that sink if you stand still"
+   },
+   {
+    "k": "scene",
+    "id": "2.4a",
+    "s": 20,
+    "note": "Vanessa is already on the leaf"
+   },
+   {
+    "k": "ride",
+    "s": 130,
+    "m": 900,
+    "note": "down the outside of the tree"
+   },
+   {
+    "k": "walk",
+    "m": 40
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "argument"
+   }
+  ],
+  "jobs": {
+   "joshua": "jumps the forks",
+   "daniel": "burns the snapper roots",
+   "vanessa": "freezes the falls and boards first",
+   "michael": "steers, he believes"
+  },
+  "checkpoints": [
+   0,
+   2,
+   4,
+   6,
+   8
+  ]
+ },
+ {
+  "id": "2.5",
+  "name": "The Tangle",
+  "place": "canopy",
+  "hour": "evening bars of light",
+  "music": "canopy, one instrument left at a time",
+  "learn": [],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 70,
+    "note": "four pairs of footsteps, then one"
+   },
+   {
+    "k": "scene",
+    "id": "2.5a",
+    "s": 25,
+    "note": "he turns round"
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "practice",
+    "steps": 4,
+    "needs": [
+     "dash"
+    ],
+    "who": [
+     "joshua"
+    ],
+    "note": "alone: make two weavers tie each other up",
+    "hints": [
+     "You cannot break it alone. Perhaps it can break itself.",
+     "Run between them, Joshua. Let them tangle."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "2.5b",
+    "s": 25,
+    "note": "finding Daniel"
+   },
+   {
+    "k": "puzzle",
+    "kind": "flame",
+    "stage": "practice",
+    "steps": 2,
+    "needs": [
+     "comet"
+    ],
+    "who": [
+     "joshua",
+     "daniel"
+    ],
+    "note": "Comet through the inner hedge",
+    "hints": [
+     "Two of you now. That changes everything.",
+     "Run the flame along the dry hedge."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "split",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [
+     "crawl",
+     "dash"
+    ],
+    "who": [
+     "daniel",
+     "joshua"
+    ],
+    "note": "Daniel goes under the wall and opens it",
+    "hints": [
+     "There is a gap for somebody very small.",
+     "Daniel inside, Joshua outside. Work the two latches together."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "mix",
+    "steps": 4,
+    "needs": [
+     "iceBlock",
+     "lift",
+     "dash"
+    ],
+    "who": [
+     "vanessa",
+     "michael",
+     "joshua"
+    ],
+    "note": "give the roof something else to rest on",
+    "hints": [
+     "If he lets go, it falls. So what else could hold it?",
+     "Ice under each beam, then Michael can move."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "2.5F1",
+    "foes": {
+     "weaver": 4,
+     "runner": 4,
+     "guard": 2
+    },
+    "twist": "everything is tied together, and you are four again"
+   },
+   {
+    "k": "scene",
+    "id": "2.5c",
+    "s": 35,
+    "note": "the promise"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "friend",
+    "id": "deer"
+   },
+   {
+    "k": "keepsake",
+    "id": "ribbon"
+   }
+  ],
+  "jobs": {
+   "joshua": "comes back, three times",
+   "daniel": "goes under the wall",
+   "vanessa": "was talking it round",
+   "michael": "held up the roof and ran out of jokes"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "id": "2.6",
+  "name": "Old Vine",
+  "place": "canopy",
+  "hour": "dawn",
+  "music": "Old Vine",
+  "learn": [],
+  "beats": [
+   {
+    "k": "climb",
+    "m": 30,
+    "note": "toward a green light, the tree groaning"
+   },
+   {
+    "k": "puzzle",
+    "kind": "climb",
+    "stage": "practice",
+    "steps": 4,
+    "needs": [
+     "upYouGo",
+     "windRun"
+    ],
+    "who": [
+     "michael",
+     "joshua"
+    ],
+    "note": "the breathing stair",
+    "hints": [
+     "It moves when he breathes. So do we.",
+     "Go when he breathes in. Hold on when he breathes out."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "2.6a",
+    "s": 20,
+    "note": "the walls move"
+   },
+   {
+    "k": "boss",
+    "act": 1,
+    "s": 100,
+    "needs": [
+     "dash",
+     "spark"
+    ],
+    "note": "four arms, shrinking floor"
+   },
+   {
+    "k": "boss",
+    "act": 2,
+    "s": 120,
+    "needs": [
+     "upYouGo",
+     "windRun",
+     "comet"
+    ],
+    "note": "climb the coils"
+   },
+   {
+    "k": "boss",
+    "act": 3,
+    "s": 65,
+    "needs": [],
+    "note": "loosen, the way it was wound"
+   },
+   {
+    "k": "scene",
+    "id": "2.6b",
+    "s": 55,
+    "note": "it was holding him; lessons"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 1
+   }
+  ],
+  "jobs": {
+   "joshua": "runs the coils",
+   "daniel": "follows the thread with a flame and does not wander",
+   "vanessa": "puts a hand on him",
+   "michael": "holds a coil and lets it go"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "2.7",
+  "name": "The Last Long Leap",
+  "place": "canopy",
+  "hour": "sunrise above cloud",
+  "music": "egg, then hatchling, then flight",
+  "learn": [
+   "gale"
+  ],
+  "beats": [
+   {
+    "k": "climb",
+    "m": 24
+   },
+   {
+    "k": "talk",
+    "id": "2.7a"
+   },
+   {
+    "k": "ride",
+    "s": 75,
+    "m": 320,
+    "note": "the run along the branch, Joshua, the family helping"
+   },
+   {
+    "k": "set",
+    "s": 30,
+    "note": "the last long leap"
+   },
+   {
+    "k": "scene",
+    "id": "2.7b",
+    "s": 60,
+    "note": "Speedy hatches"
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "learn",
+    "steps": 3,
+    "needs": [
+     "gale"
+    ],
+    "who": [
+     "joshua"
+    ],
+    "note": "first gusts and glides around the nest",
+    "hints": [
+     "He would like you to jump. He is quite sure about it.",
+     "Hold the jump button in the air. He has you."
+    ]
+   },
+   {
+    "k": "ride",
+    "s": 95,
+    "m": 700,
+    "note": "the glide down to the Warm Door"
+   },
+   {
+    "k": "scene",
+    "id": "i2",
+    "s": 70,
+    "note": "at the castle: The Green One"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "holdson"
+   }
+  ],
+  "jobs": {
+   "joshua": "jumps",
+   "daniel": "shows which twig will hold",
+   "vanessa": "makes the last three meters",
+   "michael": "catches his breath, and catches everyone else"
+  },
+  "checkpoints": [
+   0,
+   3,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "3.1",
+  "name": "The Warm Door",
+  "place": "caverns",
+  "hour": "day 3, noon outside, none inside",
+  "music": "caverns, heartbeat",
+  "learn": [],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "split",
+    "stage": "mix",
+    "steps": 4,
+    "needs": [
+     "frost",
+     "spark",
+     "slam",
+     "dash",
+     "stay"
+    ],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "four panels, four people, together",
+    "hints": [
+     "It is not locked. It is asking who is there.",
+     "Stand each of you by your own picture, and answer together."
+    ]
+   },
+   {
+    "k": "walk",
+    "m": 90,
+    "note": "the Hall of the Hearth"
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [
+     "frost"
+    ],
+    "who": [
+     "vanessa"
+    ],
+    "note": "cool pockets across a hot floor",
+    "hints": [
+     "Daniel has asked a sensible question. Can you make it snow?",
+     "Frost on the vents. Go from cool to cool."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "gears",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [
+     "gale"
+    ],
+    "who": [
+     "joshua"
+    ],
+    "note": "three windwheels, big, small, big",
+    "hints": [
+     "Those have not turned since the wind stopped coming down here.",
+     "You have brought your own wind, Joshua."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "3.1F1",
+    "foes": {
+     "runner": 4,
+     "archer": 2,
+     "guard": 2
+    },
+    "twist": "the walls are moving"
+   },
+   {
+    "k": "scene",
+    "id": "3.1a",
+    "s": 25,
+    "note": "a sea of fire"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "fireunder"
+   },
+   {
+    "k": "keepsake",
+    "id": "coal"
+   }
+  ],
+  "jobs": {
+   "joshua": "the bird that will not hold still",
+   "daniel": "the candle",
+   "vanessa": "the breath on the window",
+   "michael": "the man under the stone"
+  },
+  "checkpoints": [
+   0,
+   1,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "3.2",
+  "name": "The Ash Slope",
+  "place": "caverns",
+  "hour": "firelight",
+  "music": "caverns, brush and tin",
+  "learn": [],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "path",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [
+     "gale"
+    ],
+    "who": [
+     "joshua"
+    ],
+    "note": "blow the ash off the good rock",
+    "hints": [
+     "There is a road under this. It is only shy.",
+     "Speedy can blow it clean, for a moment."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "3.2F1",
+    "foes": {
+     "clinker": 4
+    },
+    "twist": "they roll downhill, use the hill"
+   },
+   {
+    "k": "puzzle",
+    "kind": "steam",
+    "stage": "learn",
+    "steps": 4,
+    "needs": [
+     "iceBlock"
+    ],
+    "who": [
+     "vanessa",
+     "michael"
+    ],
+    "note": "stop two geysers so the third is stronger",
+    "hints": [
+     "They share one breath, those three.",
+     "Block two. Stand on the third."
+    ]
+   },
+   {
+    "k": "walk",
+    "m": 70
+   },
+   {
+    "k": "ride",
+    "s": 65,
+    "m": 260,
+    "note": "the race up the falling slope"
+   },
+   {
+    "k": "talk",
+    "id": "3.2a"
+   },
+   {
+    "k": "fight",
+    "id": "3.2F2",
+    "foes": {
+     "clinker": 3,
+     "guard": 2
+    },
+    "twist": "a shelf with an edge"
+   },
+   {
+    "k": "walk",
+    "m": 40
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "friend",
+    "id": "clinkerchild"
+   },
+   {
+    "k": "keepsake",
+    "id": "marble"
+   }
+  ],
+  "jobs": {
+   "joshua": "goes up while it comes down",
+   "daniel": "finds the clinker child",
+   "vanessa": "chokes the geysers",
+   "michael": "stands on one"
+  },
+  "checkpoints": [
+   0,
+   1,
+   3,
+   5,
+   7
+  ]
+ },
+ {
+  "id": "3.3",
+  "name": "The Cooling Works",
+  "place": "caverns",
+  "hour": "lamplight and bronze",
+  "music": "caverns, clockwork",
+  "learn": [
+   "cloud"
+  ],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 60
+   },
+   {
+    "k": "puzzle",
+    "kind": "steam",
+    "stage": "practice",
+    "steps": 2,
+    "needs": [
+     "cloud"
+    ],
+    "who": [
+     "daniel",
+     "vanessa"
+    ],
+    "note": "a cloud under a piston",
+    "hints": [
+     "Fire and ice do not get on. That is why it is so useful.",
+     "Daniel and Vanessa, together, under the piston."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "steam",
+    "stage": "mix",
+    "steps": 6,
+    "needs": [
+     "cloud",
+     "frost",
+     "iceBlock",
+     "stay"
+    ],
+    "who": [
+     "daniel",
+     "vanessa",
+     "michael",
+     "joshua"
+    ],
+    "note": "three rooms share one breath",
+    "hints": [
+     "Every pipe that shakes is a pipe that is helping. Which should be helping less?",
+     "Choke the first room once the third is open."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "press",
+    "steps": 2,
+    "needs": [
+     "cloud"
+    ],
+    "who": [
+     "daniel",
+     "vanessa"
+    ],
+    "note": "past the Watcher in a cloud",
+    "hints": [
+     "It only burns what it can see.",
+     "Make a cloud, and stay inside it."
+    ]
+   },
+   {
+    "k": "talk",
+    "id": "3.3a"
+   },
+   {
+    "k": "fight",
+    "id": "3.3F1",
+    "foes": {
+     "guard": 4,
+     "clinker": 2
+    },
+    "twist": "nobody can stand still, chill them and they ring"
+   },
+   {
+    "k": "set",
+    "s": 45,
+    "note": "the works wake"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "keepsake",
+    "id": "whistle"
+   }
+  ],
+  "jobs": {
+   "joshua": "runs between rooms",
+   "daniel": "makes steam with his mother",
+   "vanessa": "chokes the pipes",
+   "michael": "is a plug"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   6
+  ]
+ },
+ {
+  "id": "3.4",
+  "name": "The Runaway Cart",
+  "place": "caverns",
+  "hour": "sparks",
+  "music": "caverns, at a gallop",
+  "learn": [],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "gears",
+    "stage": "mix",
+    "steps": 4,
+    "needs": [
+     "lift",
+     "gale"
+    ],
+    "who": [
+     "michael",
+     "joshua"
+    ],
+    "note": "three turntables, each lever turns two",
+    "hints": [
+     "Every lever moves two of them. Which one do you want to leave alone?",
+     "Set the far rail first."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "3.4a",
+    "s": 18,
+    "note": "the brake"
+   },
+   {
+    "k": "ride",
+    "s": 155,
+    "m": 1500,
+    "note": "timber, fork, gap"
+   },
+   {
+    "k": "fight",
+    "id": "3.4F1",
+    "foes": {
+     "clinker": 4,
+     "runner": 4
+    },
+    "twist": "upside down, one lantern, they hunt by sound"
+   },
+   {
+    "k": "climb",
+    "m": 35,
+    "note": "out through the boiler pipe"
+   },
+   {
+    "k": "talk",
+    "id": "3.4b"
+   },
+   {
+    "k": "walk",
+    "m": 80
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 4
+   },
+   {
+    "k": "keepsake",
+    "id": "brake"
+   }
+  ],
+  "jobs": {
+   "joshua": "leans out to throw the points",
+   "daniel": "stokes and sparks",
+   "vanessa": "lays the rail as they are on it",
+   "michael": "owns the brake, in the sense of holding it"
+  },
+  "checkpoints": [
+   0,
+   1,
+   3,
+   4
+  ]
+ },
+ {
+  "id": "3.5",
+  "name": "The Old Forge",
+  "place": "caverns",
+  "hour": "forge light",
+  "music": "bells",
+  "learn": [
+   "forge"
+  ],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 60
+   },
+   {
+    "k": "explore",
+    "s": 80,
+    "note": "Apprentices' Row: a bell for everything"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "learn",
+    "steps": 2,
+    "needs": [
+     "forge"
+    ],
+    "who": [
+     "daniel",
+     "michael"
+    ],
+    "note": "a rim for the wheel, then the iron seal",
+    "hints": [
+     "Iron is only stubborn when it is cold.",
+     "Daniel heats it. His father hits it. In that order."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "sound",
+    "stage": "practice",
+    "steps": 4,
+    "needs": [
+     "spark",
+     "frost"
+    ],
+    "who": [
+     "daniel",
+     "vanessa"
+    ],
+    "note": "tune four bells by heat and cold",
+    "hints": [
+     "Listen to a hot bell, and then to a cold one.",
+     "You know this tune, Vanessa. You have been humming it since yesterday."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "3.5a",
+    "s": 45,
+    "note": "the nest with five hollows"
+   },
+   {
+    "k": "fight",
+    "id": "3.5F1",
+    "foes": {
+     "bellman": 1,
+     "clinker": 2,
+     "guard": 2
+    },
+    "twist": "every ring brings more"
+   },
+   {
+    "k": "boss",
+    "act": 1,
+    "s": 110,
+    "needs": [
+     "upYouGo",
+     "forge"
+    ],
+    "foes": {
+     "giant": 1
+    },
+    "note": "the Giant, three knots"
+   },
+   {
+    "k": "set",
+    "s": 30,
+    "note": "the festival bell rings again"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "firstbell"
+   },
+   {
+    "k": "keepsake",
+    "id": "glove"
+   }
+  ],
+  "jobs": {
+   "joshua": "goes up the Giant",
+   "daniel": "counts to five",
+   "vanessa": "knows the tune",
+   "michael": "hits it"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "3.6",
+  "name": "The Ember Golem",
+  "place": "caverns",
+  "hour": "white heat to hearth red",
+  "music": "the Golem",
+  "learn": [],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 40
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "press",
+    "steps": 4,
+    "needs": [
+     "iceBlock",
+     "dash"
+    ],
+    "who": [
+     "vanessa",
+     "michael",
+     "joshua"
+    ],
+    "note": "walk in the shade of a melting block",
+    "hints": [
+     "Where is it cool? Only where the light does not reach.",
+     "Push the ice ahead of you and stay behind it, all four."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "3.6a",
+    "s": 20,
+    "note": "he is looking at his hands"
+   },
+   {
+    "k": "boss",
+    "act": 1,
+    "s": 100,
+    "needs": [
+     "frost",
+     "forge"
+    ],
+    "note": "heat waves, manacles"
+   },
+   {
+    "k": "boss",
+    "act": 2,
+    "s": 125,
+    "needs": [
+     "cloud",
+     "gale"
+    ],
+    "note": "round the lake, three vents, three knots"
+   },
+   {
+    "k": "boss",
+    "act": 3,
+    "s": 60,
+    "needs": [],
+    "note": "breathe with him"
+   },
+   {
+    "k": "scene",
+    "id": "3.6b",
+    "s": 60,
+    "note": "only warm now; lessons; Renee's news"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 1
+   }
+  ],
+  "jobs": {
+   "joshua": "glides between the slabs",
+   "daniel": "sits down and breathes",
+   "vanessa": "keeps four people behind one pillar",
+   "michael": "breaks the manacles without breaking the wrist"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "3.7",
+  "name": "The Song in the Dark",
+  "place": "caverns",
+  "hour": "none, then one star",
+  "music": "none, then the song",
+  "learn": [
+   "greatFlame"
+  ],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "3.7a",
+    "s": 35,
+    "note": "one light left"
+   },
+   {
+    "k": "walk",
+    "m": 60,
+    "note": "Daniel leads the chain"
+   },
+   {
+    "k": "puzzle",
+    "kind": "sound",
+    "stage": "mix",
+    "steps": 4,
+    "needs": [
+     "holdHands"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "see by sound, follow the humming",
+    "hints": [
+     "Close your eyes, everybody. It makes no difference, and it helps.",
+     "Tap the lantern, Daniel. Then listen for who answers."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "mix",
+    "steps": 3,
+    "needs": [
+     "littleSun"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "cover the light when the thread stirs",
+    "hints": [
+     "It is looking for your light.",
+     "Cover it. You know the way. You have just seen it."
+    ]
+   },
+   {
+    "k": "walk",
+    "m": 25,
+    "note": "the crack in the rock, alone, singing"
+   },
+   {
+    "k": "scene",
+    "id": "3.7b",
+    "s": 55,
+    "note": "Ember hatches"
+   },
+   {
+    "k": "puzzle",
+    "kind": "light",
+    "stage": "mix",
+    "steps": 2,
+    "needs": [
+     "greatFlame"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "light the painted cavern",
+    "hints": [
+     "She would like to help. Stand back a little.",
+     "Hold the hatchling's button, Daniel. All of it."
+    ]
+   },
+   {
+    "k": "rest",
+    "id": "3.7c",
+    "s": 100,
+    "note": "camp, 'what if nobody comes'"
+   },
+   {
+    "k": "scene",
+    "id": "i3",
+    "s": 75,
+    "note": "at the castle: Practice"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "left"
+   },
+   {
+    "k": "keepsake",
+    "id": "papercrown"
+   }
+  ],
+  "jobs": {
+   "joshua": "holds his brother's hand, not the other way round",
+   "daniel": "goes first",
+   "vanessa": "lets go of him",
+   "michael": "lets go of him, second"
+  },
+  "checkpoints": [
+   0,
+   3,
+   4,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "id": "4.1",
+  "name": "First Snow",
+  "place": "frostpeak",
+  "hour": "white noon, then nothing",
+  "music": "frost, bright",
+  "learn": [],
+  "beats": [
+   {
+    "k": "set",
+    "s": 75,
+    "note": "the snowball fight, playable"
+   },
+   {
+    "k": "scene",
+    "id": "4.1a",
+    "s": 20,
+    "note": "the cloud comes down"
+   },
+   {
+    "k": "puzzle",
+    "kind": "path",
+    "stage": "press",
+    "steps": 4,
+    "needs": [],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "flags, then howls",
+    "hints": [
+     "You have friends up here. Listen.",
+     "Walk toward the howl, and wait when it stops."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "4.1F1",
+    "foes": {
+     "snowling": 7
+    },
+    "twist": "the drifts are giggling, warm them out"
+   },
+   {
+    "k": "puzzle",
+    "kind": "climb",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [
+     "lift",
+     "upYouGo"
+    ],
+    "who": [
+     "michael",
+     "joshua"
+    ],
+    "note": "dig in, up through the house, out of the chimney",
+    "hints": [
+     "There is a door under there. Michael has a very good shovel.",
+     "Up through the roof. Somebody small first."
+    ]
+   },
+   {
+    "k": "explore",
+    "s": 90,
+    "note": "Chimney Street, three buried houses"
+   },
+   {
+    "k": "talk",
+    "id": "4.1b"
+   },
+   {
+    "k": "walk",
+    "m": 140,
+    "note": "the ridge, the hall far above"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "garden"
+   },
+   {
+    "k": "keepsake",
+    "id": "mitten"
+   }
+  ],
+  "jobs": {
+   "joshua": "starts the snowball fight",
+   "daniel": "finds the giggling ones",
+   "vanessa": "wins it",
+   "michael": "digs"
+  },
+  "checkpoints": [
+   0,
+   1,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "4.2",
+  "name": "The Skating River",
+  "place": "frostpeak",
+  "hour": "afternoon, blue ice",
+  "music": "frost, waltz at speed",
+  "learn": [
+   "skate"
+  ],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [
+     "skate"
+    ],
+    "who": [
+     "vanessa",
+     "joshua"
+    ],
+    "note": "first ribbon, a wall, a loop",
+    "hints": [
+     "She draws the road. He is the horse.",
+     "Vanessa and Joshua together, and do not brake."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "mix",
+    "steps": 3,
+    "needs": [
+     "dash"
+    ],
+    "who": [
+     "joshua"
+    ],
+    "note": "the key across thin ice",
+    "hints": [
+     "Somebody light, on tiptoe.",
+     "Go gently out, and do not go gently back."
+    ]
+   },
+   {
+    "k": "talk",
+    "id": "4.2a"
+   },
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [
+     "iceBlock"
+    ],
+    "who": [
+     "vanessa",
+     "michael"
+    ],
+    "note": "curling, one block knocks another onto the plate",
+    "hints": [
+     "You do not need to put it there. You need to send something that will.",
+     "Off the wall, into the other one."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "4.2F1",
+    "foes": {
+     "runner": 7,
+     "archer": 2
+    },
+    "twist": "everyone is moving at the speed of the river"
+   },
+   {
+    "k": "gate",
+    "needs": [
+     "greatFlame"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "thaw the river gate"
+   },
+   {
+    "k": "ride",
+    "s": 95,
+    "m": 1100,
+    "note": "the river run"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 4
+   },
+   {
+    "k": "keepsake",
+    "id": "dancecard"
+   }
+  ],
+  "jobs": {
+   "joshua": "pulls",
+   "daniel": "thaws the gate and keeps score",
+   "vanessa": "lays the ribbon and laughs",
+   "michael": "curls, competitively"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "4.3",
+  "name": "Keep the Flame",
+  "place": "frostpeak",
+  "hour": "storm, night",
+  "music": "frost, two notes",
+  "learn": [],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "flame",
+    "stage": "press",
+    "steps": 3,
+    "needs": [
+     "frost",
+     "crawl"
+    ],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "to the first and second braziers, everyone with a job",
+    "hints": [
+     "Keep it out of the wind. Keep each other out of the wind.",
+     "Walls to rest behind, Vanessa. Joshua, find the next one."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "4.3F1",
+    "foes": {
+     "moths": 5
+    },
+    "twist": "stand round the light and face outward"
+   },
+   {
+    "k": "walk",
+    "m": 90,
+    "note": "he stumbles"
+   },
+   {
+    "k": "scene",
+    "id": "4.3a",
+    "s": 25,
+    "note": "she takes Daniel from him"
+   },
+   {
+    "k": "puzzle",
+    "kind": "sound",
+    "stage": "press",
+    "steps": 3,
+    "needs": [
+     "iceBlock",
+     "frost"
+    ],
+    "who": [
+     "vanessa",
+     "joshua"
+    ],
+    "note": "the organ pass: stop the pipe that blows you out",
+    "hints": [
+     "Every gust has its own note. Which one puts you out?",
+     "Ice in the low pipe. Then run while it is dumb."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "flame",
+    "stage": "mix",
+    "steps": 3,
+    "needs": [
+     "forge",
+     "frost"
+    ],
+    "who": [
+     "daniel",
+     "michael",
+     "vanessa"
+    ],
+    "note": "the wet brazier",
+    "hints": [
+     "Wet stone will not take a flame. Hot stone will.",
+     "Daniel and his father. Then the lantern."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "4.3F2",
+    "foes": {
+     "snowling": 5,
+     "moths": 3
+    },
+    "twist": "protect the lamp while it dries"
+   },
+   {
+    "k": "set",
+    "s": 40,
+    "note": "the beacons answer"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 2
+   },
+   {
+    "k": "keepsake",
+    "id": "flask"
+   }
+  ],
+  "jobs": {
+   "joshua": "goes ahead and always comes back",
+   "daniel": "holds the flame",
+   "vanessa": "makes the shelter, and takes the weight",
+   "michael": "is the wall, until he is not"
+  },
+  "checkpoints": [
+   0,
+   1,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "4.35",
+  "name": "The Visitor",
+  "place": "frostpeak",
+  "hour": "blue night, five fires",
+  "music": "none, then the Dragon at full size, then none",
+  "learn": [],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 50,
+    "note": "in out of the storm"
+   },
+   {
+    "k": "set",
+    "s": 35,
+    "note": "the beacons wink; she lands on the roof"
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "press",
+    "steps": 5,
+    "needs": [
+     "frost",
+     "holdHands"
+    ],
+    "who": [
+     "vanessa",
+     "joshua",
+     "daniel",
+     "michael"
+    ],
+    "note": "a hundred windows and one eye",
+    "hints": [
+     "She can only look through one at a time.",
+     "Frost the window. Then go to the next pillar."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "4.35a",
+    "s": 45,
+    "note": "good evening"
+   },
+   {
+    "k": "ride",
+    "s": 70,
+    "m": 330,
+    "note": "the gallery run, windows going in behind"
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "mix",
+    "steps": 3,
+    "needs": [],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "the claw in the cellar",
+    "hints": [
+     "She cannot see in here. She is listening.",
+     "Move when it moves. Stop when it stops."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "4.35b",
+    "s": 45,
+    "note": "the mitten"
+   }
+  ],
+  "extras": [],
+  "jobs": {
+   "joshua": "holds a dragon's mouth shut",
+   "daniel": "covers the lantern, and has a hiccuping friend",
+   "vanessa": "frosts the windows, and listens to what was said",
+   "michael": "is the last one down the hole"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "4.4",
+  "name": "The Ice Hall",
+  "place": "frostpeak",
+  "hour": "blue dusk, then aurora",
+  "music": "the Lantern Song as a waltz",
+  "learn": [],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 50
+   },
+   {
+    "k": "scene",
+    "id": "4.4a",
+    "s": 45,
+    "note": "the frieze, the shut gate"
+   },
+   {
+    "k": "puzzle",
+    "kind": "light",
+    "stage": "mix",
+    "steps": 5,
+    "needs": [
+     "iceBlock"
+    ],
+    "who": [
+     "vanessa",
+     "michael"
+    ],
+    "note": "turn and spread three aurora beams",
+    "hints": [
+     "Ice bends light. Clear ice, cloudy ice, two different ways.",
+     "Turn the first with a clear block. Spread it with a cloudy one."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "sound",
+    "stage": "mix",
+    "steps": 3,
+    "needs": [],
+    "who": [
+     "vanessa",
+     "michael"
+    ],
+    "note": "the dance",
+    "hints": [
+     "Put your hand on his shoulder. It will come back to you.",
+     "Follow the lit steps, in time."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "4.4F1",
+    "foes": {
+     "guard": 4,
+     "weaver": 2
+    },
+    "twist": "they fight in time with the music"
+   },
+   {
+    "k": "talk",
+    "id": "4.4b"
+   },
+   {
+    "k": "climb",
+    "m": 25
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "dance"
+   },
+   {
+    "k": "keepsake",
+    "id": "thumbharp"
+   }
+  ],
+  "jobs": {
+   "joshua": "groans",
+   "daniel": "asks why the gate is shut in that one",
+   "vanessa": "remembers the steps",
+   "michael": "remembers something else"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "4.5",
+  "name": "The Great Sledge",
+  "place": "frostpeak",
+  "hour": "moonlight",
+  "music": "frost, full gallop",
+  "learn": [],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "mix",
+    "steps": 5,
+    "needs": [
+     "forge",
+     "iceBlock",
+     "lift"
+    ],
+    "who": [
+     "daniel",
+     "michael",
+     "vanessa",
+     "joshua"
+    ],
+    "note": "build one good sledge out of six",
+    "hints": [
+     "Six sledges. What does each of them still have?",
+     "Mend the runner, then sit where the nose comes up."
+    ]
+   },
+   {
+    "k": "ride",
+    "s": 170,
+    "m": 2100,
+    "note": "trees, field, edge"
+   },
+   {
+    "k": "fight",
+    "id": "4.5F1",
+    "foes": {
+     "rider": 2,
+     "snowling": 3
+    },
+    "twist": "stand in front of something solid, then do not"
+   },
+   {
+    "k": "talk",
+    "id": "4.5a"
+   },
+   {
+    "k": "walk",
+    "m": 110,
+    "note": "the quiet, and a bell"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 4
+   },
+   {
+    "k": "friend",
+    "id": "upsidedown"
+   }
+  ],
+  "jobs": {
+   "joshua": "leans",
+   "daniel": "calls the Riders",
+   "vanessa": "builds the ramp as they reach it",
+   "michael": "steers, and this time he really does"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "id": "4.6",
+  "name": "The Yeti Who Wanted Quiet",
+  "place": "frostpeak",
+  "hour": "after midnight",
+  "music": "a bell, and then nothing",
+  "learn": [],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 40
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "press",
+    "steps": 3,
+    "needs": [
+     "holdHands"
+    ],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "the listening wood",
+    "hints": [
+     "Watch the ring under your feet. That is how loud you are.",
+     "Four people holding hands have one set of footsteps."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "4.6a",
+    "s": 25,
+    "note": "hands over his ears"
+   },
+   {
+    "k": "boss",
+    "act": 1,
+    "s": 105,
+    "needs": [
+     "iceBlock",
+     "frost"
+    ],
+    "note": "noise draws the storm"
+   },
+   {
+    "k": "boss",
+    "act": 2,
+    "s": 120,
+    "needs": [
+     "frost",
+     "upYouGo",
+     "greatFlame"
+    ],
+    "note": "freeze the clapper, climb"
+   },
+   {
+    "k": "boss",
+    "act": 3,
+    "s": 45,
+    "needs": [],
+    "note": "take your hands off the controls"
+   },
+   {
+    "k": "scene",
+    "id": "4.6b",
+    "s": 60,
+    "note": "the rake; lessons; the Keeper, faint"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 1
+   }
+  ],
+  "jobs": {
+   "joshua": "makes a noise somewhere else",
+   "daniel": "is given the rake",
+   "vanessa": "sits down beside him",
+   "michael": "catches the last chain so that it does not clang"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "4.7",
+  "name": "The Quiet Egg",
+  "place": "frostpeak",
+  "hour": "deep night, aurora, dawn",
+  "music": "egg, voice alone, then hatchling",
+  "learn": [
+   "greatFreeze"
+  ],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 90,
+    "note": "single file"
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "mix",
+    "steps": 4,
+    "needs": [
+     "icePath",
+     "frost"
+    ],
+    "who": [
+     "vanessa"
+    ],
+    "note": "up through the ring of wind",
+    "hints": [
+     "It is only a storm. You have two small boys.",
+     "A wall to rest behind. A path to the next one."
+    ]
+   },
+   {
+    "k": "set",
+    "s": 45,
+    "note": "'Not this one'"
+   },
+   {
+    "k": "scene",
+    "id": "4.7a",
+    "s": 55,
+    "note": "Frosty hatches"
+   },
+   {
+    "k": "scene",
+    "id": "4.7b",
+    "s": 85,
+    "note": "the Keeper tells Joshua"
+   },
+   {
+    "k": "puzzle",
+    "kind": "water",
+    "stage": "mix",
+    "steps": 2,
+    "needs": [
+     "greatFreeze"
+    ],
+    "who": [
+     "vanessa"
+    ],
+    "note": "stop the falling snow to climb it",
+    "hints": [
+     "She can stop a river, if you ask her nicely.",
+     "Hold the hatchling's button. Then climb."
+    ]
+   },
+   {
+    "k": "ride",
+    "s": 80,
+    "m": 900,
+    "note": "the bridge of ice across the sky"
+   },
+   {
+    "k": "scene",
+    "id": "i4",
+    "s": 80,
+    "note": "at the castle: Again"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "stone",
+    "id": "nightoffive"
+   }
+  ],
+  "jobs": {
+   "joshua": "asks, and listens",
+   "daniel": "announces that Mommy has a dragon",
+   "vanessa": "stands up",
+   "michael": "holds the boys, and watches his wife walk into a storm"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "5.1",
+  "name": "The Broken Road",
+  "place": "craglands",
+  "hour": "day 5, red early sun",
+  "music": "crag, war drums far off",
+  "learn": [],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "5.1a",
+    "s": 25,
+    "note": "three hundred, facing the wrong way"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "mix",
+    "steps": 4,
+    "needs": [
+     "cloud",
+     "iceBlock"
+    ],
+    "who": [
+     "daniel",
+     "vanessa",
+     "michael",
+     "joshua"
+    ],
+    "note": "past the army: quiet, clever or loud",
+    "hints": [
+     "They wake when they are touched. What is under the road?",
+     "A cloud to cross in, or a block to send first."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "5.1F1",
+    "foes": {
+     "guard": 3,
+     "archer": 3,
+     "runner": 3
+    },
+    "twist": "one rank at a time, choose which"
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "press",
+    "steps": 2,
+    "needs": [
+     "greatFreeze"
+    ],
+    "who": [
+     "vanessa"
+    ],
+    "note": "the chasm, a bridge of frozen spray",
+    "hints": [
+     "Frosty could stop that whole river, for a moment.",
+     "Freeze, run, wait on the pier, freeze again."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "5.1F2",
+    "foes": {
+     "runner": 6,
+     "guard": 4,
+     "rider": 1
+    },
+    "twist": "hold the gatehouse, load the catapults"
+   },
+   {
+    "k": "scene",
+    "id": "5.1b",
+    "s": 18,
+    "note": "the sandwich"
+   },
+   {
+    "k": "explore",
+    "s": 100,
+    "note": "the city square: three dark lamps, eleven streets, nobody"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 3
+   },
+   {
+    "k": "keepsake",
+    "id": "drum"
+   }
+  ],
+  "jobs": {
+   "joshua": "goes for the windlass",
+   "daniel": "makes the cloud",
+   "vanessa": "freezes a river in the air",
+   "michael": "loads catapults and loses his lunch"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "5.2",
+  "name": "The Lamp Tower",
+  "place": "craglands",
+  "hour": "morning gold in dust",
+  "music": "crag, glass",
+  "learn": [],
+  "beats": [
+   {
+    "k": "fight",
+    "id": "5.2F1",
+    "foes": {
+     "ledgeling": 4
+    },
+    "twist": "stone when watched, look two ways"
+   },
+   {
+    "k": "puzzle",
+    "kind": "light",
+    "stage": "mix",
+    "steps": 5,
+    "needs": [
+     "lift"
+    ],
+    "who": [
+     "michael",
+     "joshua"
+    ],
+    "note": "bring one beam down four floors",
+    "hints": [
+     "There is only one beam. Where was it going before the mirrors moved?",
+     "Start at the top. Turn each mirror to face the next."
+    ]
+   },
+   {
+    "k": "climb",
+    "m": 45
+   },
+   {
+    "k": "puzzle",
+    "kind": "light",
+    "stage": "press",
+    "steps": 3,
+    "needs": [
+     "iceBlock",
+     "greatFlame"
+    ],
+    "who": [
+     "vanessa",
+     "daniel"
+    ],
+    "note": "a lens of ice, three far lamps",
+    "hints": [
+     "The lens is gone. What else is clear?",
+     "Ice for the lens. Then all of Ember's fire, at the mirror."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "5.2F2",
+    "foes": {
+     "ledgeling": 5,
+     "weaver": 1
+    },
+    "twist": "the great beam sweeps, and it is on your side"
+   },
+   {
+    "k": "set",
+    "s": 35,
+    "note": "the beam goes out over the city"
+   },
+   {
+    "k": "talk",
+    "id": "5.2a"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 2
+   },
+   {
+    "k": "stone",
+    "id": "watchcity"
+   },
+   {
+    "k": "keepsake",
+    "id": "fireflies"
+   }
+  ],
+  "jobs": {
+   "joshua": "looks one way",
+   "daniel": "lights the great lamp, and looks the other",
+   "vanessa": "is the lens",
+   "michael": "turns mirrors his own size"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "5.3",
+  "name": "The Bell Tower",
+  "place": "craglands",
+  "hour": "midday, through a clock face",
+  "music": "crag, ticking",
+  "learn": [],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "gears",
+    "stage": "press",
+    "steps": 4,
+    "needs": [
+     "windRun",
+     "greatFreeze"
+    ],
+    "who": [
+     "joshua",
+     "vanessa"
+    ],
+    "note": "up through a working clock",
+    "hints": [
+     "Ride it. Do not fight it.",
+     "Frosty can stop the clock, but only for a moment."
+    ]
+   },
+   {
+    "k": "climb",
+    "m": 60
+   },
+   {
+    "k": "fight",
+    "id": "5.3F1",
+    "foes": {
+     "choir": 1,
+     "bellman": 1,
+     "guard": 2
+    },
+    "twist": "break the harmony in order, and do not listen"
+   },
+   {
+    "k": "puzzle",
+    "kind": "sound",
+    "stage": "press",
+    "steps": 4,
+    "needs": [
+     "stay"
+    ],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "four bells, four people",
+    "hints": [
+     "Too far for one. How many of you are there?",
+     "One of you to each bell. She knows the order."
+    ]
+   },
+   {
+    "k": "set",
+    "s": 25,
+    "note": "somebody hums along"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 2
+   },
+   {
+    "k": "keepsake",
+    "id": "fork"
+   }
+  ],
+  "jobs": {
+   "joshua": "rides the pendulum",
+   "daniel": "covers his ears and shouts",
+   "vanessa": "freezes the clock",
+   "michael": "rings the bell nobody else can move"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "id": "5.35",
+  "name": "The Small Black Dragon",
+  "place": "craglands",
+  "hour": "a drawing of night",
+  "music": "one music-box note, and wind",
+  "learn": [],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 40,
+    "note": "behind the clock face, out of the wind"
+   },
+   {
+    "k": "scene",
+    "id": "5.35a",
+    "s": 35,
+    "note": "thirty years of drawings"
+   },
+   {
+    "k": "set",
+    "s": 75,
+    "note": "the drawing moves: down the mountain toward the light"
+   },
+   {
+    "k": "set",
+    "s": 70,
+    "note": "the woods, where everybody has somebody"
+   },
+   {
+    "k": "puzzle",
+    "kind": "flame",
+    "stage": "press",
+    "steps": 3,
+    "needs": [],
+    "note": "a lantern of her own, carried through wind",
+    "hints": [
+     "(no words: her wing lifts a little on the windy side)",
+     "(no words: the button that spreads the wing glows)"
+    ]
+   },
+   {
+    "k": "set",
+    "s": 95,
+    "note": "the gate"
+   },
+   {
+    "k": "scene",
+    "id": "5.35b",
+    "s": 40,
+    "note": "nobody asked her"
+   }
+  ],
+  "extras": [
+   {
+    "k": "stone",
+    "id": "smalldragon"
+   }
+  ],
+  "jobs": {
+   "joshua": "asks who that is",
+   "daniel": "finds the drawings, because they are at his height",
+   "vanessa": "says what nobody wants to",
+   "michael": "recognizes the window"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "5.4",
+  "name": "The Weighing House",
+  "place": "craglands",
+  "hour": "afternoon, light from below",
+  "music": "crag, one low string",
+  "learn": [],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "mix",
+    "steps": 4,
+    "needs": [
+     "iceBlock",
+     "stay"
+    ],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "a floor that balances",
+    "hints": [
+     "Everybody weighs something. Even you, Daniel.",
+     "Michael one side. Everyone else the other."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "press",
+    "steps": 4,
+    "needs": [
+     "lift",
+     "iceBlock"
+    ],
+    "who": [
+     "michael",
+     "vanessa"
+    ],
+    "note": "three scales, by thinking",
+    "hints": [
+     "Three, two, one, one. And ice is four, until it is not.",
+     "Count the dragon."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "5.4F1",
+    "foes": {
+     "guard": 4,
+     "clinker": 3
+    },
+    "twist": "tip them off"
+   },
+   {
+    "k": "fight",
+    "id": "5.4F2",
+    "foes": {
+     "rider": 1,
+     "guard": 2,
+     "runner": 3
+    },
+    "twist": "the floor leans toward the most feet"
+   },
+   {
+    "k": "set",
+    "s": 80,
+    "note": "'I haven't got it'"
+   },
+   {
+    "k": "scene",
+    "id": "5.4a",
+    "s": 40,
+    "note": "on the floor, afterward"
+   },
+   {
+    "k": "walk",
+    "m": 70
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 2
+   },
+   {
+    "k": "friend",
+    "id": "sleepyledgeling"
+   },
+   {
+    "k": "keepsake",
+    "id": "weight"
+   }
+  ],
+  "jobs": {
+   "joshua": "brings the chain",
+   "daniel": "sets the rivet",
+   "vanessa": "puts ice under the beam",
+   "michael": "asks"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "5.5",
+  "name": "The Mirror Court",
+  "place": "craglands",
+  "hour": "late afternoon on black water",
+  "music": "the family theme, backward",
+  "learn": [],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "5.5a",
+    "s": 30,
+    "note": "he waits at the door; the other family"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "press",
+    "steps": 4,
+    "needs": [
+     "dash"
+    ],
+    "who": [
+     "joshua",
+     "daniel"
+    ],
+    "note": "your reflection stands where you cannot",
+    "hints": [
+     "It goes where you go, the other way about.",
+     "Walk left, so that it walks right, onto the plate."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "mix",
+    "steps": 5,
+    "needs": [
+     "dash"
+    ],
+    "who": [
+     "joshua",
+     "vanessa",
+     "michael"
+    ],
+    "note": "the second court: the reflections are ten seconds late",
+    "hints": [
+     "That is you, ten seconds ago. What do you wish you had been doing?",
+     "Stand on the plate and count to ten. Then go to the door."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "5.5F1",
+    "foes": {
+     "twin": 4
+    },
+    "twist": "they have your gifts and not each other"
+   },
+   {
+    "k": "scene",
+    "id": "5.5b",
+    "s": 35,
+    "note": "they reach"
+   },
+   {
+    "k": "walk",
+    "m": 60
+   },
+   {
+    "k": "talk",
+    "id": "5.5c"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 2
+   },
+   {
+    "k": "keepsake",
+    "id": "handmirror"
+   }
+  ],
+  "jobs": {
+   "joshua": "waits",
+   "daniel": "waves at himself",
+   "vanessa": "understands who made them",
+   "michael": "fights the man he was this morning"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "id": "5.55",
+  "name": "Three Hundred",
+  "place": "craglands",
+  "hour": "last sun and storm",
+  "music": "everything, and then nothing",
+  "learn": [],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "5.55a",
+    "s": 25,
+    "note": "they have turned around"
+   },
+   {
+    "k": "fight",
+    "id": "5.55F1",
+    "foes": {
+     "guard": 7,
+     "runner": 8,
+     "archer": 3,
+     "weaver": 1
+    },
+    "twist": "there are too many, and that is the point"
+   },
+   {
+    "k": "ride",
+    "s": 75,
+    "m": 600,
+    "note": "on the Bear, down the avenue"
+   },
+   {
+    "k": "fight",
+    "id": "5.55F2",
+    "foes": {
+     "archer": 6,
+     "ledgeling": 2,
+     "bellman": 1
+    },
+    "twist": "Old Vine puts you where they are"
+   },
+   {
+    "k": "fight",
+    "id": "5.55F3",
+    "foes": {
+     "rider": 3,
+     "guard": 4
+    },
+    "twist": "the street is on your side"
+   },
+   {
+    "k": "set",
+    "s": 45,
+    "note": "snow"
+   },
+   {
+    "k": "scene",
+    "id": "5.55b",
+    "s": 35,
+    "note": "four friends of his"
+   }
+  ],
+  "extras": [],
+  "jobs": {
+   "joshua": "steers a Bear",
+   "daniel": "lights the Golem's hands",
+   "vanessa": "tells Old Vine how tight",
+   "michael": "holds the last side of the fountain"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "5.6",
+  "name": "The Long Watch",
+  "place": "craglands",
+  "hour": "dusk, storm",
+  "music": "the Gargoyle",
+  "learn": [],
+  "beats": [
+   {
+    "k": "boss",
+    "act": 1,
+    "s": 110,
+    "needs": [
+     "upYouGo",
+     "windRun"
+    ],
+    "note": "the stair, the beam"
+   },
+   {
+    "k": "scene",
+    "id": "5.6a",
+    "s": 15,
+    "note": "he salutes"
+   },
+   {
+    "k": "boss",
+    "act": 2,
+    "s": 135,
+    "needs": [
+     "forge",
+     "gale",
+     "greatFlame"
+    ],
+    "note": "the wall, pairs only"
+   },
+   {
+    "k": "boss",
+    "act": 3,
+    "s": 50,
+    "needs": [],
+    "note": "take the watch"
+   },
+   {
+    "k": "scene",
+    "id": "5.6b",
+    "s": 60,
+    "note": "he sits; lessons; the sandwich"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 1
+   }
+  ],
+  "jobs": {
+   "joshua": "rides him",
+   "daniel": "holds the north corner, very straight",
+   "vanessa": "holds the east",
+   "michael": "relieves him"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "id": "5.7",
+  "name": "The Purple Egg",
+  "place": "craglands",
+  "hour": "evening",
+  "music": "egg, hatchling, then nothing",
+  "learn": [
+   "mightyPush"
+  ],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "split",
+    "stage": "press",
+    "steps": 3,
+    "needs": [
+     "greatFlame",
+     "greatFreeze",
+     "gale"
+    ],
+    "who": [
+     "daniel",
+     "vanessa",
+     "joshua"
+    ],
+    "note": "three doors, three hatchlings",
+    "hints": [
+     "Each door wants somebody different. They are all very keen.",
+     "Fire, then ice, then wind."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "5.7F1",
+    "foes": {
+     "weaver": 3,
+     "guard": 3,
+     "moths": 2
+    },
+    "twist": "four walls, four jobs, hold until he hatches"
+   },
+   {
+    "k": "scene",
+    "id": "5.7a",
+    "s": 55,
+    "note": "Samson hatches"
+   },
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "mix",
+    "steps": 2,
+    "needs": [
+     "mightyPush"
+    ],
+    "who": [
+     "michael"
+    ],
+    "note": "out through the walls",
+    "hints": [
+     "He is leaning on it, Michael. I think that is an offer.",
+     "Hold the hatchling's button, and walk."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "5.7F2",
+    "foes": {
+     "guard": 4,
+     "archer": 2,
+     "bellman": 1
+    },
+    "twist": "every wall that goes down has somebody behind it"
+   },
+   {
+    "k": "scene",
+    "id": "5.7b",
+    "s": 40,
+    "note": "no candle"
+   },
+   {
+    "k": "ride",
+    "s": 60,
+    "m": 800,
+    "note": "home, at a run"
+   },
+   {
+    "k": "scene",
+    "id": "i5",
+    "s": 70,
+    "note": "at the castle: The Door"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 2
+   },
+   {
+    "k": "stone",
+    "id": "gargoyle"
+   }
+  ],
+  "jobs": {
+   "joshua": "opens the wind door",
+   "daniel": "counts the windows",
+   "vanessa": "counts dragons",
+   "michael": "is not making a joke"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "6.1",
+  "name": "Home Again",
+  "place": "beneath",
+  "hour": "night, moon",
+  "music": "the family theme on a music box, one note wrong",
+  "learn": [],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "6.1a",
+    "s": 70,
+    "note": "Renee on the step"
+   },
+   {
+    "k": "gate",
+    "needs": [
+     "crawl"
+    ],
+    "who": [
+     "daniel"
+    ],
+    "note": "through the cat door, the bar"
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "mix",
+    "steps": 5,
+    "needs": [],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "belong: do what the household does",
+    "hints": [
+     "They are not looking for you. They are looking for anybody who does not belong.",
+     "Take a tray. Walk slowly. Bow when he bows."
+    ]
+   },
+   {
+    "k": "explore",
+    "s": 110,
+    "note": "your own house: the kitchen, the portraits, the schoolroom"
+   },
+   {
+    "k": "walk",
+    "m": 90,
+    "note": "the gallery, the window seat"
+   },
+   {
+    "k": "scene",
+    "id": "6.1b",
+    "s": 45,
+    "note": "the wrong tune, and the right one"
+   },
+   {
+    "k": "scene",
+    "id": "6.1c",
+    "s": 20,
+    "note": "'You said you checked'"
+   },
+   {
+    "k": "rest",
+    "id": "6.1d",
+    "s": 130,
+    "note": "the last camp"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 2
+   }
+  ],
+  "jobs": {
+   "joshua": "cannot walk slowly, and has to",
+   "daniel": "goes through the cat door and knows about the trapdoor",
+   "vanessa": "corrects the tune",
+   "michael": "lifts the bar"
+  },
+  "checkpoints": [
+   0,
+   1,
+   3,
+   4,
+   6
+  ]
+ },
+ {
+  "id": "6.2",
+  "name": "The Stone Gate",
+  "place": "beneath",
+  "hour": "four small lights",
+  "music": "beneath, stone",
+  "learn": [],
+  "beats": [
+   {
+    "k": "climb",
+    "m": 50,
+    "note": "down the old stair"
+   },
+   {
+    "k": "fight",
+    "id": "6.2F1",
+    "foes": {
+     "guard": 3,
+     "archer": 1
+    },
+    "twist": "on a stair, whoever is higher wins"
+   },
+   {
+    "k": "puzzle",
+    "kind": "gears",
+    "stage": "mix",
+    "steps": 5,
+    "needs": [
+     "lift",
+     "frost",
+     "spark",
+     "mightyPush"
+    ],
+    "who": [
+     "michael",
+     "vanessa",
+     "daniel",
+     "joshua"
+    ],
+    "note": "two discs, each turns while the other is held",
+    "hints": [
+     "Hot things swell, cold things shrink. That is most of engineering.",
+     "Cold for the ring, heat for the hub, then Samson."
+    ]
+   },
+   {
+    "k": "talk",
+    "id": "6.2a"
+   },
+   {
+    "k": "boss",
+    "act": 1,
+    "s": 130,
+    "needs": [
+     "upYouGo",
+     "forge"
+    ],
+    "foes": {
+     "giant": 2
+    },
+    "note": "two Giants, let them hit each other"
+   },
+   {
+    "k": "walk",
+    "m": 110
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 1
+   },
+   {
+    "k": "stone",
+    "id": "emptynest"
+   }
+  ],
+  "jobs": {
+   "joshua": "spins the governor",
+   "daniel": "finds the claw marks at his own height",
+   "vanessa": "shrinks the ring",
+   "michael": "pushes, with Samson"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "6.3",
+  "name": "The Black River",
+  "place": "beneath",
+  "hour": "violet",
+  "music": "beneath, water and voices",
+  "learn": [],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "water",
+    "stage": "press",
+    "steps": 3,
+    "needs": [
+     "iceBlock",
+     "frost"
+    ],
+    "who": [
+     "vanessa",
+     "michael"
+    ],
+    "note": "build and launch the raft",
+    "hints": [
+     "Doors float. So does ice.",
+     "Ice under the corners, then push off."
+    ]
+   },
+   {
+    "k": "ride",
+    "s": 110,
+    "m": 420,
+    "note": "drifting under the dreams, steering with ice"
+   },
+   {
+    "k": "talk",
+    "id": "6.3a"
+   },
+   {
+    "k": "puzzle",
+    "kind": "water",
+    "stage": "mix",
+    "steps": 4,
+    "needs": [
+     "greatFreeze",
+     "stay"
+    ],
+    "who": [
+     "vanessa",
+     "joshua"
+    ],
+    "note": "stop the river, walk to the sluice, change its mind",
+    "hints": [
+     "For eight seconds it is a road.",
+     "Freeze it, run to the gate, and be back before it remembers."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "6.3F1",
+    "foes": {
+     "archer": 4,
+     "moths": 3
+    },
+    "twist": "everybody has a side of the raft"
+   },
+   {
+    "k": "ride",
+    "s": 60,
+    "m": 500,
+    "note": "rapids"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 2
+   },
+   {
+    "k": "stone",
+    "id": "renee"
+   },
+   {
+    "k": "keepsake",
+    "id": "musicbox"
+   }
+  ],
+  "jobs": {
+   "joshua": "runs on the river",
+   "daniel": "keeps the lantern alight in the middle",
+   "vanessa": "steers with ice",
+   "michael": "poles, and listens to the dreams"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "6.4",
+  "name": "The Room of Five Chairs",
+  "place": "beneath",
+  "hour": "lantern light",
+  "music": "none; then one held note",
+  "learn": [],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 50,
+    "note": "the low door"
+   },
+   {
+    "k": "explore",
+    "s": 170,
+    "note": "the cups, the list, the blanket, the drawings, the shell"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "mix",
+    "steps": 3,
+    "needs": [],
+    "who": [
+     "joshua",
+     "daniel",
+     "vanessa",
+     "michael"
+    ],
+    "note": "sit down at her table",
+    "hints": [
+     "What does she want everybody to do?",
+     "Five chairs. Sit down, all of you. The fifth is not for you."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "6.4a",
+    "s": 75,
+    "note": "what Michael saw"
+   },
+   {
+    "k": "walk",
+    "m": 60,
+    "note": "humming, close now"
+   }
+  ],
+  "extras": [
+   {
+    "k": "berries",
+    "n": 1
+   },
+   {
+    "k": "stone",
+    "id": "stayed"
+   }
+  ],
+  "jobs": {
+   "joshua": "says 'you could tell her'",
+   "daniel": "finds his blanket and the shell",
+   "vanessa": "reads the list, and has to sit down",
+   "michael": "tells them"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "id": "6.5",
+  "name": "The Closing Doors",
+  "place": "beneath",
+  "hour": "no light but yours",
+  "music": "every theme so far, at a run",
+  "learn": [],
+  "beats": [
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "press",
+    "steps": 5,
+    "needs": [
+     "greatFlame",
+     "skate",
+     "mightyPush",
+     "upYouGo",
+     "comet"
+    ],
+    "who": [
+     "daniel",
+     "vanessa",
+     "michael",
+     "joshua"
+    ],
+    "note": "five doors, one gift each",
+    "hints": [
+     "Do not stop. You know every one of these.",
+     "Say it out loud. Fire. Ice. Strength. Up. Run."
+    ]
+   },
+   {
+    "k": "fight",
+    "id": "6.5F1",
+    "foes": {
+     "guard": 3,
+     "archer": 2,
+     "runner": 4,
+     "weaver": 1,
+     "bellman": 1,
+     "rider": 1,
+     "ledgeling": 2
+    },
+    "twist": "one of everything"
+   },
+   {
+    "k": "scene",
+    "id": "6.5a",
+    "s": 35,
+    "note": "somebody has to hold it"
+   },
+   {
+    "k": "ride",
+    "s": 50,
+    "m": 330,
+    "note": "the last door, Joshua alone"
+   },
+   {
+    "k": "puzzle",
+    "kind": "split",
+    "stage": "mix",
+    "steps": 2,
+    "needs": [
+     "dash"
+    ],
+    "who": [
+     "joshua"
+    ],
+    "note": "he goes back and lets everyone in",
+    "hints": [
+     "You are through. Is that where you wanted to be?",
+     "There is a wheel on this side."
+    ]
+   },
+   {
+    "k": "walk",
+    "m": 60,
+    "note": "together"
+   }
+  ],
+  "extras": [],
+  "jobs": {
+   "joshua": "gets there first, and goes back",
+   "daniel": "holds a door",
+   "vanessa": "holds a door",
+   "michael": "holds a door, and asks to be fetched"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "6.6",
+  "name": "The Great Black Dragon",
+  "place": "beneath",
+  "hour": "one candle",
+  "music": "the Dragon",
+  "learn": [],
+  "beats": [
+   {
+    "k": "walk",
+    "m": 70,
+    "note": "i6, past the candle"
+   },
+   {
+    "k": "scene",
+    "id": "6.6a",
+    "s": 45,
+    "note": "one eye; 'those are MY dragons'"
+   },
+   {
+    "k": "boss",
+    "act": 1,
+    "s": 130,
+    "needs": [
+     "dash",
+     "frost",
+     "forge",
+     "iceBlock"
+    ],
+    "note": "MY dragons"
+   },
+   {
+    "k": "boss",
+    "act": 2,
+    "s": 140,
+    "needs": [
+     "gale",
+     "greatFreeze",
+     "greatFlame",
+     "mightyPush"
+    ],
+    "note": "the shaft"
+   },
+   {
+    "k": "boss",
+    "act": 3,
+    "s": 75,
+    "needs": [],
+    "note": "alone"
+   },
+   {
+    "k": "scene",
+    "id": "6.6b",
+    "s": 25,
+    "note": "he puts it down"
+   }
+  ],
+  "extras": [],
+  "jobs": {
+   "joshua": "is last",
+   "daniel": "pushes him",
+   "vanessa": "throws Daniel",
+   "michael": "throws Vanessa"
+  },
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "6.7",
+  "name": "The Heart",
+  "place": "beneath",
+  "hour": "one candle, then gold",
+  "music": "the Lantern Song, from nothing",
+  "learn": [],
+  "beats": [
+   {
+    "k": "boss",
+    "act": 1,
+    "s": 60,
+    "needs": [],
+    "note": "stand still, three times"
+   },
+   {
+    "k": "boss",
+    "act": 2,
+    "s": 50,
+    "needs": [],
+    "note": "breathe; hold hands, one, two, three, four"
+   },
+   {
+    "k": "boss",
+    "act": 3,
+    "s": 50,
+    "needs": [],
+    "note": "the thorn, the shell"
+   },
+   {
+    "k": "scene",
+    "id": "6.7a",
+    "s": 110,
+    "note": "loosen, while they talk"
+   },
+   {
+    "k": "scene",
+    "id": "6.7b",
+    "s": 100,
+    "note": "the Keeper; the hearts turn gold; what Michael says"
+   },
+   {
+    "k": "boss",
+    "act": 4,
+    "s": 40,
+    "needs": [
+     "allTogether"
+    ],
+    "note": "take the watch"
+   }
+  ],
+  "extras": [],
+  "jobs": {
+   "joshua": "stands still",
+   "daniel": "sees the thorn and has the shell",
+   "vanessa": "asks her to stay",
+   "michael": "says he is sorry"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "6.8",
+  "name": "Under Her Wings",
+  "place": "beneath",
+  "hour": "dark, then dawn",
+  "music": "the Lantern Song, everything",
+  "learn": [],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "6.8a",
+    "s": 45,
+    "note": "under her wings"
+   },
+   {
+    "k": "ride",
+    "s": 95,
+    "m": 1400,
+    "note": "up the river, the falling dark"
+   },
+   {
+    "k": "ride",
+    "s": 60,
+    "m": 1200,
+    "note": "the caverns, the hands"
+   },
+   {
+    "k": "ride",
+    "s": 130,
+    "m": 3200,
+    "note": "dawn, once round the mountain, everybody wakes"
+   },
+   {
+    "k": "scene",
+    "id": "6.8b",
+    "s": 50,
+    "note": "the gate"
+   }
+  ],
+  "extras": [],
+  "jobs": {
+   "joshua": "calls the turns",
+   "daniel": "meets fire with fire",
+   "vanessa": "catches falling stone in ice",
+   "michael": "holds everybody on, not too tight"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "id": "7.1",
+  "name": "The Festival",
+  "place": "festival",
+  "hour": "dusk",
+  "music": "the Lantern Song as a dance",
+  "learn": [],
+  "beats": [
+   {
+    "k": "set",
+    "s": 50,
+    "note": "the gate goes up"
+   },
+   {
+    "k": "scene",
+    "id": "7.1a",
+    "s": 50,
+    "note": "she comes in"
+   },
+   {
+    "k": "scene",
+    "id": "7.1b",
+    "s": 50,
+    "note": "two cups; the gifts; ask them"
+   },
+   {
+    "k": "scene",
+    "id": "7.1c",
+    "s": 45,
+    "note": "a name, the player chooses"
+   },
+   {
+    "k": "scene",
+    "id": "7.1d",
+    "s": 60,
+    "note": "her first pair; the last verse"
+   },
+   {
+    "k": "explore",
+    "s": 360,
+    "note": "the rest of the evening"
+   },
+   {
+    "k": "scene",
+    "id": "7.1e",
+    "s": 95,
+    "note": "the last page"
+   }
+  ],
+  "extras": [],
+  "jobs": {
+   "joshua": "introduces everybody",
+   "daniel": "asks her name",
+   "vanessa": "sings the last verse",
+   "michael": "opens the gate"
+  },
+  "checkpoints": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "s1",
+  "side": true,
+  "after": "1.7",
+  "name": "Nineteen Doorsteps",
+  "place": "woods",
+  "hour": "autumn night, moon",
+  "music": "tiptoe, bassoon and plucked strings",
+  "learn": [],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "s1a",
+    "s": 25,
+    "note": "nineteen pots"
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [],
+    "note": "first door, the dog",
+    "hints": [
+     "Slowly. You are the size of a barn.",
+     "Stand in the garden and be a hill."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [],
+    "note": "the baker, waiting up",
+    "hints": [
+     "He left the light off. He never leaves the light off.",
+     "He has put a bun out. It would be rude not to."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "press",
+    "steps": 4,
+    "needs": [],
+    "note": "three pots over the weir",
+    "hints": [
+     "One in each paw, and one more.",
+     "Lean the other way."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "press",
+    "steps": 4,
+    "needs": [],
+    "note": "Thimble Row and the wheelbarrow",
+    "hints": [
+     "Six bells, and then run.",
+     "The barrow is faster than you are."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "mix",
+    "steps": 3,
+    "needs": [],
+    "note": "the cat door, under the king",
+    "hints": [
+     "He is looking straight at you.",
+     "He is only looking at a second church."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "s1b",
+    "s": 45,
+    "note": "the scarf"
+   }
+  ],
+  "extras": [],
+  "jobs": {},
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "s2",
+  "side": true,
+  "after": "2.7",
+  "name": "The Owl Post",
+  "place": "canopy",
+  "hour": "night, rain, one candle",
+  "music": "owls, in a hurry",
+  "learn": [],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "s2a",
+    "s": 20,
+    "note": "one address left"
+   },
+   {
+    "k": "ride",
+    "s": 95,
+    "m": 1100,
+    "note": "down through the bridges, moths behind"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "practice",
+    "steps": 2,
+    "needs": [],
+    "note": "sorting, by the drawings",
+    "hints": [
+     "Every box has a picture of who lives there.",
+     "The wavy one is the mill."
+    ]
+   },
+   {
+    "k": "ride",
+    "s": 120,
+    "m": 1800,
+    "note": "over the Woods, lamp to lamp, in rain"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "practice",
+    "steps": 2,
+    "needs": [],
+    "note": "sorting again, wet",
+    "hints": [
+     "The ink has run. What is left of the picture?",
+     "That one was a wolf."
+    ]
+   },
+   {
+    "k": "ride",
+    "s": 100,
+    "m": 700,
+    "note": "up the castle, against the wind"
+   },
+   {
+    "k": "scene",
+    "id": "s2b",
+    "s": 60,
+    "note": "is there anything for me"
+   }
+  ],
+  "extras": [],
+  "jobs": {},
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "s3",
+  "side": true,
+  "after": "3.6",
+  "name": "The Smallest Clinker",
+  "place": "caverns",
+  "hour": "bedtime, hearth red",
+  "music": "bells, tumbling",
+  "learn": [],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "s3a",
+    "s": 20,
+    "note": "eleven cousins"
+   },
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "practice",
+    "steps": 4,
+    "needs": [],
+    "note": "the Leaning Works",
+    "hints": [
+     "You are too light for that plate. For now.",
+     "Find a cousin. Then find two."
+    ]
+   },
+   {
+    "k": "ride",
+    "s": 75,
+    "m": 500,
+    "note": "the Bell Alley"
+   },
+   {
+    "k": "puzzle",
+    "kind": "timing",
+    "stage": "press",
+    "steps": 4,
+    "needs": [],
+    "note": "steam jets and the fan",
+    "hints": [
+     "The fan is not against you. It is only facing that way.",
+     "Ride one jet into the next."
+    ]
+   },
+   {
+    "k": "ride",
+    "s": 85,
+    "m": 700,
+    "note": "the Slide That Goes Outside For A Moment"
+   },
+   {
+    "k": "puzzle",
+    "kind": "weight",
+    "stage": "mix",
+    "steps": 3,
+    "needs": [],
+    "note": "eleven cousins and one wall",
+    "hints": [
+     "Everybody is here. Are you heavy enough now?",
+     "Take a longer run at it."
+    ]
+   },
+   {
+    "k": "scene",
+    "id": "s3b",
+    "s": 30,
+    "note": "the hand"
+   }
+  ],
+  "extras": [],
+  "jobs": {},
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "s4",
+  "side": true,
+  "after": "4.6",
+  "name": "The Quiet Garden",
+  "place": "frostpeak",
+  "hour": "one whole day of light",
+  "music": "none; the rake",
+  "learn": [],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "s4a",
+    "s": 20,
+    "note": "the wind has been"
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "practice",
+    "steps": 3,
+    "needs": [],
+    "note": "gardens one and two",
+    "hints": [
+     "(he looks at where he will have to stand)",
+     "(the way out glows a little)"
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "press",
+    "steps": 4,
+    "needs": [],
+    "note": "gardens three and four",
+    "hints": [
+     "(he looks at the stream, and then at the stone)",
+     "(the first ring is drawn faintly)"
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "think",
+    "stage": "mix",
+    "steps": 4,
+    "needs": [],
+    "note": "gardens five and six, one asleep, one with footprints",
+    "hints": [
+     "(he puts a finger to his lips)",
+     "(he looks at the footprints for a long time)"
+    ]
+   },
+   {
+    "k": "explore",
+    "s": 80,
+    "note": "the seventh garden, draw what you like"
+   },
+   {
+    "k": "scene",
+    "id": "s4b",
+    "s": 25,
+    "note": "a second rake"
+   }
+  ],
+  "extras": [],
+  "jobs": {},
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "s5",
+  "side": true,
+  "after": "6.1",
+  "name": "While They Were Asleep",
+  "place": "beneath",
+  "hour": "the middle of the night",
+  "music": "music box and tiptoe",
+  "learn": [],
+  "beats": [
+   {
+    "k": "scene",
+    "id": "s5a",
+    "s": 25,
+    "note": "milk"
+   },
+   {
+    "k": "puzzle",
+    "kind": "climb",
+    "stage": "press",
+    "steps": 3,
+    "needs": [],
+    "note": "out of the drawer and down the stairs",
+    "hints": [
+     "Samson is a very good step.",
+     "Samson, then Speedy, then the banister."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "hide",
+    "stage": "press",
+    "steps": 4,
+    "needs": [],
+    "note": "across the kitchen floor",
+    "hints": [
+     "They only see what moves.",
+     "Four of you in one saucepan. Then lean."
+    ]
+   },
+   {
+    "k": "puzzle",
+    "kind": "water",
+    "stage": "mix",
+    "steps": 5,
+    "needs": [],
+    "note": "the pantry shelf and the jug",
+    "hints": [
+     "Spill a little. Then what could Frosty do with it?",
+     "A slide of ice, and Ember for the wax on the jug."
+    ]
+   },
+   {
+    "k": "ride",
+    "s": 60,
+    "m": 120,
+    "note": "the long carpet, on a tray"
+   },
+   {
+    "k": "scene",
+    "id": "s5b",
+    "s": 45,
+    "note": "the cook"
+   }
+  ],
+  "extras": [],
+  "jobs": {},
+  "checkpoints": [
+   0,
+   2,
+   3,
+   4,
+   5
+  ]
+ }
+]

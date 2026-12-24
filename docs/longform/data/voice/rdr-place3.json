@@ -1,0 +1,855 @@
+{
+ "name": "rdr place3",
+ "cast": [
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  },
+  {
+   "role": "JOSHUA",
+   "voice_id": "4fcb3a423c61415fb35604eba567d95f"
+  },
+  {
+   "role": "VANESSA",
+   "voice_id": "e3cd384158934cc9a01029cd7d278634"
+  },
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  },
+  {
+   "role": "KEEPER",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  },
+  {
+   "role": "RENEE",
+   "voice_id": "fb4f0464f53e4f939d00a7c20d17d143"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "3.1p The Warm Door",
+   "scene_note": "Four panels. A breath on a window, a candle, a man under a stone, a bird that is mostly blur.",
+   "roles": [
+    "DANIEL",
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "That's me. I'm the candle."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I'm the bird!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "I appear to be a draft."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "So the man being squashed by a rock would be..."
+    },
+    {
+     "role": "KEEPER",
+     "text": "It is a very old door. I would not take it personally."
+    },
+    {
+     "role": "DANIEL",
+     "text": "It's so hot in here. Mommy, can you make it snow?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Do you know, I think I can."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Going down. First floor, Hollows. Second floor, ladies' shoes. Third floor, more Hollows."
+    }
+   ],
+   "ids": [
+    "3.1p-01",
+    "3.1p-02",
+    "3.1p-03",
+    "3.1p-04",
+    "3.1p-05",
+    "3.1p-06",
+    "3.1p-07",
+    "3.1p-08"
+   ]
+  },
+  {
+   "title": "3.1a A sea of fire",
+   "scene_note": "The gate folds back. Orange to the horizon, and there should not be a horizon in here.",
+   "roles": [
+    "KEEPER",
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "This is the hearth. Everything warm in the kingdom comes from here. Your bath. Your bread."
+    },
+    {
+     "role": "DANIEL",
+     "text": "My bed?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "Your bed most of all."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It's not supposed to be like this, is it?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "It is supposed to be a good deal quieter."
+    }
+   ],
+   "ids": [
+    "3.1a-01",
+    "3.1a-02",
+    "3.1a-03",
+    "3.1a-04",
+    "3.1a-05"
+   ]
+  },
+  {
+   "title": "3.2p The Ash Slope",
+   "scene_note": "A clinker rolls past, and downhill, and away.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "It just... left."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Joshua, son. Stand uphill of the next one."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Joshua. Up. Don't wait for us, just this once. Go UP!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[shouting down, chain in hand] I came back! Look, I'm coming back! With a chain!"
+    }
+   ],
+   "ids": [
+    "3.2p-01",
+    "3.2p-02",
+    "3.2p-03",
+    "3.2p-04"
+   ]
+  },
+  {
+   "title": "3.2a The clinker child",
+   "scene_note": "",
+   "roles": [
+    "DANIEL",
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "He's sitting in a hole and he's sad."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It's a rock, Dan."
+    },
+    {
+     "role": "DANIEL",
+     "text": "He's a sad rock."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Do you think he'd like to come with us?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "He says he can't walk. [pause] He says he can, but he'd like to be carried."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Of course he would. Give him here."
+    }
+   ],
+   "ids": [
+    "3.2a-01",
+    "3.2a-02",
+    "3.2a-03",
+    "3.2a-04",
+    "3.2a-05",
+    "3.2a-06"
+   ]
+  },
+  {
+   "title": "3.3p The Cooling Works",
+   "scene_note": "",
+   "roles": [
+    "KEEPER",
+    "VANESSA",
+    "DANIEL",
+    "JOSHUA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "The Golem burns because the works have stopped. The works have stopped because he is too hot to come and mend them."
+    },
+    {
+     "role": "VANESSA",
+     "text": "So nobody can help until somebody helps."
+    },
+    {
+     "role": "KEEPER",
+     "text": "That is usually how it goes."
+    },
+    {
+     "role": "DANIEL",
+     "text": "We made WEATHER!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It was working! Why did it stop?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Because we're all drinking out of the same cup."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[hat off, face up] Oh, that's lovely. Somebody marry that fan."
+    }
+   ],
+   "ids": [
+    "3.3p-01",
+    "3.3p-02",
+    "3.3p-03",
+    "3.3p-04",
+    "3.3p-05",
+    "3.3p-06",
+    "3.3p-07"
+   ]
+  },
+  {
+   "title": "3.3a Before the guards",
+   "scene_note": "",
+   "roles": [
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "When did you last have some water?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I'm fine."
+    },
+    {
+     "role": "VANESSA",
+     "text": "That's not a time."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Yesterday. I'm fine."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[handing it to him] You're a terrible liar, and you're a funny color."
+    }
+   ],
+   "ids": [
+    "3.3a-01",
+    "3.3a-02",
+    "3.3a-03",
+    "3.3a-04",
+    "3.3a-05"
+   ]
+  },
+  {
+   "title": "3.4a The brake",
+   "scene_note": "The cart is on the rails. It is a very steep rail. Clunk. He looks at what is in his hand. He shows it to Vanessa.",
+   "roles": [
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Everybody in. I'll just check the brake."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Is that important?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It was."
+    }
+   ],
+   "ids": [
+    "3.4a-01",
+    "3.4a-02",
+    "3.4a-03"
+   ]
+  },
+  {
+   "title": "3.4p The Runaway Cart",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "DUCK!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Where?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "NOT THAT KIND!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Shiny way! Shiny way!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Vanessa, there's no track!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "I'm AWARE there's no track!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "There. Now there's track."
+    }
+   ],
+   "ids": [
+    "3.4p-01",
+    "3.4p-02",
+    "3.4p-03",
+    "3.4p-04",
+    "3.4p-05",
+    "3.4p-06",
+    "3.4p-07"
+   ]
+  },
+  {
+   "title": "3.4b Climbing out",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "That was the best thing that ever happened to me."
+    },
+    {
+     "role": "VANESSA",
+     "text": "It's a tie for my worst."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "What's the other one?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "The day you learned to climb out of the crib."
+    }
+   ],
+   "ids": [
+    "3.4b-01",
+    "3.4b-02",
+    "3.4b-03",
+    "3.4b-04"
+   ]
+  },
+  {
+   "title": "3.5q A bell for everything",
+   "scene_note": "Twelve small benches. Labels in twelve different hands.",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "DANIEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "[ringing it] \"Supper.\""
+    },
+    {
+     "role": "VANESSA",
+     "text": "[reading, ringing it very softly] \"The baby is asleep.\" That's rather a design problem."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "\"I am sorry.\" Hey, Dan. [pause] That's for the horse thing. In case."
+    },
+    {
+     "role": "DANIEL",
+     "text": "What horse thing?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Nothing."
+    },
+    {
+     "role": "DANIEL",
+     "text": "This one's broken."
+    },
+    {
+     "role": "KEEPER",
+     "text": "No. That one is for when there is nothing to say."
+    }
+   ],
+   "ids": [
+    "3.5q-01",
+    "3.5q-02",
+    "3.5q-03",
+    "3.5q-04",
+    "3.5q-05",
+    "3.5q-06",
+    "3.5q-07"
+   ]
+  },
+  {
+   "title": "3.5p The Old Forge",
+   "scene_note": "Daniel heats. Michael hits. The wheel has a bronze rim.",
+   "roles": [
+    "MICHAEL",
+    "KEEPER",
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Look at that. That's better than it was before it broke."
+    },
+    {
+     "role": "KEEPER",
+     "text": "That is how the smith liked to do it. He never hid a mend. He said it was the best part."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That one's sour."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[humming without noticing] No. Higher. It goes up there, and then..."
+    },
+    {
+     "role": "VANESSA",
+     "text": "How does a door know my mother's song?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Is it wearing an ANVIL?"
+    }
+   ],
+   "ids": [
+    "3.5p-01",
+    "3.5p-02",
+    "3.5p-03",
+    "3.5p-04",
+    "3.5p-05",
+    "3.5p-06"
+   ]
+  },
+  {
+   "title": "3.5a Five",
+   "scene_note": "The master's bench. Under a cloth, black iron, thin as basketwork. A nest.",
+   "roles": [
+    "KEEPER",
+    "DANIEL",
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "[after too long] The Golem made that for me. For the eggs."
+    },
+    {
+     "role": "DANIEL",
+     "text": "One, two, three, four, five."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "There's only four eggs, Dan."
+    },
+    {
+     "role": "DANIEL",
+     "text": "One. Two. Three. Four. [pause] Five."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Keeper?"
+    }
+   ],
+   "ids": [
+    "3.5a-01",
+    "3.5a-02",
+    "3.5a-03",
+    "3.5a-04",
+    "3.5a-05"
+   ]
+  },
+  {
+   "title": "3.6a His hands",
+   "scene_note": "A lake of white fire. He is standing in it to the waist, twenty meters tall, looking at his hands as if they belonged to somebody else.",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "He's going to burn everything!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "He doesn't want to."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "How do you know?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "That's what I look like when I'm having a big one."
+    }
+   ],
+   "ids": [
+    "3.6a-01",
+    "3.6a-02",
+    "3.6a-03",
+    "3.6a-04"
+   ]
+  },
+  {
+   "title": "3.6q Shade",
+   "scene_note": "A floor so hot that it is white.",
+   "roles": [
+    "VANESSA",
+    "MICHAEL",
+    "DANIEL",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "Behind the ice, everybody, and small steps."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It's getting shorter."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Then push faster, darling."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I'm in the good part."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That's because you're the size of the good part."
+    }
+   ],
+   "ids": [
+    "3.6q-01",
+    "3.6q-02",
+    "3.6q-03",
+    "3.6q-04",
+    "3.6q-05"
+   ]
+  },
+  {
+   "title": "3.6p The Ember Golem",
+   "scene_note": "Act three. The spell has gone and he is still burning.",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "It's off! It's off him! Why's he still"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Because it doesn't just stop. You know that."
+    },
+    {
+     "role": "DANIEL",
+     "text": "You have to breathe. I'll do it too."
+    },
+    {
+     "role": "DANIEL",
+     "text": "In."
+    },
+    {
+     "role": "DANIEL",
+     "text": "And out."
+    },
+    {
+     "role": "DANIEL",
+     "text": "That's good. Do another one. Mommy, you have to do it as well."
+    }
+   ],
+   "ids": [
+    "3.6p-01",
+    "3.6p-02",
+    "3.6p-03",
+    "3.6p-04",
+    "3.6p-05",
+    "3.6p-06"
+   ]
+  },
+  {
+   "title": "3.6b Only warm",
+   "scene_note": "The lake is the red of a kitchen fire. He lowers one enormous finger. Daniel pats it.",
+   "roles": [
+    "KEEPER",
+    "MICHAEL",
+    "DANIEL",
+    "VANESSA",
+    "RENEE"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "Feel that? He is only warm now, like a hearth."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[sitting down hard] Who taught you to do that, Dan?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "You did. When I had the shoes."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[to Michael] He had the wrong shoes on. For about an hour."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Some feelings are too big for one person. They are quite manageable with two."
+    },
+    {
+     "role": "RENEE",
+     "text": "[her letter] My dears. A bell rang somewhere under the mountain today and all the cups jumped. The dragon wished to know who was having a party without her."
+    },
+    {
+     "role": "RENEE",
+     "text": "I said it was only the mountain being mended. She said nobody had ever told her it was broken. She was not as cross as she wished to be. Renee."
+    }
+   ],
+   "ids": [
+    "3.6b-01",
+    "3.6b-02",
+    "3.6b-03",
+    "3.6b-04",
+    "3.6b-05",
+    "3.6b-06",
+    "3.6b-07"
+   ]
+  },
+  {
+   "title": "3.7a One light",
+   "scene_note": "Behind them the last of the glow goes down. The Golem is asleep. So, for the moment, is every fire in the mountain.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "I can't see anything. I can't see my hand."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Everybody stop where you are."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I know what to do."
+    },
+    {
+     "role": "DANIEL",
+     "text": "We hold hands. I'll go in front."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[a small breath] All right, Daniel."
+    }
+   ],
+   "ids": [
+    "3.7a-01",
+    "3.7a-02",
+    "3.7a-03",
+    "3.7a-04",
+    "3.7a-05"
+   ]
+  },
+  {
+   "title": "3.7p In the dark",
+   "scene_note": "He taps the lantern. It chimes. For a moment the cave is drawn in gold, and gone.",
+   "roles": [
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "It goes that way. That one's lying."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[behind him, feeling along the wall] How can a tunnel lie?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "It hums wrong."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[whispering] Now we have to be all dark. It's okay. I know where everything is."
+    },
+    {
+     "role": "DANIEL",
+     "text": "You have to let go now."
+    },
+    {
+     "role": "DANIEL",
+     "text": "One light for the window. One light for the stairs. One light for the some... for the someone. Who ought to be there."
+    }
+   ],
+   "ids": [
+    "3.7p-01",
+    "3.7p-02",
+    "3.7p-03",
+    "3.7p-04",
+    "3.7p-05",
+    "3.7p-06"
+   ]
+  },
+  {
+   "title": "3.7b Ember",
+   "scene_note": "A red egg in a bowl of rock. It is humming along. It opens. She looks at him for a long time. She hiccups, and there is a spark.",
+   "roles": [
+    "DANIEL",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "You're warm."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Hello, Ember. I'm Daniel. I've got you."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[muffled, from the crack] Did it happen? Dan? Did it happen?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "[not taking his eyes off her] It's happening now. You have to be quiet."
+    }
+   ],
+   "ids": [
+    "3.7b-01",
+    "3.7b-02",
+    "3.7b-03",
+    "3.7b-04"
+   ]
+  },
+  {
+   "title": "3.7c The second camp",
+   "scene_note": "A ledge by the hearth. Above, a long chimney with one star at the end of it.",
+   "roles": [
+    "JOSHUA",
+    "KEEPER",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Speedy, say hi. She's your... I think she's your sister."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Renee tells me the dragon heard that one, too. Two, she said. And then she counted on her claws."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Keeper? What if one hatched and nobody was there?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Who would it be like?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "[gently] Daniel. I think that's another one for another night."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That star's flickering."
+    },
+    {
+     "role": "KEEPER",
+     "text": "[glad of it] That is not a star. That is a candle."
+    }
+   ],
+   "ids": [
+    "3.7c-01",
+    "3.7c-02",
+    "3.7c-03",
+    "3.7c-04",
+    "3.7c-05",
+    "3.7c-06",
+    "3.7c-07"
+   ]
+  }
+ ]
+}

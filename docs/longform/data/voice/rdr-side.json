@@ -1,0 +1,297 @@
+{
+ "name": "rdr side",
+ "cast": [
+  {
+   "role": "NARRATOR",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  },
+  {
+   "role": "BAKER",
+   "voice_id": null
+  },
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  },
+  {
+   "role": "RENEE",
+   "voice_id": "fb4f0464f53e4f939d00a7c20d17d143"
+  },
+  {
+   "role": "DRAGON",
+   "voice_id": "6e294c216f1e4b4c94449341a5db5da9"
+  },
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "s1a Nineteen pots",
+   "scene_note": "An autumn night. A cave that has been swept. Nineteen pots of honey, each with a ribbon. A paw the size of a cart picks up the first pot, between two claws, by the ribbon.",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "Now, nobody knows who leaves the honey. I want to be very clear about that. It is a complete mystery."
+    }
+   ],
+   "ids": [
+    "s1a-01"
+   ]
+  },
+  {
+   "title": "s1p Doorsteps",
+   "scene_note": "The dog. The baker's. A door opens. A man looks at a pot. He looks at a hill.",
+   "roles": [
+    "NARRATOR",
+    "BAKER",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "The dog had been told about him. The dog had been hoping."
+    },
+    {
+     "role": "BAKER",
+     "text": "Well, well. Honey. I wonder who that could be from. I wonder WHO."
+    },
+    {
+     "role": "BAKER",
+     "text": "Night, hill."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "There were three pots and two paws. He was not a creature to be stopped by arithmetic."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[to himself] Was that church always there?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Must have been."
+    }
+   ],
+   "ids": [
+    "s1p-01",
+    "s1p-02",
+    "s1p-03",
+    "s1p-04",
+    "s1p-05",
+    "s1p-06"
+   ]
+  },
+  {
+   "title": "s1b The scarf",
+   "scene_note": "His own front door. A pot, with a ribbon. Behind one tree there are about forty people, and it is not a wide tree.",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "He looked around for a long time, to see who had left it."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "It is still a mystery."
+    }
+   ],
+   "ids": [
+    "s1b-01",
+    "s1b-02"
+   ]
+  },
+  {
+   "title": "s2a One address left",
+   "scene_note": "The post office, rain on the roof. An empty bag, except for one letter with four kinds of handwriting on it.",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "Button has delivered eleven thousand letters and lost one. He does not discuss it."
+    }
+   ],
+   "ids": [
+    "s2a-01"
+   ]
+  },
+  {
+   "title": "s2p In the rain",
+   "scene_note": "The sorting box. The ink has run.",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "Left at the mill. No, that is not the mill. That is a cloud."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "He put the baker's in with the wolves'. It worked out. They had been meaning to write to each other."
+    }
+   ],
+   "ids": [
+    "s2p-01",
+    "s2p-02"
+   ]
+  },
+  {
+   "title": "s2b Anything for me",
+   "scene_note": "The highest window. A candle. Renee, in a shawl. She takes the letter over to the light, and sits down with her back to us, and is a long time reading it. At the far end of the room one enormous eye has opened.",
+   "roles": [
+    "RENEE",
+    "DRAGON"
+   ],
+   "lines": [
+    {
+     "role": "RENEE",
+     "text": "Oh, you good bird. Oh, you're soaked. There's a biscuit on the sill."
+    },
+    {
+     "role": "DRAGON",
+     "text": "What is that?"
+    },
+    {
+     "role": "RENEE",
+     "text": "[not turning around] It's the post, dear."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Is there... [pause] Is there anything for me? I do not mind. I only ask for reasons of strategy."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Thank you."
+    }
+   ],
+   "ids": [
+    "s2b-01",
+    "s2b-02",
+    "s2b-03",
+    "s2b-04",
+    "s2b-05"
+   ]
+  },
+  {
+   "title": "s3a Bedtime",
+   "scene_note": "A hearth-red dark. One small stone sits up in the forge, and looks around, and counts.",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "Eleven cousins. It was past their bedtime. And he was the smallest, so naturally it was his fault."
+    }
+   ],
+   "ids": [
+    "s3a-01"
+   ]
+  },
+  {
+   "title": "s3p Rolling",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "One cousin. He could no longer go straight, but then he had never been able to stop."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "Eight cousins. There had been a wall there."
+    }
+   ],
+   "ids": [
+    "s3p-01",
+    "s3p-02"
+   ]
+  },
+  {
+   "title": "s3b The hand",
+   "scene_note": "The shore. An open hand. Twelve stones roll into it. The fingers close, the way you would hold an egg.",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "He counts them too, you know. He had got to eleven, and he had been trying not to worry."
+    }
+   ],
+   "ids": [
+    "s3b-01"
+   ]
+  },
+  {
+   "title": "s5a Milk",
+   "scene_note": "A drawer, a lamp turned low. Four hatchlings in a row. A long way up, somebody is talking in his sleep. Four heads come up over the edge of the drawer.",
+   "roles": [
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "[asleep] ...and some milk, please."
+    }
+   ],
+   "ids": [
+    "s5a-01"
+   ]
+  },
+  {
+   "title": "s5p The kitchen",
+   "scene_note": "Four dragons in a saucepan, leaning.",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "They had a plan. It was Frosty's plan. The others had not listened to it."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "From the outside it looked exactly like a saucepan going for a walk."
+    }
+   ],
+   "ids": [
+    "s5p-01",
+    "s5p-02"
+   ]
+  },
+  {
+   "title": "s5b The cook",
+   "scene_note": "A Hollow in an apron looks down. Four hatchlings are on the counter, being a hat. It looks at the jug, which is bigger than all of them. It finds a saucer. It pours. It holds the door. The boys' room, before dawn. A glass by a small hand, about a third full. Something is asleep around it.",
+   "roles": [
+    "NARRATOR",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "Nobody had told it to. I have often thought about that."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[waking] Who got me milk?"
+    }
+   ],
+   "ids": [
+    "s5b-01",
+    "s5b-02"
+   ]
+  }
+ ]
+}

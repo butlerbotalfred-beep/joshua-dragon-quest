@@ -1,0 +1,499 @@
+{
+ "name": "rdr fireside",
+ "cast": [
+  {
+   "role": "NARRATOR",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "t.lantern The First Lantern",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "Long ago, before there was a road, a woman hung a lantern on her door so that her brother could find it in the snow."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "He did not come that night. So she hung another beside it, in case he had not noticed the first."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "He walked in at breakfast. He had been lost, he said, until he saw two. One light might be anybody. Two means somebody is waiting."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "We have never hung just one, since."
+    }
+   ],
+   "ids": [
+    "t.lantern-01",
+    "t.lantern-02",
+    "t.lantern-03",
+    "t.lantern-04"
+   ]
+  },
+  {
+   "title": "t.honey The Bear and the Honey",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "The Great Bear keeps honey for the winter. He is known for it, and he is known for not sharing."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "This is not quite so. Every autumn he puts a pot on nineteen different doorsteps, and rings the bell, and runs away."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "You have never seen anything so large try to run away quietly."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "Nobody has the heart to tell him that they know."
+    }
+   ],
+   "ids": [
+    "t.honey-01",
+    "t.honey-02",
+    "t.honey-03",
+    "t.honey-04"
+   ]
+  },
+  {
+   "title": "t.door The Keeper's Door",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "I built a lodge once, with one chair and one cup, because I was a sensible man and there was one of me."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "Then a young woman came to tell me I had mislabeled a mushroom. She was right. She stayed to correct the others."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "By spring there were two chairs. By summer I could not remember what the quiet had been for."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "When I had to ask her to live somewhere else, and guard something for me, she only said, Then I shall need a candle."
+    }
+   ],
+   "ids": [
+    "t.door-01",
+    "t.door-02",
+    "t.door-03",
+    "t.door-04"
+   ]
+  },
+  {
+   "title": "t.seed The Tree That Was a Seed",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "Two children planted it to settle a bet about which of them would grow faster."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "The sister won that year, and the year after. She measured herself against it every birthday until she was eighty, and then she sat down underneath."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "It had never been a race, she said. It was only somebody to grow up with."
+    }
+   ],
+   "ids": [
+    "t.seed-01",
+    "t.seed-02",
+    "t.seed-03"
+   ]
+  },
+  {
+   "title": "t.argument The Owls' Long Argument",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "The owls have been arguing for three hundred years about whether it is better to be right or to be kind."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "The debate is held every evening, and refreshments are served."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "So far they have agreed that it would be kind to let the others be right. Nobody has yet done it."
+    }
+   ],
+   "ids": [
+    "t.argument-01",
+    "t.argument-02",
+    "t.argument-03"
+   ]
+  },
+  {
+   "title": "t.holdson Old Vine Holds On",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "There was a storm the year the tree was young, and Old Vine put his arms round it, and it did not fall."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "The tree said thank you. The storm ended. He thought, better give it another minute."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "That was nine hundred years ago. It is very hard to know when to stop looking after somebody."
+    }
+   ],
+   "ids": [
+    "t.holdson-01",
+    "t.holdson-02",
+    "t.holdson-03"
+   ]
+  },
+  {
+   "title": "t.fireunder The Fire Underneath",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "Before there was a kingdom there was a mountain, and before anybody lived on the mountain there was somebody underneath it, keeping warm."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "The first people came in the winter. They did not ask. They put their hands on the ground and it was warm, so they stayed."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "He heard them up there, stamping. He thought about it for a week or so. Then he put on another log."
+    }
+   ],
+   "ids": [
+    "t.fireunder-01",
+    "t.fireunder-02",
+    "t.fireunder-03"
+   ]
+  },
+  {
+   "title": "t.firstbell The Golem's First Bell",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "The Golem wished to say hello, but his voice brought down ceilings."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "So he made a thing to say it for him, and hung it where people could find it, and waited three days for somebody to ring it."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "A small girl did, with a spoon. He was so pleased that he made four hundred more."
+    }
+   ],
+   "ids": [
+    "t.firstbell-01",
+    "t.firstbell-02",
+    "t.firstbell-03"
+   ]
+  },
+  {
+   "title": "t.left When the Dragons Left",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "The old dragons were tired, and beyond the mountains there was a place to rest. They were too old to carry what they were leaving behind."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "So they asked a man with a lantern. Only until somebody kind comes along, they said. You will know them. The eggs will know them."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "He was proud to be asked. He counted them twice."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "He was a younger man, and he thought that being careful was the same as being on time."
+    }
+   ],
+   "ids": [
+    "t.left-01",
+    "t.left-02",
+    "t.left-03",
+    "t.left-04"
+   ]
+  },
+  {
+   "title": "t.garden The Yeti's Garden",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "Every morning he rakes the snow into rings, and every night the wind undoes them."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "I asked him once whether that made him sad. He thought about it for most of a day."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "Then he handed me the rake, to see if it made me sad. It did not. I was home late for supper."
+    }
+   ],
+   "ids": [
+    "t.garden-01",
+    "t.garden-02",
+    "t.garden-03"
+   ]
+  },
+  {
+   "title": "t.dance The Dance at the Ice Hall",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "I do not dance. I had explained this to Renee several times on the way up."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "She said that was quite all right, and that she only wanted to stand near the music. Then she put her hand on my shoulder, to steady herself, and by the time I noticed, it was morning."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "I still do not dance. I have simply never got round to stopping."
+    }
+   ],
+   "ids": [
+    "t.dance-01",
+    "t.dance-02",
+    "t.dance-03"
+   ]
+  },
+  {
+   "title": "t.nightoffive The Night of the Five",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "You know this one."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "There was rain, and there was a mountain, and there was a man who could carry four."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "I have told it to you every way that I know, and in every one of them I go back."
+    }
+   ],
+   "ids": [
+    "t.nightoffive-01",
+    "t.nightoffive-02",
+    "t.nightoffive-03"
+   ]
+  },
+  {
+   "title": "t.watchcity The Watch City",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "They built a city to watch the pass, because one day somebody might come through it."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "Nobody did. The watchers grew old, and married, and moved down the hill where it was warmer. It did not seem worth telling the statues."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "That is the trouble with a wall. It is so very hard to tell whether it has worked."
+    }
+   ],
+   "ids": [
+    "t.watchcity-01",
+    "t.watchcity-02",
+    "t.watchcity-03"
+   ]
+  },
+  {
+   "title": "t.gargoyle The Gargoyle's Promise",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "I went up to see him, the second winter. I brought soup. I said, I am sure you could come in."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "He said that he had given his word. I said that it was only one night's word. He said that there is only one kind."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "So I left the soup. I ought to have taken his place. I had somewhere to be. One always has somewhere to be."
+    }
+   ],
+   "ids": [
+    "t.gargoyle-01",
+    "t.gargoyle-02",
+    "t.gargoyle-03"
+   ]
+  },
+  {
+   "title": "t.smalldragon The Small Black Dragon",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "Once, on the night of the lanterns, a very small dragon came down off the mountain to see what the light was."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "She had never been to anything. She stood at the gate, because she supposed that somebody would come out and tell her what one did next."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "Somebody shouted. So she shouted too. She thought that might be how it was done."
+    }
+   ],
+   "ids": [
+    "t.smalldragon-01",
+    "t.smalldragon-02",
+    "t.smalldragon-03"
+   ]
+  },
+  {
+   "title": "t.emptynest The Empty Nest",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "I went back to it the next day, and the day after that, in case."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "There were marks on the rock, where something with very small claws had gone around and around. Then they went off down the hill, toward the nearest light."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "I followed them as far as the snow. I should have thought about which light it was. It was the first week of spring."
+    }
+   ],
+   "ids": [
+    "t.emptynest-01",
+    "t.emptynest-02",
+    "t.emptynest-03"
+   ]
+  },
+  {
+   "title": "t.renee Renee and the Kettle",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "On the day the shadow came everyone ran, which was very sensible, and I would have been in front."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "My wife threw four eggs out of a window. Then she looked around the room, and there was one person left in it, and that person was about to be alone."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "So she put the kettle on. I have been trying to be that brave for thirty years."
+    }
+   ],
+   "ids": [
+    "t.renee-01",
+    "t.renee-02",
+    "t.renee-03"
+   ]
+  },
+  {
+   "title": "t.stayed The One Who Stayed",
+   "scene_note": "",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "This is the last stone, and I carved it for somebody I had not met."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "If you were ever small, and looked in at a window, and did not knock because you were sure that you knew the answer: I was on my way."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "I am still on my way. Leave a light on, if you have one. I am slow, but I do arrive."
+    }
+   ],
+   "ids": [
+    "t.stayed-01",
+    "t.stayed-02",
+    "t.stayed-03"
+   ]
+  }
+ ]
+}

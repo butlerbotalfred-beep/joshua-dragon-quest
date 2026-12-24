@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf8><style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
+const Q=new URLSearchParams(location.search), S=640, cfg=await (await fetch(Q.get('p'))).json(); const cols=cfg.cols||2, rows=Math.ceil(cfg.poses.length/cols); const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(S*cols,S*rows*(cfg.aspect||.8)); document.body.append(r.domElement); r.setScissorTest(true); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.1;
+const pm=new THREE.PMREMGenerator(r); const e=await new EXRLoader().loadAsync((await import('/pk/pmndrs/hdri/dawn.exr.js')).default); e.mapping=THREE.EquirectangularReflectionMapping; const env=pm.fromEquirectangular(e).texture;
+const h=S*(cfg.aspect||.8), D=Math.PI/180;
+for(let i=0;i<cfg.poses.length;i++){ const s=new THREE.Scene(); s.background=new THREE.Color(0x4a5058); s.environment=env; s.environmentIntensity=.9; const d=new THREE.DirectionalLight(0xfff0d8,4); d.position.set(2,3,3); s.add(d); const d2=new THREE.DirectionalLight(0x88aaff,3); d2.position.set(-3,2,-3); s.add(d2);
+ const g=await new GLTFLoader().loadAsync(cfg.model); s.add(g.scene); const p=cfg.poses[i]; const B={}; g.scene.traverse(o=>{if(o.isBone)B[o.name]=o; if(o.isMesh){o.frustumCulled=false; const m=o.material; if(cfg.rough)m.roughness=cfg.rough;}});
+ for(const k in p.pose){ const names=B[k]?[k]:[k+'L',k+'R']; names.forEach((n)=>{ const b=B[n]; if(!b){console.log('no joint',n);return;} const v=p.pose[k], mir=(!B[k]&&n.endsWith('R'))?-1:1; b.rotation.set(v[0]*D,v[1]*D*mir,v[2]*D*mir,'XYZ'); if(v[3])b.position.add(new THREE.Vector3(...v[3])); if(v[4])b.scale.setScalar(v[4]); }); }
+ const c=new THREE.PerspectiveCamera(30,S/h,.01,50); const cp=p.cam||cfg.cam; c.position.set(...cp[0]); c.lookAt(...cp[1]); const x=(i%cols)*S,y=(rows-1-Math.floor(i/cols))*h; r.setViewport(x,y,S,h); r.setScissor(x,y,S,h); r.render(s,c); }
+window.info={poses:cfg.poses.length}; window.done=true;
+</script>

@@ -1,0 +1,340 @@
+{
+ "name": "rdr letters",
+ "cast": [
+  {
+   "role": "DRAGON",
+   "voice_id": "6e294c216f1e4b4c94449341a5db5da9"
+  },
+  {
+   "role": "RENEE",
+   "voice_id": "fb4f0464f53e4f939d00a7c20d17d143"
+  },
+  {
+   "role": "VANESSA",
+   "voice_id": "e3cd384158934cc9a01029cd7d278634"
+  },
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  },
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  },
+  {
+   "role": "JOSHUA",
+   "voice_id": "4fcb3a423c61415fb35604eba567d95f"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "i1 Tea",
+   "scene_note": "The throne room at dusk. People in crystal, mid-step, mid-word. The dragon has arranged some of them in a circle around herself. It is extremely quiet. Nobody says anything.",
+   "roles": [
+    "DRAGON",
+    "RENEE"
+   ],
+   "lines": [
+    {
+     "role": "DRAGON",
+     "text": "Well. Here we all are."
+    },
+    {
+     "role": "DRAGON",
+     "text": "You may speak."
+    },
+    {
+     "role": "RENEE",
+     "text": "I think they'd need to be awake for that, dear."
+    },
+    {
+     "role": "DRAGON",
+     "text": "[very large] WHO SAID YOU MIGHT MOVE?"
+    },
+    {
+     "role": "RENEE",
+     "text": "Nobody. Do you take milk?"
+    },
+    {
+     "role": "DRAGON",
+     "text": "Why has the spell not taken you?"
+    },
+    {
+     "role": "RENEE",
+     "text": "I should think because I'm not alone. I'm with you."
+    },
+    {
+     "role": "DRAGON",
+     "text": "That is a very small cup."
+    },
+    {
+     "role": "RENEE",
+     "text": "I'll find a bucket."
+    }
+   ],
+   "ids": [
+    "i1-01",
+    "i1-02",
+    "i1-03",
+    "i1-04",
+    "i1-05",
+    "i1-06",
+    "i1-07",
+    "i1-08",
+    "i1-09"
+   ]
+  },
+  {
+   "title": "i2 The Green One",
+   "scene_note": "The castle roof. Wind. The dragon has her eyes shut. The player turns her head slowly until, very far away and very small, there is a chirp.",
+   "roles": [
+    "DRAGON",
+    "RENEE"
+   ],
+   "lines": [
+    {
+     "role": "DRAGON",
+     "text": "There. That. What is that noise?"
+    },
+    {
+     "role": "RENEE",
+     "text": "That's a baby dragon, dear."
+    },
+    {
+     "role": "DRAGON",
+     "text": "I KNOW what it is. What is it doing?"
+    },
+    {
+     "role": "RENEE",
+     "text": "I should say it was happy."
+    },
+    {
+     "role": "DRAGON",
+     "text": "How does one... tell?"
+    },
+    {
+     "role": "RENEE",
+     "text": "How do you mean?"
+    },
+    {
+     "role": "DRAGON",
+     "text": "For reasons of strategy."
+    },
+    {
+     "role": "RENEE",
+     "text": "It goes up at the end."
+    },
+    {
+     "role": "DRAGON",
+     "text": "The wind is cold. I am going in."
+    }
+   ],
+   "ids": [
+    "i2-01",
+    "i2-02",
+    "i2-03",
+    "i2-04",
+    "i2-05",
+    "i2-06",
+    "i2-07",
+    "i2-08",
+    "i2-09"
+   ]
+  },
+  {
+   "title": "i3 Practice",
+   "scene_note": "The throne room. A cushion has been placed on a small table. The dragon walks round it. The cushion rocks backward in the wind of it.",
+   "roles": [
+    "DRAGON",
+    "RENEE"
+   ],
+   "lines": [
+    {
+     "role": "DRAGON",
+     "text": "Good evening."
+    },
+    {
+     "role": "DRAGON",
+     "text": "[smaller] Good... evening. I am very... I find that I am... Hello."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Oh, for"
+    },
+    {
+     "role": "RENEE",
+     "text": "[from the doorway] Shall I hold the cushion?"
+    },
+    {
+     "role": "DRAGON",
+     "text": "I was INSPECTING it."
+    },
+    {
+     "role": "RENEE",
+     "text": "Of course you were. Try it with your chin lower."
+    }
+   ],
+   "ids": [
+    "i3-01",
+    "i3-02",
+    "i3-03",
+    "i3-04",
+    "i3-05",
+    "i3-06"
+   ]
+  },
+  {
+   "title": "i4 Again",
+   "scene_note": "The schoolroom. The dragon does not fit in it. Her head does. A dozen Hollows have been sat on the rug in a half circle. Renee is reading, and the player turns the pages.",
+   "roles": [
+    "RENEE",
+    "DRAGON"
+   ],
+   "lines": [
+    {
+     "role": "RENEE",
+     "text": "\"...and the bear said, That is not my house. And the fox said, It is now.\""
+    },
+    {
+     "role": "DRAGON",
+     "text": "Why does he say that?"
+    },
+    {
+     "role": "RENEE",
+     "text": "Because the bear's been standing outside for six pages, dear, and the fox has noticed."
+    },
+    {
+     "role": "DRAGON",
+     "text": "[before Renee can read it] \"And they left the lamp on, just in case.\""
+    },
+    {
+     "role": "RENEE",
+     "text": "You know this one?"
+    },
+    {
+     "role": "DRAGON",
+     "text": "No."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Again."
+    }
+   ],
+   "ids": [
+    "i4-01",
+    "i4-02",
+    "i4-03",
+    "i4-04",
+    "i4-05",
+    "i4-06",
+    "i4-07"
+   ]
+  },
+  {
+   "title": "i5 The Door",
+   "scene_note": "The throne room. Four chirps, a long way off, all at once. The dragon has been counting. She puts down the last claw.",
+   "roles": [
+    "DRAGON",
+    "RENEE"
+   ],
+   "lines": [
+    {
+     "role": "DRAGON",
+     "text": "That is all of them, then."
+    },
+    {
+     "role": "RENEE",
+     "text": "Yes, dear."
+    },
+    {
+     "role": "DRAGON",
+     "text": "They have all got somebody."
+    },
+    {
+     "role": "RENEE",
+     "text": "Yes."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Stop that. I said STOP. That one is... I did not TELL it to..."
+    },
+    {
+     "role": "RENEE",
+     "text": "You're frightened. That's all it is."
+    },
+    {
+     "role": "DRAGON",
+     "text": "You must go. You must go NOW. It will have you if you stay, I cannot make it... GO HOME!"
+    },
+    {
+     "role": "RENEE",
+     "text": "You'll be on your own."
+    },
+    {
+     "role": "DRAGON",
+     "text": "I generally am."
+    },
+    {
+     "role": "RENEE",
+     "text": "For the dark. I'll want the saucer back."
+    }
+   ],
+   "ids": [
+    "i5-01",
+    "i5-02",
+    "i5-03",
+    "i5-04",
+    "i5-05",
+    "i5-06",
+    "i5-07",
+    "i5-08",
+    "i5-09",
+    "i5-10"
+   ]
+  },
+  {
+   "title": "i6 The Candle",
+   "scene_note": "A cavern as high as the castle. One candle on a saucer, burned nearly down. She is curled around it, the way you hold a thing you have been trusted with. She is humming in her sleep. Slow stick. No prompts. You could turn back here.",
+   "roles": [
+    "VANESSA",
+    "DANIEL",
+    "MICHAEL",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "[stopping] That's my mother's song."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I TOLD you it hums."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[a breath] Sh."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[whispering] She looks smaller."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[whispering] She's the size of a church, Josh."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[whispering] I know."
+    }
+   ],
+   "ids": [
+    "i6-01",
+    "i6-02",
+    "i6-03",
+    "i6-04",
+    "i6-05",
+    "i6-06"
+   ]
+  }
+ ]
+}

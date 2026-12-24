@@ -1,0 +1,1167 @@
+{
+ "name": "rdr place6 a",
+ "cast": [
+  {
+   "role": "JOSHUA",
+   "voice_id": "4fcb3a423c61415fb35604eba567d95f"
+  },
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  },
+  {
+   "role": "RENEE",
+   "voice_id": "fb4f0464f53e4f939d00a7c20d17d143"
+  },
+  {
+   "role": "VANESSA",
+   "voice_id": "e3cd384158934cc9a01029cd7d278634"
+  },
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  },
+  {
+   "role": "BAKER",
+   "voice_id": null
+  },
+  {
+   "role": "FIDDLER",
+   "voice_id": null
+  },
+  {
+   "role": "GIRL",
+   "voice_id": null
+  },
+  {
+   "role": "DRAGON",
+   "voice_id": "6e294c216f1e4b4c94449341a5db5da9"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "6.1a On the step",
+   "scene_note": "Night. Moonlight on the shut gate. Somebody is sitting on the step on a suitcase, with a kettle on her knee. She stands up. She has been worried for five days, and it gets as far as her hands.",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "RENEE",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "RENEE!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "RENEE!"
+    },
+    {
+     "role": "RENEE",
+     "text": "Boys first. Then news. [pause] Taller. Filthy. Good."
+    },
+    {
+     "role": "DANIEL",
+     "text": "The candle went out."
+    },
+    {
+     "role": "RENEE",
+     "text": "It didn't go out, dear. I gave it away."
+    },
+    {
+     "role": "VANESSA",
+     "text": "To who?"
+    },
+    {
+     "role": "RENEE",
+     "text": "She is afraid of the dark. I gave it to her."
+    },
+    {
+     "role": "RENEE",
+     "text": "She sent me home an hour ago, at the top of her voice. It was the kindest thing she has ever done, and she did it very badly."
+    },
+    {
+     "role": "RENEE",
+     "text": "I had your letter."
+    },
+    {
+     "role": "RENEE",
+     "text": "I told her about the bear. She wanted to know which end you got on at."
+    },
+    {
+     "role": "RENEE",
+     "text": "\"Mostly\" an accident, Joshua? We'll come back to \"mostly.\""
+    },
+    {
+     "role": "RENEE",
+     "text": "You have not been eating properly. I can see that from here."
+    },
+    {
+     "role": "RENEE",
+     "text": "You asked if I was all right. Not brave. All right. Well. No, as it happens. But it was very good to be asked."
+    },
+    {
+     "role": "RENEE",
+     "text": "I put a bucket out. It's full."
+    },
+    {
+     "role": "RENEE",
+     "text": "You're welcome, Michael."
+    },
+    {
+     "role": "RENEE",
+     "text": "I did say good night to it, Daniel. I felt rather silly. I said it to the floor. [pause] And something said good night back."
+    },
+    {
+     "role": "RENEE",
+     "text": "I offered her your blanket. She said that she already had one. I thought that was odd."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Why doesn't he come over?"
+    },
+    {
+     "role": "RENEE",
+     "text": "He says he can't leave the forest."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Is that true?"
+    },
+    {
+     "role": "RENEE",
+     "text": "He thinks so, dear."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Renee. How do we get to her?"
+    },
+    {
+     "role": "RENEE",
+     "text": "You don't. She has shut the great door from the inside, and the crystal's grown over it as thick as a house. I have lived here thirty years, and there is no other way down."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I have to check something."
+    }
+   ],
+   "ids": [
+    "6.1a-01@JOSHUA",
+    "6.1a-01@DANIEL",
+    "6.1a-02",
+    "6.1a-03",
+    "6.1a-04",
+    "6.1a-05",
+    "6.1a-06",
+    "6.1a-07",
+    "6.1a-08",
+    "6.1a-09",
+    "6.1a-10",
+    "6.1a-11",
+    "6.1a-12",
+    "6.1a-13",
+    "6.1a-14",
+    "6.1a-15",
+    "6.1a-16",
+    "6.1a-17",
+    "6.1a-18",
+    "6.1a-19",
+    "6.1a-20",
+    "6.1a-21",
+    "6.1a-22",
+    "6.1a-23"
+   ]
+  },
+  {
+   "title": "6.1p A quiet house",
+   "scene_note": "The gate is barred on the inside.",
+   "roles": [
+    "MICHAEL",
+    "JOSHUA",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "There's the cat door."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "We don't have a cat."
+    },
+    {
+     "role": "VANESSA",
+     "text": "We had a cat."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[muffled, from the other side] I'm in. There's people. They've got our aprons on."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Is it heavy?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "No. That's the thing. I always thought it was heavy."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[whispering] They aren't looking for us. They're looking for anybody who doesn't belong here."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[whispering] But it's our HOUSE."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Then walk like it is."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "How slow is slow?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Carry it like soup."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "There's nothing in it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It's very full nothing."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Good evening."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "He LOVES this."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[very quietly] That's how I laugh. How does she know how I laugh?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Needs salt."
+    },
+    {
+     "role": "DANIEL",
+     "text": "She wanted to be in the pictures."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "She got it."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[reading the small chalk beside it] \"Much better, dear.\""
+    },
+    {
+     "role": "MICHAEL",
+     "text": "You can see the gate from here."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Is this where you used to sit?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I was supposed to be in bed."
+    }
+   ],
+   "ids": [
+    "6.1p-01",
+    "6.1p-02",
+    "6.1p-03",
+    "6.1p-04",
+    "6.1p-05",
+    "6.1p-06",
+    "6.1p-07",
+    "6.1p-08",
+    "6.1p-09",
+    "6.1p-10",
+    "6.1p-11",
+    "6.1p-12",
+    "6.1p-13",
+    "6.1p-14",
+    "6.1p-15",
+    "6.1p-16",
+    "6.1p-17",
+    "6.1p-18",
+    "6.1p-19",
+    "6.1p-20",
+    "6.1p-21",
+    "6.1p-22",
+    "6.1p-23"
+   ]
+  },
+  {
+   "title": "6.1b One note wrong",
+   "scene_note": "The boys' room. Moonlight. A tall Hollow is smoothing the covers on an empty bed, and humming. It has one note wrong.",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "[whispering] Mommy. That's you."
+    },
+    {
+     "role": "DANIEL",
+     "text": "She goes down at the end. It doesn't go down."
+    },
+    {
+     "role": "VANESSA",
+     "text": "No. You're nearly there. It goes up."
+    }
+   ],
+   "ids": [
+    "6.1b-01",
+    "6.1b-02",
+    "6.1b-03"
+   ]
+  },
+  {
+   "title": "6.1c You said you checked",
+   "scene_note": "Two feet are sticking out from under a bed.",
+   "roles": [
+    "DANIEL",
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "[from under it] Dad."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Yes, bud."
+    },
+    {
+     "role": "DANIEL",
+     "text": "You said you checked."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I checked under the bed. I didn't check under the floor."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[sitting down slowly on the edge of it] Every night. She's been here every single night."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "This was my room, when I was six."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I told my father there was something under the bed. He said that he'd checked."
+    }
+   ],
+   "ids": [
+    "6.1c-01",
+    "6.1c-02",
+    "6.1c-03",
+    "6.1c-04",
+    "6.1c-05",
+    "6.1c-06",
+    "6.1c-07"
+   ]
+  },
+  {
+   "title": "6.1d The last camp",
+   "scene_note": "The bedroom rug. A lamp. Four small dragons in a drawer. Renee has come up with the kettle. Sit with anyone you like, as long as you like. By Joshua. By Daniel.",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL",
+    "RENEE"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "When we get there I'm not going to run. [pause] I might walk pretty fast."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I'm not scared of her. I just think somebody should knock."
+    },
+    {
+     "role": "VANESSA",
+     "text": "I sang that song to two little boys, every night, for years. I'd counted. I thought there were two."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "When we get home I'm going to do something about that gate."
+    },
+    {
+     "role": "VANESSA",
+     "text": "What's wrong with it?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It shuts."
+    },
+    {
+     "role": "RENEE",
+     "text": "I shall stay and mind the house. Somebody has to tell them they may put the trays down."
+    },
+    {
+     "role": "RENEE",
+     "text": "And I want my saucer back."
+    }
+   ],
+   "ids": [
+    "6.1d-01",
+    "6.1d-02",
+    "6.1d-03",
+    "6.1d-04",
+    "6.1d-05",
+    "6.1d-06",
+    "6.1d-07",
+    "6.1d-08"
+   ]
+  },
+  {
+   "title": "6.2p Down",
+   "scene_note": "Stairs. Four small dragons being as quiet as they can, which is not very.",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Who builds stairs under a bed?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "I think the bed came later."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Keeper? ... Keeper?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "The roots don't come down here, sweetheart. It's only us."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Hot things swell. Cold things shrink. That's all engineering is, boys, and don't let anybody tell you different."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Good lad. I'd loosened it."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Dad. The wall has a face."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Which wall?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Both the walls."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Get between them. No. Trust me. Right between them, and then don't be."
+    }
+   ],
+   "ids": [
+    "6.2p-01",
+    "6.2p-02",
+    "6.2p-03",
+    "6.2p-04",
+    "6.2p-05",
+    "6.2p-06",
+    "6.2p-07",
+    "6.2p-08",
+    "6.2p-09",
+    "6.2p-10"
+   ]
+  },
+  {
+   "title": "6.2a Somebody knocked",
+   "scene_note": "The far side of the stone. Low down, in the light of the lantern, scratches. A great many.",
+   "roles": [
+    "DANIEL",
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "Somebody's been knocking."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "From this side?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "She was littler than me."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "What was she trying to get into?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "The house, sweetheart. She was trying to get into the house."
+    }
+   ],
+   "ids": [
+    "6.2a-01",
+    "6.2a-02",
+    "6.2a-03",
+    "6.2a-04",
+    "6.2a-05"
+   ]
+  },
+  {
+   "title": "6.3p The raft",
+   "scene_note": "Six old doors and some ice.",
+   "roles": [
+    "MICHAEL",
+    "VANESSA",
+    "DANIEL",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Is it safe?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "It's a door, Michael. We're going through it slowly."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[through her teeth] Eight. Seven. Walk, don't admire it. Six."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Everybody pick a side and mind it! Dan, you're the middle!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "What's the middle do?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Stays lit!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Is it a waterfall?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "No."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Are you SURE?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "No."
+    }
+   ],
+   "ids": [
+    "6.3p-01",
+    "6.3p-02",
+    "6.3p-03",
+    "6.3p-04",
+    "6.3p-05",
+    "6.3p-06",
+    "6.3p-07",
+    "6.3p-08",
+    "6.3p-09",
+    "6.3p-10"
+   ]
+  },
+  {
+   "title": "6.3a What they are dreaming",
+   "scene_note": "Violet crystal, close overhead. Each piece warms as they slide beneath it, and each one has somebody in it.",
+   "roles": [
+    "BAKER",
+    "FIDDLER",
+    "GIRL",
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "BAKER",
+     "text": "[dreaming] Sit down, sit down. There's plenty. There's always plenty."
+    },
+    {
+     "role": "FIDDLER",
+     "text": "[dreaming] Would you look at that. Not even a twinge."
+    },
+    {
+     "role": "GIRL",
+     "text": "[dreaming] I can see the ocean! Daddy, I can see ALL of it!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It's not even a bad dream."
+    },
+    {
+     "role": "VANESSA",
+     "text": "No. That's what makes it hard to wake up from."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Is that Renee's?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "It was going to be."
+    }
+   ],
+   "ids": [
+    "6.3a-01",
+    "6.3a-02",
+    "6.3a-03",
+    "6.3a-04",
+    "6.3a-05",
+    "6.3a-06",
+    "6.3a-07"
+   ]
+  },
+  {
+   "title": "6.4p The room of five chairs",
+   "scene_note": "A door they have to stoop for. A cave, swept. A hundred cups on a hundred hooks, and no two the same. Nothing here is marked. If the player stands near a thing, somebody may say something. The cups. The wall, in claw letters, very careful.",
+   "roles": [
+    "VANESSA",
+    "JOSHUA",
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "That's my good blue one. That's the Hendersons'. That's... Michael, that's from our wedding."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[reading] \"How to have a family. One. A table.\""
+    },
+    {
+     "role": "JOSHUA",
+     "text": "\"Two. Everyone sits down.\""
+    },
+    {
+     "role": "VANESSA",
+     "text": "\"Three. Nobody goes home.\""
+    },
+    {
+     "role": "DANIEL",
+     "text": "That's our room."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "She climbed up. When she was small."
+    },
+    {
+     "role": "VANESSA",
+     "text": "And when she wasn't small any more she lay down here and listened."
+    },
+    {
+     "role": "DANIEL",
+     "text": "That's my blanket."
+    },
+    {
+     "role": "VANESSA",
+     "text": "You lost that when you were two."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I didn't lose it. It fell."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That's my horse! I said Dan took it."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I said I DIDN'T."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Sorry, Dan."
+    },
+    {
+     "role": "DANIEL",
+     "text": "There's only one. There's supposed to be two."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "This is mine."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[going around it twice] There's a bit missing."
+    }
+   ],
+   "ids": [
+    "6.4p-01",
+    "6.4p-02",
+    "6.4p-03",
+    "6.4p-04",
+    "6.4p-05",
+    "6.4p-06",
+    "6.4p-07",
+    "6.4p-08",
+    "6.4p-09",
+    "6.4p-10",
+    "6.4p-11",
+    "6.4p-12",
+    "6.4p-13",
+    "6.4p-14",
+    "6.4p-15",
+    "6.4p-16"
+   ]
+  },
+  {
+   "title": "6.4q Sit down",
+   "scene_note": "The table. The Hollows have their hands in their laps. The door has five lights in it, and not one is lit. A small Hollow gets up, and offers him its chair, and goes to stand against the wall with its hands folded.",
+   "roles": [
+    "DANIEL",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "It says everyone sits down."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Thank you."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[to his] You can have it back after."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Who's the big one for?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "It's for her. [pause] There. Now she's sitting down."
+    }
+   ],
+   "ids": [
+    "6.4q-01",
+    "6.4q-02",
+    "6.4q-03",
+    "6.4q-04",
+    "6.4q-05"
+   ]
+  },
+  {
+   "title": "6.4a I was six",
+   "scene_note": "All four of them, at a stranger's table. Nobody has asked them to be quiet.",
+   "roles": [
+    "MICHAEL",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "I was six."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It was festival night, and I was supposed to be in bed, and I looked out of the window. There was something at the gate. Something little. It was just sitting there, looking at the lights."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I told my father there was a monster."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "They shut the gate, and everybody cheered. I was a hero for about a week."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "She was no bigger than Ember."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "You could tell her."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Yes."
+    }
+   ],
+   "ids": [
+    "6.4a-01",
+    "6.4a-02",
+    "6.4a-03",
+    "6.4a-04",
+    "6.4a-05",
+    "6.4a-06",
+    "6.4a-07"
+   ]
+  },
+  {
+   "title": "6.5p The closing doors",
+   "scene_note": "The hall. A door the size of a barn, coming down.",
+   "roles": [
+    "MICHAEL",
+    "VANESSA",
+    "DANIEL",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "RUN!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Ice! Dan!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "On it!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Mine! Up you go, up you go, up you GO!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Gap! Hold on to me! No, really hold ON to me!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Is that all of them?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I think that's all of everything."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I'm first."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[turning around] Hang on! I'm coming back! I'M COMING BACK!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "I got to thirty-one."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That's better than forty."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Yeah."
+    }
+   ],
+   "ids": [
+    "6.5p-01",
+    "6.5p-02",
+    "6.5p-03",
+    "6.5p-04",
+    "6.5p-05",
+    "6.5p-06",
+    "6.5p-07",
+    "6.5p-08",
+    "6.5p-09",
+    "6.5p-10",
+    "6.5p-11",
+    "6.5p-12"
+   ]
+  },
+  {
+   "title": "6.5a Somebody has to hold it",
+   "scene_note": "The door comes down on Michael and Samson, and stops.",
+   "roles": [
+    "MICHAEL",
+    "JOSHUA",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "I've got it. [pause] I have, actually. This one I've got. Go on."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "But what about you?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[over his shoulder] Come back for me, though."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Mine. Don't argue. I'm your mother."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Dan, no."
+    },
+    {
+     "role": "DANIEL",
+     "text": "You're the fast one. Go away, Josh."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Go AWAY. [pause] And then come back."
+    }
+   ],
+   "ids": [
+    "6.5a-01",
+    "6.5a-02",
+    "6.5a-03",
+    "6.5a-04",
+    "6.5a-05",
+    "6.5a-06",
+    "6.5a-07"
+   ]
+  },
+  {
+   "title": "6.6a My dragons",
+   "scene_note": "The far door will not open. Speedy chirps. It is not a loud chirp. One eye, as tall as a boy. She sees whose shoulder each of them is sitting on.",
+   "roles": [
+    "DRAGON",
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "DRAGON",
+     "text": "You brought them back."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Those are MY dragons. They were going to follow ME!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "They don't follow us. They're our friends."
+    },
+    {
+     "role": "DRAGON",
+     "text": "You came into my HOUSE. [pause] You SAT in my CHAIRS."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Yes. We'd like to talk to you."
+    },
+    {
+     "role": "DRAGON",
+     "text": "NOBODY WANTS TO TALK TO ME!"
+    }
+   ],
+   "ids": [
+    "6.6a-01",
+    "6.6a-02",
+    "6.6a-03",
+    "6.6a-04",
+    "6.6a-05",
+    "6.6a-06"
+   ]
+  },
+  {
+   "title": "6.6p She cannot be beaten",
+   "scene_note": "Act one.",
+   "roles": [
+    "DRAGON",
+    "MICHAEL",
+    "VANESSA",
+    "JOSHUA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "DRAGON",
+     "text": "Well? You have your little sword! It is what you came for! It is what they ALWAYS come for!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Stay together! Whatever she does, stay together!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Did you see that? Every time it's one of the little ones, she pulls it."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It's not on her! Dad! It's not ON her, it's coming OUT of her!"
+    },
+    {
+     "role": "DRAGON",
+     "text": "Get off! Get OFF! You will only GO! Everybody only GOES!"
+    },
+    {
+     "role": "DRAGON",
+     "text": "No. I am not doing that. I am not DOING that. Stop. Make it STOP!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[throwing her clear] Vanessa, go!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "[throwing him clear] Joshua! Take your brother!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "RUN!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Give them back! Give them BACK!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[much later, much smaller] Give them back."
+    }
+   ],
+   "ids": [
+    "6.6p-01",
+    "6.6p-02",
+    "6.6p-03",
+    "6.6p-04",
+    "6.6p-05",
+    "6.6p-06",
+    "6.6p-07",
+    "6.6p-08",
+    "6.6p-09",
+    "6.6p-10",
+    "6.6p-11"
+   ]
+  },
+  {
+   "title": "6.7p The heart",
+   "scene_note": "Stand still. She roars. The fire comes to within a hand of his face. The stick is live. He does not. Again.",
+   "roles": [
+    "DRAGON",
+    "JOSHUA",
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "DRAGON",
+     "text": "RUN!"
+    },
+    {
+     "role": "DRAGON",
+     "text": "Run. They all run."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "No."
+    },
+    {
+     "role": "DRAGON",
+     "text": "WHY NOT?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[shaking, and not going anywhere] I'm really fast. I could. I'm just not going to."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "You have to breathe. My brother showed me. I'll do it too."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "In."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "And out."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Dan. It's me. What do we do when it's dark?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "[from a very long way off] Hold hands."
+    },
+    {
+     "role": "DRAGON",
+     "text": "[backing away] What are you doing? That does not come off. It does not come OFF. How are you doing that?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "She's got an ouch."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Where, bud?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "There. That's where it's all coming out."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[up to her, hat in hand, as he would to anybody] This isn't going to be nice. And then it'll be over. We're going to hold on to you the whole time."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[turning it over] It's not a thorn. It's a piece of egg."
+    },
+    {
+     "role": "DRAGON",
+     "text": "[barely] I looked for that piece everywhere."
+    }
+   ],
+   "ids": [
+    "6.7p-01",
+    "6.7p-02",
+    "6.7p-03",
+    "6.7p-04",
+    "6.7p-05",
+    "6.7p-06",
+    "6.7p-07",
+    "6.7p-08",
+    "6.7p-09",
+    "6.7p-10",
+    "6.7p-11",
+    "6.7p-12",
+    "6.7p-13",
+    "6.7p-14",
+    "6.7p-15",
+    "6.7p-16",
+    "6.7p-17"
+   ]
+  }
+ ]
+}
