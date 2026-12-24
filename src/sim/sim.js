@@ -48,7 +48,7 @@ export class Game {
   leader() { return this.s.heroes[this.s.players[0].hero]; }
   fighting() { return !!(this.s.fight || this.s.boss); }
   magic(n) { const s = this.s; if (s.known.includes('allTogether') && s.magic < 100) { s.magic = Math.min(100, s.magic + n); if (s.magic === 100) this.ev('magicFull', {}); } }
-  speedOf(h) { return (this.s.vars.slow && !this.fighting() ? .5 : 1) * (h.mire || 1); }
+  speedOf(h) { return (this.s.vars.slow && !this.fighting() ? .5 : 1) * (h.mire || 1) * (h.swift > 0 ? 1.7 : 1); }
   touchNear(kind, h, r) { return touch(this, kind, h, r, h.id); }
   narrow(h) { return this.s.off < 9 && this.world.at(this.s.prog).w < 1.6; }
   // a chapter may ask for one person: the family button and the swap then wait

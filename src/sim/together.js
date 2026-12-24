@@ -23,7 +23,7 @@ export function together(g, h) {
   if (k === 'comet') { const j = s.heroes.joshua, d = s.heroes.daniel; if (h === d) { j.x = h.x; j.y = h.y; j.z = h.z; j.face = h.face; } j.act = d.act = null; j.vx = Math.sin(j.face) * G.comet.speed; j.vz = Math.cos(j.face) * G.comet.speed; s.comet = { by: h.id, t: g.fighting() && !s.boss ? G.comet.length / G.comet.speed : G.comet.free, hit: [], x: j.x, z: j.z }; for (const o of [j, d]) o.invuln = Math.max(o.invuln, .4); }
   if (k === 'cloud') { s.clouds.push({ x: h.x, y: h.y, z: h.z, r: G.cloud.radius, life: G.cloud.life }); areaHit(g, h, G.cloud.radius, G.cloud.damage, k, h.id); touch(g, 'cloud', h, 2.5, h.id); }
   if (k === 'forge') { touch(g, 'forge', { x: h.x + fx * 1.5, y: h.y, z: h.z + fz * 1.5 }, 2, h.id); if (f && dist(f, h) < 5) { f.soft = s.t + 99; f.block = 0; hurtFoe(g, f, G.forge.damage, k, h.id, 'burning'); } }
-  if (k === 'skate') { for (const q of [...s.foes]) if (!q.gone && !q.hidden && dist(q, h) < 9) { hurtFoe(g, q, G.skate.damage, k, h.id, 'chilled'); if (!q.big) { q.x += (h.x - q.x) * .55; q.z += (h.z - q.z) * .55; } } touch(g, 'skate', h, 5, h.id); }
+  if (k === 'skate') { for (const q of [...s.foes]) if (!q.gone && !q.hidden && dist(q, h) < 9) { hurtFoe(g, q, G.skate.damage, k, h.id, 'chilled'); if (!q.big) { q.x += (h.x - q.x) * .55; q.z += (h.z - q.z) * .55; } } touch(g, 'skate', h, 5, h.id); if (h.surf === 'ice') for (const o of g.heroes) o.swift = 4.5; }   // on ice everybody goes faster for a few seconds
   return true;
 }
 // Comet: Joshua runs with his brother on his back, and everything dry beside them takes fire. In a fight it is one straight rush, elsewhere a few seconds to run where one likes

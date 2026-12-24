@@ -13,7 +13,7 @@ export const knows = (g, move) => g.s.known.includes(move);
 
 export function stepHero(g, h, inp, dt) {
   const t = T.heroes[h.id], s = g.s, player = g.isPlayer(h.id);
-  for (const k in h.cd) if (h.cd[k] > 0) h.cd[k] -= dt; if (h.invuln > 0) h.invuln -= dt; if (h.still > 0) h.still -= dt; h.calm += dt;
+  for (const k in h.cd) if (h.cd[k] > 0) h.cd[k] -= dt; if (h.invuln > 0) h.invuln -= dt; if (h.still > 0) h.still -= dt; if (h.swift > 0) h.swift -= dt; h.calm += dt;
   if (h.caught) { h.sx = inp.mx; h.sz = inp.mz; h.vx = h.vz = 0; h.act = null; h.held = { a: 0, b: 0, x: 0, y: 0, rb: 0, rt: 0 }; h.was = {}; if (!h.taken) moveBody(g, h, dt); return; }
   const back = dv(s, 'vigorBack'); if (h.calm > 4 && back && h.vigor < t.vigor) h.vigor = Math.min(t.vigor, h.vigor + back * dt);
   // presses and holds

@@ -9,9 +9,9 @@ import { clearOf } from './boss.js';
 // where a part is just now: some of them hang on somebody who moves
 const spot = (s, d) => ({ x: d.x + s.parts[d.id].ox, z: d.z + s.parts[d.id].oz });
 const SLOT = { joshua: 1.6, daniel: 2.4, vanessa: 3.2, michael: 4 };
-const loose = (q) => q.surf === 'ice' && (!q.solid || q.solid.k === 'ice');      // ice that drifts or melts
+const loose = (q, y) => q.surf === 'ice' && (q.solid ? q.solid.k === 'ice' : q.y > y + .02);      // ice that drifts or melts, not a frozen river
 // a place with floor all round it, so that three people can stand there after each other
-const firm = (g, h) => !loose(groundAt(g.world, g.s, h.x, h.z, h.y + .3)) && [[.5, 0], [-.5, 0], [0, .5], [0, -.5]].every(([a, c]) => h.y - groundAt(g.world, g.s, h.x + a, h.z + c, h.y + .6).y < .9);
+const firm = (g, h) => !loose(groundAt(g.world, g.s, h.x, h.z, h.y + .3), g.world.height(h.x, h.z)) && [[.5, 0], [-.5, 0], [0, .5], [0, -.5]].every(([a, c]) => h.y - groundAt(g.world, g.s, h.x + a, h.z + c, h.y + .6).y < .9);
 export function stepTrail(g) { const s = g.s, l = g.leader(), tr = s.trail, q = tr[tr.length - 1]; if (!q || Math.hypot(q[0] - l.x, q[2] - l.z) > .6 || Math.abs(q[1] - l.y) > 1) { if (!q || l.on && firm(g, l)) { tr.push([l.x, l.y, l.z]); if (tr.length > 44) tr.shift(); } } }
 export function mind(g, h, dt) {
   const s = g.s, A = h.ai, inp = blank(), l = g.leader(); A.t = (A.t || 0) - dt; A.wait = Math.max(0, (A.wait || 0) - dt); if (A.q) { const q = A.q; q[1] -= dt; inp[q[0]] = q[1] > 0 ? 1 : 0; if (q[1] <= -.05) A.q = null; }
