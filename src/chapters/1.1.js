@@ -9,7 +9,7 @@ export default chapter('1.1', (c) => {
   c.trees(306, 520, { step: 4.6, clear: [[437, 455]] }); c.trees(300, 520, { step: 9, near: 14, far: 30, r: [1.8, 3] }); c.trees(0, 300, { see: 'oak', step: 15, near: 5, far: 22, r: [.34, .6], gap: 6, h: 6, tall: 8, clear: [[222, 262]] });
   // the ford: a pool across the road, and a fall on the far side with the road going on above it
   const POOL = [151, 157], TOP = 2.4;
-  const GAP = [294, 300];
+  const GAP = [294, 300]; c.world.fall = 7;   // the ditch is a fall, not a place to stand in
   c.shape((x, z, n, y) => { const wide = n.off < 11; if (n.d < POOL[0]) return y; if (n.d < POOL[1] && wide) return Math.min(y, -2.2 + Math.max(0, n.off - 6) * .8); if (n.d < 176) return y - n.y + TOP + (n.off < 6 ? 0 : 0); if (n.d > GAP[0] && n.d < GAP[1] && n.off < 9) return -6; return y; });
   c.beat({ k: 'walk', goal: 0 }).beat({ k: 'talk', d: 40 });
   // bramble arch
