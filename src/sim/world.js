@@ -10,8 +10,10 @@ export class World {
   setRoute(points, opt = {}) {
     const P = points.map(([x, z, y = 0, w = 3]) => ({ x, z, y, w })), out = [], at = (i) => P[clamp(i, 0, P.length - 1)];
     const cr = (a, b, c, d, t) => .5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+    // a short piece between two long ones: its far neighbours would swing the curve past its ends and back, so they are taken as nearer than they are
+    const near = (far, end, other, len) => { const e = Math.hypot(far.x - other.x, far.z - other.z), m = len * 6; if (e <= m) return far; const k = m / e; return { x: other.x + (far.x - other.x) * k, z: other.z + (far.z - other.z) * k }; };
     let L = 0;
-    for (let i = 0; i < P.length - 1; i++) { const a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2), n = Math.max(2, Math.ceil(Math.hypot(c.x - b.x, c.z - b.z)));
+    for (let i = 0; i < P.length - 1; i++) { const b = at(i), c = at(i + 1), len = Math.hypot(c.x - b.x, c.z - b.z), a = near(at(i - 1), b, c, len), d = near(at(i + 2), c, b, len), n = Math.max(2, Math.ceil(Math.hypot(c.x - b.x, c.z - b.z)));
       for (let k = 0; k < n + (i === P.length - 2 ? 1 : 0); k++) { const t = k / n, q = { x: cr(a.x, b.x, c.x, d.x, t), z: cr(a.z, b.z, c.z, d.z, t), y: lerp(b.y, c.y, smooth(0, 1, t)), w: lerp(b.w, c.w, t), d: 0 }; const l = out[out.length - 1]; if (l) L += Math.hypot(q.x - l.x, q.z - l.z); q.d = L; out.push(q); } }
     this.route = out; this.length = L; this.bank = { kind: 'hill', rise: 5, from: 2, to: 14, ...opt };
     return this;
