@@ -1,5 +1,5 @@
 // The game as a person meets it: title, saves, menus, the clock, the pictures and the sound, held together.
-import { Game, DT, ORDER } from '../sim/sim.js';
+import { Game, DT, ORDER } from '../sim/sim.js'; import { follows } from '../sim/order.js';
 import { checkpoint, passBeat } from '../sim/beats.js';
 import { load, READY } from '../chapters/index.js';
 import { planOf, lineText } from '../sim/chapter.js';
@@ -55,7 +55,7 @@ export class App {
   }
   level() { this.menus.push({ title: 'How shall we play?', text: 'You can change this at any time.', cls: 'mid', bg: 'assets/ui/title.webp', list: 'cards', first: 1, items: Object.entries(LEVEL).map(([k, [t, sub]]) => ({ im: `assets/ui/${{ easy: 'daniel', medium: 'vanessa', hard: 'joshua' }[k]}.webp`, t, sub, do: async () => { this.me = this.fresh(k); await this.saves.erase(this.slot); this.play(READY.includes('0') ? '0' : READY[0]); } })) }); }
   async continue(slot) { const r = await this.saves.read(slot); if (!r.data) return this.slots('open'); this.slot = slot; const d = r.data; this.me = { ...this.fresh(d.diff), ...d }; if (r.damaged) this.note = 'The newest copy of this save was damaged, so this is the one before it.'; this.play(d.chapter, d.state); }
-  chapters(last) { const d = last.data; this.menus.push({ title: 'Play a chapter again', text: 'Your adventure stays where it is. New things found here are kept.', cls: 'mid', bg: 'assets/ui/title.webp', list: 'cards small', items: [...ORDER].filter((id) => READY.includes(id) && d.done.includes(id)).map((id) => ({ im: pic(id), t: `${id}. ${this.nameOf(id)}`, sub: PLACE[planOf(id).place] || '', do: () => { this.slot = last.slot; this.me = { ...this.fresh(d.diff), ...d, again: id }; this.play(id); } })) }); }
+  chapters(last) { const d = last.data; this.menus.push({ title: 'Play a chapter again', text: 'Your adventure stays where it is. New things found here are kept.', cls: 'mid', bg: 'assets/ui/title.webp', list: 'cards small', items: [...ORDER].filter((id) => READY.includes(id) && d.done.includes(id)).map((id) => ({ im: pic(id), t: `${id}. ${this.nameOf(id)}`, sub: PLACE[planOf(id).place] || '', do: () => { this.slot = last.slot; this.me = { ...this.fresh(d.diff), ...d, story: { ...d.story, square: 0 }, again: id }; this.play(id); } })) }); }
   settings() { const P = pages(this.set, this); return this.menus.push({ title: 'Settings', cls: this.playing ? 'over' : 'mid', bg: this.playing ? '' : 'assets/ui/title.webp', list: 'list wide', tabs: P.map((p) => p.name), items: app_items(this), closed: () => this.savePrefs() }); }
   savePrefs() { if (this.ls) saveSettings(this.ls, this.set); }
   changed(k) { this.hud.apply(); this.sound.levels(); if (this.view) this.view.screen.comfort(this.set); if (k === 'diff' && this.me) this.me.diff = this.game.s.diff; this.savePrefs(); }
@@ -92,8 +92,8 @@ export class App {
   leave(n) { const g = this.game; g.s.players.splice(n, 1); this.input.dropPlayer(n); }
   join(dev) { const g = this.game, free = ['joshua', 'daniel', 'vanessa', 'michael'].filter((h) => !g.isPlayer(h) && !g.s.heroes[h].caught); if (!free.length || g.def.only && g.def.only(g)) return; const n = this.input.addPlayer(dev); if (n < 0) return; g.s.players.push({ hero: free[0], lb: 1, lt: 0 }); this.hud.toast(`<div><b>${HERO[free[0]]} is yours</b><small>${button(this.input, 'lb')} changes hero</small></div>`, 4); this.sound.ui('ok'); }
   async ended() {
-    const g = this.game, id = g.def.id, m = this.me; this.playing = false; this.hud.show(false); if (!m.done.includes(id)) m.done.push(id); m.played += 0; const i = STORY.indexOf(id), nx = STORY[i + 1]; this.next = nx && READY.includes(nx) ? nx : id; this.cp = null; await this.keep('end'); const has = nx && READY.includes(nx); this.sound.quiet(2); await this.menus.fade(true, 1.2);
-    const f = Object.keys(g.s.found).filter((k) => k.startsWith(id + '/')).length; this.menus.push({ cls: '', bg: has ? pic(nx) : pic(id), title: 'A good place to stop', text: `${this.nameOf(id)} is behind you.${f ? ` You found ${f} hidden thing${f > 1 ? 's' : ''} there.` : ''}`, items: m.again ? [{ t: 'Back to the title', do: () => this.title() }] : [...(has ? [{ t: `Go on: ${this.nameOf(nx)}`, do: () => this.play(nx) }] : []), { t: 'Stop for today', do: () => this.title() }], back: false }); this.menus.fade(false, .8);
+    const g = this.game, id = g.def.id, m = this.me; this.playing = false; this.hud.show(false); if (!m.done.includes(id)) m.done.push(id); m.played += 0; const nx = m.again ? null : follows(id, m.done, g.s.story); this.next = nx && READY.includes(nx) ? nx : id; this.cp = null; await this.keep('end'); const has = nx && READY.includes(nx); this.sound.quiet(2); await this.menus.fade(true, 1.2);
+    const f = Object.keys(g.s.found).filter((k) => k.startsWith(id + '/')).length; this.menus.push({ cls: '', bg: has ? pic(nx) : pic(id), title: 'A good place to stop', text: `${this.nameOf(id)} is behind you.${f ? ` You found ${f} hidden thing${f > 1 ? 's' : ''} there.` : ''}`, items: m.again ? [{ t: 'Back to the title', do: () => this.title() }] : [...(has ? [{ t: `Go on: ${nx === '5.1' ? 'The Watch City' : this.nameOf(nx)}`, do: () => this.play(nx) }] : []), { t: 'Stop for today', do: () => this.title() }], back: false }); this.menus.fade(false, .8);
   }
   // ---- sixty times a second
   frame(now) {
