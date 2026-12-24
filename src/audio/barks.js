@@ -11,6 +11,7 @@ export class Barks {
   constructor(set) { this.set = set; this.said = new Map(); this.kind = {}; this.t = 0; this.free = 0; this.until = 0; this.idle = 0; this.later = []; this.queue = null; }
   // returns a line to be said now, or nothing
   step(g, ev, dt, talking) {
+    if (g.def.guise || g.def.wordless) return null; // the family is not here
     this.t += dt; const s = g.s, p = s.players[0] ? s.heroes[s.players[0].hero] : null, mine = (id) => g.isPlayer(id), want = (k, by, c = {}) => { const q = { k, by, c, t: this.t }; if (!this.queue || (FIRST[k] || 1) > (FIRST[this.queue.k] || 1)) this.queue = q; };
     for (const e of ev) switch (e.e) {
       case 'crack': want('crack', mine(e.by) && Math.random() < .6 ? null : e.by, {}); break; case 'mark': if (e.by) want('mark', e.by, { k: { spinning: 'dizzy', burning: 'hot', chilled: 'cold', staggered: 'off' }[e.k] }); break;

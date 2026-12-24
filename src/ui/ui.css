@@ -10,7 +10,8 @@ html, body { margin: 0; height: 100%; background: #0b1013; overflow: hidden; tou
 
 /* ---- while playing */
 .hud { position: absolute; inset: 0; transition: opacity .3s; } .hud.off { opacity: 0; }
-.hud.scene > :not(.cap):not(.save):not(.toast):not(.letter) { opacity: 0 !important; }
+.teach.mute { padding: .4em .5em; } .teach.mute span { display: none; }
+.hud.scene > :not(.cap):not(.save):not(.toast):not(.letter):not(.mute) { opacity: 0 !important; }
 .goal { position: absolute; left: calc(2.4 * var(--u)); top: calc(2.2 * var(--u)); max-width: calc(44 * var(--u)); display: flex; gap: .7em; align-items: flex-start; padding: .55em 1.1em .6em .7em; border-radius: .5em; background: linear-gradient(90deg, #0a0f12cc, #0a0f1288 70%, #0a0f1200); opacity: 0; transform: translateX(-1em); transition: .45s; }
 .goal.on { opacity: 1; transform: none; } .goal > i { color: var(--gold); } .goal b { display: block; font-size: 1.12em; font-weight: 600; } .goal small { display: block; } .goal small:empty { display: none; }
 .dots { display: flex; gap: .45em; margin-top: .3em; } .dots:empty { display: none; } .dots i { width: .62em; height: .62em; border: .12em solid var(--gold); transform: rotate(45deg); } .dots i.y { background: var(--gold); }

@@ -89,7 +89,7 @@ export class App {
   }
   // a side adventure leaves the big one where it is, and one small thing in it
   aside(why) {
-    if (why !== 'end') return Promise.resolve(); const id = this.game.def.id, add = (d) => ({ ...(d || {}), sides: [...new Set([...((d || {}).sides || []), id])] });
+    if (why !== 'end') return Promise.resolve(); const id = this.game.def.id, now = this.game.s.story, kept = Object.fromEntries(['garden', 'prints'].filter((n) => now[n] !== undefined).map((n) => [n, now[n]])), add = (d) => ({ ...(d || {}), ...kept, sides: [...new Set([...((d || {}).sides || []), id])] });
     return this.saves.read(this.slot).then((r) => { const d = r.data; if (!d) return null; let st = d.state; if (st) { const o = JSON.parse(st); o.story = add(o.story); st = JSON.stringify(o); } return this.saves.write(this.slot, { ...d, story: add(d.story), state: st, done: [...new Set([...d.done, id])] }); });
   }
   pause() {

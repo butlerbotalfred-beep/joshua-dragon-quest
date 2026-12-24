@@ -18,7 +18,7 @@ import './heart.js';
 import './her.js';
 import './herhall.js';
 import './homecastle.js';
-import './festival.js'; import './doorsteps.js'; import './owlpost.js'; import './clinkers.js';
+import './festival.js'; import './doorsteps.js'; import './owlpost.js'; import './clinkers.js'; import './quietgarden.js';
 import './lastpage.js';
 import './flight.js';
 import { skyline } from './sky.js';

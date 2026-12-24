@@ -4,6 +4,9 @@ import { melody, TUNE } from './score.js';
 const now = (s) => s.mix.now() + .02, note = (s, ins, n, at, len, v) => s.score.note(ins, n, at, len, v, s.score.free), later = (s, ins, n, after, len, v) => note(s, ins, n, now(s) + after, len, v);
 const here = (s, id) => s.g && s.g.def.id === id, P = (e, s, up = 0) => ({ x: e.x, y: (e.y ?? s.mix.at.y) + up, z: e.z });
 
+// a wooden rake that is stood against a wall or let go of in the snow
+const rest = (s, p, dB, k) => { s.at('knock', p, dB - 4, 1.2 * k); s.at('rake-stroke', p, dB - 6, 1.2, 'world', .05); };
+
 // ---- the tunes. bar(s, g, n) gives the notes of one bar: [beat, instrument, note, beats long, loudness]; tempo in beats a minute
 const WALK = [[43, 50, 43, 38], [43, 46, 45, 42], [48, 43, 48, 39], [50, 45, 38, 42]], PLUCK = [[58, 62], [57, 62], [60, 63], [60, 66]], HIGH = [[74, 70], [72, 69], [75, 72], [72, 66]];
 // an owl in a hurry: six quick notes to a bar, one chord a bar. Under the tree in G, over the cold Woods in E minor, at the castle in G minor
@@ -67,6 +70,14 @@ const MINE = {
     wallcrack: (s, e) => { s.at('stonecrack', P(e, s), -8, .9); s.at('thump', P(e, s), -9, .8); }, wallno: (s, e) => { s.at('thump', P(e, s), -14, 1.1); later(s, 'box', 55, .1, .5, .14); later(s, 'box', 54, .24, .7, .12); },
     outside: (s) => { s.at('gust', null, -9, .8); later(s, 'flute', 79, .6, 3.4, .11); later(s, 'flute', 74, 2.2, 3.4, .1); }, inside: (s) => { s.at('rumble', null, -16, 1.1); },
   },
+  // the fourth has no music at all: the rake, his feet, and what he thinks of it
+  s4: {
+    rakedown: (s, e) => { s.at('rake-stroke', P(e, s), -12, 1.15); s.at('knock', P(e, s), -20, 1.5); }, rakeup: (s, e) => s.at('rake-stroke', P(e, s), -17, 1.4),
+    crossed: (s, e) => { s.at('rake-stroke', P(e, s), -8, .8); s.at('yeti-huff', P(e, s, 4), -12, 1.1, 'world', .35); }, scuffed: (s, e) => { s.at('snowfall-soft', P(e, s), -10, .9); s.at('yeti-huff', P(e, s, 4), -14, 1.2, 'world', .4); },
+    ringdone: (s, e) => { rest(s, P(e, s), -10, 1); s.at('yeti-huff', P(e, s, 4), -15, .8, 'world', .7); }, gardendone: (s, e) => { s.at('yeti-hum', P(e, s, 4), -8, e.kept ? 1.1 : .94 + .03 * e.i, 'world', .9); if (e.kept) s.at('snuffle', P(e, s), -16, 1.3, 'world', 2.4); },
+    nextgarden: (s, e) => { const q = s.g.def.rakes.gardens[e.i]; if (q) s.at('stone-grind', { x: q.x, y: q.y, z: q.z - q.r }, -17, 1.5); }, printgone: (s, e) => s.at('yeti-moan', P(e, s, 4), -17, 1.25),
+    napstir: (s, e) => { s.at('snuffle', P(e, s), -10, 1.4); s.at('yeti-huff', s.g.leader(), -16, 1.3, 'world', .5); }, napup: (s, e) => { s.at('chick-coo', P(e, s), -7, .7); s.at('yeti-huff', P(e, s), -11, 1.7, 'world', .5); }, napdown: (s, e) => s.at('snuffle', P(e, s), -15, .65),
+  },
   s2: {
     owlbeat: (s, e) => s.at('wingbeat', P(e, s), -15 + 3 * (e.heavy || 0), 1.5 + Math.random() * .16 - .3 * (e.heavy || 0)), owlskim: (s, e) => { s.at('leaves-in', P(e, s), -15, 1.3); s.at('feathers', P(e, s), -17, 1.1); },
     owlbump: (s, e) => { s.at(e.on === 'stone' ? 'knock' : e.on === 'soft' ? 'body' : 'branch', P(e, s), -11, 1.1); s.at('owl-short', P(e, s), -9, 1.25, 'world', .12); s.at('feathers', P(e, s), -11, .9); },
@@ -107,6 +118,20 @@ const STEP = {
       if (at(12.6)) { s.at('stone-grind', g.def.shore, -11, .7); s.at('golem-in', g.def.shore, -15, .7, 'world', .6); } if (at(15.2)) { s.at('great-breath', g.def.shore, -9, .5); S.end = song(s, melody('A', 'hers').slice(0, 4), .7, [['bell', -12, .14], ['harp', -12, .18], ['low', -24, .12]], .4); } }
     if (S.new && S.line === 's3a-01') { s.at('step-stone', h, -20, 1.5, 'world', .5); s.at('golem-breath', h, -20, 1.8, 'world', 1.2); song(s, melody('A', 'hers').slice(0, 2), .6, [['box', 0, .15]], 3); }
   },
+  // the rake in the snow, for as long as it is in it and as fast as it goes. Everything else keeps still
+  s4: (s, g, S, dt) => {
+    const h = g.leader(), k = g.s.vars.rake || {}, i = g.s.beat.i, t = g.s.beat.t, v = Math.hypot(h.vx, h.vz), N = g.def.nap, B = g.def.brook, was = S.t ?? 0, at = (x) => was < x && t >= x, tread = (list) => { for (const x of list) if (at(x)) { s.at('step-snow', h, -14, .62); s.at('thump', h, -23, .6); } }; S.t = t;
+    if (!g.s.scene) {
+      S.rake = (S.rake || 0) - dt; if ((k.down || k.flat) && k.sp > .15 && S.rake <= 0) { const f = Math.min(1, k.sp / 3); S.rake = .62; s.at('rake', { x: k.head[0], y: h.y, z: k.head[1] }, k.flat ? -15 : -12 + 8 * f, (k.flat ? .8 : .9) + .22 * f); }
+      if (h.on && v > .3) { S.d = (S.d || 0) + v * dt; if (S.d > 1.3) { S.d = 0; const f = Math.min(1, v / 4); s.at('step-snow', h, -14 + 7 * f, .62); s.at('thump', h, -22 + 7 * f, .6); } }
+      if (Math.abs(h.z - N.z) < 26 && !(g.s.vars.nap && g.s.vars.nap.up > 0)) { S.nap = (S.nap || 0) - dt; if (S.nap <= 0) { S.nap = 3.1; s.at('snuffle', N, -18, .62 + Math.random() * .06); } }
+      if (Math.abs(h.z - B.z) < 24) { S.brook = (S.brook || 0) - dt; if (S.brook <= 0) { S.brook = 1.7; s.at('pour', B, -14, .8); } } S.gust = (S.gust ?? 9) - dt; if (S.gust <= 0) { S.gust = 21 + Math.random() * 12; s.at('gust', null, -20, .7); } return;
+    }
+    if (g.s.beat.st !== 'on') return; const door = { x: -2, y: 2, z: -14 }, wall = { x: 2.6, y: 2, z: -11 };
+    if (i === 0) { if (at(.5)) s.at('gust', null, -15, .8); if (at(4)) s.at('yeti-moan', h, -17, .9); tread([9.2, 10.1, 14, 14.9, 15.8]); if (at(11.6)) { rest(s, wall, -12, .8); s.at('yeti-huff', h, -15, 1, 'world', .5); } if (at(16.8)) s.at('yeti-hum', h, -15, 1); return; }
+    if (at(1.6)) s.at('gust', null, -12, .7); if (at(4.4)) s.at('snowslide', null, -25, 1.3); if (at(6.4)) s.at('gust', null, -13, .85); if (at(9.2)) s.at('great-breath', h, -17, 1.1); if (at(12.7)) rest(s, wall, -10, .8); tread([13.6, 14.5, 15.4, 18.8, 19.7, 20.6]);
+    if (at(16.3)) s.at('creak', door, -18, .7); if (at(17.2)) { s.at('flame', door, -22, .8); s.at('knock', door, -23, 1.4); } if (at(23)) rest(s, wall, -14, 1.7); if (at(24.4)) s.at('yeti-hum', h, -12, .9); if (at(26.2)) s.at('snuffle', h, -24, .6);
+  },
   // rain on feathers, and a moth or two close to one's ears
   s2: (s, g, S, dt) => {
     const f = g.s.vars.fly, h = g.leader(), i = g.s.beat.i; S.rain = (S.rain || 0) - dt; if (S.rain <= 0) { S.rain = 4; s.at('rain', null, i > 1 && i < 6 ? -17 : -23, 1); } if (f && f.load > 1) { S.moth = (S.moth || 0) - dt * f.load; if (S.moth <= 0) { S.moth = 2.4; s.at('feathers', h, -25, 2 + Math.random() * .3); } }
@@ -125,4 +150,4 @@ const STEP = {
 export function aside(s, g, dt) {
   if (!STEP[g.def.id] || !g.s.beat) return; const S = s.side && s.side.g === g ? s.side : (s.side = { g, n: 0, line: '' }), id = g.s.scene && g.s.scene.lines ? g.s.scene.lines[g.s.scene.n] || '' : g.s.saying ? g.s.saying.id : ''; S.new = id !== S.line; S.line = id; tune(s, g); STEP[g.def.id](s, g, S, dt);
 }
-export const SIDE_PLAN = { s1: { track: null, fight: null, beds: ['woods-night'], echo: 'woods', score: ['harp'], owls: .5, quiet: 1 }, s2: { track: null, fight: null, beds: ['wind', 'woods-night'], echo: 'none', score: ['harp'], owls: .4, quiet: 1 }, s3: { track: null, fight: null, beds: ['deep', 'forge'], echo: 'cavern', score: ['box'], owls: 0, quiet: 1 } };
+export const SIDE_PLAN = { s1: { track: null, fight: null, beds: ['woods-night'], echo: 'woods', score: ['harp'], owls: .5, quiet: 1 }, s2: { track: null, fight: null, beds: ['wind', 'woods-night'], echo: 'none', score: ['harp'], owls: .4, quiet: 1 }, s3: { track: null, fight: null, beds: ['deep', 'forge'], echo: 'cavern', score: ['box'], owls: 0, quiet: 1 }, s4: { track: null, fight: null, beds: ['high'], echo: 'none', score: ['box'], owls: 0, quiet: 1 } };
