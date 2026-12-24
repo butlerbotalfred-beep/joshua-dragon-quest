@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { groundMaterial } from './surface.js';
 import { noise2 } from '../core/math.js';
-const CELL = .5, SIDE = 80;                                    // half meters: a square is 40 m
-export function buildGround(world, look) {
+const SIDE = 80;                                    // with half meters a square is 40 m; a world that is only flown over has larger cells
+export function buildGround(world, look) { const CELL = world.cell;
   const g = new THREE.Group(), { nx, nz, H, over } = world, mat = groundMaterial(look), h = (c, r) => H[Math.min(nz - 1, Math.max(0, r)) * nx + Math.min(nx - 1, Math.max(0, c))], open = look.bare || 1e9, sink = look.sink; g.name = 'ground';
   // where the way runs over nothing, nothing is drawn under it
   const hid = world.hide && ((c, r) => world.hide(world.route[world.near_[r * nx + c]].d, world.x0 + c * CELL, world.z0 + r * CELL));

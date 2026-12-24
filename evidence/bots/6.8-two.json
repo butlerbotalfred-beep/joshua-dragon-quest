@@ -1,0 +1,245 @@
+{
+ "at": "2026-12-24T16:10:00.289Z",
+ "commit": "dd6ea35+",
+ "runs": [
+  {
+   "id": "6.8",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 6.34,
+   "wall": 0.9,
+   "speed": 422,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 45,
+    "1": 105.6,
+    "2": 67.2,
+    "3": 136.7,
+    "4": 25.6
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 137,
+   "hash": 421509271,
+   "cps": [
+    [
+     1,
+     45
+    ],
+    [
+     2,
+     150.6
+    ],
+    [
+     3,
+     217.9
+    ],
+    [
+     4,
+     354.5
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "placed": 8,
+    "scene": 2,
+    "darkfalls": 1,
+    "looksup": 1,
+    "wingsclose": 1,
+    "hail": 1,
+    "line": 20,
+    "handonwing": 1,
+    "sceneEnd": 2,
+    "shestands": 1,
+    "beatdone": 5,
+    "checkpoint": 4,
+    "ridefast": 22,
+    "rideduck": 8,
+    "rideask": 6,
+    "rideanswer": 6,
+    "goal": 2,
+    "stonehands": 1,
+    "dawn": 1,
+    "wakes": 9,
+    "part": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "6.8",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.6,
+   "wall": 0.67,
+   "speed": 500,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 45,
+    "1": 90.9,
+    "2": 57.6,
+    "3": 116.8,
+    "4": 25.6
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 117,
+   "hash": 495358361,
+   "cps": [
+    [
+     1,
+     45
+    ],
+    [
+     2,
+     135.9
+    ],
+    [
+     3,
+     193.6
+    ],
+    [
+     4,
+     310.4
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "placed": 8,
+    "scene": 2,
+    "darkfalls": 1,
+    "looksup": 1,
+    "wingsclose": 1,
+    "hail": 1,
+    "line": 20,
+    "handonwing": 1,
+    "sceneEnd": 2,
+    "shestands": 1,
+    "beatdone": 5,
+    "checkpoint": 4,
+    "ridefast": 21,
+    "rideduck": 8,
+    "rideask": 6,
+    "rideanswer": 5,
+    "ridehit": 1,
+    "goal": 2,
+    "stonehands": 1,
+    "dawn": 1,
+    "wakes": 9,
+    "part": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "6.8",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.11,
+   "wall": 0.77,
+   "speed": 399,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 45,
+    "1": 80.6,
+    "2": 51.9,
+    "3": 103.4,
+    "4": 25.6
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 103,
+   "hash": 2682981386,
+   "cps": [
+    [
+     1,
+     45
+    ],
+    [
+     2,
+     125.7
+    ],
+    [
+     3,
+     177.6
+    ],
+    [
+     4,
+     281
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "placed": 8,
+    "scene": 2,
+    "darkfalls": 1,
+    "looksup": 1,
+    "wingsclose": 1,
+    "hail": 1,
+    "line": 20,
+    "handonwing": 1,
+    "sceneEnd": 2,
+    "shestands": 1,
+    "beatdone": 5,
+    "checkpoint": 4,
+    "ridefast": 20,
+    "rideduck": 8,
+    "rideedge": 1,
+    "rideask": 6,
+    "rideanswer": 6,
+    "goal": 2,
+    "stonehands": 1,
+    "dawn": 1,
+    "wakes": 9,
+    "part": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}
