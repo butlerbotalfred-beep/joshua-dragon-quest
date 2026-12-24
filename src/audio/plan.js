@@ -1,5 +1,6 @@
 // Which music and which air belongs to which chapter. sources: a sound with a place, by distance along the path.
 // falls: every waterfall of the chapter is heard where it stands. owls: they call now and then, as birds do. leaving: one instrument goes with each of the family who is taken.
+import { SIDE_PLAN } from './sides.js';
 const W = 'level1_great_woods', C = 'level2_treetop_canopy', L = 'level3_scorched_caverns', F = 'level4_frostpeak_ridge', K = 'level5_craglands', U = 'level6_beneath_the_castle', B = 'guardian_encounter', H = 'hatching';
 export const PLAN = {
   0: { track: 'prologue_festival_morning', beds: ['woods-air'], echo: 'none', score: ['box'] }, 1.1: { track: W, fight: B, beds: ['woods-day'], echo: 'woods', score: ['harp', 'flute'], sources: [['waterfall', 156.75, 7, 9], ['woods-water', 152, -3, 7]], birds: 1 },
@@ -20,6 +21,7 @@ export const PLAN = {
   6.1: { track: null, fight: null, beds: ['indoors'], echo: 'cottage', score: ['box'], sparse: 1 }, 6.2: { track: U, fight: U, beds: ['deep'], echo: 'stone', score: ['low', 'harp'] }, 6.3: { track: null, fight: U, beds: ['woods-water', 'deep'], echo: 'cavern', score: ['harp', 'flute'], sparse: 1 }, 6.4: { track: null, fight: null, beds: ['still'], echo: 'cottage', score: ['box'], sparse: 1 },
   6.5: { track: null, fight: U, beds: ['wind'], echo: 'hall', score: ['low', 'harp'], rush: 'rush' }, 6.6: { track: null, fight: null, beds: ['deep'], echo: 'heart', score: ['low'], sparse: 1 }, 6.7: { track: null, fight: null, beds: ['still'], echo: 'heart', score: ['box', 'harp'], sparse: 1 }, 6.8: { track: null, fight: null, beds: ['wind'], echo: 'heart', score: ['harp', 'low'] },
   7.1: { track: null, fight: null, beds: ['woods-night', 'crowd', 'woods-air'], echo: 'stone', score: ['harp', 'box', 'flute', 'low'] },
+  ...SIDE_PLAN,
 };
 const PLACE = { woods: { track: W, beds: ['woods-day'], echo: 'woods', score: ['harp', 'flute'] }, canopy: { track: C, beds: ['wind'], echo: 'canopy', score: ['harp', 'box'] }, caverns: { track: L, beds: ['deep'], echo: 'cavern', score: ['low', 'harp'] }, frostpeak: { track: F, beds: ['wind'], echo: 'ice', score: ['box', 'harp'] }, craglands: { track: K, beds: ['wind'], echo: 'crag', score: ['low', 'harp'] }, beneath: { track: U, beds: ['woods-air'], echo: 'stone', score: ['low', 'box'] }, festival: { track: 'ending_festival', beds: ['woods-night'], echo: 'none', score: ['harp', 'flute'] } };
 export const planFor = (id, plan = {}) => ({ fight: B, birds: 0, sources: [], ...(PLACE[plan.place] || PLACE.woods), ...(PLAN[id] || {}) });

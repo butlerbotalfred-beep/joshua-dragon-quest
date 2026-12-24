@@ -40,6 +40,7 @@ SEE.cottage = (k, s, r) => {
   k.put('thatch', key('roof'), () => at(roof(w, l, 2.75, .55, .3, v * 7), 0, h + .28, 0), X, y, Z, 1, Y);
   k.put('drystone', key('stack'), () => join([at(block(.95, 5.7, .8, { cut: .07, wob: .05, n: 3 }), w / 2 - .1, -.3, -l * .18), at(block(1.1, .22, .95, { cut: .05 }), w / 2 - .1, 5.3, -l * .18)]), X, y, Z, 1, Y);
   k.put('dark', key('in'), () => join([at(block(.92, 2, .05), -.2, .4, l / 2 + .02), at(block(.86, .8, .04), 1.5, 1.45, l / 2 + .02), at(block(.04, .8, .86), w / 2 + .02, 1.4, 1), at(block(.04, .8, .86), -w / 2 - .02, 1.4, 0)]), X, y, Z, 1, Y, { cast: false });
+  if (s.clean) return;   // asleep, and nothing has found it yet: whoever builds it hangs the door and lights the window
   k.put('glow', key('light'), () => join([at(block(.74, .66, .02), 1.5, 1.52, l / 2 + .05), at(block(.02, .66, .74), w / 2 + .05, 1.47, 1)]), X, y, Z, 1, Y, { cast: false });
   k.put('wood', key('door'), () => join([at(at(block(.9, 1.96, .07, { cut: .01 }), .45, 0, 0), -.66, .42, l / 2 + .08, -1.05), at(block(.07, .72, .05), 1.5, 1.49, l / 2 + .09), at(block(.8, .05, .05), 1.5, 1.82, l / 2 + .09), at(block(1.3, .1, .8), -.2, .1, l / 2 + .5), at(block(.42, .78, .07), 1.02, 1.46, l / 2 + .1, .3), at(block(.42, .78, .07), 1.98, 1.46, l / 2 + .1, -.3)]), X, y, Z, 1, Y);
   // the thread has found this house too

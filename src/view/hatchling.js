@@ -82,7 +82,7 @@ export function eggMesh(id, tall = .78) {
 const SPOTS = [[1.05, -.35], [-1.05, -.35], [1.05, .7], [-1.05, .7], [1.7, .2], [-1.7, .2], [0, 1.3], [.8, 1.5], [-.8, 1.5]];
 export class Nestlings {
   static ids(c) { const have = learnedBefore(c.id).concat(c.data && c.data.knownAtStart || []), l = Object.keys(NESTLING).filter((k) => NESTLING[k].gift && have.includes(NESTLING[k].gift)); for (const b of c.beats) if (b.egg && !l.includes(b.egg.who)) l.push(b.egg.who); return c.nestlings === false ? [] : c.nestlings ? c.nestlings(l) : l; }
-  static models(c) { return Nestlings.ids(c); }
+  static models(c) { return c.guise && !c.guise.nest ? [] : Nestlings.ids(c); }
   constructor(view) {
     this.v = view; this.m = new Map(); this.eggs = []; this.line = -1; const c = view.g.def, have = learnedBefore(c.id).concat(c.data && c.data.knownAtStart || []); for (const id of Nestlings.ids(c)) { if (!view.M[id]) continue; const d = new Hatchling(id, view.M[id], view.people); d.free = have.includes(NESTLING[id].gift); this.m.set(id, d); }
     c.beats.forEach((b, i) => { if (!b.egg) return; const S = b.stage || {}, at = S.at || c.world.at(b.d + (S.ahead ?? 3.2), S.side || 0), e = eggMesh(b.egg.who), [a, f] = b.egg.at || [0, .15], q = at.yaw || 0, x = at.x + a * Math.cos(q) + f * Math.sin(q), z = at.z - a * Math.sin(q) + f * Math.cos(q), y = groundAt(c.world, view.g.s, x, z, (at.y ?? 0) + 2.5).y; e.root.position.set(x, y - .04, z); e.root.rotation.set(.1, 1, .06); view.people.add(e.root); const L = { x, y: y + .5, z, color: new THREE.Color(...NESTLING[b.egg.who].glow.map((n) => n / 2.6)).getHex(), power: 0, reach: 7 }; view.kit.lights.push(L); this.eggs.push({ i, b, e, L, yaw: q, st: 'wait', t: 0 }); });

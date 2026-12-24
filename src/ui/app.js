@@ -27,6 +27,8 @@ const app_items = (app) => function () { return pages(app.set, app)[this.tab || 
 
 // with the camera out in front there is only one way to run: up the stick and down the stick both mean away from him
 const onward = (o, g, v) => { if (!v.cam.front) return o; const y = g.world.at(g.s.prog + 1).yaw, a = Math.sin(y), b = Math.cos(y), f = o.mx * a + o.mz * b; if (f < 0) { o.mx -= 2 * f * a; o.mz -= 2 * f * b; } return o; };
+// a side adventure opens when the guardian of its place is free
+const sideOpen = (id, done) => { const p = planOf(id); return !!(p && p.side && done.includes(p.after)); };
 export class App {
   constructor({ canvas, ui, timed = false }) {
     this.timed = timed ? new Timed(this) : null;
@@ -59,7 +61,7 @@ export class App {
   }
   level() { this.menus.push({ title: 'How shall we play?', text: 'You can change this at any time.', cls: 'mid', bg: 'assets/ui/title.webp', list: 'cards', first: 1, items: Object.entries(LEVEL).map(([k, [t, sub]]) => ({ im: `assets/ui/${{ easy: 'daniel', medium: 'vanessa', hard: 'joshua' }[k]}.webp`, t, sub, do: async () => { this.me = this.fresh(k); await this.saves.erase(this.slot); this.play(READY.includes('0') ? '0' : READY[0]); } })) }); }
   async continue(slot) { const r = await this.saves.read(slot); if (!r.data) return this.slots('open'); this.slot = slot; const d = r.data; this.me = { ...this.fresh(d.diff), ...d }; if (r.damaged) this.note = 'The newest copy of this save was damaged, so this is the one before it.'; this.play(d.chapter, d.state); }
-  chapters(last) { const d = last.data; this.menus.push({ title: 'Play a chapter again', text: 'Your adventure stays where it is. New things found here are kept.', cls: 'mid', bg: 'assets/ui/title.webp', list: 'cards small', items: [...ORDER].filter((id) => READY.includes(id) && d.done.includes(id)).map((id) => ({ im: pic(id), t: `${id}. ${this.nameOf(id)}`, sub: PLACE[planOf(id).place] || '', do: () => { this.slot = last.slot; this.me = { ...this.fresh(d.diff), ...d, story: { ...d.story, square: 0 }, again: id }; this.play(id); } })) }); }
+  chapters(last) { const d = last.data, open = (id) => READY.includes(id) && (d.done.includes(id) || sideOpen(id, d.done)); this.menus.push({ title: 'Play a chapter again', text: 'Your adventure stays where it is. New things found here are kept.', cls: 'mid', bg: 'assets/ui/title.webp', list: 'cards small', items: [...ORDER].filter(open).map((id) => ({ im: pic(id), ic: sideOpen(id, d.done) ? 'bookmark' : '', t: planOf(id).side ? this.nameOf(id) : `${id}. ${this.nameOf(id)}`, sub: planOf(id).side ? "Somebody else's story" : PLACE[planOf(id).place] || '', do: () => { this.slot = last.slot; this.me = { ...this.fresh(d.diff), ...d, story: { ...d.story, square: 0 }, again: id }; this.play(id); } })) }); }
   settings() { const P = pages(this.set, this); return this.menus.push({ title: 'Settings', cls: this.playing ? 'over' : 'mid', bg: this.playing ? '' : 'assets/ui/title.webp', list: 'list wide', tabs: P.map((p) => p.name), items: app_items(this), closed: () => this.savePrefs() }); }
   savePrefs() { if (this.ls) saveSettings(this.ls, this.set); }
   changed(k) { this.hud.apply(); this.sound.levels(); if (this.view) this.view.screen.comfort(this.set); if (k === 'diff' && this.me) this.me.diff = this.game.s.diff; this.savePrefs(); }
@@ -81,9 +83,14 @@ export class App {
   }
   // the newest state goes into the save; at a lantern, and when the page goes away
   keep(why) {
-    const g = this.game, m = this.me; if (!g || !m || !this.playing && why !== 'end') return Promise.resolve(); m.found = { ...m.found, ...g.s.found }; Object.assign(m, { story: g.s.story, lessons: g.s.lessons, worn: g.s.worn, sliders: g.s.sliders, diff: this.passed || g.s.diff }); if (m.again) { return this.saves.read(this.slot).then((r) => r.data && this.saves.write(this.slot, { ...r.data, found: { ...r.data.found, ...m.found } })); }
+    const g = this.game, m = this.me; if (!g || !m || !this.playing && why !== 'end') return Promise.resolve(); m.found = { ...m.found, ...g.s.found }; if (/^s/.test(g.def.id) && m.again) { return this.aside(why); } Object.assign(m, { story: g.s.story, lessons: g.s.lessons, worn: g.s.worn, sliders: g.s.sliders, diff: this.passed || g.s.diff }); if (m.again) { return this.saves.read(this.slot).then((r) => r.data && this.saves.write(this.slot, { ...r.data, found: { ...r.data.found, ...m.found } })); }
     const state = why === 'end' ? null : why === 'checkpoint' || !this.cp ? (this.cp = g.save()) : this.cp; if (why === 'checkpoint') this.hud.saving(); const d = { ...m, chapter: why === 'end' ? this.next || g.def.id : g.def.id, checkpoint: g.s.cp.n, state, settings: { difficulty: m.diff, sliders: m.sliders, players: g.s.players.length } }; delete d.again;
     return this.saves.write(this.slot, d).then((r) => { if (!r.ok && !this.told) { this.told = 1; this.hud.toast('<b>This browser will not keep saves. A save file can be made from the pause menu.</b>', 8); } return r; });
+  }
+  // a side adventure leaves the big one where it is, and one small thing in it
+  aside(why) {
+    if (why !== 'end') return Promise.resolve(); const id = this.game.def.id, add = (d) => ({ ...(d || {}), sides: [...new Set([...((d || {}).sides || []), id])] });
+    return this.saves.read(this.slot).then((r) => { const d = r.data; if (!d) return null; let st = d.state; if (st) { const o = JSON.parse(st); o.story = add(o.story); st = JSON.stringify(o); } return this.saves.write(this.slot, { ...d, story: add(d.story), state: st, done: [...new Set([...d.done, id])] }); });
   }
   pause() {
     if (!this.playing || this.menus.open) return; this.sound.duck(true); const g = this.game, s = g.s, b = g.def.beats[s.beat.i], stuck = s.hint.n >= 4 || ((s.fight && s.fight.tries) || s.beat.tries || 0) >= 4;
@@ -98,7 +105,7 @@ export class App {
   async ended() {
     const g = this.game, id = g.def.id, m = this.me; this.playing = false; this.hud.show(false); if (!m.done.includes(id)) m.done.push(id); m.played += 0; const nx = m.again ? null : follows(id, m.done, g.s.story); this.next = nx && READY.includes(nx) ? nx : id; this.cp = null; if (this.timed) this.timed.done(id); await this.keep('end'); const has = nx && READY.includes(nx); this.sound.quiet(2); await this.menus.fade(true, 1.2);
     if (this.timed) { await this.timed.ended(id, nx); return this.menus.fade(false, .8); }
-    const f = Object.keys(g.s.found).filter((k) => k.startsWith(id + '/')).length; this.menus.push({ cls: '', bg: has ? pic(nx) : pic(id), title: 'A good place to stop', text: `${this.nameOf(id)} is behind you.${f ? ` You found ${f} hidden thing${f > 1 ? 's' : ''} there.` : ''}`, items: m.again ? [{ t: 'Back to the title', do: () => this.title() }] : [...(has ? [{ t: `Go on: ${nx === '5.1' ? 'The Watch City' : this.nameOf(nx)}`, do: () => this.play(nx) }] : []), { t: 'Stop for today', do: () => this.title() }], back: false }); this.menus.fade(false, .8);
+    const small = m.again ? null : ORDER.find((q) => READY.includes(q) && (planOf(q) || {}).after === id && !m.done.includes(q)); const f = Object.keys(g.s.found).filter((k) => k.startsWith(id + '/')).length; this.menus.push({ cls: '', bg: has ? pic(nx) : pic(id), title: 'A good place to stop', text: `${this.nameOf(id)} is behind you.${f ? ` You found ${f} hidden thing${f > 1 ? 's' : ''} there.` : ''}`, items: m.again ? [...(/^s/.test(id) ? [{ t: 'Back to the adventure', do: () => this.continue(this.slot) }] : []), { t: 'Back to the title', do: () => this.title() }] : [...(has ? [{ t: `Go on: ${nx === '5.1' ? 'The Watch City' : this.nameOf(nx)}`, do: () => this.play(nx) }] : []), ...(small ? [{ t: `Somebody else's story: ${this.nameOf(small)}`, ic: 'bookmark', do: () => { this.me = { ...this.me, again: small }; this.play(small); } }] : []), { t: 'Stop for today', do: () => this.title() }], back: false }); this.menus.fade(false, .8);
   }
   // ---- sixty times a second
   frame(now) {
