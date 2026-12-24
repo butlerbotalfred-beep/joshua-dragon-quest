@@ -62,6 +62,9 @@ export class Game {
   // start over at beat n, as a lantern or the debug address does
   jump(n) { const b = this.def.beats[n]; this.s.beat = { i: n, st: 'before', t: 0 }; const back = b.d - 9, p = this.world.at(Math.max(0, back)); for (const q of this.def.beats.slice(0, n)) { if (q.learn) for (const k of q.learn) this.learn(k); if (q.skipTo) q.skipTo(this); if (q.part) this.s.parts[q.part].st = (q.open || ['open'])[0]; if (q.steps) for (const st of q.steps) if (st.skip) st.skip(this); } const y = groundAt(this.world, this.s, p.x, p.z, p.y + 2.5).y; this.place(p.x, y, p.z, p.yaw); this.s.cp = { n, x: p.x, y, z: p.z, yaw: p.yaw }; }
 
+  // two players share one picture: whoever is left far behind for a few seconds is brought to the other
+  fetchSecond(dt) { const l = this.leader(); for (const p of this.s.players.slice(1)) { const h = this.s.heroes[p.hero]; p.away = !h.caught && l.on && Math.hypot(h.x - l.x, h.z - l.z) + Math.abs(h.y - l.y) * 2 > 24 ? (p.away || 0) + dt : 0; if (p.away > 2.5) { const q = this.s.trail[Math.max(0, this.s.trail.length - 4)]; p.away = 0; h.x = q[0]; h.y = q[1] + .05; h.z = q[2]; h.vx = h.vy = h.vz = 0; h.act = null; h.safe = { x: q[0], y: q[1], z: q[2] }; this.ev('caughtup', { id: h.id }); } } }
+
   step(inputs = []) {
     const s = this.s, dt = DT; s.n++; s.t = s.n * dt; if (s.n % 12 === 0) this.refreshNear(); s.mu = Math.floor(s.t * 2);
     for (const k in s.cdT) if (s.cdT[k] > 0) s.cdT[k] -= dt; if (s.royal > 0) s.royal -= dt; if (s.allCaught > 0) { s.allCaught -= dt; if (s.allCaught <= 0) again(this); }
@@ -70,6 +73,7 @@ export class Game {
     s.players.forEach((p, i) => { const inp = inputs[i] || blank(); this.choose(p, inp); });
     stepTrail(this);
     for (const h of this.heroes) { const i = s.players.findIndex((p) => p.hero === h.id); stepHero(this, h, i >= 0 ? inputs[i] || blank() : mind(this, h, dt), dt); }
+    if (s.players.length > 1 && !s.scene) this.fetchSecond(dt);
     this.apart(); stepFoes(this, dt); if (s.boss && this.def.boss) this.def.boss.step(this, s.boss, dt); stepShots(this, dt); this.things(dt); stepParts(this, dt); for (const f of this.def.hooks) f(this, dt); stepBeats(this, dt);
   }
   choose(p, inp) { const s = this.s; let to = ''; if (inp.pick && inp.pick !== p.hero) to = inp.pick; else if (inp.lb && !p.lb) { let i = HEROES.indexOf(p.hero); for (let k = 0; k < 4; k++) { i = (i + 1) % 4; if (!s.heroes[HEROES[i]].caught && !this.isPlayer(HEROES[i])) { to = HEROES[i]; break; } } } p.lb = inp.lb ? 1 : 0; if (to && !s.heroes[to].caught && !this.isPlayer(to) && !(s.scene && s.scene.lock) && !(this.def.only && this.def.only(this))) { s.heroes[p.hero].ai = {}; if (s.heroes[p.hero].act && s.heroes[p.hero].act.k === 'brace') s.heroes[p.hero].act = null; p.hero = to; s.heroes[to].ai = {}; this.ev('swap', { id: to }); s.trail = [...s.trail.slice(-8), [s.heroes[to].x, s.heroes[to].y, s.heroes[to].z]]; this.refreshNear(); }

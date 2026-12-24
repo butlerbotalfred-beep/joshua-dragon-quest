@@ -11,7 +11,7 @@ export default chapter('1.2', (c) => {
   const on = (a, r = SR) => [C.x + Math.sin(a) * r, C.z + Math.cos(a) * r], arc = (a, b, y0, y1, n) => Array.from({ length: n }, (_, i) => { const t = i / (n - 1); return [...on(a + (b - a) * t), y0 + (y1 - y0) * t, 1.5]; });
   c.world.fall = 5; c.look('oak'); c.lights = [[0, 'woods-day'], [70, 'oak', 10]]; c.oak = { ...C, R, F1, F2, TOP };
   c.route([[0, 0, 0, 3], [6, 25, .5, 3], [3, 48, 1, 3.4], [0, 66, F1, 3], [0, 76, F1, 5], [0, 82, F1, 3], [0, 86, F2, 5], [1, 91.4, F2, 5], [6, 91.6, F2, 2.5], ...arc(1.28, -2.62, Y1, Y2, 15), [...on(-3.05), Y2, 3], ...arc(-3.55, -6.05, Y3, TOP, 10), [...on(-6.2, 8), TOP, 5], [C.x + 2, C.z + 1, TOP, 7]], { kind: 'hill', rise: 6, from: 1.5, to: 12 });
-  c.shape((x, z, n, y) => { const r = Math.hypot(x - C.x, z - C.z); if (r < R + 1) return z < 84 ? F1 : F2; return n.d > 74 ? y - n.y + F1 : y; });
+  c.shape((x, z, n, y) => { const r = Math.hypot(x - C.x, z - C.z); if (r < R + 1) return z < 84 ? F1 : F2; if (z > 74) return F1 + Math.min(11, (z - 74) * 1.7); return n.d > 74 ? y - n.y + F1 : y; });
   const D = (a, y) => c.world.progress(...on(a), -1, y).d, dStair = D(1.28, Y1), dLand = D(-3.05, Y2), dUp = D(-3.55, Y3), dTop = D(-6.05, TOP);
   // the wall of the tree, with a door where the roots part
   for (let i = 0; i < 36; i++) { const a = i / 36 * 6.2832; if (Math.abs(a - Math.PI) < .2) continue; const [x, z] = on(a, R + .9); c.solid({ x, z, y: 0, yaw: a, hx: 1.5, hz: .9, h: TOP + 1.2, see: false, surf: 'wood', clear: 1 }); }

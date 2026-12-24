@@ -31,7 +31,7 @@ const RUN = {
   walk: (g, b) => g.s.prog >= b.to, climb: (g, b) => g.s.prog >= b.to, talk: () => true,
   explore: (g, b, t, dt) => t.t > 1 && (b.done ? b.done(g, t) : g.s.prog >= (b.to ?? b.d + 10)),
   gate: (g, b, t, dt) => { hints(g, b, dt); return b.done ? b.done(g, t) : (b.open || OPEN).includes(g.s.parts[b.part].st); },
-  puzzle: (g, b, t, dt) => { hints(g, b, dt); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('step', { i: b.i, n, of: b.steps.length }); } return b.past && g.leader().on && g.s.prog >= b.past || (b.solved ? b.solved(g, t) : n === b.steps.length); },   // past: whoever got to the other side in a way of their own has solved it
+  puzzle: (g, b, t, dt) => { hints(g, b, dt); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('step', { i: b.i, n, of: b.steps.length }); } if (b.past && g.leader().on && g.s.prog >= b.past) { for (const q of b.steps) if (!q.done(g) && q.skip) q.skip(g); return true; } return (b.solved ? b.solved(g, t) : n === b.steps.length); },   // past: whoever got to the other side in a way of their own has solved it
   scene: (g) => !g.s.scene, rest: (g) => !g.s.scene,
   set: (g, b, t) => b.done ? b.done(g, t) : t.t >= (b.s || 5),
   fight: (g, b, t, dt) => stepFight(g, b, dt), boss: (g, b, t, dt) => { if (b.steps) { hints(g, b, dt, true); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('knot', { n, of: b.steps.length }); } if (g.s.boss) g.s.boss.left = 1 - n / b.steps.length; } return b.done ? b.done(g, t) : t.n === b.steps.length; }, ride: (g, b, t) => b.done(g, t),

@@ -44,5 +44,6 @@ export default chapter('0', (c) => {
   c.beat({ k: 'scene', d: 216, stage: { at: c.at(220) }, folk: { keeper: [.3, 2.2] } });
   c.trees(4, 158, { see: 'oak', step: 17, near: 6, far: 24, r: [.34, .6], gap: 6, h: 6, tall: 8, clear: [[84, 106]] });
   for (let i = -3; i <= 3; i++) { const p = c.at(L - 1.2, i * 3.6); c.box(p, 1.8, .85, .35, { see: 'lowwall' }); }
+  c.box(c.at(L - .7), 40, 9, .3, { see: false, clear: 1 });   // nobody goes over the wall and down the hill
   c.view('wide', { d: 196, back: 6, up: 2.2, look: [L, 2.2], fam: [203] }); c.view('play', { d: 60, back: 8, up: 2.2, look: [84, 1.2], fam: [62] });
 });
