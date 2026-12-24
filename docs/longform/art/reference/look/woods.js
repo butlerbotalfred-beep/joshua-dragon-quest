@@ -104,7 +104,7 @@ const NEW = Q.get('cast') === 'new', FRONT = Q.get('view') === 'front', turn = F
 // the new cast: a body with a skeleton, and a walk kept in a small file of its own that fits it as it is
 const walker = async (who, h, x, z, ry, t) => { const [g, w] = await Promise.all([GL.loadAsync('/cast/' + who + '.glb'), GL.loadAsync('/cast/' + who + '-walk.glb')]); g.animations = w.animations; return stand(g, h, x, z, ry, t); };
 if (NEW) await Promise.all([
-  place(C + 'characters/joshua_walk.glb', 1.24, px(-.5, FRONT ? -.42 : .15), FRONT ? 2.2 : -.6, Math.PI + .10 + turn, .22),
+  walker('joshua', 1.32, px(-.5, FRONT ? -.42 : .15), FRONT ? 2.2 : -.6, Math.PI + .10 + turn, .22),
   walker('daniel', 1.08, px(1.6, FRONT ? 1.28 : -1.25), FRONT ? 2.0 : 1.6, Math.PI - .12 + turn, .35),
   walker('vanessa', 1.74, px(1.35, FRONT ? .62 : -.42), FRONT ? .9 : 1.35, Math.PI + .02 + turn, .30),
   walker('michael', 1.94, px(1.0, FRONT ? -1.62 : 1.25), FRONT ? .9 : 1.0, Math.PI - .05 + turn, .85),

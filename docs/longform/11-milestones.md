@@ -52,7 +52,7 @@ A new branch `build/longform` from `origin/build/claude` (`9cb4ea8`), as `01-bas
 - It holds the limits for High and Medium in `09-tech.md`, and loads inside its size.
 - Measured on the Mac Studio through Remote Control, in Safari and Chrome: numbers written down for each setting.
 - Faces decided: close-ups allowed, or staged. With pictures.
-- The new cast is in the scene at its real sizes, made smaller by the script, with nobody floating. The Great Dragon has her new skeleton and folds her wings without tearing. Joshua is as Michael has chosen, or the old model for now, and the log says which.
+- The new cast, Joshua included, is in the scene at its real sizes, made smaller by the script, with nobody floating. The Great Dragon has her new skeleton and folds her wings without tearing.
 - One scene performed by Fish Audio's studio and checked word for word. The three trial notes made and kept or given up.
 - Every rung of the ladder has a measured saving.
 

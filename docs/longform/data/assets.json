@@ -49,7 +49,11 @@
    "fallback": "old model with new materials",
    "batch": 1,
    "count": 1,
-   "note": "NOT MADE. Meshy's safety check declined the drawing twice. Michael has a card about it in the thread that made the cast: do as he answers, and do not ask any service for him before that. See 07-art.md"
+   "made": {
+    "folder": "joshua/",
+    "spent": 40,
+    "state": "ready. Drawn with Fish Audio. The coat is darker than emerald: lift the green in the material. One leather loop too many on the left hip"
+   }
   },
   {
    "id": "daniel",
@@ -356,7 +360,12 @@
    "triangles": 30000,
    "fallback": "old spider model",
    "batch": 2,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "tickler/",
+    "spent": 44,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "owl",
@@ -369,7 +378,12 @@
    "triangles": 20000,
    "fallback": "old owl model from build/gemini",
    "batch": 2,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "owl/",
+    "spent": 44,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "clinker",
@@ -382,7 +396,12 @@
    "triangles": 20000,
    "fallback": "stones made in code, with ember eyes",
    "batch": 2,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "clinker/",
+    "spent": 49,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "snowling",
@@ -395,7 +414,12 @@
    "triangles": 20000,
    "fallback": "old Yeti, small and round",
    "batch": 2,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "snowling/",
+    "spent": 49,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "ledgeling",
@@ -448,7 +472,12 @@
    "fallback": "the family's own bodies in smoked glass, with armor made in code",
    "batch": 2,
    "count": 1,
-   "note": "shape only, no textures: the glass is a shader"
+   "note": "shape only, no textures: the glass is a shader",
+   "made": {
+    "folder": "guard/",
+    "spent": 49,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "archer",
@@ -462,7 +491,12 @@
    "fallback": "the family's own bodies in smoked glass, with armor made in code",
    "batch": 2,
    "count": 1,
-   "note": "shape only, no textures: the glass is a shader"
+   "note": "shape only, no textures: the glass is a shader",
+   "made": {
+    "folder": "archer/",
+    "spent": 49,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "choir",
@@ -489,7 +523,12 @@
    "triangles": 30000,
    "fallback": "a townsperson with his own colors",
    "batch": 2,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "baker/",
+    "spent": 49,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "fiddler",
@@ -502,7 +541,12 @@
    "triangles": 30000,
    "fallback": "a townsperson with his own colors",
    "batch": 2,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "fiddler/",
+    "spent": 49,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "townswoman",
@@ -516,7 +560,12 @@
    "fallback": "the family's bodies with other heads and clothes colors",
    "batch": 2,
    "count": 1,
-   "note": "low-poly model with 4K texture (15), sheet (9), skeleton (5). Three color sets each: twelve different people"
+   "note": "low-poly model with 4K texture (15), sheet (9), skeleton (5). Three color sets each: twelve different people",
+   "made": {
+    "folder": "townswoman/",
+    "spent": 49,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "townsman",
@@ -530,7 +579,12 @@
    "fallback": "the family's bodies with other heads and clothes colors",
    "batch": 2,
    "count": 1,
-   "note": "low-poly model with 4K texture (15), sheet (9), skeleton (5). Three color sets each: twelve different people"
+   "note": "low-poly model with 4K texture (15), sheet (9), skeleton (5). Three color sets each: twelve different people",
+   "made": {
+    "folder": "townsman/",
+    "spent": 49,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "elder",
@@ -649,7 +703,12 @@
    "triangles": 12000,
    "fallback": "made in code from simple solids with the place's own textures",
    "batch": 2,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "wheel/",
+    "spent": 44,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "lantern",
@@ -662,7 +721,12 @@
    "triangles": 12000,
    "fallback": "made in code from simple solids with the place's own textures",
    "batch": 2,
-   "count": 1
+   "count": 1,
+   "made": {
+    "folder": "lantern/",
+    "spent": 44,
+    "state": "made as the first of batch 2, see cast-batch2.jpg"
+   }
   },
   {
    "id": "cart",

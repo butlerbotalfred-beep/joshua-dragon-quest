@@ -4,7 +4,7 @@
 
 A storybook that takes itself seriously. Real materials, real light, natural proportions, and a hand that knew what to leave out. Big shapes first: one bright thing, one dark thing, and a path between them. The family is always small, warm and readable against something enormous. Purple belongs to the Binding and to nothing else until Samson hatches, and then it changes sides.
 
-Three frames show it: `art/target-woods.jpg` and `art/target-family.jpg` (the redwood path of 1.1, from behind and from the front, with the new cast) and `art/target-ending.jpg` (chapter 6.7, still with the old models). They were drawn by the real engine, not painted. **They are the standard to beat, not the ceiling.** Their code is in `art/reference/look`. Three things in them are not to be copied: the Bear does not stand in the mist until 1.6, nobody has a cape or anything in their hands yet, and the boy in green is the old Joshua. Seen from the front he shows exactly what the new style is not.
+Three frames show it: `art/target-woods.jpg` and `art/target-family.jpg` (the redwood path of 1.1, from behind and from the front, with the new cast) and `art/target-ending.jpg` (chapter 6.7, still with the old models). They were drawn by the real engine, not painted. **They are the standard to beat, not the ceiling.** Their code is in `art/reference/look`. Two things in them are not to be copied: the Bear does not stand in the mist until 1.6, and nobody has a cape or anything in their hands yet.
 
 | Do | Never |
 | --- | --- |
@@ -92,22 +92,22 @@ The game is about this one material, so it is made first and made well.
 
 ### Where they come from
 
-**The main cast exists, except Joshua:** five people, six dragons, five guardians and the wolf. On December 24 a separate thread made those 17 characters and 40 movements with Meshy, for 901 credits, and looked at each from all sides. They are in `/mnt/project-files/longform-plan/cast/`: `cast.jpg` shows everybody, `cast.md` says what is good and what is not, and the `made` part of each row in `data/assets.json` says what is still to be done to it. Michael, Vanessa, Daniel, the Keeper and the Bear have been drawn in the woods straight from those files, the people in the middle of their own walk (`art/target-family.jpg`). They hold up. The other twelve have only been looked at on a plain background. **Townspeople, small creatures, Hollows and things to hold do not exist yet** (every row of `data/assets.json` without `made`).
+**The main cast exists:** six people, six dragons, five guardians and the wolf. On December 24 a separate thread made those 18 characters and 40 movements with Meshy, for 941 credits, and looked at each from all sides. They are in `/mnt/project-files/longform-plan/cast/`: `cast.jpg` shows everybody, `cast.md` says what is good and what is not, and the `made` part of each row in `data/assets.json` says what is still to be done to it. The family, the Keeper and the Bear have been drawn in the woods straight from those files, the people in the middle of their own walk (`art/target-family.jpg`). They hold up. The other twelve have only been looked at on a plain background. **Twelve things of batch 2 were made the same day** (`cast-batch2.jpg`): tickler, owl, clinker, snowling, guard, archer, baker, fiddler, townswoman, townsman, wheel and lantern. The other townspeople, creatures and things to hold do not exist yet (every row of `data/assets.json` without `made`).
 
 | Who | Still to do before they can act |
 | --- | --- |
 | Michael, Vanessa, Daniel, Renee, the Keeper, the Yeti | Make smaller, add faces and cloth |
+| Joshua | The same. His coat is darker than emerald, so lift the green in the material. There is one leather loop too many on his left hip |
 | The Golem | The same, and the glow in his cracks, which is only painted: make it in the shader, so that it can breathe |
 | The Bear, the wolf | Make smaller. They have a four-legged skeleton, a walk and a run. Everything else they do is ours |
 | The Great Dragon | A skeleton from our own code. It was proved on the old model (44 joints, `art/reference/rig`), and the joints must be placed again for the new one. **First thing in Milestone 1, because she matters most** |
 | Speedy, Ember, Frosty, Samson, the small black dragon | One skeleton for all five from the same code. Frosty and the black one were modeled with wings up, the others with wings down, so give each its own resting pose. The black one is Frosty's body in another color: make it smaller and thinner with shorter horns |
 | Old Vine | A skeleton for head and arms from our own code |
 | The Long Watch | One wing follows his arm and tears. Give the wings joints of their own. Glow in the eyes from the shader |
-| **Joshua** | **Not made.** See below |
 
 If our own skeleton does not work on a dragon, Meshy can give any four-legged model one for 5 credits (it says nothing about wings, so those would still be ours).
 
-**Joshua.** Meshy's safety check declined to draw him, twice, and gave no reason. How to go on is Michael's choice, and he has a card about it. Do what he answers. Until then ask no service for him, and use the old model with new materials, so that nothing waits. If his choice leads nowhere, there is a way that asks nobody: Daniel is his brother. Take Daniel's new body, lengthen the legs and arms by the joints, make the head a little smaller, and paint the coat emerald, the hair dark brown, and freckles. Show Michael a picture before it is final. The hero of the game must not be the one who does not fit.
+**Joshua.** Meshy's safety check declined to draw him, twice, and gave no reason. Michael chose to have him drawn with Fish Audio, and Meshy made the model from that drawing. In the woods he fits beside the others.
 
 ### Getting a model ready
 
@@ -182,17 +182,18 @@ Everything was checked against Meshy's own pages on December 23, 2026: [move to 
 - **API v2 only.** Every v1 call that has a v2 stops on March 15, 2027, and the key is limited to v2 anyway. Meshy's own coding-agent and MCP setup uses v1 with full access, so it is not used. `art/meshy/meshy.mjs` calls v2 directly.
 - **The key** is a network secret for `api.meshy.ai` in the cloud environment `joshua-dragon-quest`. It can read tasks, create tasks and download files. It cannot delete, or read the balance or usage. So the tally is kept from the `consumed_credits` returned with each task, with a cap set in the job list. Never ask for the key, print it, or put it in a file.
 - **Three days.** Files and skeletons can only be used for three days. Download at once, and order all movements in the same sitting as the skeleton. The skeletons of the new cast take new movements until **December 27, 00:31 UTC**. After that a character needs a new skeleton first: 5 credits, with our own GLB sent along, up to 100 MB. A movement is 3.
-- **Credits.** On December 23 Michael reported 1,680, of which 1,000 lapse on December 24. The cast took 901, so about 780 are left at most, and perhaps 680. Unused monthly credits do not carry over; [they are refilled on the plan's reset date](https://help.meshy.ai/en/articles/9991991-when-will-my-credits-reset) if the plan renews. The build may spend what is there. **It may not buy credits or renew the plan. Ask first.**
+- **Credits.** On December 23 Michael reported 1,680, of which 1,000 lapse on December 24. The cast took 941, the first twelve things of batch 2 took 568, and a horse that is not on the list took 49. So about 120 are left, unless the plan has refilled. Unused monthly credits do not carry over; [they are refilled on the plan's reset date](https://help.meshy.ai/en/articles/9991991-when-will-my-credits-reset) if the plan renews. The build may spend what is there. **It may not buy credits or renew the plan. Ask first.**
 
 | | Credits | When |
 | --- | ---: | --- |
-| Batch 1: the cast and 40 movements | 901 spent | Done, except Joshua (49) |
-| Batch 2: creatures, Hollows, townspeople, things held in the hand | 1,145 | During the first two places. Rows marked A first. If the plan has not renewed, only what is left (about 680) |
+| Batch 1: the cast and 40 movements | 941 spent | Done |
+| Batch 2, first twelve things, and the horse | 617 spent | Done |
+| Batch 2, the rest: creatures, Hollows, townspeople, things held in the hand | 675 | During the first two places. Rows marked A first. If the plan has not renewed, only what is left (about 120) |
 | Batch 3: props and pictures for the later places | 784 | As each place is dressed |
-| All that is still to make | 1,978 | About 2,280 with second tries |
-| **Only what is needed (rows marked A)** | **1,057** | **About 1,220 with second tries** |
+| All that is still to make | 1,459 | About 1,680 with second tries |
+| **Only what is needed (rows marked A)** | **538** | **About 620 with second tries** |
 
-So what is left pays for a little more than half of what is needed. Spend it in this order: Joshua if Michael says so, tickler, guard, archer, the four townspeople, wheel and lantern, clinker, snowling. Then look whether the plan has renewed.
+So what is left pays for about a fifth of what is needed. What had to come first is made. Now look whether the plan has renewed. If it has not, the rest uses its fallback.
 
 If the key stops working or the credits run out, nothing stops: every row has a fallback, and the game is finished with those.
 
