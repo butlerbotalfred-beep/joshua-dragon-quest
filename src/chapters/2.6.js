@@ -8,7 +8,7 @@ import { dist, yawTo, clamp, wrap } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st, PI = Math.PI;
 const off = (h, p) => Math.abs(wrap(yawTo(h.x, h.z, p.x, p.z) - h.face)), look = (h, p, inp) => { const a = yawTo(h.x, h.z, p.x, p.z); inp.mx = Math.sin(a) * .2; inp.mz = Math.cos(a) * .2; };
 export default chapter('2.6', (c) => {
-  c.look('canopy-rose'); c.lights = [[0, 'dawn']]; c.world.fall = 7; c.world.voidY = -16;
+  c.look('canopy-rose'); c.lights = [[0, 'dawn']]; c.world.fall = 7; c.ground = 'bough'; c.world.voidY = -16;
   const Y = 17, O = { x: 0, z: 122, yaw: 0 }, at = (a, r, y) => ({ x: O.x + Math.sin(a) * r, z: O.z + Math.cos(a) * r, yaw: a, y, fy: y });
   c.route([[0, 0, 0, 3], [3, 14, 2.4, 3], [0, 30, 5, 3.6], [0, 38, 5, 3.6], [0, 39, 10, 3.6], [0, 46, 10, 3.6], [0, 58, 12, 3.6], [0, 87.5, 12, 3.6], [0, 89, Y, 3.6], [0, 102, Y, 3.6], [0, 122, Y, 18], [0, 138, Y, 14]], { kind: 'wall', rise: 9, from: .8, to: 5 });
   const L = c.length, Z = (z) => c.world.progress(0, z).d;

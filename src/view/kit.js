@@ -4,7 +4,9 @@ import * as THREE from 'three';
 import { surface, leafy, leafTex, water, texturesReady } from './surface.js';
 import { Batch, Garden, cull } from './scatter.js';
 import { buildGround } from './ground.js';
+import { buildBough } from './bough.js';
 import { crystal, thread } from './glass.js';
+import { buildRide } from './rides.js';
 import { maker, seedOf } from '../core/rng.js';
 import { block, join } from './shapes.js';
 import { live } from '../sim/world.js';
@@ -22,17 +24,19 @@ export class Kit {
   own(key, make) { let g = this.shapes.get(key); if (!g) { g = make(); g.computeBoundingSphere(); this.shapes.set(key, g); } return g; }
   // put(material, name of the shape, how to make it, where, size, turn): into the big piece, or into the group of a part
   put(m, key, make, x, y, z, s = 1, yaw = 0, o = {}) {
-    if (this.group) { const k = new THREE.Mesh(this.own(key, make), typeof m === 'string' ? this.mat(m) : m); k.position.set(x, y, z); k.rotation.set(o.rx || 0, yaw, o.rz || 0, 'YXZ'); if (Array.isArray(s)) k.scale.set(...s); else k.scale.setScalar(s); k.castShadow = o.cast !== false; k.receiveShadow = true; this.group.add(k); return k; }
+    if (this.group) { const k = new THREE.Mesh(this.own(key, make), typeof m === 'string' ? this.mat(m) : m); k.name = key; k.position.set(x, y, z); k.rotation.set(o.rx || 0, yaw, o.rz || 0, 'YXZ'); if (Array.isArray(s)) k.scale.set(...s); else k.scale.setScalar(s); k.castShadow = o.cast !== false; k.receiveShadow = true; this.group.add(k); return k; }
     const b = this.batches[m + (o.cast === false ? '-' : '')] || (this.batches[m + (o.cast === false ? '-' : '')] = new Batch(this.mat(m), this.root, { cast: o.cast !== false && !this.mat(m).transparent })); b.shape(key, make); b.put(key, x, y, z, s, yaw, o); return null;
   }
   // everything put by f goes into a group of its own at (x, y, z), turned by yaw
   apart(x, y, z, yaw, f) { const was = this.group, g = this.group = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = yaw; (was || this.root).add(g); f(g); this.group = was; return g; }
   h(x, z) { return this.w.height(x, z); }
   async build() {
-    const c = this.c, look = typeof c.ground === 'object' ? c.ground : GROUND[c.ground || 'woods'] || GROUND.woods; this.groundG = buildGround(this.w, look); this.root.add(this.groundG);
+    const c = this.c, look = typeof c.ground === 'object' ? c.ground : GROUND[c.ground || 'woods'] || GROUND.woods; this.groundG = (look.bough ? buildBough : buildGround)(this.w, look); this.root.add(this.groundG);
     for (const s of this.w.solids) { if (s.see === false) continue; const f = SEE[s.see] || plain; if (s.when || s.mover) { const g = this.apart(s.x, s.y, s.z, s.yaw, () => f(this, { ...s, x: 0, y: 0, z: 0, yaw: 0, wx: s.x, wy: s.y, wz: s.z }, this.r)); this.moving.push({ s, g }); } else f(this, s, this.r); }
-    for (const v of this.w.waters) if (v.see !== false && !v.part) { const m = new THREE.Mesh(new THREE.PlaneGeometry(v.hx * 2, v.hz * 2).rotateX(-Math.PI / 2), water(v.look || {})); m.position.set(v.x, v.y, v.z); m.rotation.y = v.yaw || 0; m.receiveShadow = true; this.root.add(m); }
+    for (const v of this.w.volumes) if (v.see && SEE[v.see]) { if (v.when) this.moving.push({ s: v, g: this.apart(v.x, v.y, v.z, v.yaw, () => SEE[v.see](this, { ...v, x: 0, y: 0, z: 0, yaw: 0, wx: v.x, wy: v.y, wz: v.z, h: v.top - v.y }, this.r)) }); else SEE[v.see](this, { ...v, h: v.top - v.y }, this.r); }
+    for (const v of this.w.waters) if (v.see !== false && !v.part) { const m = new THREE.Mesh((v.see === 'pond' || v.see === 'fallpool' ? new THREE.CircleGeometry(v.hx + .5, 48) : new THREE.PlaneGeometry(v.hx * 2, v.hz * 2)).rotateX(-Math.PI / 2), water(v.look || {})); m.position.set(v.x, v.y, v.z); m.rotation.y = v.yaw || 0; m.receiveShadow = true; this.root.add(m); }
     for (const p of Object.values(c.parts)) { const f = PART[p.see || p.k]; if (!f || p.see === false) continue; let v = null; const g = this.apart(p.x, p.y, p.z, p.yaw || 0, (q) => { v = f(this, p, q, maker(seedOf(c.id + p.id))) || {}; }); this.parts[p.id] = { p, g, st: '', ...v }; }
+    for (const id in c.rides || {}) buildRide(this, id);
     for (const d of c.dressing) { const f = DRESS[d.k]; if (f) f(this, d); else console.error('no dressing called ' + d.k); }
     this.garden.done(); for (const b of Object.values(this.batches)) { const m = b.build(); if (m) m.renderOrder = b.m.transparent ? 2 : 0; } await texturesReady();
   }

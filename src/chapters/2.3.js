@@ -6,7 +6,7 @@ import { along, turnTo } from '../sim/canopy.js';
 import { dist, yawTo } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st;
 export default chapter('2.3', (c) => {
-  c.look('canopy-lamps'); c.lights = [[0, 'mill-gold']]; c.world.fall = 5; c.world.voidY = -16;
+  c.look('canopy-lamps'); c.lights = [[0, 'mill-gold']]; c.world.fall = 5; c.ground = 'bough'; c.world.voidY = -16;
   const T1 = 9, Y2 = 9.4;
   c.route([[0, 0, 0, 3.4], [5, 18, .2, 2.4], [-4, 40, .8, 2.4], [5, 62, 1.4, 2.4], [0, 80, 1.8, 7], [0, 90, 1.8, 7], [6, 98, 2.4, 2.4], [15, 110, 4, 2.4], [8, 124, 5.8, 2.4], [-7, 128, 7, 2.4], [-14, 140, 8.2, 2.4], [-6, 152, T1, 3], [0, 160, T1, 7], [0, 172, T1, 7], [0, 178, T1, 4], [0, 186, Y2, 9], [0, 204, Y2, 10], [0, 222, Y2, 9], [0, 232, Y2, 4], [8, 244, 11, 2.2], [4, 260, 14, 2.2], [0, 270, 15, 5]], { kind: 'void' });
   const L = c.length, Z = (z, x = 0) => c.world.progress(x, z).d;

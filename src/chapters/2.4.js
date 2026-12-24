@@ -8,7 +8,7 @@ import { ride } from '../sim/ride.js';
 import { dist } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st;
 export default chapter('2.4', (c) => {
-  c.look('canopy-crown'); c.lights = [[0, 'mill-gold']]; c.world.fall = 7; c.world.voidY = -90;
+  c.look('canopy-crown'); c.skyline = { h: 30, base: -46, n: 1, rough: 2.2, tint: [.5, .6, .8] }; c.world.fall = 7; c.ground = 'bough'; c.world.voidY = -90;
   // up through the hollow heart of the tree, out at the top, and round and round the outside of it all the way down
   const O = { x: 0, z: 45 }, up = [[0, -6, 0, 3.4], [0, 4, 0, 3], [-13, 13, .4, 2.4], [-25, 27, 1.2, 2.4], [-28, 42, 2, 4.4], [-28, 49, 2, 3.4], [-28, 57, 2, 3.4], [-27, 63, 6, 4], [-20, 68, 6, 3.4], [-12, 69, 6, 3.4], [-5, 69, 10, 3.6], [2, 66, 10, 3.4], [3.6, 61, 10, 3.4], [4, 56, 10, 3.4], [4, 48.6, 14, 3.4], [4, 42, 14, 7], [5, 35, 14, 6], [7, 28, 14, 6.4], [9, 21, 14, 6], [22, 18, 20, 3.4], [31, 28, 20.6, 2], [33, 40, 22.6, 2], [30, 52, 25, 2.2], [27, 62, 26, 5], [26, 73, 26, 11], [28, 83, 26, 9], [31, 91, 26, 4.4]];
   const turns = [], a0 = Math.atan2(31, 46), LEN = 1000; let a = a0, len = 0; while (len < LEN + 6) { a += 7 / (56 + 4.2 * (a - a0)); const R = 56 + 4.2 * (a - a0); len += 7; const f = len / LEN; turns.push([O.x + Math.sin(a) * R, O.z + Math.cos(a) * R, 25.5 - 66 * f - 1.6 * Math.sin(f * 19) - (f > .55 ? 5 * Math.min(1, (f - .55) * 6) : 0), f > .97 ? 6 : 5.2 + 1.6 * Math.sin(f * 23) ** 2]); }
@@ -49,7 +49,7 @@ export default chapter('2.4', (c) => {
   c.beat({ k: 'scene', d: Z(28, 83, 26), trig: 20, stage: { at: { x: 28.6, z: 83, y: 26, yaw: .4 }, ahead: 1 } });
 
   // down the outside of the tree
-  const from = Z(turns[0][0], turns[0][1], 25), R = ride(c, 'leaf', { kind: 'leaf', from, len: LEN - 14, up: .15, sit: .12, off: 16, speed: [[0, 6.4], [60, 8.4], [330, 9.6], [560, 11.4], [640, 9.4], [860, 11]], things: [
+  const from = Z(turns[0][0], turns[0][1], 25); c.lights = [[0, 'canopy-heart'], [Z(28, 83, 26) - 2, 'canopy-high']]; const R = ride(c, 'leaf', { kind: 'leaf', from, len: LEN - 14, up: .15, sit: .12, off: 16, speed: [[0, 6.4], [60, 8.4], [330, 9.6], [560, 11.4], [640, 9.4], [860, 11]], things: [
     { k: 'mark', d: 0 }, { k: 'rock', d: 48, x: -1.6, r: 1 }, { k: 'rock', d: 72, x: 2, r: 1 }, { k: 'say', d: 88, l: c.lines('2.4p', 1) }, { k: 'say', d: 100, l: c.lines('2.4p', 2, 3) },
     { k: 'island', d: 124, len: 62, x: .3, w: 1, go: -1, see: 'trunkfork' }, { k: 'beam', d: 150, x: 3.4, w: 1.7, see: 'branch' }, { k: 'rock', d: 171, x: 3.6, r: .9 }, { k: 'berry', d: 160, x: -3, id: 'berry1' },
     { k: 'mark', d: 196 }, { k: 'beam', d: 208, see: 'branch' }, { k: 'rock', d: 232, x: 0, r: 1.3 }, { k: 'gap', d: 256, len: 3.4, see: 'lip' }, { k: 'board', d: 280, n: 2 }, { k: 'rock', d: 318, x: -2.4, r: 1 }, { k: 'rock', d: 334, x: 2.2, r: 1 },

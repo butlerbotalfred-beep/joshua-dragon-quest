@@ -6,6 +6,7 @@ import { Kit } from './kit.js';
 import './woods.js';
 import './wild.js';
 import './deep.js';
+import './canopy.js';
 import { skyline } from './sky.js';
 import { Fx } from './fx.js';
 import { Camera } from './camera.js';
@@ -39,6 +40,8 @@ export class View {
   }
   yawOf(d) { return this.g.world.at(d + 2).yaw; }
   snap() { for (const id of HEROES) { const h = this.g.s.heroes[id], v = this.heroes[id]; v.prev = { x: h.x, y: h.y, z: h.z }; v.face_ = h.face; v.cape.fresh = true; } }
+  // for looking into a picture: the name of the thing at a point of it (0 to 1, from the top left)
+  under(x, y) { const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), this.cam3); const q = r.intersectObjects(this.scene.children, true).filter((i) => i.object.visible).slice(0, 3); return q.map((i) => { const b = i.object.userData.batch, m = i.object.material; let n = i.object.name || i.object.geometry.type + ' in ' + ((i.object.parent && i.object.parent.name) || (i.object.parent && i.object.parent.position.toArray().map((v) => v.toFixed(0)).join())); if (b && i.batchId !== undefined) n = b.nameOf(i.batchId); return { n, m: (m && m.name) || '', at: [i.point.x, i.point.y, i.point.z].map((v) => +v.toFixed(1)), d: +i.distance.toFixed(1) }; }); }
   snapOne(id) { const h = this.g.s.heroes[id], v = this.heroes[id]; v.prev = { x: h.x, y: h.y, z: h.z }; v.cape.fresh = true; }
   pad(id, a, b, ms) { if (this.onRumble && this.g.isPlayer(id)) this.onRumble(id, a, b, ms); }
   speaker(line) { const l = lineText(line); return l ? l.who.toLowerCase() : ''; }

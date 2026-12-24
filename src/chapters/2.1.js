@@ -8,7 +8,7 @@ import { twoPlaces, throwUp, shieldWall, along, turnTo } from '../sim/canopy.js'
 import { dist, smooth, wrap } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st;
 export default chapter('2.1', (c) => {
-  c.look('canopy-mist'); c.lights = [[0, 'dawn']]; c.world.fall = 7; c.world.voidY = -20;
+  c.look('canopy-mist'); c.lights = [[0, 'canopy-mist']]; c.skyline = false; c.world.fall = 7; c.ground = 'bough'; c.world.voidY = -20;
   const F1 = 6.3, B1 = 26, T1 = 35, K = 36, trunk = { x: 0, z: 214, yaw: 0 };
   c.route([[0, 0, 0, 6], [3, 30, .4, 5], [0, 56, .8, 5.5], [0, 63, .8, 5], [0, 65, F1, 4.5], [0, 71, 6.6, 4.5], [-13, 80, 9, 2.6], [-16, 90, 12, 2.6], [2, 100, 16, 2.6], [14, 110, 20, 2.6], [2, 121, 24, 3], [0, 127, 25, 3.6], [0, 132, 25, 3.2], [2, 150, 25.6, 3.2], [0, 166, B1, 4], [0, 174, B1, 7], [0, 183, B1, 7], [0, 185, T1, 5], [0, 194, T1, 5], [-10, 202.6, K, 2.6], [-15, 214, K, 2.6], [-10, 225.4, K, 2.6], [0, 230.6, K, 3], [0, 238, K, 3], [0, 244, K, 1.7], [6, 262, 37, 1.7], [0, 284, 38, 1.7], [0, 292, 38, 4.4], [0, 300, 39, 3], [-6, 312, 43, 3], [0, 326, 46, 5]], { kind: 'drop' });
   const L = c.length, Z = (z, x = 0, y = null) => c.world.progress(x, z, -1, y).d;
@@ -58,5 +58,5 @@ export default chapter('2.1', (c) => {
   c.beat({ k: 'fight', d: Z(246), at: c.at(Z(262)), r: 17, pit: 3, loose: true, place: (g, n) => along(g, g.s.prog + (n % 2 || g.s.prog < Z(250) ? 9 : -8), 0), each: (g) => { for (const f of g.s.foes) if (!f.gone) c.keepOn(g, f); } });
   c.beat({ k: 'climb', d: Z(288), to: L - 3 });
   c.part('berry0', 'berry', c.at(40, -4.2), {}); c.part('berry1', 'berry', { x: -15, z: 107.6, yaw: 0 }, { y: 12 }); c.part('berry2', 'berry', { x: 7, z: 181.6, yaw: 0 }, { y: B1 });
-  c.dress('roots', {}); c.view('wide', { d: Z(44), back: 0, up: 1.9, side: -1.6, look: [Z(70), 9], fam: [Z(52), 1] }); c.view('play', { d: Z(248), back: 0, up: 2, look: [Z(270), 37.6], fam: [Z(254)] });
+  c.dress('roots', {}); c.view('wide', { d: Z(20), back: 0, up: 2, side: -1.4, look: [Z(66), 9], fam: [Z(29), 1] }); c.view('play', { d: Z(-8, 76.5), back: 0, up: 2, look: [Z(-10, 98), 3], fam: [Z(-14.4, 84)] });
 });
