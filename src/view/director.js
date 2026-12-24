@@ -7,7 +7,7 @@ const HERO = ['joshua', 'daniel', 'vanessa', 'michael'];
 export class Director {
   constructor(view) { this.v = view; this.on = false; this.talk = null; this.t = 0; this.last = ''; this.shot = null; this.side = 1; this.run = 0; }
   // ---- who is there
-  who(id) { const v = this.v; return v.heroes[id] || (v.extras && v.extras.p.get(id)) || (v.nest && v.nest.get(id)) || null; }
+  who(id) { const v = this.v; return v.heroes[id] || (v.extras && v.extras.p.get(id)) || (v.nest && v.nest.get(id)) || (v.kit && v.kit.actors && v.kit.actors[id]) || null; }
   cast() { const v = this.v, l = HERO.filter((h) => !v.g.s.heroes[h].caught).map((h) => v.heroes[h]); if (v.extras) for (const p of v.extras.p.values()) if (p.show > .3) l.push(p); return l; }
   // ---- what is said
   events(list) {

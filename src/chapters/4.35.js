@@ -7,7 +7,7 @@ import { by, IDS } from '../sim/frostpeak.js';
 import { dist } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st, PI = Math.PI;
 export default chapter('4.35', (c) => {
-  c.look('frost-gallery'); c.skyline = false; c.world.fall = 9; c.world.voidY = -40; c.ground = 'flags';
+  c.look('frost-gallery'); c.skyline = false; c.world.fall = 9; c.world.voidY = -40; c.ground = 'snow'; c.cast = ['dragon', 'townsman', 'townswoman'];
   // in out of the storm; the outer gallery with its windows; the inner doors; more gallery, all of it at a run; and a cellar
   const P0 = 62, BAY = 7, NB = 10, PZ = (k) => P0 + BAY * k, DOOR = 142, LEN = 330, N = 44, bend = [], WX = -5.4; let x = 0, z = DOOR + 10; for (let i = 1; i <= N; i++) { const d = i / N * LEN, a = .42 * Math.sin(d / 52) * Math.min(1, d / 40); x += Math.sin(a) * LEN / N; z += Math.cos(a) * LEN / N; bend.push([x, z, 0, 4.4]); }
   const X = x, C0 = z + 10, CY = -4;
@@ -18,7 +18,7 @@ export default chapter('4.35', (c) => {
   c.beat({ k: 'set', d: 50, trig: 6, s: 26, music: 'none', step: (g, t) => { const v = g.s.vars; [5, 7.4, 9.6, 11.4, 13].forEach((q, i) => { if (t.t > q && (v.winks || 0) <= i) { v.winks = i + 1; g.ev('wink', { n: i }); } }); if (t.t > 8 && !v.saw) { v.saw = 1; say(g, c.lines('4.35p', 2)); } if (t.t > 16 && !v.lands) { v.lands = 1; g.ev('lands', { x: 0, y: 9, z: 58 }); } if (t.t > 18.5 && !v.cover) { v.cover = 1; g.ev('coverlight', {}); say(g, c.lines('4.35p', 3, 4)); } } });
 
   // ---- she can only look through one at a time. Between two pillars there is nothing to stand behind
-  for (let k = 0; k <= NB; k++) c.cyl({ x: -1.7, z: PZ(k), yaw: 0, fy: 0 }, .8, 7, { see: k % 2 ? 'coatstatue' : 'icepillar', seed: k });
+  for (let k = 0; k <= NB; k++) c.cyl({ x: -1.7, z: PZ(k), yaw: 0, fy: 0 }, .8, 7, { see: k % 2 ? 'coatstatue' : 'gallerypillar', seed: k });
   for (let b = 0; b < NB; b++) c.part('pane' + b, 'prop', { x: WX, z: PZ(b) + BAY / 2, yaw: PI / 2, fy: 1.2 }, { st: 'clear', on: { clear: { frost: 'white', cloud: 'white' } }, after: { white: [4, 'clear'] }, clock: 1, r: 2.6, tall: 6, see: 'tallwindow', n: b });
   const REST = { easy: 2.7, medium: 1.9, hard: 1.45 }, bay = (q) => Math.floor((q - P0) / BAY), hid = (h) => { const k = Math.round((h.z - P0) / BAY); return h.z < P0 - .6 || h.z > PZ(NB) - 1.4 || Math.abs(h.z - PZ(k)) < 1.25 && h.x > -1.5; }, at = (g) => g.s.vars.pillar || 0;
   c.eyeAt = (g) => { const v = g.s.vars.eye; return v && v.b >= 0 && v.b < NB ? { bay: v.b, z: PZ(v.b) + BAY / 2, blind: S(g, 'pane' + v.b) === 'white', t: v.t } : null; };
@@ -30,7 +30,7 @@ export default chapter('4.35', (c) => {
   const crossTo = (n) => (g, h, inp, bot) => { const e = g.s.vars.eye, k = at(g), here = Math.round((h.z - P0) / BAY); if (h.z < P0 - 1.5) return bot.go(g, h, .4, P0, inp, .2); const goal = Math.min(NB, Math.max(k, here)); if (Math.abs(h.z - PZ(goal)) > 1 && h.z > PZ(goal) - 5.4 && !(e && e.b === bay(h.z) && h.z < PZ(goal) - 5)) return bot.go(g, h, .5, PZ(goal), inp, .2); if (!hid(h)) return bot.go(g, h, .5, PZ(here), inp, .2); const b = here, T = by(g, REST), safe = !e || e.b !== b && (e.b === b - 1 || e.b < 0 && e.t < T * .4) || S(g, 'pane' + Math.min(b, NB - 1)) === 'white' && g.s.parts['pane' + Math.min(b, NB - 1)].t < 1.8;
     if (safe && (!e || e.t > bot.o.react * .5)) { bot.press = { t: 1.25 / Math.max(.8, bot.o.pace), len: 1.25, go: [(.5 - h.x) * .3, 1] }; return; } if (bot.o.gifts > 5 && n % 2 && e && e.b === b && h.id === 'vanessa' && !(h.cd.frost > 0)) bot.hit('y', .07, Math.atan2(WX - h.x, PZ(b) + BAY / 2 - h.z)); };
   c.beat({ k: 'puzzle', d: P0 - 4, trig: 5, goal: 1, music: 'none', say: c.lines('4.35p', 5), steps: [2, 4, 6, 8, 10].map((n) => ({ act: 'go', at: { x: .5, z: PZ(n) }, done: (g) => at(g) >= n, skip: (g) => { g.s.vars.pillar = Math.max(at(g), n); }, bot: crossTo(n) })) });
-  c.beat({ k: 'scene', d: D(DOOR - 3), trig: 3, music: 'none', stage: { ahead: 1 }, end: (g) => g.ev('hiccup', { big: 1, x: 0, y: 1.4, z: DOOR }) });
+  c.beat({ k: 'scene', d: D(DOOR - 3), trig: 3, music: 'none', stage: { at: { x: .8, z: DOOR - 1.4, yaw: 0 } }, shots: { open: { eye: [3.6, 1.3, 3.9], look: [-5.8, 2.6, -5.6], fov: 50, push: .02 }, 0: { eye: [3.6, 1.3, 3.9], look: [-5.8, 2.6, -5.6], fov: 50, push: .02 }, 1: { eye: [-2, 2.6, -6], look: [-7.8, 3.3, -5], fov: 48, push: .02 }, 2: { eye: [1.9, 1.6, 2.5], look: [-7.3, 3, -4.8], fov: 44, push: .02 }, 3: { eye: [-.6, 1.1, -4], look: [-7.8, 3.7, -5.1], fov: 62 } }, end: (g) => g.ev('hiccup', { big: 1, x: 0, y: 1.4, z: DOOR }) });
 
   // ---- towards the camera, with everything going in behind them
   const T1 = [], add = (d, k, o = {}) => T1.push({ d, k, ...o }), stat = (d, xx) => add(d, 'rock', { x: xx, r: .8, see: 'coatstatue' }), table = (d, xx = 0) => add(d, 'rock', { x: xx, r: 1.6, low: 1, see: 'longtable' }), rail = (d) => add(d, 'beam', { len: .8, see: 'fallencurtain' });
@@ -47,6 +47,7 @@ export default chapter('4.35', (c) => {
   c.beat({ k: 'scene', d: D(C0 + 42, CY + 3, X), trig: 4, music: 'none', stage: { ahead: 2.6 } });
   c.minds = (g, h, inp, go) => { const s = g.s, l = ahead(g), i = IDS.indexOf(h.id); if (s.beat.i === 2 && l.z > P0 - 2) { const k = Math.min(NB, Math.round((l.z - P0) / BAY)); go(.2 + (i % 2) * .8, PZ(k) - .8 + i * .5, .3); return inp; } if (s.beat.i === 5 && s.beat.st === 'on') { const q = s.vars.claw; if (!q || q.st !== 'move' || q.left < .4) { inp.mx = inp.mz = 0; return inp; } go(l.x + (i - 1.5) * .7, l.z - 1.3, .4); return inp; } return null; };
   c.dress('gallery', { P0, BAY, NB, door: DOOR, from: FROM, len: LEN, window: WX, cellar: c.cellar, X }); c.lights = [[0, 'frost-storm'], [D(24), 'frost-gallery', 4], [D(C0 - 1, CY, X), 'frost-cellar', 3], [D(C0 + 33, CY, X), 'frost-gallery', 4]];
-  c.camera = (g) => (g.s.mount ? { back: 1, pitch: .16, up: 1.5, dist: 6.6 } : null);
+  c.camera = (g) => (g.s.mount ? { back: 1, pitch: .27, up: 1.3, dist: 7.4 } : g.s.beat.i === 5 || g.s.beat.i === 6 && g.leader().z < C0 + 44 ? { dist: 4.1, pitch: .13, up: 1.25 } : null);
+  c.world.hide = (d) => d > 23 && d < L - 13;
   c.view('wide', { d: 56, back: 0, up: 2.6, side: 1.6, look: [D(100), 3, -2], fam: [62] }); c.view('play', { d: D(PZ(4)), back: 1, up: 2, look: [D(PZ(6)), 1.6, -1], fam: [D(PZ(5))] });
 });
