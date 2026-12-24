@@ -71,7 +71,7 @@ export function cold(s, g, dt) {
   const S = g.s, id = g.def.id, film = S.scene && S.scene.film === 'castle', T = s.cold && s.cold.g === g ? s.cold : (s.cold = { g, skate: 0, two: 1, wood: 2, sigh: 3, tune: 1.5, n: 0 }), l = g.leader(), m = S.mount;
   if (film || id === '4.35' && S.beat && (g.def.beats[S.beat.i] || {}).music === 'dragon') { if ((T.tune -= dt) <= 0) { const M = melody('A'), k = film ? 1.05 : .5; let t = 0; for (const i of RUN) for (const [n, d] of M[i]) { free(s, 'low', n - 12, t * k, d * k * .96, film ? .2 : .22); t += d; } T.tune = film ? 11 : t * k + .5; T.n++; } } else T.tune = Math.min(T.tune, 1.5);
   if (s.room) s.room.g.gain.setTargetAtTime(film ? .5 : 0, s.mix.now(), .8);
-  if (film) { mute(s, -40); return; } if (id[0] !== '4') { mute(s, 0); return; }
+  if (film) { mute(s, -40); return; } if (id[0] !== '4') { if (id[0] !== '6') mute(s, 0); return; }
   if (m && m.kind === 'skate' || l && l.on && S.skate) { if ((T.skate -= dt * Math.min(1.6, (m ? m.v || m.sp || 8 : 8) / 9)) <= 0) { T.skate = .56; s.at('skate', m || l, -15, .9); } }
   if (id === '4.3') { const d = S.heroes.daniel, near = Object.values(S.heroes).some((h) => h !== d && Math.hypot(h.x - d.x, h.z - d.z) < 3), v = S.vars.flame ?? 1; if ((T.two -= dt) <= 0) { T.two = 2.6; if (S.beat.i < 4 && !(S.vars.org >= 0 && g.def.beats[S.beat.i].music === 'none')) { free(s, 'harp', 62, 0, 2.2, .11 + .17 * v); if (near) free(s, 'box', 79, 1.3, 2, .08 + .15 * v); } } }
   if (id === '4.6') { const b = S.boss, i = S.beat.i, hush = g.def.hush ? g.def.hush(g) : 0; mute(s, i === 4 ? 4 : i >= 5 ? -26 * Math.min(1, hush * 1.3) : -4); if (i < 3 && (T.wood -= dt) <= 0) { T.wood = 1.6 + Math.random() * 3.4; const a = Math.random() * 6.28; s.at('chime', { x: s.mix.at.x + Math.sin(a) * 11, y: s.mix.at.y + 3, z: s.mix.at.z + Math.cos(a) * 11 }, -14, [1, 1.12, 1.26, 1.5][Math.floor(Math.random() * 4)]); }
@@ -80,4 +80,4 @@ export function cold(s, g, dt) {
   if (id === '4.5' && s.slide) { const w = S.vars.wave ?? 99, on = m && w < 90 ? Math.max(.1, 1 - w / 45) : 0; s.slide.g.gain.setTargetAtTime(on * .9, s.mix.now(), .5); }
 }
 // the beds of the place, louder or softer than they usually are
-function mute(s, v) { if (s.bedV === v || !s.mix.ctx) return; s.bedV = v; for (const b of s.beds) if (b.vol !== undefined) b.g.gain.setTargetAtTime(10 ** ((b.vol + v) / 20), s.mix.now(), 1.2); }
+export function mute(s, v) { if (s.bedV === v || !s.mix.ctx) return; s.bedV = v; for (const b of s.beds) if (b.vol !== undefined) b.g.gain.setTargetAtTime(10 ** ((b.vol + v) / 20), s.mix.now(), 1.2); }

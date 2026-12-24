@@ -18,7 +18,7 @@ export class Score {
     s.connect(g); g.connect(out); s.start(at); s.stop(end); if (this.m.log) this.m.log.push(['note:' + ins, n]);
   }
   // how much there is of it: 0 nothing, 1 a note now and then, 2 the figure, 3 the figure and the tune
-  set(level, o = {}) { if (o.with) this.with = o.with; if (o.tempo) this.tempo = o.tempo; if (level !== this.want) { this.want = level; if (this.out) this.out.gain.setTargetAtTime(level ? .5 : 0, this.m.now(), level ? .5 : .9); } }
+  set(level, o = {}) { if (o.with) this.with = o.with; if (o.tempo) this.tempo = o.tempo; const key = level + ':' + (o.loud || .5); if (key !== this.key) { this.key = key; this.want = level; if (this.out) this.out.gain.setTargetAtTime(level ? o.loud || .5 : 0, this.m.now(), level ? .5 : .9); } }
   update() {
     const c = this.m.ctx; if (!c || !this.out) return; const t = c.currentTime, B = 60 / this.tempo; if (this.next < t) this.next = t + .1; if (!this.want && !this.drum) { this.bar = 0; return; }
     while (this.next < t + .35) { this.play(this.next, B); this.next += 3 * B; this.bar++; }

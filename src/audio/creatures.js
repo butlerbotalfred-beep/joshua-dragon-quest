@@ -4,19 +4,20 @@ import { VINE } from './canopy.js';
 import { GOLEM } from './caverns.js';
 import { YETI } from './frostpeak.js';
 import { GARGOYLE } from './craglands.js';
+import { DRAGON, GIANTS } from './beneath.js';
 // one guardian: what is heard when it gathers itself, when it strikes, when it runs, when it is stopped, and its step
 export const GUARDIANS = {
-  vine: VINE, golem: GOLEM, yeti: YETI, gargoyle: GARGOYLE,
+  vine: VINE, golem: GOLEM, yeti: YETI, gargoyle: GARGOYLE, greatdragon: DRAGON, giants: GIANTS,
   bear: { wind: (s, p, w) => { s.at('bear-huff', p, -9); s.at('bear-groan', p, -13, 1.1, 'world', w * .35); }, strike: (s, p) => { s.at('whoosh', p, -9, .6, 'sudden'); s.at('boom', p, -8, 1, 'sudden', .08); }, run: (s, p) => s.at('bear-roar', p, -6, 1, 'sudden'), stop: (s, p) => s.at('bear-groan', p, -9), stride: 2.5, foot: ['thump', -9, .72], open: 'bear-roar', breath: 'bear-huff' },
   oldlady: { wind: (s, p, w) => { s.at('thread', p, -9, .55); s.at('creak', p, -12, .8, 'world', w * .3); }, strike: (s, p, e) => { s.at('branch', p, -9, 1.1, 'sudden'); s.at(e.web ? 'web' : 'thump', p, -10, .8, 'sudden', .05); }, stop: (s, p) => s.at('creak', p, -9, .6), stride: 1.4, foot: ['knock', -20, 1.4], open: 'creak', breath: 'creak' },
 };
 // before a guardian is met, his place already sounds like him
-const HOME = { 1: 'bear', 2: 'vine', 3: 'golem', 4: 'yeti', 5: 'gargoyle' }, who = (s) => (s.g.s.boss && s.g.s.boss.id) || (s.g.s.beast && s.g.s.beast.id) || HOME[s.g.def.id[0]] || 'bear', G = (s) => GUARDIANS[who(s)] || GUARDIANS.bear;
+const HOME = { 1: 'bear', 2: 'vine', 3: 'golem', 4: 'yeti', 5: 'gargoyle', 6: 'greatdragon' }, who = (s) => (s.g.s.boss && s.g.s.boss.id) || (s.g.s.beast && s.g.s.beast.id) || HOME[s.g.def.id[0]] || 'bear', G = (s) => GUARDIANS[who(s)] || GUARDIANS.bear;
 const it = (s) => s.g.s.boss || s.g.s.beast || null;
 export const MOMENTS = {
   boss: (s) => { s.clear(); s.at(G(s).open, it(s), -6, .92, 'sudden', .2); s.at('rumble', it(s), -10, 1, 'world', .3); },
   bossact: (s) => s.at(G(s).open, it(s), -9, .85, 'sudden'),
-  bosswarn: (s, e) => G(s).wind(s, it(s), e.time || 1), bossstrike: (s, e) => { G(s).strike(s, e.x === undefined ? it(s) : e, e); if (e.r > 4) s.at('rumble', it(s), -11, 1.2, 'world', .05); },
+  bosswarn: (s, e) => G(s).wind(s, it(s), e.time || 1, e), bossstrike: (s, e) => { G(s).strike(s, e.x === undefined ? it(s) : e, e); if (e.r > 4) s.at('rumble', it(s), -11, 1.2, 'world', .05); },
   beastwarn: (s, e) => G(s).wind(s, e, e.time || 1.4), charge: (s, e) => { if (G(s).run) G(s).run(s, e); s.at('rumble', e, -9, 1.3); },
   crash: (s, e) => { const stone = /stone|menhir|ring/.test(e.id || ''); s.at(stone ? 'stonecrack' : 'splinter', e, 3, 1, 'sudden'); s.at('boom', e, -2, .8, 'sudden'); s.at('rumble', e, -12, 1.2, 'world', .15); G(s).stop(s, e); },
   gatebroken: (s, e) => s.at('splinter', it(s) || e, -7, .85, 'sudden', .12), tootight: (s) => s.at('bear-huff', it(s), -9, .85), toolate: (s) => { s.at('body', it(s), -6, .8, 'sudden'); s.at('bear-huff', it(s), -9); }, toosoon: (s) => s.at('creak', it(s), -11, 1.2),
