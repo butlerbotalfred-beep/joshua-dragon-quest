@@ -24,6 +24,14 @@ const M = {
   giant:    [{ k: 'stomp', shape: 'ring', range: 5.5, reach: 6, after: 1.6 }, { k: 'sweep', shape: 'arc', range: 6, reach: 6.5, half: 1.2, after: 1.8 }],
   twin:     [{ k: 'cut', shape: 'arc', range: 2.2, reach: 2.3, half: .8, after: .9 }, { k: 'dash', shape: 'lunge', range: 6, speed: 13, time: .4, after: 1.2 }],
 };
+// the other family: each of the four has what one of ours has, and nobody to do it with
+const TWIN = {
+  joshua:  [{ k: 'dash', shape: 'lunge', range: 6, speed: 14, time: .4, after: .9 }, { k: 'cut', shape: 'arc', range: 2.2, reach: 2.3, half: .8, after: .9 }],
+  daniel:  [{ k: 'orb', shape: 'bolt', shot: 'coal', range: 12, min: 3, speed: 12, after: 1.3 }, { k: 'dash', shape: 'lunge', range: 5, speed: 11, time: .4, after: 1.2 }],
+  vanessa: [{ k: 'frost', shape: 'bolt', shot: 'snow', range: 12, min: 3, speed: 13, after: 1.2 }, { k: 'cut', shape: 'arc', range: 2.8, reach: 3, half: .7, after: 1 }],
+  michael: [{ k: 'wheel', shape: 'lunge', range: 8, speed: 10, time: .8, dmg: 1.2, after: 1.5 }, { k: 'slam', shape: 'ring', range: 3.8, reach: 4.2, wind: 1.2, dmg: 1.2, after: 1.6 }],
+};
+const movesOf = (f) => (f.who ? TWIN[f.copy || f.who] : M[f.kind]);
 export function makeFoe(g, kind, at, o = {}) {
   const d = F[kind], [r, h] = SIZE[kind], ease = 1 - .15 * Math.min(3, g.kind || 0), more = 1 + .2 * (g.s.players.length - 1); const shell = d.shell * dv(g.s, 'foeShell') * ease * more * (o.shell || 1);
   const f = { id: ++g.s.nextId, kind, x: at.x, y: at.y, z: at.z, vx: 0, vy: 0, vz: 0, r, h, face: at.yaw || 0, on: true, shell, max: shell, st: 'enter', t: 0, tgt: '', mv: 0, side: g.rnd('f') < .5 ? 1 : -1, big: kind === 'giant' || kind === 'rider' ? 1 : 0, home: { x: at.x, z: at.z }, ...o };
@@ -45,12 +53,12 @@ export function stepFoes(g, dt) {
     if (f.st === 'enter') { if (f.t > (f.wait || .7)) { f.st = 'roam'; f.t = 0; } }
     let h = s.heroes[f.tgt]; if (!h || h.caught || f.t > 4 && f.st === 'roam') { h = pickTarget(g, f); f.tgt = h ? h.id : ''; }
     if (h && f.st === 'roam') {
-      const D = dist(h, f), L = M[f.kind], mv = L[f.mv % L.length], ideal = mv.shape === 'bolt' ? 8 : mv.shape === 'lunge' ? 4.6 : mv.shape === 'link' || mv.shape === 'call' ? 9 : (mv.range || 3) * .75, a = yawTo(f.x, f.z, h.x, h.z); f.face = turn(f.face, a, 6 * dt);
+      const D = dist(h, f), L = movesOf(f), mv = L[f.mv % L.length], ideal = mv.shape === 'bolt' ? 8 : mv.shape === 'lunge' ? 4.6 : mv.shape === 'link' || mv.shape === 'call' ? 9 : (mv.range || 3) * .75, a = yawTo(f.x, f.z, h.x, h.z); f.face = turn(f.face, a, 6 * dt);
       const go = D > ideal + .8 ? 1 : D < ideal - 1 ? -.8 : 0, orbit = d.speed > 3 ? .55 : .2; mx = Math.sin(a) * go + Math.cos(a) * f.side * orbit; mz = Math.cos(a) * go - Math.sin(a) * f.side * orbit; if (f.hitWall) f.side *= -1;
       for (const o of s.foes) if (o !== f && !o.gone && !o.hidden) { const e = dist(o, f); if (e < 1.8) { mx += (f.x - o.x) / (e + .1) * .8; mz += (f.z - o.z) / (e + .1) * .8; } }
       const far = f.far || 1, ready = f.t > .5 && D < mv.range * far + (mv.shape === 'lunge' ? .5 : .2) && D >= (mv.min || 0) && Math.abs(f.y - h.y) < 2.5 * far; if (ready && attackers < tokens && s.atkGap <= 0 && !(inCloud(g, f) && s.clouds.length)) { f.st = 'wind'; f.t = 0; attackers++; s.atkGap = dv(s, 'attackGap'); f.aim = a; g.ev('warn', { id: f.id, k: mv.k, shape: mv.shape, time: windOf(g, f, mv), x: f.x, y: f.y, z: f.z }); }
-    } else if (f.st === 'wind') { const mv = M[f.kind][f.mv % M[f.kind].length], W = windOf(g, f, mv); if (h && f.t < W * .72) f.aim = f.face = turn(f.face, yawTo(f.x, f.z, h.x, h.z), 7 * dt); f.windK = clamp(f.t / W, 0, 1); if (f.t >= W) { f.st = 'strike'; f.t = 0; f.hits = []; strike(g, f, mv, d, h); } }
-    else if (f.st === 'strike') { const mv = M[f.kind][f.mv % M[f.kind].length]; if (mv.shape === 'lunge') { mx = Math.sin(f.aim) * mv.speed / v; mz = Math.cos(f.aim) * mv.speed / v; for (const o of g.heroes) if (!f.hits.includes(o.id) && dist(o, f) < f.r + o.r + .25 && Math.abs(o.y - f.y) < 1.8) { f.hits.push(o.id); hurtHero(g, o, d.damage, f); } if (f.t > mv.time || f.hitWall && f.t > .12) rest(f, mv); } else if (f.t > .22) rest(f, mv); }
+    } else if (f.st === 'wind') { const mv = movesOf(f)[f.mv % movesOf(f).length], W = windOf(g, f, mv); if (h && f.t < W * .72) f.aim = f.face = turn(f.face, yawTo(f.x, f.z, h.x, h.z), 7 * dt); f.windK = clamp(f.t / W, 0, 1); if (f.t >= W) { f.st = 'strike'; f.t = 0; f.hits = []; strike(g, f, mv, d, h); } }
+    else if (f.st === 'strike') { const mv = movesOf(f)[f.mv % movesOf(f).length]; if (mv.shape === 'lunge') { mx = Math.sin(f.aim) * mv.speed / v; mz = Math.cos(f.aim) * mv.speed / v; for (const o of g.heroes) if (!f.hits.includes(o.id) && dist(o, f) < f.r + o.r + .25 && Math.abs(o.y - f.y) < 1.8) { f.hits.push(o.id); hurtHero(g, o, d.damage, f); } if (f.t > mv.time || f.hitWall && f.t > .12) rest(f, mv); } else if (f.t > .22) rest(f, mv); }
     else if (f.st === 'rest') { if (f.cracked && h) { const a = yawTo(h.x, h.z, f.x, f.z); mx = Math.sin(a) * .25; mz = Math.cos(a) * .25; } if (f.t > (f.after || 1)) { f.st = 'roam'; f.t = 0; f.mv++; if (f.mv % 2 === 0) f.tgt = ''; } }
     const m = Math.hypot(mx, mz), lunge = f.st === 'strike', acc = lunge ? 90 : f.slideUntil > s.t ? 1 : 22, k = m > 1 && !lunge ? 1 / m : 1, tx = mx * k * v, tz = mz * k * v; f.vx += clamp(tx - f.vx, -acc * dt, acc * dt); f.vz += clamp(tz - f.vz, -acc * dt, acc * dt);
     const A = s.fight && s.fight.arena; if (A) { const e = Math.hypot(f.x - A.x, f.z - A.z); if (e > A.r) { f.vx -= (f.x - A.x) / e * 8 * dt * (e - A.r + 1); f.vz -= (f.z - A.z) / e * 8 * dt * (e - A.r + 1); } if (s.fight.pit && f.y < A.y - s.fight.pit && f.st !== 'enter') { shatter(g, f, f.last || g.leader().id, true); g.ev('overboard', { id: f.id }); continue; } if (e > A.r + 4 || f.y < A.y - 8) { f.x = A.x + (f.x - A.x) / e * A.r * .8; f.z = A.z + (f.z - A.z) / e * A.r * .8; f.y = A.y + .5; f.vy = 0; } }
@@ -61,7 +69,7 @@ export function stepFoes(g, dt) {
   if (s.foes.some((f) => f.gone > 2)) s.foes = s.foes.filter((f) => !(f.gone > 2));
 }
 export const windOf = (g, f, mv) => F[f.kind].windUp * (mv.wind || 1) * dv(g.s, 'windUp') * (1 + .1 * Math.min(3, g.kind || 0));
-export const moveOf = (f) => M[f.kind] && M[f.kind][f.mv % M[f.kind].length];
+export const moveOf = (f) => movesOf(f) && movesOf(f)[f.mv % movesOf(f).length];
 function rest(f, mv) { f.st = 'rest'; f.t = 0; f.after = mv.after; f.vx *= .3; f.vz *= .3; }
 function strike(g, f, mv, d, h) {
   const dmg = d.damage * (mv.dmg || 1); g.ev('strike', { id: f.id, k: mv.k, x: f.x, y: f.y, z: f.z });

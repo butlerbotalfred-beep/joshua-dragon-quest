@@ -4,6 +4,7 @@ import { startFight, stepFight } from './beats.js';
 import { inCloud } from './foes.js';
 import { setPart } from './parts.js';
 import { groundAt } from './world.js';
+import { IDS } from './frostpeak.js';
 export { by, pressed, off, look, IDS, noise } from './frostpeak.js';
 
 // ---- a small fight inside another beat. L[id] = { at(g), r, foes: { easy, medium, hard }, won(g), place }
@@ -60,3 +61,16 @@ export function weighBot(c, o, plan) {
     if (mine !== undefined && !two) { inp.pick = ['joshua', 'daniel', 'vanessa'].find((n) => plan.who[n] === undefined) || 'joshua'; if (inp.pick !== h.id) return; }
     const need = Object.entries(plan.who).find(([n, i]) => !me(n) && !g.s.heroes[n].ai.asked); if (need) { const spot = Object.values(c.parts).find((d) => d.stand && d.id.startsWith('spot' + o.id) && d.best === need[0]); if (dist(h, spot) > 2.4) return void bot.go(g, h, spot.x, spot.z, inp, .3); if (bot.t > (bot.next || 0)) { bot.next = bot.t + .8; bot.hit('lt', .07); } return; }
     if (plan.me !== undefined || mine !== undefined) { const i = mine ?? plan.me; return void bot.go(g, h, P[i].x + .5, P[i].z + .6, inp, .5); } bot.go(g, h, wait.x, wait.z, inp, .6); }; }
+
+// ---- glass that remembers. In front of a court's glass everybody has somebody walking on the far side; in the older court it does what was done ten seconds ago
+// courts: [{ z: [from, to], at: (h) => ({ x, z, face }) } or { z, late: seconds }]. Plates of glass answer only to somebody made of glass
+export function reflections(c, courts) {
+  const late = courts.find((q) => q.late), EV = .1, N = late ? Math.round(late.late / EV) : 0;
+  c.step((g, dt) => { const v = g.s.vars, l = g.leader(); if (!late) return; if (l.z < late.z[0] - 1 || l.z > late.z[1] + 1) { if (v.past && v.past.length) v.past = []; return; } v.past = v.past || []; v.pk = (v.pk || 0) + dt; if (v.pk < EV) return; v.pk -= EV; v.past.push(IDS.flatMap((id) => { const h = g.s.heroes[id]; return [h.x, h.y, h.z, h.face, Math.hypot(h.vx, h.vz), g.isPlayer(id) || h.ai.asked ? 1 : 0, h.act ? 1 : 0].map((n) => Math.round(n * 100) / 100); })); if (v.past.length > N + 1) v.past.shift(); });
+  // who stands in the glass now
+  c.glass = (g) => { const l = g.leader(), q = courts.find((o) => l.z > o.z[0] && l.z < o.z[1]); if (!q) return []; if (q.late) { const p = g.s.vars.past; if (!p || p.length <= N) return []; const a = p[0], b = p[1] || a, k = Math.min(1, (g.s.vars.pk || 0) / EV); return IDS.map((id, i) => { const j = i * 7; return { id, x: a[j] + (b[j] - a[j]) * k, y: a[j + 1], z: a[j + 2] + (b[j + 2] - a[j + 2]) * k, face: a[j + 3], run: a[j + 4], means: a[j + 5], act: a[j + 6] }; }); } return g.heroes.filter((h) => !h.caught && h.z > q.z[0] - 2 && h.z < q.z[1] + 2).map((h) => ({ id: h.id, y: h.y, run: Math.hypot(h.vx, h.vz), means: g.isPlayer(h.id) || h.ai.asked ? 1 : 0, act: h.act ? 1 : 0, ...q.at(h) })); };
+  c.pressing = (g, p, r = 1.15) => c.glass(g).some((q) => q.means && Math.hypot(q.x - p.x, q.z - p.z) < r);
+}
+// a bot sends somebody to a post: true once somebody is on the way there
+export const sent = (g, spot) => g.heroes.some((h) => h.ai.asked && Math.hypot(h.ai.asked.x - spot.x, h.ai.asked.z - spot.z) < .6);
+export function send(g, h, inp, bot, spot) { if (sent(g, spot)) return true; if (dist(h, spot) > 1.8) { bot.go(g, h, spot.x, spot.z, inp, .4); return false; } if (bot.t > (bot.next || 0)) { bot.next = bot.t + .8; bot.hit('lt', .07); } return false; }
