@@ -9,10 +9,10 @@
   "DANIEL": {"voice": "b9011feb3c6f46ddaeb90043fab0eb4a", "stand_in": true, "plays": "Four. Every sentence is news. Loves a big word and is not sure of it. He is never told he was funny."},
   "VANESSA": {"voice": "e3cd384158934cc9a01029cd7d278634", "stand_in": true, "plays": "Notices first, speaks second. The quicker wit of the two parents. Her voice drops when it matters."},
   "MICHAEL": {"voice": "f292c81d563f47799b7e411f1c1e68a9", "stand_in": true, "plays": "Loud and easy until something is wrong, then very plain. In 4.7 he says it as if he were putting down something heavy."},
-  "BAKER": {"voice": null, "stand_in": false, "plays": "A big woman with flour to her elbows. Laughs at her own bread."},
-  "FIDDLER": {"voice": null, "stand_in": false, "plays": "Thin, elderly, precise, a musician who counts."},
-  "GIRL": {"voice": null, "stand_in": false, "plays": "Six or so. Serious about nearly everything."},
-  "GIRLS FATHER": {"voice": null, "stand_in": false, "plays": "Tired and kind. One line."},
-  "PAINTER": {"voice": null, "stand_in": false, "plays": "Vague, cheerful, looking at something else."}
+  "BAKER": {"voice": "84cd18b98d5440e6a63c9c9fa1673231", "stand_in": false, "plays": "A big woman with flour to her elbows. Laughs at her own bread."},
+  "FIDDLER": {"voice": "3faf84fd91ca4a039b76586c8e478b4d", "stand_in": false, "plays": "Thin, elderly, precise, a musician who counts."},
+  "GIRL": {"voice": "a2b1bd5223d14144bf330c4656c9dd30", "stand_in": false, "plays": "Six or so. Serious about nearly everything."},
+  "GIRLS FATHER": {"voice": "28fc5298f2ee4609ae6feb4a4e54e0a1", "stand_in": false, "plays": "Tired and kind. One line."},
+  "PAINTER": {"voice": "55a6a94940b74675b697af53461ba811", "stand_in": false, "plays": "Vague, cheerful, looking at something else."}
  }
 }
