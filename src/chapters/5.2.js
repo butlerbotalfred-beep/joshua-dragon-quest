@@ -24,7 +24,7 @@ export default chapter('5.2', (c) => {
   // ---- one beam, from the roof to the floor
   const N = 6, ang = { A: aAt(9), B: aAt(6), C: aAt(3) }, MIR = { A: { ...on(ang.A, 11.1, 9), right: 2, st: 5 }, B: { ...on(ang.B, 11.1, 6), right: 4, st: 1 }, C: { ...on(ang.C, 11.1, 3), right: 0, st: 0 }, D: { ...on(PI - .9, 7, 0), right: 3, st: 0 } }, EYE = { ...on(0, 0), y: .2 }, ORDER = ['A', 'B', 'C', 'D'];
   for (const k of ORDER) { const m = MIR[k]; if (k !== 'D') c.box({ ...on(m.yaw, 11.1), }, 1.1, .5, 1.1, { y: m.y - .5, see: 'mirrorshelf' }); if (k === 'C') { c.part('standC', 'slot', { ...m }, { r: 1.7, see: 'mirrorstand' }); continue; } const onT = {}; for (let i = 0; i < N; i++) onT['t' + i] = { use: 't' + (i + 1) % N }; c.part('mir' + k, 'prop', m, { st: 't' + m.st, on: onT, use: true, r: 1.7, see: 'towermirror', right: m.right, name: k, did: (g) => g.ev('mirrorturns', { id: k, x: m.x, y: m.y + 1.5, z: m.z }) }); }
-  { const p = on(A0 + .1, 10.2); c.blocks = [{ id: 'glass', x: p.x + 2.6, z: p.z + 1.4, r: .5, h: 1.5, w: 3, look: 'mirror' }]; }
+  { const p = on(A0 + .1, 10.2); c.blocks = [{ id: 'glass', x: p.x + 2.6, z: p.z + 1.4, r: .5, h: 1.5, w: 3, look: 'towerglass' }]; }
   c.init = (g) => { if (g.s.diff === 'easy') { g.s.parts.mirB.st = 't' + MIR.B.right; g.s.parts.mirD.st = 't' + MIR.D.right; } };
   const right = (g, k) => (k === 'C' ? S(g, 'standC') === 'filled' : S(g, 'mir' + k) === 't' + MIR[k].right), reach = (g) => { let n = 0; while (n < 4 && right(g, ORDER[n])) n++; return n; }, eye = (k) => ({ x: MIR[k].x, y: MIR[k].y + 1.6, z: MIR[k].z });
   // the line the light takes: down from the roof, from glass to glass, and into a wall where one of them is turned away
@@ -58,5 +58,5 @@ export default chapter('5.2', (c) => {
   c.beat({ k: 'set', d: D(A1) + 4, trig: 200, s: 35, goal: 2, music: 'crag-dawn', start: (g) => { for (const h of g.heroes) h.watch = 0; } }); c.beat({ k: 'talk', d: D(A1) + 4, trig: 200, lookout: true });
   const cup = on(aAt(13.4), R - .1, 13.4); c.part('watchcity', 'stone', { ...on(aAt(4.4), R + 1.2, 4.4) }, {}); c.part('fireflies', 'treasure', { ...on(PI + 2.5, 8.6, TOP) }, { keepsake: 'fireflies' }); c.part('berry0', 'berry', { ...on(.4, 9, 0) }, {}); c.part('berry1', 'berry', cup, {});
   c.dress('lamptower', { M, R, TOP, MIR }); c.camera = (g) => (g.s.beat.i === 5 ? { yaw: 0, dist: 5.6, pitch: .1, up: 2.2 } : g.leader().y > 1 && g.s.beat.i < 3 ? { dist: 6.2 } : null); c.lights = [[0, 'crag-lamp'], [D(A1) - 6, 'crag-lampright', 8]];
-  c.view('wide', { d: 20, back: 0, up: 2.4, side: 1.6, look: [D(aAt(5)), 0], fam: [27, 0], cast: {} }); c.view('play', { d: D(A1) + 4, back: 3, up: 2.4, side: 1, look: [D(A1) + 12, 0], fam: [D(A1) + 10, 0], cast: {} });
+  c.view('wide', { road: 1, d: 24.6, back: 0, up: 1.9, side: -.9, look: [66, .4], fam: [28.4, -1.7], cast: {}, fov: 64 }); c.view('play', { road: 1, d: D(A1) + .6, back: 0, up: 2.5, side: 1.9, look: [D(A1) + 13, 1.2], fam: [D(A1) + 5.4, -.3], then: (g) => { g.jump(4); g.s.parts.greatlamp.st = 'lit'; }, wait: 200, cast: {}, fov: 56 });
 });
