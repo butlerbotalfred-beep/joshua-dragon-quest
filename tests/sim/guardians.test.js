@@ -26,6 +26,6 @@ test('a jump pressed while still getting up is not lost', async () => {
 });
 test('three falls from one spot lead back to the road, as far along as the family has come', async () => {
   const { load } = await import('../../src/chapters/index.js'), { Game } = await import('../../src/sim/sim.js'), { rescueFall } = await import('../../src/sim/bodies.js');
-  const g = new Game(await load('1.6'), { diff: 'medium', seed: 1 }), h = g.leader(); g.s.prog = 447; const spot = { x: -5.4, y: 1, z: 422 }; h.safe = { ...spot };
+  const g = new Game(await load('1.6'), { diff: 'medium', seed: 1 }), h = g.leader(); g.s.prog = 464; const spot = { x: -5.4, y: 1, z: 422 }; h.safe = { ...spot };
   g.s.t = 50; rescueFall(g, h); g.s.t = 53; rescueFall(g, h); assert.equal(h.z, 422); g.s.t = 56; rescueFall(g, h); assert.ok(h.z > 435, 'on the far side, at ' + h.z.toFixed(1));
 });
