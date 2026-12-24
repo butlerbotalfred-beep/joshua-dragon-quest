@@ -1,0 +1,146 @@
+SCENE: t.lantern The First Lantern
+()
+
+NARRATOR: Long ago, before there was a road, a woman hung a lantern on her door so that her brother could find it in the snow.
+NARRATOR: He did not come that night. So she hung another beside it, in case he had not noticed the first.
+NARRATOR: He walked in at breakfast. He had been lost, he said, until he saw two. One light might be anybody. Two means somebody is waiting.
+NARRATOR: We have never hung just one, since.
+
+
+SCENE: t.honey The Bear and the Honey
+()
+
+NARRATOR: The Great Bear keeps honey for the winter. He is known for it, and he is known for not sharing.
+NARRATOR: This is not quite so. Every autumn he puts a pot on nineteen different doorsteps, and rings the bell, and runs away.
+NARRATOR: You have never seen anything so large try to run away quietly.
+NARRATOR: Nobody has the heart to tell him that they know.
+
+
+SCENE: t.door The Keeper's Door
+()
+
+NARRATOR: I built a lodge once, with one chair and one cup, because I was a sensible man and there was one of me.
+NARRATOR: Then a young woman came to tell me I had mislabeled a mushroom. She was right. She stayed to correct the others.
+NARRATOR: By spring there were two chairs. By summer I could not remember what the quiet had been for.
+NARRATOR: When I had to ask her to live somewhere else, and guard something for me, she only said, Then I shall need a candle.
+
+
+SCENE: t.seed The Tree That Was a Seed
+()
+
+NARRATOR: Two children planted it to settle a bet about which of them would grow faster.
+NARRATOR: The sister won that year, and the year after. She measured herself against it every birthday until she was eighty, and then she sat down underneath.
+NARRATOR: It had never been a race, she said. It was only somebody to grow up with.
+
+
+SCENE: t.argument The Owls' Long Argument
+()
+
+NARRATOR: The owls have been arguing for three hundred years about whether it is better to be right or to be kind.
+NARRATOR: The debate is held every evening, and refreshments are served.
+NARRATOR: So far they have agreed that it would be kind to let the others be right. Nobody has yet done it.
+
+
+SCENE: t.holdson Old Vine Holds On
+()
+
+NARRATOR: There was a storm the year the tree was young, and Old Vine put his arms round it, and it did not fall.
+NARRATOR: The tree said thank you. The storm ended. He thought, better give it another minute.
+NARRATOR: That was nine hundred years ago. It is very hard to know when to stop looking after somebody.
+
+
+SCENE: t.fireunder The Fire Underneath
+()
+
+NARRATOR: Before there was a kingdom there was a mountain, and before anybody lived on the mountain there was somebody underneath it, keeping warm.
+NARRATOR: The first people came in the winter. They did not ask. They put their hands on the ground and it was warm, so they stayed.
+NARRATOR: He heard them up there, stamping. He thought about it for a week or so. Then he put on another log.
+
+
+SCENE: t.firstbell The Golem's First Bell
+()
+
+NARRATOR: The Golem wished to say hello, but his voice brought down ceilings.
+NARRATOR: So he made a thing to say it for him, and hung it where people could find it, and waited three days for somebody to ring it.
+NARRATOR: A small girl did, with a spoon. He was so pleased that he made four hundred more.
+
+
+SCENE: t.left When the Dragons Left
+()
+
+NARRATOR: The old dragons were tired, and beyond the mountains there was a place to rest. They were too old to carry what they were leaving behind.
+NARRATOR: So they asked a man with a lantern. Only until somebody kind comes along, they said. You will know them. The eggs will know them.
+NARRATOR: He was proud to be asked. He counted them twice.
+NARRATOR: He was a younger man, and he thought that being careful was the same as being on time.
+
+
+SCENE: t.garden The Yeti's Garden
+()
+
+NARRATOR: Every morning he rakes the snow into rings, and every night the wind undoes them.
+NARRATOR: I asked him once whether that made him sad. He thought about it for most of a day.
+NARRATOR: Then he handed me the rake, to see if it made me sad. It did not. I was home late for supper.
+
+
+SCENE: t.dance The Dance at the Ice Hall
+()
+
+NARRATOR: I do not dance. I had explained this to Renee several times on the way up.
+NARRATOR: She said that was quite all right, and that she only wanted to stand near the music. Then she put her hand on my shoulder, to steady herself, and by the time I noticed, it was morning.
+NARRATOR: I still do not dance. I have simply never got round to stopping.
+
+
+SCENE: t.nightoffive The Night of the Five
+()
+
+NARRATOR: You know this one.
+NARRATOR: There was rain, and there was a mountain, and there was a man who could carry four.
+NARRATOR: I have told it to you every way that I know, and in every one of them I go back.
+
+
+SCENE: t.watchcity The Watch City
+()
+
+NARRATOR: They built a city to watch the pass, because one day somebody might come through it.
+NARRATOR: Nobody did. The watchers grew old, and married, and moved down the hill where it was warmer. It did not seem worth telling the statues.
+NARRATOR: That is the trouble with a wall. It is so very hard to tell whether it has worked.
+
+
+SCENE: t.gargoyle The Gargoyle's Promise
+()
+
+NARRATOR: I went up to see him, the second winter. I brought soup. I said, I am sure you could come in.
+NARRATOR: He said that he had given his word. I said that it was only one night's word. He said that there is only one kind.
+NARRATOR: So I left the soup. I ought to have taken his place. I had somewhere to be. One always has somewhere to be.
+
+
+SCENE: t.smalldragon The Small Black Dragon
+()
+
+NARRATOR: Once, on the night of the lanterns, a very small dragon came down off the mountain to see what the light was.
+NARRATOR: She had never been to anything. She stood at the gate, because she supposed that somebody would come out and tell her what one did next.
+NARRATOR: Somebody shouted. So she shouted too. She thought that might be how it was done.
+
+
+SCENE: t.emptynest The Empty Nest
+()
+
+NARRATOR: I went back to it the next day, and the day after that, in case.
+NARRATOR: There were marks on the rock, where something with very small claws had gone around and around. Then they went off down the hill, toward the nearest light.
+NARRATOR: I followed them as far as the snow. I should have thought about which light it was. It was the first week of spring.
+
+
+SCENE: t.renee Renee and the Kettle
+()
+
+NARRATOR: On the day the shadow came everyone ran, which was very sensible, and I would have been in front.
+NARRATOR: My wife threw four eggs out of a window. Then she looked around the room, and there was one person left in it, and that person was about to be alone.
+NARRATOR: So she put the kettle on. I have been trying to be that brave for thirty years.
+
+
+SCENE: t.stayed The One Who Stayed
+()
+
+NARRATOR: This is the last stone, and I carved it for somebody I had not met.
+NARRATOR: If you were ever small, and looked in at a window, and did not knock because you were sure that you knew the answer: I was on my way.
+NARRATOR: I am still on my way. Leave a light on, if you have one. I am slow, but I do arrive.

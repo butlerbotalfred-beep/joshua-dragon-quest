@@ -1,0 +1,1075 @@
+{
+ "name": "rdr place1",
+ "cast": [
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  },
+  {
+   "role": "KEEPER",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  },
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  },
+  {
+   "role": "JOSHUA",
+   "voice_id": "4fcb3a423c61415fb35604eba567d95f"
+  },
+  {
+   "role": "VANESSA",
+   "voice_id": "e3cd384158934cc9a01029cd7d278634"
+  },
+  {
+   "role": "RENEE",
+   "voice_id": "fb4f0464f53e4f939d00a7c20d17d143"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "1.1a Among the sleepers",
+   "scene_note": "",
+   "roles": [
+    "DANIEL",
+    "KEEPER",
+    "MICHAEL",
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "Are they cold?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "No. Put your hand on one. Gently."
+    },
+    {
+     "role": "DANIEL",
+     "text": "He's having breakfast."
+    },
+    {
+     "role": "KEEPER",
+     "text": "With everyone he has ever had breakfast with. That is what it gives them, and that is why they do not wake."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "That's the baker. I owe that man for a bun."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "The fiddle man's still smiling."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Then let's get him his tune back."
+    }
+   ],
+   "ids": [
+    "1.1a-01",
+    "1.1a-02",
+    "1.1a-03",
+    "1.1a-04",
+    "1.1a-05",
+    "1.1a-06",
+    "1.1a-07"
+   ]
+  },
+  {
+   "title": "1.1p The road",
+   "scene_note": "At the bramble arch.",
+   "roles": [
+    "DANIEL",
+    "VANESSA",
+    "JOSHUA",
+    "MICHAEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "Can I? Please can I? It's a very bad bush."
+    },
+    {
+     "role": "VANESSA",
+     "text": "One bush, Daniel."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It's falling! That's fine! I'm faster!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[quietly] Your grandfather used to say these were here before there was anybody to look at them."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Dad. Was that a tree?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "No."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They only want whoever is alone. Do not let anybody be alone."
+    }
+   ],
+   "ids": [
+    "1.1p-01",
+    "1.1p-02",
+    "1.1p-03",
+    "1.1p-04",
+    "1.1p-05",
+    "1.1p-06",
+    "1.1p-07"
+   ]
+  },
+  {
+   "title": "1.1q Thimble Row",
+   "scene_note": "Six cottages. Lunch on every table. In one of them a kettle has boiled dry.",
+   "roles": [
+    "VANESSA",
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "[taking it off the stove] There. That's one thing done."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It's like they just went outside."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "They did, Josh. They just went outside."
+    },
+    {
+     "role": "DANIEL",
+     "text": "It's all the same string."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I'll take the roof!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Of course you will."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Oh. It was ready."
+    }
+   ],
+   "ids": [
+    "1.1q-01",
+    "1.1q-02",
+    "1.1q-03",
+    "1.1q-04",
+    "1.1q-05",
+    "1.1q-06",
+    "1.1q-07"
+   ]
+  },
+  {
+   "title": "1.1b Button",
+   "scene_note": "An owl lands on the wagon, extremely ruffled, and holds out one leg.",
+   "roles": [
+    "JOSHUA",
+    "RENEE",
+    "DANIEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "It's Button!"
+    },
+    {
+     "role": "RENEE",
+     "text": "[her letter] My dears. I am quite well. The dragon is in the throne room. She has sat on the throne, and there is now no throne."
+    },
+    {
+     "role": "RENEE",
+     "text": "Everyone is only sleeping. I have been round and tucked in the ones I can reach."
+    },
+    {
+     "role": "RENEE",
+     "text": "Go quickly, look after each other, and do not think I have forgotten that Tuesday is spelling. Renee."
+    },
+    {
+     "role": "DANIEL",
+     "text": "She's not scared."
+    },
+    {
+     "role": "KEEPER",
+     "text": "[after a moment] She is. She has decided not to let it do the talking."
+    }
+   ],
+   "ids": [
+    "1.1b-01",
+    "1.1b-02",
+    "1.1b-03",
+    "1.1b-04",
+    "1.1b-05",
+    "1.1b-06"
+   ]
+  },
+  {
+   "title": "1.2a Thup",
+   "scene_note": "A curtain of silk between two roots, bright as a chandelier. Joshua is well ahead. Thup. He is upside down.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "You have to see this! It's like the whole tree is"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I'm stuck! Somebody come! Hee hee, no, stop it, stop it!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Is he hurt?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "He's giggling."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They are ticklers. It is the only thing they know how to do. A web is too much for one, and it is nothing at all for two."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[taking his hand] Got you. Up you come."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I wasn't running ahead. I was looking in front."
+    }
+   ],
+   "ids": [
+    "1.2a-01",
+    "1.2a-02",
+    "1.2a-03",
+    "1.2a-04",
+    "1.2a-05",
+    "1.2a-06",
+    "1.2a-07"
+   ]
+  },
+  {
+   "title": "1.2p The Old Oak",
+   "scene_note": "Michael lifts his first stone.",
+   "roles": [
+    "MICHAEL",
+    "DANIEL",
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "I'd like it noted that this is a very big rock."
+    },
+    {
+     "role": "DANIEL",
+     "text": "It's medium."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "If that one falls on that one, then that one's a step!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "And if this one falls first?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Then it's a mess."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[upside down, perfectly calm] Michael. There is a spider the size of the pantry."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I can see that."
+    },
+    {
+     "role": "VANESSA",
+     "text": "I'm just mentioning it."
+    }
+   ],
+   "ids": [
+    "1.2p-01",
+    "1.2p-02",
+    "1.2p-03",
+    "1.2p-04",
+    "1.2p-05",
+    "1.2p-06",
+    "1.2p-07",
+    "1.2p-08"
+   ]
+  },
+  {
+   "title": "1.2b The Old Lady",
+   "scene_note": "The last knot goes. She sets Vanessa on her feet, and with one careful leg straightens her crown.",
+   "roles": [
+    "VANESSA",
+    "DANIEL",
+    "KEEPER",
+    "MICHAEL",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "Thank you. That's very kind."
+    },
+    {
+     "role": "DANIEL",
+     "text": "She was only mad because of the string."
+    },
+    {
+     "role": "KEEPER",
+     "text": "She asks me to say that she is mortified."
+    },
+    {
+     "role": "DANIEL",
+     "text": "What does mortified mean?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It's how you feel when you've held somebody's wife upside down."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That was a dog, wasn't it?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "No, Joshua."
+    }
+   ],
+   "ids": [
+    "1.2b-01",
+    "1.2b-02",
+    "1.2b-03",
+    "1.2b-04",
+    "1.2b-05",
+    "1.2b-06",
+    "1.2b-07"
+   ]
+  },
+  {
+   "title": "1.3p The creek",
+   "scene_note": "Eyes on the far bank.",
+   "roles": [
+    "MICHAEL",
+    "VANESSA",
+    "JOSHUA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "[cheerfully, for the boys] They're only being neighborly."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[not for the boys] There were six. Now I can see two."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It's hurt! It wants us to follow!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Yes. That is exactly what it wants."
+    },
+    {
+     "role": "DANIEL",
+     "text": "These ones are little. And they're going the wrong way."
+    }
+   ],
+   "ids": [
+    "1.3p-01",
+    "1.3p-02",
+    "1.3p-03",
+    "1.3p-04",
+    "1.3p-05"
+   ]
+  },
+  {
+   "title": "1.3a The pup",
+   "scene_note": "He has been freed, and has decided to be carried.",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Can we keep him?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "He has a mother."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "What if we don't find her?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "I have a feeling she'll find us."
+    },
+    {
+     "role": "DANIEL",
+     "text": "He smells like porridge."
+    }
+   ],
+   "ids": [
+    "1.3a-01",
+    "1.3a-02",
+    "1.3a-03",
+    "1.3a-04",
+    "1.3a-05"
+   ]
+  },
+  {
+   "title": "1.3b Mother to mother",
+   "scene_note": "The pack stands in the shallows, free. The Gray Mother looks at the pup in Joshua's arms. Then at Vanessa. She takes him by the scruff. She does not go. She and Vanessa look at each other for some time.",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "[very small] Here. He's yours. I was careful."
+    },
+    {
+     "role": "VANESSA",
+     "text": "I know. I'd have been worse."
+    },
+    {
+     "role": "KEEPER",
+     "text": "[when they have gone] She will remember that. Wolves are tiresome in many ways, but they do remember."
+    }
+   ],
+   "ids": [
+    "1.3b-01",
+    "1.3b-02",
+    "1.3b-03"
+   ]
+  },
+  {
+   "title": "1.4a The flour loft",
+   "scene_note": "",
+   "roles": [
+    "KEEPER",
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "[sharply] Stop. No flame in there. Not a spark. Flour in the air will burn all at once."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Not even a little one?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "Not even mine."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Stay. I'm coming back."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Do you want me to go in instead, Dan?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "You don't fit."
+    }
+   ],
+   "ids": [
+    "1.4a-01",
+    "1.4a-02",
+    "1.4a-03",
+    "1.4a-04",
+    "1.4a-05",
+    "1.4a-06"
+   ]
+  },
+  {
+   "title": "1.4p The mill",
+   "scene_note": "The first Ice Block floats.",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "It floats. Dad. It FLOATS."
+    },
+    {
+     "role": "VANESSA",
+     "text": "No."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "You don't know what I was going to say."
+    },
+    {
+     "role": "VANESSA",
+     "text": "You were going to ride it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "To be fair, so was I."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I would like to do that again."
+    }
+   ],
+   "ids": [
+    "1.4p-01",
+    "1.4p-02",
+    "1.4p-03",
+    "1.4p-04",
+    "1.4p-05",
+    "1.4p-06"
+   ]
+  },
+  {
+   "title": "1.4b The sack-lift",
+   "scene_note": "Up, slowly, with the sun going down behind the wheel.",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "It's stopped being day."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I don't like when it does that."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It does it every night, bud. Hasn't gotten stuck yet."
+    }
+   ],
+   "ids": [
+    "1.4b-01",
+    "1.4b-02",
+    "1.4b-03"
+   ]
+  },
+  {
+   "title": "1.5a The light goes out",
+   "scene_note": "Something soft goes past the lantern. Then a great many soft things. Black.",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "[after a while, a small voice] What do we do when it's dark?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "..."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Dan? You know this one."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Hold hands."
+    },
+    {
+     "role": "VANESSA",
+     "text": "There. Now we're one big thing instead of four little ones."
+    }
+   ],
+   "ids": [
+    "1.5a-01",
+    "1.5a-02",
+    "1.5a-03",
+    "1.5a-04",
+    "1.5a-05"
+   ]
+  },
+  {
+   "title": "1.5p The hollow",
+   "scene_note": "The lantern will not light.",
+   "roles": [
+    "DANIEL",
+    "KEEPER",
+    "MICHAEL",
+    "VANESSA",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "Can you do it? Please?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "I could. I do not think I should."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I'm too small."
+    },
+    {
+     "role": "KEEPER",
+     "text": "You are exactly as big as the person it is waiting for."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Is that a hill?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Hills don't snore."
+    },
+    {
+     "role": "DANIEL",
+     "text": "He's keeping that foot up."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Sh."
+    },
+    {
+     "role": "DANIEL",
+     "text": "He is, though."
+    }
+   ],
+   "ids": [
+    "1.5p-01",
+    "1.5p-02",
+    "1.5p-03",
+    "1.5p-04",
+    "1.5p-05",
+    "1.5p-06",
+    "1.5p-07",
+    "1.5p-08",
+    "1.5p-09"
+   ]
+  },
+  {
+   "title": "1.5b The first camp",
+   "scene_note": "A small fire. Stew. Across the valley the castle is dark, except for one light in the highest window.",
+   "roles": [
+    "JOSHUA",
+    "KEEPER",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "There's somebody up there!"
+    },
+    {
+     "role": "KEEPER",
+     "text": "That is my wife. Every evening she lights a candle, so that I will know she is well. I am a long way off, but I can see it."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Do you wave?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "Every evening."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Keeper? Did you ever lose one? An egg?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "That is a question for another night."
+    },
+    {
+     "role": "VANESSA",
+     "text": "One light for the window, one light for the stair, one light for the someone who ought to be there."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Come in from the dark, love, the evening is long. I've left the door open, I've left you a song."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[nearly gone] That's the one it hums."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[looking at the castle] When I was Joshua's age, I saw something at the gate. On festival night."
+    },
+    {
+     "role": "VANESSA",
+     "text": "What sort of something?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It'll keep."
+    }
+   ],
+   "ids": [
+    "1.5b-01",
+    "1.5b-02",
+    "1.5b-03",
+    "1.5b-04",
+    "1.5b-05",
+    "1.5b-06",
+    "1.5b-07",
+    "1.5b-08",
+    "1.5b-09",
+    "1.5b-10",
+    "1.5b-11",
+    "1.5b-12"
+   ]
+  },
+  {
+   "title": "1.6a I only want to see",
+   "scene_note": "Gray light. Everybody is asleep but one. He sees. A paw the size of a cart. A bronze leaf on a collar. One eye, which has been open for a while.",
+   "roles": [
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "[whispering, to nobody] I'm not going to wake him. I only want to see."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "...Hello."
+    }
+   ],
+   "ids": [
+    "1.6a-01",
+    "1.6a-02"
+   ]
+  },
+  {
+   "title": "1.6p The charge",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "KEEPER",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "He's up! He's up he's up he's up!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "What did you DO?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I said hello!"
+    },
+    {
+     "role": "KEEPER",
+     "text": "[quickly, for him] The wall, Joshua! Along it! Do not think!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Joshua, wait. Wait. Not yet."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "He's really big, Mommy."
+    },
+    {
+     "role": "VANESSA",
+     "text": "I know, sweetheart. Now!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I can hold it. Let him come. [pause] He's coming quite quickly."
+    }
+   ],
+   "ids": [
+    "1.6p-01",
+    "1.6p-02",
+    "1.6p-03",
+    "1.6p-04",
+    "1.6p-05",
+    "1.6p-06",
+    "1.6p-07",
+    "1.6p-08"
+   ]
+  },
+  {
+   "title": "1.6q Nobody home",
+   "scene_note": "A cave that has been swept.",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "He's got a rug."
+    },
+    {
+     "role": "DANIEL",
+     "text": "He's got LOTS of honey."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[stopping at the third from the end] Michael. That's our cat door."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "The honey. Every year. I thought that was the baker."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "So he's nice."
+    },
+    {
+     "role": "KEEPER",
+     "text": "He would be mortified to hear you say so."
+    }
+   ],
+   "ids": [
+    "1.6q-01",
+    "1.6q-02",
+    "1.6q-03",
+    "1.6q-04",
+    "1.6q-05",
+    "1.6q-06"
+   ]
+  },
+  {
+   "title": "1.6b Sorry",
+   "scene_note": "Dust settling. The third gate is not there any more. Ahead, uneven steps going away.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "I woke him up. I'm sorry. I went ahead and I woke him up."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "You did."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Are you mad?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I was. Then I was scared. They look the same from the outside."
+    },
+    {
+     "role": "DANIEL",
+     "text": "He's going funny. On his foot."
+    }
+   ],
+   "ids": [
+    "1.6b-01",
+    "1.6b-02",
+    "1.6b-03",
+    "1.6b-04",
+    "1.6b-05"
+   ]
+  },
+  {
+   "title": "1.7a He stands up",
+   "scene_note": "Mist. A hill among the stones. The hill stands up.",
+   "roles": [
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Everybody behind me."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Michael. Which part of us do you imagine you'll cover?"
+    }
+   ],
+   "ids": [
+    "1.7a-01",
+    "1.7a-02"
+   ]
+  },
+  {
+   "title": "1.7p The Great Bear",
+   "scene_note": "Act one. Act two, on his back.",
+   "roles": [
+    "KEEPER",
+    "JOSHUA",
+    "VANESSA",
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "He does not know you. He does not know himself. Let him find the stones."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It's like climbing a house that hates you!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Daniel. Daniel!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "He's got an ouch."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Oh, my old friend. How long?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[putting the wheel down] All right. All right, big guy. We're going to hold on to you. It isn't going to be nice, and then it'll be over."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Do it when he breathes out."
+    }
+   ],
+   "ids": [
+    "1.7p-01",
+    "1.7p-02",
+    "1.7p-03",
+    "1.7p-04",
+    "1.7p-05",
+    "1.7p-06",
+    "1.7p-07"
+   ]
+  },
+  {
+   "title": "1.7b Birds",
+   "scene_note": "The thorn turns to smoke. The medal on his collar goes from black to bronze. One bird sings. Then all of them.",
+   "roles": [
+    "KEEPER",
+    "DANIEL",
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL",
+    "RENEE"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "There. The spell is gone. He was never angry at you."
+    },
+    {
+     "role": "DANIEL",
+     "text": "He's smiling. Can a bear smile?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "How did a thorn make him do all that?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "It did not. It hurt him, and nobody came. The spell only pulled on what was already sore."
+    },
+    {
+     "role": "VANESSA",
+     "text": "So when somebody growls."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Look for the thorn. Yes."
+    },
+    {
+     "role": "KEEPER",
+     "text": "You did that together, so here is something you can only do together. Stand close. Backs in."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "That tickled."
+    },
+    {
+     "role": "RENEE",
+     "text": "[her letter] My dears. The dragon has asked me what a bear is worth to a person. I said I supposed it depended on the bear."
+    },
+    {
+     "role": "RENEE",
+     "text": "She was quiet after that. She does not know what to do with a kingdom now that she has one. The first egg is west, very high up. Mind the edges. Renee."
+    },
+    {
+     "role": "KEEPER",
+     "text": "You will want the Grandfather Tree. It is a day's walk."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Or, it seems, it is not."
+    }
+   ],
+   "ids": [
+    "1.7b-01",
+    "1.7b-02",
+    "1.7b-03",
+    "1.7b-04",
+    "1.7b-05",
+    "1.7b-06",
+    "1.7b-07",
+    "1.7b-08",
+    "1.7b-09",
+    "1.7b-10",
+    "1.7b-11",
+    "1.7b-12"
+   ]
+  }
+ ]
+}

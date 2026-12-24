@@ -1,0 +1,1006 @@
+{
+ "name": "rdr place5",
+ "cast": [
+  {
+   "role": "JOSHUA",
+   "voice_id": "4fcb3a423c61415fb35604eba567d95f"
+  },
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  },
+  {
+   "role": "VANESSA",
+   "voice_id": "e3cd384158934cc9a01029cd7d278634"
+  },
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  },
+  {
+   "role": "KEEPER",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "5.1a Three hundred",
+   "scene_note": "Morning, red. A road of broken arches, and an army on it, rank after rank. They are all facing outward.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "That's the whole army."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "That's somebody's idea of a whole army."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Which way are they looking?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "They're waiting for somebody to come."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Well. I'd hate to be rude."
+    }
+   ],
+   "ids": [
+    "5.1a-01",
+    "5.1a-02",
+    "5.1a-03",
+    "5.1a-04",
+    "5.1a-05"
+   ]
+  },
+  {
+   "title": "5.1p The Broken Road",
+   "scene_note": "If the player goes quietly.",
+   "roles": [
+    "MICHAEL",
+    "VANESSA",
+    "JOSHUA",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "[under an arch, whispering] I have a cramp."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[whispering] Have it quietly."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "STRIKE!"
+    },
+    {
+     "role": "KEEPER",
+     "text": "That is also a way."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Joshua, the wheel's up there! Go! We'll keep the door!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I'll be right back!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I know you will!"
+    }
+   ],
+   "ids": [
+    "5.1p-01",
+    "5.1p-02",
+    "5.1p-03",
+    "5.1p-04",
+    "5.1p-05",
+    "5.1p-06",
+    "5.1p-07"
+   ]
+  },
+  {
+   "title": "5.1b The good cheese",
+   "scene_note": "Quiet, for the first time today. Michael sits down. He takes the sandwich out of the pack. He has carried it since the first page. A ledgeling the size of a cat drops off the arch. It looks at the sandwich. It looks at Michael. It takes the sandwich out of his hands and goes. Nobody moves.",
+   "roles": [
+    "MICHAEL",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "I think, on the whole, now."
+    },
+    {
+     "role": "DANIEL",
+     "text": "It had the good cheese."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It had the good cheese."
+    }
+   ],
+   "ids": [
+    "5.1b-01",
+    "5.1b-02",
+    "5.1b-03"
+   ]
+  },
+  {
+   "title": "5.1q Eleven streets",
+   "scene_note": "A square, a dry fountain, a door as tall as the wall with three dark lamps over it. Washing has been on that line for two hundred years. Hello, says the city. Hello. Hello.",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "HELLO!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It's friendly."
+    },
+    {
+     "role": "VANESSA",
+     "text": "It's empty, sweetheart. They sound alike."
+    },
+    {
+     "role": "KEEPER",
+     "text": "[faint, under the stones] Three towers. Three lamps. Take them in any order you like. Nobody here is in a hurry any more."
+    }
+   ],
+   "ids": [
+    "5.1q-01",
+    "5.1q-02",
+    "5.1q-03",
+    "5.1q-04"
+   ]
+  },
+  {
+   "title": "5.2p The Lamp Tower",
+   "scene_note": "Eleven small stone figures on a ledge. Then nine.",
+   "roles": [
+    "DANIEL",
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "There were more of them."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "They're statues, Dan."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Then why's that one waving?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "You take that half of the world. I'll take this one."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[distantly] That's mine!"
+    }
+   ],
+   "ids": [
+    "5.2p-01",
+    "5.2p-02",
+    "5.2p-03",
+    "5.2p-04",
+    "5.2p-05"
+   ]
+  },
+  {
+   "title": "5.2a The great lamp",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "KEEPER",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Did you see that? They all just stopped!"
+    },
+    {
+     "role": "KEEPER",
+     "text": "Good evening. Yes. The roots go under this city. I can hear you very well."
+    },
+    {
+     "role": "VANESSA",
+     "text": "It's good to have you back."
+    },
+    {
+     "role": "KEEPER",
+     "text": "It is good to be somewhere, again, to be had back from."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Josh says you're allowed to be late if you went back."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Does he."
+    }
+   ],
+   "ids": [
+    "5.2a-01",
+    "5.2a-02",
+    "5.2a-03",
+    "5.2a-04",
+    "5.2a-05",
+    "5.2a-06"
+   ]
+  },
+  {
+   "title": "5.3p The Bell Tower",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA",
+    "DANIEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "We're INSIDE a CLOCK!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Nobody touch anything that's moving."
+    },
+    {
+     "role": "VANESSA",
+     "text": "It's a clock, Michael."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[hands over his ears, very loud] LA LA LA LA LA!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Is that an echo?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "No."
+    }
+   ],
+   "ids": [
+    "5.3p-01",
+    "5.3p-02",
+    "5.3p-03",
+    "5.3p-04",
+    "5.3p-05",
+    "5.3p-06"
+   ]
+  },
+  {
+   "title": "5.35a Drawings",
+   "scene_note": "Behind the clock face, out of the wind, where the humming was. Everything above the height of a child is bare plaster. Below it is covered. A castle with all its lanterns lit, scratched with one claw. The same castle. The same castle. Bigger, higher, better drawn, year after year.",
+   "roles": [
+    "DANIEL",
+    "VANESSA",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "Somebody drew."
+    },
+    {
+     "role": "VANESSA",
+     "text": "It's the festival. It's every festival."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Who's that?"
+    }
+   ],
+   "ids": [
+    "5.35a-01",
+    "5.35a-02",
+    "5.35a-03"
+   ]
+  },
+  {
+   "title": "5.35b Nobody asked her",
+   "scene_note": "The tower again. Daniel's finger is still on the plaster. She stops.",
+   "roles": [
+    "VANESSA",
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "She came to see the lights. She was so little. She came and stood there, and they..."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Nobody asked her."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Dad? That boy's got your crown."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Yes."
+    }
+   ],
+   "ids": [
+    "5.35b-01",
+    "5.35b-02",
+    "5.35b-03",
+    "5.35b-04"
+   ]
+  },
+  {
+   "title": "5.4p The Weighing House",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "If Dad goes there we all go UP!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Then for once in your life, stand still."
+    },
+    {
+     "role": "DANIEL",
+     "text": "You have to count Speedy."
+    }
+   ],
+   "ids": [
+    "5.4p-01",
+    "5.4p-02",
+    "5.4p-03"
+   ]
+  },
+  {
+   "title": "5.4r The floor leans",
+   "scene_note": "Hooves, on a floor that tips toward whoever is on it.",
+   "roles": [
+    "VANESSA",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "Everybody to this side!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That makes him go FASTER!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Yes. [pause] Toward the wall."
+    }
+   ],
+   "ids": [
+    "5.4r-01",
+    "5.4r-02",
+    "5.4r-03"
+   ]
+  },
+  {
+   "title": "5.4q I haven't got it",
+   "scene_note": "The chain goes. The beam comes down onto his shoulders, and the floor with it, and the three of them are standing on the floor. The strain ring. It has always held.",
+   "roles": [
+    "MICHAEL",
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "I've got it!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I've got it. Go on. Off you get. I've... got..."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I haven't got it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Help me."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Got the chain!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Got the hot bit!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "I've got you. I've got you, Michael. All right. Together."
+    }
+   ],
+   "ids": [
+    "5.4q-01",
+    "5.4q-02",
+    "5.4q-03",
+    "5.4q-04",
+    "5.4q-05",
+    "5.4q-06",
+    "5.4q-07"
+   ]
+  },
+  {
+   "title": "5.4a On the floor",
+   "scene_note": "Nobody has stood up yet.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "You said you haven't got it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I did, didn't I?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "You always got it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "No. I always say it. [pause] I thought if I put it down, it'd land on one of you."
+    },
+    {
+     "role": "VANESSA",
+     "text": "It was landing on us anyway. We could see it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I thought I was hiding it rather well."
+    },
+    {
+     "role": "DANIEL",
+     "text": "No."
+    }
+   ],
+   "ids": [
+    "5.4a-01",
+    "5.4a-02",
+    "5.4a-03",
+    "5.4a-04",
+    "5.4a-05",
+    "5.4a-06",
+    "5.4a-07"
+   ]
+  },
+  {
+   "title": "5.5a The other family",
+   "scene_note": "Three lamps lit. The great door open. Joshua reaches it first. He puts out a hand to push it, and stops. He turns round, and waits. They catch up. Nobody mentions it. Michael rests a hand on his head as he goes by. A court with a floor like black water. On the far side, two tall and two small, holding hands. Daniel waves. The small one, a moment later, waves.",
+   "roles": [
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "That's us."
+    },
+    {
+     "role": "VANESSA",
+     "text": "She's been watching us. The whole way round."
+    }
+   ],
+   "ids": [
+    "5.5a-01",
+    "5.5a-02"
+   ]
+  },
+  {
+   "title": "5.5q The second court",
+   "scene_note": "Older glass. Joshua waves. The boy in the floor does not wave. He counts to ten under his breath, and the boy in the floor waves.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "He's LATE. He's me, but he's late."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "So if I stand on this now, and go over there..."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Then in ten seconds you'll be in two places at once."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I've been trying to do that for years."
+    }
+   ],
+   "ids": [
+    "5.5q-01",
+    "5.5q-02",
+    "5.5q-03",
+    "5.5q-04"
+   ]
+  },
+  {
+   "title": "5.5p The Twins",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "He's got my dash!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "He's got my wheel. He's got my GOOD wheel."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They have everything of yours but one thing. They have never once helped each other. She did not know to put it in."
+    }
+   ],
+   "ids": [
+    "5.5p-01",
+    "5.5p-02",
+    "5.5p-03"
+   ]
+  },
+  {
+   "title": "5.5b They reach",
+   "scene_note": "Two left standing, seamed with gold. The tall one and the small one. The small one puts out a hand. The tall one looks at it. It puts out its own. They are not quite touching. Neither of them knows what happens next. They go to glass. Nobody cheers.",
+   "roles": [
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "I don't want to do that one again."
+    }
+   ],
+   "ids": [
+    "5.5b-01"
+   ]
+  },
+  {
+   "title": "5.5c What it looked like",
+   "scene_note": "",
+   "roles": [
+    "MICHAEL",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Why would she make us?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "I think she wanted to see what it looked like."
+    },
+    {
+     "role": "DANIEL",
+     "text": "She got the hands right."
+    }
+   ],
+   "ids": [
+    "5.5c-01",
+    "5.5c-02",
+    "5.5c-03"
+   ]
+  },
+  {
+   "title": "5.55a They have turned around",
+   "scene_note": "The square. The three lamps. The gate that they came in by this morning is full. So is the next street. So are all of the streets.",
+   "roles": [
+    "JOSHUA",
+    "KEEPER",
+    "VANESSA",
+    "DANIEL",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "They were facing the other way."
+    },
+    {
+     "role": "KEEPER",
+     "text": "[quickly] They have noticed you."
+    },
+    {
+     "role": "VANESSA",
+     "text": "How many is that?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "That's all of them."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[settling the wheel on his arm] Backs in. Everybody take a side."
+    }
+   ],
+   "ids": [
+    "5.55a-01",
+    "5.55a-02",
+    "5.55a-03",
+    "5.55a-04",
+    "5.55a-05"
+   ]
+  },
+  {
+   "title": "5.55p Hold the fountain",
+   "scene_note": "Too many.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "They keep getting UP!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Closer! Get in closer!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Michael, I can't hold this side."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I know. Neither can I. Just a bit longer."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Longer till WHAT?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Till that."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[on his shoulders, at the top of his lungs] HE CAME! HE HEARD US! GO LEFT! GO LEFT! OH THIS IS THE BEST DAY!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Not too tight! ... Thank you. That's just right."
+    },
+    {
+     "role": "DANIEL",
+     "text": "HI!"
+    }
+   ],
+   "ids": [
+    "5.55p-01",
+    "5.55p-02",
+    "5.55p-03",
+    "5.55p-04",
+    "5.55p-05",
+    "5.55p-06",
+    "5.55p-07",
+    "5.55p-08",
+    "5.55p-09"
+   ]
+  },
+  {
+   "title": "5.55b Four friends of his",
+   "scene_note": "A bear with a pack of wolves asleep against him. A great many vines, being careful of the flowerpots. Two hands, folded. Somebody white. All looking up at the last tower.",
+   "roles": [
+    "MICHAEL",
+    "KEEPER",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "You came for us."
+    },
+    {
+     "role": "KEEPER",
+     "text": "You rang. And you came for them, you will remember. [pause] They will not go up. They were all friends once, the five of them. They would like you to bring him down."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "What if he won't come?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "Then I think that they would like somebody to sit with him."
+    }
+   ],
+   "ids": [
+    "5.55b-01",
+    "5.55b-02",
+    "5.55b-03",
+    "5.55b-04"
+   ]
+  },
+  {
+   "title": "5.6a He salutes",
+   "scene_note": "The top of the tower. Lightning. He is standing with his back to them, looking out over the wall. He hears them. He turns. He looks at each of them in turn. He lifts his spear, and touches it to his forehead.",
+   "roles": [
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "[after a moment, lifting the wheel] Sir."
+    }
+   ],
+   "ids": [
+    "5.6a-01"
+   ]
+  },
+  {
+   "title": "5.6p The Long Watch",
+   "scene_note": "On the stair.",
+   "roles": [
+    "KEEPER",
+    "VANESSA",
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "He was asked to keep the wall until somebody came to relieve him. It was to be one night."
+    },
+    {
+     "role": "VANESSA",
+     "text": "How long ago?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "Two hundred years. The man who was to come was taken ill. After that, I think, everyone supposed somebody else had gone."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "We freed him! He can stop now!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "He can't. Nobody's told him."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Josh, take the west. Dan, north. Vanessa. Backs to the middle, eyes out. This is a real one, boys. Somebody's counting on it."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[very straight] I'm watching."
+    }
+   ],
+   "ids": [
+    "5.6p-01",
+    "5.6p-02",
+    "5.6p-03",
+    "5.6p-04",
+    "5.6p-05",
+    "5.6p-06",
+    "5.6p-07"
+   ]
+  },
+  {
+   "title": "5.6b Your watch is over",
+   "scene_note": "Thirty seconds of dark, and weather, and four people looking outward. He looks at them. He looks at the wall. He looks at the smallest one, standing as tall as he can. He sits down, all at once, like a landslide.",
+   "roles": [
+    "MICHAEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "[over his shoulder, not turning round] We have the wall. Sit down."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Rest now, old friend. Your watch is over."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "There's a bite out of it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Two hundred years. He can have the big bit."
+    }
+   ],
+   "ids": [
+    "5.6b-01",
+    "5.6b-02",
+    "5.6b-03",
+    "5.6b-04"
+   ]
+  },
+  {
+   "title": "5.7p The last egg",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Three dragons! One more! Come on, Dad, it's your turn!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I'm coming. I've got knees, Joshua. You'll have them one day."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Nobody has to win. We only have to keep it out till he's ready."
+    }
+   ],
+   "ids": [
+    "5.7p-01",
+    "5.7p-02",
+    "5.7p-03"
+   ]
+  },
+  {
+   "title": "5.7q Out through the walls",
+   "scene_note": "Samson leans. The wall considers it, and goes. Behind it, a guard with a shield, who had been leaning on the other side. The next wall. The next guard.",
+   "roles": [
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Morning."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Morning. Sorry. Coming through."
+    }
+   ],
+   "ids": [
+    "5.7q-01",
+    "5.7q-02"
+   ]
+  },
+  {
+   "title": "5.7a Samson",
+   "scene_note": "Purple, and very large for an egg. Michael is on his knees with his crown off. For once he has nothing ready to say. It opens. Someone yawns. Samson looks up, and up. He leans his whole weight on Michael's chest, and goes back to sleep.",
+   "roles": [
+    "MICHAEL",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Well, hello there. I'm Michael."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[not moving at all] Strong little fellow, aren't you?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "You're crying."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It's dusty."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I'll hold him if he's too heavy."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "He's not heavy. [pause] But stay here. In case."
+    }
+   ],
+   "ids": [
+    "5.7a-01",
+    "5.7a-02",
+    "5.7a-03",
+    "5.7a-04",
+    "5.7a-05",
+    "5.7a-06"
+   ]
+  },
+  {
+   "title": "5.7b No candle",
+   "scene_note": "The city wall. Evening. The mountain, all the way round, and there is home, close enough to see the windows.",
+   "roles": [
+    "VANESSA",
+    "JOSHUA",
+    "DANIEL",
+    "KEEPER",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "Four eggs. Four dragons."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "We did it! We got them all! Keeper, we got them ALL!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Where's the candle?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "[a different voice] She has never missed one. Not in thirty years."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Then let's go home."
+    }
+   ],
+   "ids": [
+    "5.7b-01",
+    "5.7b-02",
+    "5.7b-03",
+    "5.7b-04",
+    "5.7b-05"
+   ]
+  }
+ ]
+}

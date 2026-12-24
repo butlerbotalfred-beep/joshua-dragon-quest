@@ -1,0 +1,528 @@
+{
+ "name": "rdr prologue",
+ "cast": [
+  {
+   "role": "KEEPER",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  },
+  {
+   "role": "NARRATOR",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  },
+  {
+   "role": "JOSHUA",
+   "voice_id": "4fcb3a423c61415fb35604eba567d95f"
+  },
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  },
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  },
+  {
+   "role": "VANESSA",
+   "voice_id": "e3cd384158934cc9a01029cd7d278634"
+  },
+  {
+   "role": "DRAGON",
+   "voice_id": "6e294c216f1e4b4c94449341a5db5da9"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "0a That night",
+   "scene_note": "Black. Rain. A lantern coming up a mountain path at a run. Four small lights in the fold of a cloak. A hollow tree. He tips them in as if they were asleep.",
+   "roles": [
+    "KEEPER",
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "[young, out of breath] Nearly. Nearly there. Hold on, little ones."
+    },
+    {
+     "role": "KEEPER",
+     "text": "One. Two. Three. Four."
+    },
+    {
+     "role": "KEEPER",
+     "text": "[barely] No."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "[fondly] You always ask me to begin there. I would sooner begin with the berries."
+    }
+   ],
+   "ids": [
+    "0a-01",
+    "0a-02",
+    "0a-03",
+    "0a-04"
+   ]
+  },
+  {
+   "title": "0p The berry race",
+   "scene_note": "Kingsberry Hill, a clean spring morning. The castle across the valley is being hung with lanterns.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "First one to fill a basket gets Dad's sandwich!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Dad's sandwich is not a prize. Dad's sandwich is why Dad came."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I found one. It's squashy."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Then it's perfect. In the basket, please. Not the pocket."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[from under the hedge] There's a hundred in here. And a beetle. He's nice."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Dad! The cart's stuck!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I've got it. [groan] I have... completely... got it."
+    },
+    {
+     "role": "VANESSA",
+     "text": "You know the horse is stronger than you are."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "The horse didn't offer."
+    }
+   ],
+   "ids": [
+    "0p-01",
+    "0p-02",
+    "0p-03",
+    "0p-04",
+    "0p-05",
+    "0p-06",
+    "0p-07",
+    "0p-08",
+    "0p-09"
+   ]
+  },
+  {
+   "title": "0b Lunch",
+   "scene_note": "A blanket, a view, and one very good sandwich.",
+   "roles": [
+    "DANIEL",
+    "VANESSA",
+    "JOSHUA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "This lantern's for me. And this one's for somebody else."
+    },
+    {
+     "role": "VANESSA",
+     "text": "For somebody you love. That's why there are always two."
+    },
+    {
+     "role": "DANIEL",
+     "text": "What if you don't know who?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Then you light it anyway, and see who comes."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Can we stay up and watch them open the gates?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "They shut the gates, Josh. Every year, at dusk. My father always did it himself."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Why?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Do you know, I never asked."
+    },
+    {
+     "role": "DANIEL",
+     "text": "There's a thing under my bed."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "There is nothing under your bed. I checked."
+    },
+    {
+     "role": "DANIEL",
+     "text": "It hums."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[wrapping it up again] This is for later. Nobody touches it. It has the good cheese."
+    }
+   ],
+   "ids": [
+    "0b-01",
+    "0b-02",
+    "0b-03",
+    "0b-04",
+    "0b-05",
+    "0b-06",
+    "0b-07",
+    "0b-08",
+    "0b-09",
+    "0b-10",
+    "0b-11",
+    "0b-12"
+   ]
+  },
+  {
+   "title": "0q The shadow",
+   "scene_note": "The birds stop. So does the fiddle down in the valley.",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "DRAGON",
+    "MICHAEL",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Why did the birds stop?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Boys. Here. Now."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Dad, look. Shooting stars. In the daytime."
+    },
+    {
+     "role": "DRAGON",
+     "text": "[the whole valley] Those are MY eggs! Come BACK!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Joshua! To me! Run!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "[louder than he has ever been] HOLD HANDS!"
+    }
+   ],
+   "ids": [
+    "0q-01",
+    "0q-02",
+    "0q-03",
+    "0q-04",
+    "0q-05",
+    "0q-06"
+   ]
+  },
+  {
+   "title": "0c The Keeper",
+   "scene_note": "Silence. Purple dust hanging in the air. Across the meadow a horse, mid-gallop, asleep inside a crystal.",
+   "roles": [
+    "VANESSA",
+    "DANIEL",
+    "JOSHUA",
+    "MICHAEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "Is everybody... Let me count. One, two, three."
+    },
+    {
+     "role": "DANIEL",
+     "text": "You forgot you."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Four. Thank you, Daniel."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Biscuit? Dad, he won't move."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[his hand on the crystal] He's breathing. He's asleep, Josh. He's only asleep."
+    },
+    {
+     "role": "KEEPER",
+     "text": "He is dreaming about oats."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "That's close enough."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Quite right. I would have done the same. I am the Keeper of the Forest."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Do not be afraid, little family. They are all only dreaming. It is not a cruel spell. It is a very lonely one."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That dragon took our castle!"
+    },
+    {
+     "role": "KEEPER",
+     "text": "She came for four eggs. She is proud, and she is lonely, and she means to make a family that has to follow her."
+    },
+    {
+     "role": "VANESSA",
+     "text": "There weren't any eggs in our castle."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Four. In the schoolroom, behind the atlases. Your tutor has been minding them for years."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Our teacher did that?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "Renee is my Ward. She is also my wife. She has just thrown them to the four corners of the kingdom. She has a very good arm."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Then why are we still awake?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "What were you doing when it came?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Holding hands."
+    },
+    {
+     "role": "KEEPER",
+     "text": "It can only close around somebody who is alone. Remember that. It is the most useful thing I know."
+    },
+    {
+     "role": "KEEPER",
+     "text": "A dragon grows up to be like whoever loves it first. Somebody must reach each egg before her spell does."
+    },
+    {
+     "role": "VANESSA",
+     "text": "You want to send two little boys up a mountain after that."
+    },
+    {
+     "role": "KEEPER",
+     "text": "No. I want to send a family. I would not send anyone else, and I would not send any fewer."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Then hold out your hands. Speed for Joshua. Fire for Daniel. Ice for Vanessa. Strength for Michael."
+    }
+   ],
+   "ids": [
+    "0c-01",
+    "0c-02",
+    "0c-03",
+    "0c-04",
+    "0c-05",
+    "0c-06",
+    "0c-07",
+    "0c-08",
+    "0c-09",
+    "0c-10",
+    "0c-11",
+    "0c-12",
+    "0c-13",
+    "0c-14",
+    "0c-15",
+    "0c-16",
+    "0c-17",
+    "0c-18",
+    "0c-19",
+    "0c-20",
+    "0c-21",
+    "0c-22",
+    "0c-23"
+   ]
+  },
+  {
+   "title": "0r Four gifts",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA",
+    "DANIEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "[from the far side of the meadow] I'm over here!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[beside us again, hat arriving after him] Now I'm here!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[the cart, one hand] Huh."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Put it down, darling."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "In a minute."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[the brook has stopped in mid-splash] Oh. Oh, I like that."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[the lantern, lit] It's warm. It likes me."
+    },
+    {
+     "role": "KEEPER",
+     "text": "That fire lives in that lantern and answers to you, Daniel. No other fire in the world is a toy."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Say it back. Both of you."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "No other fire is a toy."
+    },
+    {
+     "role": "DANIEL",
+     "text": "No other fire is a toy. Can I go now?"
+    }
+   ],
+   "ids": [
+    "0r-01",
+    "0r-02",
+    "0r-03",
+    "0r-04",
+    "0r-05",
+    "0r-06",
+    "0r-07",
+    "0r-08",
+    "0r-09",
+    "0r-10",
+    "0r-11"
+   ]
+  },
+  {
+   "title": "0s The first Hollow",
+   "scene_note": "Thread gathers over the grass and pulls itself into the shape of a hound.",
+   "roles": [
+    "MICHAEL",
+    "KEEPER",
+    "JOSHUA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "What is that?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "When the spell has nobody to hold, it makes somebody. There is no one inside. We call them Hollows."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I got it! It got better!"
+    },
+    {
+     "role": "KEEPER",
+     "text": "Yes. One of you can crack it. It takes somebody else to break it."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[one small bang] I broke it."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Ah. You see."
+    }
+   ],
+   "ids": [
+    "0s-01",
+    "0s-02",
+    "0s-03",
+    "0s-04",
+    "0s-05",
+    "0s-06"
+   ]
+  },
+  {
+   "title": "0d Set off",
+   "scene_note": "",
+   "roles": [
+    "KEEPER",
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "Prove yourselves worthy, and the gifts are yours to keep. First, through the woods. An old friend of mine is in there, and he is not himself."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Come on! I know the way!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "You do not know the way."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[already distant] I know A way!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[getting the wheel comfortable] Then we had better make it a good day. Stay close, boys."
+    }
+   ],
+   "ids": [
+    "0d-01",
+    "0d-02",
+    "0d-03",
+    "0d-04",
+    "0d-05"
+   ]
+  }
+ ]
+}
