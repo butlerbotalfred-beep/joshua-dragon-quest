@@ -14,7 +14,7 @@ export const BOTS = {
   nuisance: { react: .1, miss: .5, wait: 0, wander: 1, gifts: 9, swap: true, dodge: .5, pace: 1, mad: true },
 };
 // nobody walks off a ledge on purpose: where the straight way goes over an edge and does not come back within a jump, turn until the ground goes on
-function brink(g, h, x, z, d) { const deep = (a, b, e) => h.y - groundAt(g.world, g.s, h.x + a * e, h.z + b * e, h.y + .6).y > 2.6, bad = (a, b) => deep(a, b, .9) && (d < 1.2 || [1.8, 2.6, 3.4, 4.2].every((e) => e > d + .5 || deep(a, b, e))); if (d < .9 || !bad(x, z)) return null; for (const t of [.35, -.35, .7, -.7, 1.05, -1.05, 1.4, -1.4, 1.8, -1.8]) { const c = Math.cos(t), q = Math.sin(t), a = x * c + z * q, b = z * c - x * q; if (!deep(a, b, .9) && !deep(a, b, 1.5)) return [a, b]; } return null; }
+function brink(g, h, x, z, d) { const deep = (a, b, e) => h.y - groundAt(g.world, g.s, h.x + a * e, h.z + b * e, h.y + 1.1).y > 2.6, bad = (a, b) => deep(a, b, .9) && (d < 1.2 || [1.8, 2.6, 3.4, 4.2].every((e) => e > d + .5 || deep(a, b, e))); if (d < .9 || !bad(x, z)) return null; for (const t of [.35, -.35, .7, -.7, 1.05, -1.05, 1.4, -1.4, 1.8, -1.8]) { const c = Math.cos(t), q = Math.sin(t), a = x * c + z * q, b = z * c - x * q; if (!deep(a, b, .9) && !deep(a, b, 1.5)) return [a, b]; } return null; }
 export class Bot {
   constructor(kind, seed = 1, player = 0) { this.o = BOTS[kind]; this.kind = kind; this.r = maker(seed * 7919 + kind.length * 31 + player); this.p = player; this.t = 0; this.next = 0; this.press = null; this.log = []; this.wait = this.o.wait; this.idle = 0; this.step = null; }
   think(g) {

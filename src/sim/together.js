@@ -4,15 +4,15 @@ import { dist, yawTo } from '../core/math.js';
 import { touch, setPart } from './parts.js';
 import { areaHit, hurtFoe, crack } from './combat.js';
 import { groundAt } from './world.js';
-const G = T.together;
+const G = T.together, QUIET = ['iceBlock', 'skate', 'cloud'];   // what two people do together when nothing asks for it and nobody has to be fought
 // what RB would do now with somebody near: { k, who } or null. The HUD shows it.
 export function offer(g, h) {
   const s = g.s; if (h.caught || s.scene && s.scene.lock) return null; let best = null;
-  for (const o of g.heroes) { if (o === h || o.caught || o.carry || g.isPlayer(o.id) && dist(o, h) > 3.5 || dist(o, h) > 14) continue; const k = pairMove(h.id, o.id); if (!k || !s.known.includes(k) || s.cdT[k] > 0) continue; const w = want(g, h, k); if (dist(o, h) > (w === 1 ? 14 : G.call)) continue; const d = dist(o, h) - w * 20; if (!best || d < best.d) best = { k, who: o.id, d, w }; }
-  if (best && !best.w && !g.fighting()) return s.known.includes('iceBlock') && best.k === 'iceBlock' ? best : best.k === 'skate' || best.k === 'cloud' ? best : null; return best;
+  for (const o of g.heroes) { if (o === h || o.caught || o.carry || g.isPlayer(o.id) && dist(o, h) > 3.5 || dist(o, h) > 14) continue; const k = pairMove(h.id, o.id); if (!k || !s.known.includes(k) || s.cdT[k] > 0) continue; const w = want(g, h, k); if (!w && !g.fighting() && !QUIET.includes(k)) continue; if (dist(o, h) > (w === 1 ? 14 : G.call)) continue; const d = dist(o, h) - w * 20; if (!best || d < best.d) best = { k, who: o.id, d, w }; }
+  return best;
 }
 // a move that something nearby is waiting for comes first
-function want(g, h, k) { for (const d of g.near.parts) { const p = g.s.parts[d.id], on = d.on ? d.on[p.st] : null; const t = on || (d.k === 'ledge' && p.st === 'bare' ? { upYouGo: 1 } : null); if (t && t[k] && Math.hypot(d.x - h.x, d.z - h.z) < 12) return 1; } if (g.fighting()) return k === 'cloud' ? .1 : .3; return 0; }
+function want(g, h, k) { for (const d of g.near.parts) { const p = g.s.parts[d.id], on = d.on ? d.on[p.st] : null; const t = on || (d.k === 'ledge' && p.st === 'bare' ? { upYouGo: 1 } : null); if (t && t[k] && Math.hypot(d.x + p.ox - h.x, d.z + p.oz - h.z) < 12 && !(d.off && d.off(g))) return 1; } if (g.fighting()) return k === 'cloud' ? .1 : .3; return 0; }
 export function together(g, h) {
   const o = offer(g, h); if (!o) return false; const p = g.s.heroes[o.who], s = g.s, k = o.k; s.cdT[k] = T.together.cooldown; if (k === 'iceBlock' && !g.fighting()) s.cdT[k] = 1.2; s.count.together++; if (s.fight) s.fight.combos++; const player = g.isPlayer(h.id);
   // the other one runs to you: near enough is near enough
