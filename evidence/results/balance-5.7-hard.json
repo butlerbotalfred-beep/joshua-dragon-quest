@@ -1,0 +1,20 @@
+[
+ {
+  "evidence": "evidence/balance/5.7-hard.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:38:32.807Z",
+  "row": "fight/5.7F1/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 96.4
+ },
+ {
+  "evidence": "evidence/balance/5.7-hard.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:38:32.807Z",
+  "row": "fight/5.7F2/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 47.6
+ }
+]

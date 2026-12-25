@@ -63,6 +63,8 @@ export default chapter('3.5', (c) => {
     // he walks, heavily, and only while he rests; for the kneeling he goes back to his heap
     const goal = home ? O : l, D = dist(goal, B); if (home ? D > .05 : B.st === 'rest' && B.t > B.after * .45 && D > 5.2 && !(B.phase === 0 && B.last === 'stomp' && B.t < 2.6)) { const v = Math.min(home ? 4 : 1.9, D / dt), a = yawTo(B.x, B.z, goal.x, goal.z); vx = Math.sin(a) * v; vz = Math.cos(a) * v; const nx = B.x + vx * dt, nz = B.z + vz * dt; if (!home && Math.hypot(nx - O.x, nz - O.z) > 7.5) vx = vz = 0; B.x += vx * dt; B.z += vz * dt; }
     p.vx = vx; p.vz = vz; p.ox = B.x - O.x; p.oz = B.z - O.z; const y = low ? -KNEEL : 0; p.vy = clamp((y - p.oy) * 4, -4, 3); p.oy += p.vy * dt;
+    // whoever is thrown over his shoulder lands in the hall, not up on the rock around it
+    for (const h of g.heroes) if (Math.abs(h.x) > 14.4 || h.y > F + 2.5 && (h.z > 216 || h.z < 178)) { h.x = clamp(h.x, -13.4, 13.4); h.z = clamp(h.z, 180, 214); h.vx = h.vz = 0; h.safe = { x: h.x, y: F, z: h.z }; }
     // nobody stands inside him
     for (const h of g.heroes) { const d = dist(h, B); if (d < 2.1 && h.y < F + TOP + p.oy - .5) { const a = yawTo(B.x, B.z, h.x, h.z); h.x = B.x + Math.sin(a) * 2.12; h.z = B.z + Math.cos(a) * 2.12; } }
     const next = (n, k) => { B.phase = n; B.st = 'rest'; B.t = 0; B.after = 2.6; B.aim = []; B.mv = 0; B.last = ''; g.ev('giant', { k, phase: n, x: B.x, y: F, z: B.z }); };

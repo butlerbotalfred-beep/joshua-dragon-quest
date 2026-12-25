@@ -14,13 +14,14 @@ const world = (g) => ({ beat: g.s.beat.i, parts: Object.fromEntries(Object.entri
 function run(ch, i, skip, as = 0) {
   const g = begin(ch, i), id = g.def.beats[i].id, heard = [], ev = {}; let on = false, n = 0; const bot = new Bot('teen', 1, 0);
   for (; n < 60 * 420; n++) { const c = g.s.scene, inp = c ? blank() : g.s.beat.i === i && !on ? bot.think(g) : blank(); if (c && c.id === id) { on = true; if (skip && c.t > 1 && n % 8 === 0) inp.skip = 1; } g.step([inp]); for (const e of g.take()) { ev[e.e] = 1; if (e.e === 'line' && e.scene === id) heard.push(e.id); } if (on && !g.s.scene) break; if (g.s.over) break; }
-  let at = null; for (let k = 0; (k < 30 || n + k < as) && !g.s.scene; k++) { g.step([blank()]); if (k === 29) at = g.heroes.map((h) => [h.x, h.y, h.z]); }   // as long as somebody who watched it: what melts, melts for both
-  return { on, ended: on && (!g.s.scene || g.s.scene.id !== id), heard, w: world(g), at: at || g.heroes.map((h) => [h.x, h.y, h.z]), sec: n / 60 };
+  let at = null, soon = null; for (let k = 0; (k < 30 || n + k < as) && !g.s.scene; k++) { g.step([blank()]); if (k === 29) { at = g.heroes.map((h) => [h.x, h.y, h.z]); soon = world(g); } }   // as long as somebody who watched it: what melts, melts for both
+  return { on, ended: on && (!g.s.scene || g.s.scene.id !== id), heard, w: world(g), soon: soon || world(g), at: at || g.heroes.map((h) => [h.x, h.y, h.z]), sec: n / 60 };
 }
 function scene(ch, id, i) {
   const bad = [], b = new Game(ch, {}).def.beats[i], a = run(ch, i, false), z = run(ch, i, true, a.sec * 60 + 30); if (!a.on) bad.push('does not begin'); else if (!a.ended) bad.push('does not end by itself'); if (a.on && !z.ended) bad.push('cannot be skipped');
   for (const [i_, l] of said(id).map((l) => [byId[id].lines.indexOf(l), l])) { const k = a.heard.filter((q) => q === l.id).length; if (k > 1) bad.push(`${l.id} said ${k} times`); if (!k && !either(b, l, i_)) bad.push(`${l.id} not said`); if (!voice(l.id)) bad.push(`${l.id} has no recording`); }
-  for (const k of Object.keys(a.w)) { const p = JSON.stringify(a.w[k]), q = JSON.stringify(z.w[k]); if (p !== q) { const d = k === 'parts' ? Object.keys(a.w.parts).filter((n) => a.w.parts[n] !== z.w.parts[n]).join(' ') : `${p} / ${q}`.slice(0, 80); bad.push(`skipped is not the same: ${k} ${d}`); } }
+  for (const k of Object.keys(a.w)) { const p = JSON.stringify(a.w[k]), q = JSON.stringify(z.w[k]); if (p !== q && p !== JSON.stringify(z.soon[k])) {   // either half a second after the scene, or at the same time of day: what comes next may already have begun
+      const d = k === 'parts' ? Object.keys(a.w.parts).filter((n) => a.w.parts[n] !== z.w.parts[n]).join(' ') : `${p} / ${q}`.slice(0, 80); bad.push(`skipped is not the same: ${k} ${d}`); } }
   a.at.forEach((p, n) => { if (Math.hypot(p[0] - z.at[n][0], p[2] - z.at[n][2]) > 6 || Math.abs(p[1] - z.at[n][1]) > 2) bad.push('somebody stands somewhere else'); }); return { bad, sec: +a.sec.toFixed(1) };
 }
 // a talk goes on while one walks, and nothing waits for it

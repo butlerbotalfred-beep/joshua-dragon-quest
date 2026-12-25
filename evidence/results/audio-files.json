@@ -1,11 +1,141 @@
 [
  {
   "evidence": "evidence/audio/files.json",
-  "commit": "4044cd7",
-  "at": "2026-12-24T23:07:01.871Z",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
   "row": "audio/files",
   "status": "pass",
   "by": "check",
-  "value": 1588
+  "value": 1597
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/0",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.991,
+  "note": "read back by a machine, not listened to; under 85%: 0d-04 0d-05 0p-06"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/1",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.986,
+  "note": "read back by a machine, not listened to; under 85%: 1.2a-02 1.4b-01 1.4p-04 1.5p-08 1.7p-06"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/2",
+  "status": "fail",
+  "by": "measure",
+  "value": 0.979,
+  "note": "read back by a machine, not listened to; under 85%: 2.1p-05 2.3a-04 2.4a-01 2.6p-01"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/3",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.989,
+  "note": "read back by a machine, not listened to; under 85%: 3.7a-05"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/4",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.982,
+  "note": "read back by a machine, not listened to; under 85%: 4.35p-04 4.4a-02 4.4p-02 4.4p-04 4.6p-01 4.7a-04 4.7b-01"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/5",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.988,
+  "note": "read back by a machine, not listened to; under 85%: 5.2p-02 5.2p-03 5.55p-02"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/6",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.988,
+  "note": "read back by a machine, not listened to; under 85%: 6.1a-15 6.1p-13 6.1p-17 6.2p-01 6.5p-10 6.5p-11"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/7",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.991,
+  "note": "read back by a machine, not listened to; under 85%: 7.1c-13 7.1f-11 7.1g-01"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/b",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.981,
+  "note": "read back by a machine, not listened to; under 85%: b.crack-01 b.crack-07 b.danger-04 b.hint1-01 b.idle-05 b.thanks-04"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/i",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.983,
+  "note": "read back by a machine, not listened to; under 85%: i2-02 i3-03 i6-02 i6-03"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/m",
+  "status": "fail",
+  "by": "measure",
+  "value": null,
+  "note": "read back by a machine, not listened to; not read back: menu-0-percent menu-1-times menu-10-percent menu-100-percent menu-110-percent menu-115-percent menu-125-percent menu-130-percent menu-135-percent menu-140-percent menu-15-percent menu-150-percent menu-175-percent menu-2-times menu-20-percent menu-3-times menu-30-percent menu-40-percent menu-50-percent menu-55-percent menu-60-percent menu-70-percent menu-75-percent menu-80-percent menu-85-percent menu-90-percent menu-a-blanket-for-everybody menu-a-breath-in-passing menu-a-cold-shoulder menu-a-good-arm menu-a-good-place-to-stop menu-a-lady-of-ice menu-a-longer-winter menu-a-reminder menu-a-small-ring-in-the-middle-of-the-screen-on-rides-it-helps-a menu-a-steady-point menu-a-story-stone menu-a-word-to-the-grown-ups-first menu-album menu-all-the-time-there-is menu-always-show-the-goal menu-another-day menu-as-above menu-back menu-back-to-the-adventure menu-back-to-the-last-lantern menu-back-to-the-title menu-back-to-you menu-behind-me-all-of-you menu-being-chased menu-blur menu-both menu-both-of-you menu-brightness menu-bring-in-a-file menu-by-itself menu-by-itself-the-game-starts-high-and-steps-down-if-this-machin menu-by-the-lantern menu-calmer-background menu-camera-shake menu-caption-background menu-caption-size menu-captions menu-catch menu-change-the-controller-buttons menu-change-the-keys menu-changes-at-once-the-story-is-the-same-on-all-three menu-choose-a-save menu-clear-outlines-round-heroes-foes-and-signs-and-a-quieter-pic menu-clocks menu-cold-hands menu-come-here menu-comfort menu-coming-through menu-continue menu-controls menu-credits-and-licenses menu-difficulty menu-easy menu-empty menu-everybody-down menu-everything-said-is-also-written menu-family-help menu-farther-than-that menu-fewer-things-moving-that-do-not-matter menu-fights menu-film-grain menu-fine-tune-set-this-one-part-easier-or-harder-than-the-rest menu-first menu-first-snow menu-first-things-first menu-for-grown-ups menu-from-the-front-one-sees-who-is-coming-from-behind-one-sees-t menu-game-speed menu-gentler-shadows menu-go-on menu-hands menu-hard menu-he-sees-to-this-one-nothing-is-lost-by-it menu-hearing menu-high menu-high-contrast menu-hold-for-three-seconds menu-home-again menu-how-long-anything-with-a-clock-lasts menu-how-shall-we-play menu-it-comes-along menu-it-stays-cold menu-journal menu-jumping menu-keep-the-flame menu-keep-this-picture menu-keepsakes menu-larger-if-the-hero-moves-by-themselves menu-leaning-camera menu-leave-it-running menu-left-hand-only menu-let-the-keeper-help menu-like-a-wall menu-like-an-avalanche menu-look-speed menu-look-upside-down menu-loud-things-quieter-quiet-things-louder menu-low menu-makes-the-dragon-s-visit-and-the-dark-places-shorter-and-bri menu-medium menu-mill-pond menu-mind-the-floor menu-mind-your-feet menu-moonlit-hollow menu-music menu-never menu-new-game menu-night-volume menu-nineteen-doorsteps menu-no-thank-you menu-no-time-to-stop menu-off menu-old-vine menu-on menu-on-for-easy menu-one-ear-sound menu-one-for-each menu-one-half-times menu-one-hand-everything-on-one-side-of-the-controller-or-the-key menu-one-more menu-one-player-leaves menu-one-two-three menu-over-here menu-owl-village menu-pass-it-over menu-picture menu-play-a-chapter-again menu-playing menu-press-once-to-hold-press-again-to-let-go menu-pull-the-thread menu-put-everything-back-as-it-was menu-puts-what-is-on-the-screen-into-the-album menu-puzzles menu-right-hand-only menu-round-spiders menu-rumble menu-save-to-a-file menu-second menu-see-the-names-go-by menu-seeing menu-seen-from-behind menu-seen-from-the-front menu-set-of-buttons menu-settings menu-simple-controls menu-size-of-words-and-signs menu-slippery menu-slows-everything-down-for-everybody menu-soft-backgrounds-in-scenes menu-somebody-else-joins menu-somebody-else-plays-until-the-next-lantern-on-their-own-sett menu-somebody-else-s-story menu-steps-wind-water-blows menu-stick-dead-zone menu-still-burning menu-still-middle-of-the-stick menu-stop-for-today menu-stop-here menu-stories menu-stories-lessons-keepsakes-and-the-album menu-sudden-sounds menu-take-it-out-of-the-album menu-taps-in-place-of-holds menu-tell-me-before-a-dark-place menu-the-ash-slope menu-the-bell-tower menu-the-black-river menu-the-broken-road menu-the-camera-leans-a-little-into-the-turns-on-rides menu-the-charge menu-the-climbing-roots menu-the-closing-doors menu-the-controller-is-asleep menu-the-cooling-works menu-the-ember-golem menu-the-festival menu-the-few-loud-moments-lower-them-for-the-evening menu-the-goal-stays-in-its-corner menu-the-great-bear menu-the-great-black-dragon menu-the-great-sledge menu-the-heart menu-the-ice-hall menu-the-keeper-says-when-this-much-time-has-gone-by-he-never-sto menu-the-lamp-tower menu-the-last-basket menu-the-last-long-leap menu-the-long-watch menu-the-map menu-the-mirror-court menu-the-old-forge menu-the-old-oak menu-the-owl-post menu-the-purple-egg menu-the-quiet-egg menu-the-quiet-garden menu-the-quiet-road menu-the-room-of-five-chairs menu-the-runaway-cart menu-the-same-sound-on-both-sides menu-the-skating-river menu-the-small-black-dragon menu-the-smallest-clinker menu-the-song-in-the-dark menu-the-stone-gate menu-the-story-is-the-same-on-all-three menu-the-strike-button-does-whatever-makes-sense-open-help-strike menu-the-swinging-bridges menu-the-tangle menu-the-visitor menu-the-warm-door menu-the-waterfall-stair menu-the-weighing-house menu-the-whole-yard menu-the-world menu-the-yeti-who-wanted-quiet menu-they-know-the-way menu-this-one-part-easier-or-harder-than-the-rest menu-three-at-once menu-three-hundred menu-time-on-every-clock menu-to-take-an-adventure-from-the-mac-to-the-ipad-or-to-keep-a-c menu-too-hot menu-turn-it-up-until-the-third-lantern-can-just-be-seen menu-turns-the-many-legged-ticklers-into-fluffy-balls-with-eyes menu-twice-as-quick menu-two-sets-of-changed-buttons-can-be-kept-for-two-people menu-under-her-wings menu-voices menu-warm-inside menu-what-the-keeper-taught menu-where-shall-we-keep-it menu-which-of-these-two menu-which-one menu-while-they-were-asleep menu-winter-goes-up menu-wolf-creek"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/s",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.99,
+  "note": "read back by a machine, not listened to; under 85%: s5a-01"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:32:13.970Z",
+  "row": "lines/t",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.993,
+  "note": "read back by a machine, not listened to"
  }
 ]

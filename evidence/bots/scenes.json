@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T01:59:17.439Z",
- "commit": "01ffcab",
+ "at": "2026-12-25T06:26:37.173Z",
+ "commit": "0083bb3",
  "res": [
   {
    "id": "0a",
@@ -13,22 +13,30 @@
    "id": "0b",
    "kind": "scene",
    "ch": "0",
-   "bad": [],
-   "sec": 46
+   "bad": [
+    "skipped is not the same: beat 4 / 5"
+   ],
+   "sec": 50.8
   },
   {
    "id": "0c",
    "kind": "scene",
    "ch": "0",
    "bad": [],
-   "sec": 103.8
+   "sec": 108.7
   },
   {
    "id": "0d",
    "kind": "scene",
    "ch": "0",
    "bad": [],
-   "sec": 25.9
+   "sec": 30.8
+  },
+  {
+   "id": "1.1a",
+   "kind": "talk",
+   "ch": "1.1",
+   "bad": []
   },
   {
    "id": "1.2a",
@@ -38,19 +46,6 @@
    "sec": 30.9
   },
   {
-   "id": "1.1a",
-   "kind": "talk",
-   "ch": "1.1",
-   "bad": []
-  },
-  {
-   "id": "1.2b",
-   "kind": "scene",
-   "ch": "1.2",
-   "bad": [],
-   "sec": 35
-  },
-  {
    "id": "1.1b",
    "kind": "scene",
    "ch": "1.1",
@@ -58,10 +53,11 @@
    "sec": 40.9
   },
   {
-   "id": "1.4a",
-   "kind": "talk",
-   "ch": "1.4",
-   "bad": []
+   "id": "1.2b",
+   "kind": "scene",
+   "ch": "1.2",
+   "bad": [],
+   "sec": 35
   },
   {
    "id": "1.3b",
@@ -77,11 +73,17 @@
    "bad": []
   },
   {
+   "id": "1.4a",
+   "kind": "talk",
+   "ch": "1.4",
+   "bad": []
+  },
+  {
    "id": "1.4b",
    "kind": "scene",
    "ch": "1.4",
    "bad": [],
-   "sec": 20.9
+   "sec": 25.8
   },
   {
    "id": "1.5a",
@@ -119,6 +121,21 @@
    "sec": 25.9
   },
   {
+   "id": "2.1a",
+   "kind": "talk",
+   "ch": "2.1",
+   "bad": []
+  },
+  {
+   "id": "1.7b",
+   "kind": "scene",
+   "ch": "1.7",
+   "bad": [
+    "skipped is not the same: beat 6 / 7"
+   ],
+   "sec": 70
+  },
+  {
    "id": "i1",
    "kind": "scene",
    "ch": "1.7",
@@ -126,25 +143,16 @@
    "sec": 83.3
   },
   {
-   "id": "1.7b",
-   "kind": "scene",
-   "ch": "1.7",
-   "bad": [],
-   "sec": 70
-  },
-  {
-   "id": "2.1a",
-   "kind": "talk",
-   "ch": "2.1",
-   "bad": []
-  },
-  {
    "id": "2.3b",
    "kind": "talk",
    "ch": "2.3",
-   "bad": [
-    "holds whoever walks on"
-   ]
+   "bad": []
+  },
+  {
+   "id": "2.2a",
+   "kind": "talk",
+   "ch": "2.2",
+   "bad": []
   },
   {
    "id": "2.3a",
@@ -154,40 +162,32 @@
    "sec": 102.5
   },
   {
-   "id": "2.2a",
-   "kind": "talk",
-   "ch": "2.2",
-   "bad": []
-  },
-  {
    "id": "2.5a",
    "kind": "scene",
    "ch": "2.5",
    "bad": [],
-   "sec": 25.5
+   "sec": 30.4
+  },
+  {
+   "id": "2.4a",
+   "kind": "scene",
+   "ch": "2.4",
+   "bad": [],
+   "sec": 20
   },
   {
    "id": "2.5b",
    "kind": "scene",
    "ch": "2.5",
    "bad": [],
-   "sec": 25.7
+   "sec": 30.6
   },
   {
-   "id": "2.4a",
-   "kind": "scene",
-   "ch": "2.4",
-   "bad": [
-    "skipped is not the same: parts fall0 fall1 fall2"
-   ],
-   "sec": 20
-  },
-  {
-   "id": "2.6a",
+   "id": "2.6b",
    "kind": "scene",
    "ch": "2.6",
    "bad": [],
-   "sec": 20.7
+   "sec": 55
   },
   {
    "id": "2.5c",
@@ -197,11 +197,14 @@
    "sec": 35
   },
   {
-   "id": "2.6b",
+   "id": "2.6a",
    "kind": "scene",
    "ch": "2.6",
-   "bad": [],
-   "sec": 55
+   "bad": [
+    "skipped is not the same: parts arm2",
+    "skipped is not the same: foes 0 / 4"
+   ],
+   "sec": 20.7
   },
   {
    "id": "2.7a",
@@ -214,7 +217,7 @@
    "kind": "scene",
    "ch": "3.1",
    "bad": [],
-   "sec": 25.8
+   "sec": 30.7
   },
   {
    "id": "2.7b",
@@ -224,17 +227,17 @@
    "sec": 52.9
   },
   {
+   "id": "3.2a",
+   "kind": "talk",
+   "ch": "3.2",
+   "bad": []
+  },
+  {
    "id": "i2",
    "kind": "scene",
    "ch": "2.7",
    "bad": [],
    "sec": 83.4
-  },
-  {
-   "id": "3.2a",
-   "kind": "talk",
-   "ch": "3.2",
-   "bad": []
   },
   {
    "id": "3.3a",
@@ -247,14 +250,22 @@
    "kind": "scene",
    "ch": "3.5",
    "bad": [],
-   "sec": 44.6
+   "sec": 49.5
   },
   {
    "id": "3.6a",
    "kind": "scene",
    "ch": "3.6",
-   "bad": [],
-   "sec": 20.9
+   "bad": [
+    "skipped is not the same: parts stone0 stone1"
+   ],
+   "sec": 25.8
+  },
+  {
+   "id": "3.4b",
+   "kind": "talk",
+   "ch": "3.4",
+   "bad": []
   },
   {
    "id": "3.6b",
@@ -264,10 +275,11 @@
    "sec": 60
   },
   {
-   "id": "3.4b",
-   "kind": "talk",
-   "ch": "3.4",
-   "bad": []
+   "id": "3.7b",
+   "kind": "scene",
+   "ch": "3.7",
+   "bad": [],
+   "sec": 37.8
   },
   {
    "id": "3.7a",
@@ -277,32 +289,11 @@
    "sec": 35
   },
   {
-   "id": "3.7b",
-   "kind": "scene",
-   "ch": "3.7",
-   "bad": [],
-   "sec": 37.8
-  },
-  {
    "id": "3.7c",
    "kind": "scene",
    "ch": "3.7",
    "bad": [],
    "sec": 70.5
-  },
-  {
-   "id": "4.1a",
-   "kind": "scene",
-   "ch": "4.1",
-   "bad": [],
-   "sec": 20.8
-  },
-  {
-   "id": "i3",
-   "kind": "scene",
-   "ch": "3.7",
-   "bad": [],
-   "sec": 64.8
   },
   {
    "id": "3.4a",
@@ -312,10 +303,24 @@
    "sec": 18.9
   },
   {
+   "id": "i3",
+   "kind": "scene",
+   "ch": "3.7",
+   "bad": [],
+   "sec": 64.8
+  },
+  {
    "id": "4.1b",
    "kind": "talk",
    "ch": "4.1",
    "bad": []
+  },
+  {
+   "id": "4.1a",
+   "kind": "scene",
+   "ch": "4.1",
+   "bad": [],
+   "sec": 20.8
   },
   {
    "id": "4.3a",
@@ -359,6 +364,12 @@
    "sec": 18
   },
   {
+   "id": "4.2a",
+   "kind": "talk",
+   "ch": "4.2",
+   "bad": []
+  },
+  {
    "id": "4.6b",
    "kind": "scene",
    "ch": "4.6",
@@ -366,30 +377,10 @@
    "sec": 60
   },
   {
-   "id": "4.2a",
-   "kind": "talk",
-   "ch": "4.2",
-   "bad": []
-  },
-  {
    "id": "4.5a",
    "kind": "talk",
    "ch": "4.5",
    "bad": []
-  },
-  {
-   "id": "4.7a",
-   "kind": "scene",
-   "ch": "4.7",
-   "bad": [],
-   "sec": 47
-  },
-  {
-   "id": "5.1a",
-   "kind": "scene",
-   "ch": "5.1",
-   "bad": [],
-   "sec": 25.8
   },
   {
    "id": "4.7b",
@@ -399,12 +390,11 @@
    "sec": 85
   },
   {
-   "id": "5.2a",
-   "kind": "talk",
-   "ch": "5.2",
-   "bad": [
-    "holds whoever walks on"
-   ]
+   "id": "4.7a",
+   "kind": "scene",
+   "ch": "4.7",
+   "bad": [],
+   "sec": 47
   },
   {
    "id": "5.1b",
@@ -412,6 +402,19 @@
    "ch": "5.1",
    "bad": [],
    "sec": 18.8
+  },
+  {
+   "id": "5.1a",
+   "kind": "scene",
+   "ch": "5.1",
+   "bad": [],
+   "sec": 25.8
+  },
+  {
+   "id": "5.2a",
+   "kind": "talk",
+   "ch": "5.2",
+   "bad": []
   },
   {
    "id": "5.35a",
@@ -449,6 +452,12 @@
    "sec": 19.6
   },
   {
+   "id": "5.5c",
+   "kind": "talk",
+   "ch": "5.5",
+   "bad": []
+  },
+  {
    "id": "5.5b",
    "kind": "scene",
    "ch": "5.5",
@@ -456,20 +465,12 @@
    "sec": 18.5
   },
   {
-   "id": "5.5c",
-   "kind": "talk",
-   "ch": "5.5",
-   "bad": [
-    "5.5c-02 not said",
-    "5.5c-03 not said",
-    "holds whoever walks on"
-   ]
-  },
-  {
    "id": "5.6a",
    "kind": "scene",
    "ch": "5.6",
-   "bad": [],
+   "bad": [
+    "skipped is not the same: foes 0 / 1"
+   ],
    "sec": 17.6
   },
   {
@@ -490,7 +491,9 @@
    "id": "5.55a",
    "kind": "scene",
    "ch": "5.55",
-   "bad": [],
+   "bad": [
+    "skipped is not the same: foes 1 / 10"
+   ],
    "sec": 25.9
   },
   {
@@ -504,9 +507,7 @@
    "id": "6.1a",
    "kind": "scene",
    "ch": "6.1",
-   "bad": [
-    "6.1a-01 has no recording"
-   ],
+   "bad": [],
    "sec": 78.9
   },
   {
@@ -514,7 +515,14 @@
    "kind": "scene",
    "ch": "6.1",
    "bad": [],
-   "sec": 29.6
+   "sec": 34.5
+  },
+  {
+   "id": "6.1c",
+   "kind": "scene",
+   "ch": "6.1",
+   "bad": [],
+   "sec": 29.3
   },
   {
    "id": "i5",
@@ -524,34 +532,10 @@
    "sec": 98.4
   },
   {
-   "id": "5.7b",
-   "kind": "scene",
-   "ch": "5.7",
-   "bad": [],
-   "sec": 40.7
-  },
-  {
-   "id": "6.1c",
-   "kind": "scene",
-   "ch": "6.1",
-   "bad": [],
-   "sec": 24.4
-  },
-  {
    "id": "6.1d",
    "kind": "talk",
    "ch": "6.1",
-   "bad": [
-    "6.1d-01 not said",
-    "6.1d-02 not said",
-    "6.1d-03 not said",
-    "6.1d-04 not said",
-    "6.1d-05 not said",
-    "6.1d-06 not said",
-    "6.1d-07 not said",
-    "6.1d-08 not said",
-    "holds whoever walks on"
-   ]
+   "bad": []
   },
   {
    "id": "6.2a",
@@ -573,6 +557,20 @@
    "bad": []
   },
   {
+   "id": "6.6a",
+   "kind": "scene",
+   "ch": "6.6",
+   "bad": [],
+   "sec": 46.2
+  },
+  {
+   "id": "5.7b",
+   "kind": "scene",
+   "ch": "5.7",
+   "bad": [],
+   "sec": 45.6
+  },
+  {
    "id": "6.5a",
    "kind": "scene",
    "ch": "6.5",
@@ -587,27 +585,18 @@
    "sec": 16
   },
   {
-   "id": "6.6a",
-   "kind": "scene",
-   "ch": "6.6",
-   "bad": [],
-   "sec": 46.2
-  },
-  {
-   "id": "6.7b",
-   "kind": "scene",
-   "ch": "6.7",
-   "bad": [
-    "skipped is not the same: parts wallroot"
-   ],
-   "sec": 100
-  },
-  {
    "id": "6.7a",
    "kind": "scene",
    "ch": "6.7",
    "bad": [],
    "sec": 166.9
+  },
+  {
+   "id": "6.7b",
+   "kind": "scene",
+   "ch": "6.7",
+   "bad": [],
+   "sec": 100
   },
   {
    "id": "7.1a",
@@ -652,11 +641,11 @@
    "sec": 18.6
   },
   {
-   "id": "6.8b",
+   "id": "s1b",
    "kind": "scene",
-   "ch": "6.8",
+   "ch": "s1",
    "bad": [],
-   "sec": 25.6
+   "sec": 30.5
   },
   {
    "id": "s2a",
@@ -666,25 +655,18 @@
    "sec": 17.1
   },
   {
-   "id": "s2b",
-   "kind": "scene",
-   "ch": "s2",
-   "bad": [],
-   "sec": 56.1
-  },
-  {
-   "id": "s1b",
-   "kind": "scene",
-   "ch": "s1",
-   "bad": [],
-   "sec": 30.5
-  },
-  {
    "id": "6.8a",
    "kind": "scene",
    "ch": "6.8",
    "bad": [],
    "sec": 45
+  },
+  {
+   "id": "6.8b",
+   "kind": "scene",
+   "ch": "6.8",
+   "bad": [],
+   "sec": 25.6
   },
   {
    "id": "s3a",
@@ -694,11 +676,25 @@
    "sec": 17.5
   },
   {
+   "id": "s2b",
+   "kind": "scene",
+   "ch": "s2",
+   "bad": [],
+   "sec": 56.1
+  },
+  {
    "id": "s3b",
    "kind": "scene",
    "ch": "s3",
    "bad": [],
    "sec": 18.8
+  },
+  {
+   "id": "s5a",
+   "kind": "scene",
+   "ch": "s5",
+   "bad": [],
+   "sec": 17.7
   },
   {
    "id": "s4a",
@@ -715,17 +711,12 @@
    "sec": 28
   },
   {
-   "id": "s5a",
-   "kind": "scene",
-   "ch": "s5",
-   "bad": [],
-   "sec": 17.7
-  },
-  {
    "id": "s5b",
    "kind": "scene",
    "ch": "s5",
-   "bad": [],
+   "bad": [
+    "skipped is not the same: story \"\" / \"sides\""
+   ],
    "sec": 44.1
   },
   {

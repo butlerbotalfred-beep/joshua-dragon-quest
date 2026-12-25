@@ -1,0 +1,11 @@
+[
+ {
+  "evidence": "evidence/balance/3.3-hard.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:35:10.267Z",
+  "row": "fight/3.3F1/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 70.4
+ }
+]
