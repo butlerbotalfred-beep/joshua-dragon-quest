@@ -13,6 +13,11 @@
 - Two players: whoever is more than 24 meters behind is brought along. If one of them holds down a plate, that hero stays and the player becomes somebody near the other (`leavePost`). A beat with `alone` switches this off.
 - One-button controls on Easy: X does whatever fits (`simple()` in `heroes.js`).
 
+- Difficulty numbers come through `dv(s, key)` only. A fight's line-up: `foes` times `foeCount`, or exactly `on.<setting>` if there is one. A guardian's `helps` is one list of foes for each knot, scaled by setting.
+- Trials are in `src/sim/trial.js` and `data/trials.json`. They borrow a chapter's fight, so anything new on a fight beat must be switched off there if a trial should not have it.
+- Little Helpers (`src/sim/firefly.js`) are `s.helpers`, not players. `s.flies` belongs to a keepsake.
+- `src/core/input.js` holds the players: `{ dev, as }`, where `as` is `hero` or `fly`. `src/ui/party.js` lets them in and out.
+
 ## Pictures (`src/view`)
 
 - `kit.js` is the box of tools for a place; each place has its own file with `SEE` (solids), `PART`, `PROP` and `DRESS` (scenery): `woods`, `wild`, `deep`, `canopy`, `tangle`, `vine`.
@@ -24,5 +29,6 @@
 ## Checks
 
 - `npm run check`, `npm test`, `npm run bots -- 1.1` are quick. `npm run watch -- <chapter> out.jpg` draws what a bot does, `npm run film -- <scene> out.jpg` draws a scene, `npm run audio:check -- --mix <chapter>` measures loudness.
+- `npm run balance -- 1.4` measures fights against the plan's table (10 to 20 seconds a chapter), `-- trials` the trials, `--quick` leaves out the two bots that use one button or one hero. `npm run bots -- players` checks joining, leaving, the firefly, three and four players.
 - The cloud machine has no graphics chip: a drawn frame takes 2 to 3 seconds. It says nothing about frames a second. `bench.html` measures speed on a real machine.
 - `src/chapters/lab.js` has one of everything (`?ch=lab`).

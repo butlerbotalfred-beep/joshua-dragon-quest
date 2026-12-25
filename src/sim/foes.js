@@ -81,7 +81,8 @@ function strike(g, f, mv, d, h) {
   if (mv.shape === 'ring') for (const o of g.heroes) if (dist(o, f) < mv.reach + o.r && o.y - f.y < 1.1) hurtHero(g, o, dmg, f);
   if (mv.shape === 'bolt' && h) { const D = dist(h, f), y0 = f.y + f.h * .7, tt = D / mv.speed, a = f.aim; shoot(g, { k: mv.shot, by: 'foe', src: f.id, x: f.x + Math.sin(a) * .6, y: y0, z: f.z + Math.cos(a) * .6, vx: Math.sin(a) * mv.speed, vz: Math.cos(a) * mv.speed, vy: clamp((h.y + h.h * .5 - y0) / Math.max(.1, tt), -9, 9), dmg, life: mv.range * (f.far || 1) / mv.speed * 1.4, r: .28 }); }
   if (mv.shape === 'pull' && h && !h.lure && dist(h, f) < mv.range + 1) { h.still = Math.max(h.still, .7); const a = yawTo(h.x, h.z, f.x, f.z); h.vx = Math.sin(a) * 9; h.vz = Math.cos(a) * 9; hurtHero(g, h, dmg * .5, f, { soft: 1 }); g.ev('pulled', { id: h.id, by: f.id }); }
-  if (mv.shape === 'link') { const o = g.s.foes.filter((q) => q !== f && !q.gone && !q.hidden && !q.boss); for (const q of o) if (dist(q, f) < 12) { if (q.cracked) { q.cracked = null; q.shell = q.max * .4; g.ev('mended', { id: q.id }); } else q.shell = Math.min(q.max, q.shell + q.max * .25); } g.ev('linked', { id: f.id, to: o.map((q) => q.id) }); }
+  if (mv.shape === 'link') { // its thread wears thin: each time it mends less, so that a fight cannot go round in circles
+    const o = g.s.foes.filter((q) => q !== f && !q.gone && !q.hidden && !q.boss), thin = .72 ** (f.knit || 0); f.knit = (f.knit || 0) + 1; for (const q of o) if (dist(q, f) < 12) { if (q.cracked) { q.cracked = null; q.shell = q.max * .4 * thin; g.ev('mended', { id: q.id }); } else q.shell = Math.min(q.max, q.shell + q.max * .25 * thin); } g.ev('linked', { id: f.id, to: o.map((q) => q.id) }); }
   if (mv.shape === 'call' && g.s.fight && g.s.fight.called < 4) { g.s.fight.called += 2; for (const e of [-1, 1]) makeFoe(g, 'runner', { x: f.x + e * 2, y: f.y, z: f.z }); }
 }
 export { M as MOVES };

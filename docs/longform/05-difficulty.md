@@ -71,6 +71,8 @@ These are what "balanced" means. Each is measured by bots on every build (`npm r
 
 The last two rows matter most. They prove that the pair rule is real, and that Easy really does carry a small child.
 
+**What the build found (December 25, 2026).** With the starting numbers fights lasted about 20 seconds and nobody was ever caught, so the numbers were changed: `foeShell`, `damageTaken`, `attackGap`, `vigorBack`, `handTime`, and the new `familyFinish` (how soon a companion finishes a cracked foe), `sameOld` (a foe learns a blow that is only repeated), `stoneChip` (small hands can chip a stone ledgeling on Easy) and `familyHurt`. A fight can name its foes for one setting (`on` in `chapters.json`). Shells on Hard stay within 15% of Medium. The trials use the lighter block `trial`. Measured results lie in `evidence/balance/`. Not reached: on Medium one button, or one hero, still wins nearly every fight, because the pair rule itself lets the same hero finish a foe with three more hits; on Hard careful play with one hero still wins some. Several chapters without a hard fight (1.4, 4.2, 4.3, 5.3, 6.3) catch nobody.
+
 **The three bots** are honest: they see only what is on the screen, react late (child 0.65 s, family 0.40 s, teen 0.24 s, each with some spread), miss sometimes (30%, 12%, 4%), and get lost (the child bot wanders off the route for 15% of its time and looks at things). They are described in `09-tech.md`. They stand in for people in balancing. **They do not count as human playtesting and must never be reported as such.**
 
 ## How to balance

@@ -49,7 +49,7 @@ const T1 = {
   sunthrow: ['daniel', (g, h) => { step(g, 100, { y: 1 }); step(g, 60); const o = g.s.suns[0]; return Math.hypot(o.x - h.x, o.z - h.z); }, (a, b) => b > a + 5],
   sunsplit: ['daniel', (g) => { step(g, 110, { y: 1 }); step(g, 3); return g.s.suns.length; }, (a, b) => a === 1 && b === 3],
   wardone: ['vanessa', (g, h) => { tap(g, 'y', 3, 20); const f = foe(g, 'guard', 0, 48), v = h.vigor; h.invuln = 0; hurtHero(g, h, 30, f); return v - h.vigor; }, (a, b) => a > 20 && b === 0],
-  wardall: ['vanessa', (g) => { tap(g, 'y', 3, 20); const f = foe(g, 'guard', 0, 48), d = g.s.heroes.daniel; d.vigor = 80; d.invuln = 0; hurtHero(g, d, 60, f); return 80 - d.vigor; }, (a, b) => Math.abs(a - b - B.wardAll) < 1],
+  wardall: ['vanessa', (g) => { tap(g, 'y', 3, 20); const f = foe(g, 'guard', 0, 48), d = g.s.heroes.daniel; d.vigor = 80; d.invuln = 0; hurtHero(g, d, 20, f); return 80 - d.vigor; }, (a, b) => Math.abs(a - b - B.wardAll) < 1],
   unmoved: ['michael', (g, h) => { const f = foe(g, 'guard', 0, 42); h.invuln = 0; hurtHero(g, h, 30, f); return Math.hypot(h.vx, h.vz) + h.still; }, (a, b) => a > 1 && b === 0],
   heave: ['michael', (g, h) => { const f = foe(g, 'guard', 0, 42), q = foe(g, 'wolf', 2, 41); h.invuln = 0; hurtHero(g, h, 30, f); return Math.hypot(q.vx, q.vz); }, (a, b) => !a && b > 5],
   // ---- keepsakes

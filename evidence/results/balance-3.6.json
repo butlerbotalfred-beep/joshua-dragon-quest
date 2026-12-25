@@ -1,53 +1,53 @@
 [
  {
   "evidence": "evidence/balance/3.6.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:15:55.572Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:48.979Z",
   "row": "guardian/3.6#3/easy",
   "status": "fail",
   "by": "bot",
-  "value": 29.1
+  "value": 30.9
  },
  {
   "evidence": "evidence/balance/3.6.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:15:55.572Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:48.979Z",
   "row": "guardian/3.6#4/easy",
   "status": "pass",
   "by": "bot",
-  "value": 82.5
+  "value": 84.2
  },
  {
   "evidence": "evidence/balance/3.6.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:15:55.572Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:48.979Z",
   "row": "guardian/3.6#5/easy",
-  "status": "fail",
+  "status": "pass",
   "by": "bot",
   "value": 92.5
  },
  {
   "evidence": "evidence/balance/3.6.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:15:55.572Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:48.979Z",
   "row": "guardian/3.6#3/medium",
   "status": "fail",
   "by": "bot",
-  "value": 50.3
+  "value": 53
  },
  {
   "evidence": "evidence/balance/3.6.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:15:55.572Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:48.979Z",
   "row": "guardian/3.6#4/medium",
   "status": "pass",
   "by": "bot",
-  "value": 85.2
+  "value": 83.4
  },
  {
   "evidence": "evidence/balance/3.6.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:15:55.572Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:48.979Z",
   "row": "guardian/3.6#5/medium",
   "status": "pass",
   "by": "bot",
@@ -55,29 +55,29 @@
  },
  {
   "evidence": "evidence/balance/3.6.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:15:55.572Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:48.979Z",
   "row": "guardian/3.6#3/hard",
   "status": "fail",
   "by": "bot",
-  "value": 44.2
+  "value": 63.4
  },
  {
   "evidence": "evidence/balance/3.6.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:15:55.572Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:48.979Z",
   "row": "guardian/3.6#4/hard",
-  "status": "pass",
-  "by": "bot",
-  "value": 112
- },
- {
-  "evidence": "evidence/balance/3.6.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:15:55.572Z",
-  "row": "guardian/3.6#5/hard",
   "status": "fail",
   "by": "bot",
-  "value": 62.4
+  "value": 88.5
+ },
+ {
+  "evidence": "evidence/balance/3.6.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:48.979Z",
+  "row": "guardian/3.6#5/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 60.2
  }
 ]

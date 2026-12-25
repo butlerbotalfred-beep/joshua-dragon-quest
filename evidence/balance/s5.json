@@ -1,26 +1,26 @@
 {
- "at": "2026-12-25T00:20:50.792Z",
- "commit": "7dcbbb3+",
+ "at": "2026-12-25T00:48:44.982Z",
+ "commit": "2c47c22",
  "id": "s5",
- "runs": 5,
+ "runs": 6,
  "fights": {},
  "acts": {},
  "chapter": {
   "easy": {
-   "finished": 5,
-   "minutes": 4.01,
+   "finished": 6,
+   "minutes": 4.06,
    "caught": 0,
    "again": 0
   },
   "medium": {
-   "finished": 5,
-   "minutes": 3.36,
+   "finished": 6,
+   "minutes": 3.39,
    "caught": 0,
    "again": 0
   },
   "hard": {
-   "finished": 5,
-   "minutes": 3,
+   "finished": 6,
+   "minutes": 3.03,
    "caught": 0,
    "again": 0
   }

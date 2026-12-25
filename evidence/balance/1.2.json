@@ -1,93 +1,93 @@
 {
- "at": "2026-12-25T00:22:53.620Z",
- "commit": "7dcbbb3+",
+ "at": "2026-12-25T00:39:39.094Z",
+ "commit": "2c47c22",
  "id": "1.2",
- "runs": 4,
+ "runs": 6,
  "fights": {
   "1.2F1": {
    "easy": {
-    "t": 23.3,
-    "share": 43.4,
+    "t": 22.5,
+    "share": 42.6,
     "combos": 15,
     "again": 0,
-    "masher": "0/3",
-    "single": "0/3"
+    "masher": "3/3",
+    "single": "3/3"
    },
    "medium": {
-    "t": 44.8,
-    "share": 33,
-    "combos": 33,
+    "t": 43.2,
+    "share": 32.7,
+    "combos": 24,
     "again": 0,
-    "masher": "0/3",
-    "single": "0/3"
+    "masher": "3/3",
+    "single": "3/3"
    },
    "hard": {
-    "t": 93.6,
-    "share": 30.3,
-    "combos": 61,
+    "t": 79.9,
+    "share": 29.9,
+    "combos": 51,
     "again": 0,
-    "masher": "0/3",
-    "single": "0/3"
+    "masher": "2/3",
+    "single": "2/3"
    }
   },
   "1.2F2": {
    "easy": {
-    "t": 23.8,
-    "share": 42.7,
-    "combos": 22,
+    "t": 24.8,
+    "share": 43.2,
+    "combos": 20,
     "again": 0,
-    "masher": "0/3",
-    "single": "0/3"
+    "masher": "3/3",
+    "single": "3/3"
    },
    "medium": {
-    "t": 36.7,
-    "share": 32.8,
-    "combos": 33,
+    "t": 38.6,
+    "share": 32.9,
+    "combos": 35,
     "again": 0,
-    "masher": "0/3",
-    "single": "0/3"
+    "masher": "3/3",
+    "single": "3/3"
    },
    "hard": {
-    "t": 65.3,
-    "share": 29.3,
-    "combos": 61,
+    "t": 67.5,
+    "share": 26.9,
+    "combos": 64,
     "again": 0,
-    "masher": "0/3",
-    "single": "0/3"
+    "masher": "3/3",
+    "single": "3/3"
    }
   }
  },
  "acts": {
   "9": {
    "easy": {
-    "t": 19.1
+    "t": 29.8
    },
    "medium": {
-    "t": 17.6
+    "t": 38
    },
    "hard": {
-    "t": 8.4
+    "t": 42.4
    }
   }
  },
  "chapter": {
   "easy": {
-   "finished": 4,
-   "minutes": 3.75,
+   "finished": 6,
+   "minutes": 3.89,
    "caught": 0,
    "again": 0
   },
   "medium": {
-   "finished": 4,
-   "minutes": 3.9,
-   "caught": 0,
+   "finished": 6,
+   "minutes": 4.32,
+   "caught": 0.17,
    "again": 0
   },
   "hard": {
-   "finished": 4,
-   "minutes": 4.71,
-   "caught": 0,
-   "again": 0
+   "finished": 6,
+   "minutes": 5.22,
+   "caught": 2.5,
+   "again": 0.17
   }
  }
 }

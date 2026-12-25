@@ -4,22 +4,24 @@ Branch `claude/project-thread-10fwxi`, started from `build/claude` at `9cb4ea8`.
 
 ## Now
 
-Milestone 3, the Caverns. All seven chapters are playable in plain shapes. Drawing them is next.
+Every chapter of the plan can be played from beginning to end, is drawn, voiced and sounded: 48 chapters, 5 side adventures, the opening film and the names at the end. The three rounds of Milestone 10 (balance, beauty, speed) have begun with balance.
 
 | Place | Playable | Drawn | Heard | Judged by a fresh reader |
 |---|---|---|---|---|
-| 1 Whispering Woods, with the prologue | yes | yes | yes | 1 of 16 views passed; corrected since, not judged again |
-| 2 Canopy | yes | yes | yes | 0 of 14 views, twice |
-| 3 Caverns | yes | no | no | no |
-| 4 to 7, side adventures | no | no | no | no |
+| 1 Whispering Woods, with the prologue | yes | yes | yes | read twice, corrected since |
+| 2 Canopy | yes | yes | yes | read twice, corrected since |
+| 3 Caverns, 4 Frost Peaks, 5 Craglands | yes | yes | yes | read once, corrected since |
+| 6 Beneath, 7 the festival, side adventures | yes | yes | yes | not yet |
 
-"Playable" means that the bots finish it on Easy, Medium and Hard, with one and with two players, after ten minutes of nonsense buttons, and from a saved game. **No person has played any of it, and nobody has listened to the sound.**
+Strict readers have passed 12 of 78 views so far. "Playable" means that bots finish it on Easy, Medium and Hard. **No person has played any of it, and nobody has listened to the sound.**
+
+Around the chapters: the map with side adventures and fifteen Guardian Trials, 40 lessons, 24 keepsakes, 18 story stones as shadow plays, the album, the boys' crayon map, 47 recaps after a day away, one page for grown-ups, all accessibility switches, the Little Helper (a firefly for a small player), and up to four players who join by controller, touch or keyboard.
 
 ## Checked
 
-- `npm test`: 73 of 73 at `0d5b5ca`. Bots for 0 to 2.7 at the same commit: 90 of 90 runs finished.
-- Bots for 3.1 to 3.7: all finished at `3846bdc` or shortly before it.
-- Model time, family bot on Medium, in minutes: 0 5.5, 1.1 3.9, 1.2 3.1, 1.3 3.7, 1.4 2.8, 1.5 6.5, 1.6 4.8, 1.7 5.7, 2.1 2.4, 2.2 4.5, 2.3 2.5, 2.4 4.3, 2.5 3.9, 2.6 3.5, 2.7 4.9, 3.1 2.7, 3.2 3.4, 3.3 4.0, 3.4 4.8, 3.5 4.2, 3.6 5.6, 3.7 5.6.
+- Rule tests: 201 of 201 at `7dcbbb3`. At `2c47c22` 200 of 201: one test struck a hero so hard, under the new numbers, that its own measurement no longer worked. The test uses a lighter blow now.
+- Two bots together: every chapter on all three settings; 156 of 159 runs finished at the first try, the other three after repairs (`7dcbbb3`).
+- Balance: `evidence/balance/<chapter>.json`, made by `npm run balance`. Trials: 15 of 15.
 - Mac Studio (M4 Max) at `2135379`: Chrome 52.9, 59.2, 59.3 and 53.2 frames a second in the four test scenes; Safari 51.4, 59.2, 59.2 and 58.4 the second time round. Freezes up to 1.0 s in Chrome and 19.5 s in Safari's first fight. A warm-up has been added since and has not been measured there.
 - **Not measured:** the Mac mini, the iPad, the controller on the iPad, any real playing time.
 
@@ -32,7 +34,14 @@ Milestone 3, the Caverns. All seven chapters are playable in plain shapes. Drawi
 - **One shadow map** that follows the player instead of several.
 - **Meshy:** the build allowed itself 1,530 credits in all and has used 1,518, 617 of them for the second batch of characters and the horse. No more models can be made.
 
+- **Michael's three changes of December 24:** 6.7 has the original wording exactly; in 7.1 Renee and the Keeper say their lines of November 23 and embrace; a timed part (prologue and Great Woods with a clock) lies ready on the Mac Studio.
+- **Difficulty** (December 25). With the plan's starting numbers fights were over in about 20 seconds, nobody was ever caught, and pressing one button won everything on every setting. Changed: foes hold out about one and a half times as long on Medium and Hard, and hit 2.4 and 2.2 times as hard; companions finish a cracked foe later; a foe learns a blow that is only repeated (`sameOld`); 34 fights have line-ups of their own for a setting (`on` in `chapters.json`), with other kinds mixed in rather than crowds of one kind; guardians are helped by foes when a knot has come loose (`helps`). Quiet guardian parts were left as they were.
+- **Two rows of the difficulty table are not met.** The plan wants a player who presses only one button to lose more than half of the fights on Medium, and one who never changes hero to lose a third there and everything on Hard after 1.7. On Medium both still win nearly every fight, because the plan's own pair rule lets one hero finish a cracked foe with three more hits, and companions help. On Hard one button mostly loses, and careful play with one hero still wins some. Making them lose on Medium would mean taking that rule away.
+- **Trials** keep lighter numbers of their own (`trial` in `tuning.json`): they are short and already have a strict rule.
+
 ### Made simpler than the plan says
+
+(Places 1 to 3. Places 4 to 7 have not been compared with the plan line by line yet.)
 
 - 1.2 Hard: a log has to be hung again; no tickler webs anything a second time.
 - 1.3: the wrong way in the fog on Hard is only an event. 1.5 Hard: the shadow bridge does not drift with the moon.
@@ -53,10 +62,18 @@ Milestone 3, the Caverns. All seven chapters are playable in plain shapes. Drawi
 ## Known faults
 
 - **Model time is far under the plan's minutes.** The plan counts a person who looks around, listens and thinks; the bots hardly do. Neither is a real person's time.
-- Draw calls over the limit of 250 on High: 1.4 wide 328, 2.4 play 269, 2.5 play 291, 2.6 play 252.
-- Pictures, from the two readings of the Canopy: limbs and platforms without a visible support, ropes and logs that end in the air, people hidden behind each other in 2.1 and 2.4.
-- 3.1 is short, and the child bot falls off the lift often on Easy.
+- Over the limits on High (250 draw calls, 1.5 million triangles), measured at `e6bfbeb`: draw calls in 1.4, 2.3, 2.4, 2.5, 2.6, 3.5, 4.3, 5.4, 5.5, 6.1 and s3; triangles in 0, 4.3, 5.1, 6.1 and s2 (4.3 million).
+- Michael's cape lets his armor through in some poses (5.1, 7.1).
+- The opening film is a little loud: -15.4 LUFS where -16 is the upper end.
+
+### Faults that came in during the build and are repaired
+
+- From `166b0d3` to `ee6d6e6` the difficulty settings that are words or lists arrived as "not a number": the pair rule and the hints did not work on any setting. A test now compares every value.
+- In 5.7 the fight round the last egg could go round in circles on Hard: the walls took back more warmth than four people could give. In 2.5 and 5.7 the weavers mended without end; their thread wears thin now. In 2.5 the moving hedges stopped wherever they were and could stand in the way.
+- In 4.6 the game stopped when Joshua was still on the Yeti's back as the bell fell.
+- In 5.1 the family could be knocked into a ditch and stay there; in 5.2 and 6.5 a small child on Easy could not break a ledgeling that has turned to stone; in 4.1 the buried door opened too early; in 2.5 the moving hedges could close on somebody; in 2.6 companions stayed below while the leader was up on the coils.
+- The letter A in button hints was drawn too large and on a line of its own.
 
 ## Credits
 
-- Meshy: 1,518 of 1,530. Fish Audio: about 122,000 left on December 24; 20,000 are kept back. The voices still to be recorded need about 33,000.
+- Meshy: 1,518 of 1,530. Fish Audio: about 20,167 left on December 24, which is the reserve. Nothing more can be generated in either without using it.

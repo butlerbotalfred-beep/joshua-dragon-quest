@@ -450,7 +450,7 @@
     "id": "1.3F1",
     "foes": {
      "wolf": 3
-    }, "on": {"easy": {"wolf": 7}, "medium": {"wolf": 7}, "hard": {"wolf": 6}},
+    }, "on": {"easy": {"wolf": 7}, "medium": {"wolf": 7}, "hard": {"wolf": 5}},
     "twist": "the one in front is bait"
    },
    {
@@ -485,7 +485,7 @@
     "id": "1.3F2",
     "foes": {
      "wolf": 6
-    }, "on": {"easy": {"wolf": 9}, "medium": {"wolf": 8}, "hard": {"wolf": 5}},
+    }, "on": {"easy": {"wolf": 9}, "medium": {"wolf": 7}, "hard": {"wolf": 4}},
     "twist": "her howl binds them again"
    },
    {
@@ -1597,7 +1597,7 @@
      "weaver": 4,
      "runner": 4,
      "guard": 2
-    }, "on": {"hard": {"weaver": 3, "runner": 4, "guard": 2}},
+    }, "on": {"hard": {"weaver": 2, "runner": 4, "guard": 3}},
     "twist": "everything is tied together, and you are four again"
    },
    {
@@ -4013,7 +4013,7 @@
      "runner": 8,
      "archer": 3,
      "weaver": 1
-    }, "on": {"medium": {"guard": 9, "runner": 10, "archer": 4, "weaver": 1}, "hard": {"guard": 11, "runner": 12, "archer": 4, "weaver": 1}},
+    }, "on": {"medium": {"guard": 7, "runner": 9, "archer": 3, "weaver": 1}, "hard": {"guard": 8, "runner": 10, "archer": 3, "weaver": 1}},
     "twist": "there are too many, and that is the point"
    },
    {
@@ -4029,7 +4029,7 @@
      "archer": 6,
      "ledgeling": 2,
      "bellman": 1
-    }, "on": {"medium": {"archer": 8, "ledgeling": 2, "bellman": 1}, "hard": {"archer": 6, "ledgeling": 2, "bellman": 1}},
+    }, "on": {"medium": {"archer": 6, "ledgeling": 2, "bellman": 1}, "hard": {"archer": 4, "ledgeling": 2, "bellman": 1}},
     "twist": "Old Vine puts you where they are"
    },
    {
@@ -4038,7 +4038,7 @@
     "foes": {
      "rider": 3,
      "guard": 4
-    }, "on": {"medium": {"rider": 3, "guard": 4}, "hard": {"rider": 2, "guard": 5}},
+    }, "on": {"medium": {"rider": 1, "guard": 6}, "hard": {"rider": 1, "guard": 5}},
     "twist": "the street is on your side"
    },
    {
@@ -4176,7 +4176,7 @@
      "weaver": 3,
      "guard": 3,
      "moths": 2
-    }, "on": {"hard": {"weaver": 2, "guard": 3, "moths": 3}},
+    }, "on": {"hard": {"weaver": 1, "guard": 4, "moths": 3}},
     "twist": "four walls, four jobs, hold until he hatches"
    },
    {

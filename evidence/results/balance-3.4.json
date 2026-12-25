@@ -1,17 +1,17 @@
 [
  {
   "evidence": "evidence/balance/3.4.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:24:08.977Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:28.865Z",
   "row": "fight/3.4F1/easy",
   "status": "pass",
   "by": "bot",
-  "value": 40.3
+  "value": 41.5
  },
  {
   "evidence": "evidence/balance/3.4.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:24:08.977Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:28.865Z",
   "row": "fight/3.4F1/medium",
   "status": "pass",
   "by": "bot",
@@ -19,11 +19,11 @@
  },
  {
   "evidence": "evidence/balance/3.4.json",
-  "commit": "7dcbbb3",
-  "at": "2026-12-25T00:24:08.977Z",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:42:28.865Z",
   "row": "fight/3.4F1/hard",
   "status": "pass",
   "by": "bot",
-  "value": 75.1
+  "value": 99.8
  }
 ]
