@@ -161,7 +161,7 @@
     "id": "1.1F1",
     "foes": {
      "runner": 3
-    },
+    }, "on": {"easy": {"runner": 6}, "medium": {"runner": 8}, "hard": {"runner": 7}},
     "twist": "one at a time, room to learn"
    },
    {
@@ -227,7 +227,7 @@
     "id": "1.1F2",
     "foes": {
      "runner": 5
-    },
+    }, "on": {"easy": {"runner": 9}, "medium": {"runner": 10}, "hard": {"runner": 8}},
     "twist": "they only want whoever is alone"
    },
    {
@@ -327,7 +327,7 @@
     "id": "1.2F1",
     "foes": {
      "tickler": 4
-    },
+    }, "on": {"easy": {"tickler": 7}, "medium": {"tickler": 10}, "hard": {"tickler": 11}},
     "twist": "clear yourself a floor first"
    },
    {
@@ -341,7 +341,7 @@
     "foes": {
      "runner": 3,
      "tickler": 2
-    },
+    }, "on": {"easy": {"runner": 6, "tickler": 4}, "medium": {"runner": 8, "tickler": 5}, "hard": {"runner": 9, "tickler": 7}},
     "twist": "halfway up a stair, send them down the middle"
    },
    {
@@ -450,7 +450,7 @@
     "id": "1.3F1",
     "foes": {
      "wolf": 3
-    },
+    }, "on": {"easy": {"wolf": 7}, "medium": {"wolf": 7}, "hard": {"wolf": 6}},
     "twist": "the one in front is bait"
    },
    {
@@ -485,7 +485,7 @@
     "id": "1.3F2",
     "foes": {
      "wolf": 6
-    },
+    }, "on": {"easy": {"wolf": 9}, "medium": {"wolf": 8}, "hard": {"wolf": 5}},
     "twist": "her howl binds them again"
    },
    {
@@ -625,7 +625,7 @@
     "id": "1.4F1",
     "foes": {
      "runner": 6
-    },
+    }, "on": {"easy": {"runner": 8, "wolf": 3}, "medium": {"runner": 10, "wolf": 5}, "hard": {"runner": 12, "wolf": 6}},
     "twist": "single file on the dam, bowl them"
    },
    {
@@ -732,7 +732,7 @@
     "foes": {
      "moths": 3,
      "runner": 3
-    },
+    }, "on": {"easy": {"moths": 6, "runner": 6}, "medium": {"moths": 7, "runner": 6}},
     "twist": "your light is your ground, and it shrinks"
    },
    {
@@ -851,7 +851,7 @@
     "id": "1.6F1",
     "foes": {
      "runner": 6
-    },
+    }, "on": {"easy": {"runner": 10}, "medium": {"runner": 13}, "hard": {"runner": 9}},
     "twist": "the Bear hits everybody"
    },
    {
@@ -1054,7 +1054,7 @@
     "foes": {
      "guard": 3,
      "runner": 2
-    },
+    }, "on": {"easy": {"guard": 5, "runner": 5}, "medium": {"guard": 6, "runner": 4}},
     "twist": "a walking wall of shields, go over it"
    },
    {
@@ -1106,7 +1106,7 @@
     "foes": {
      "runner": 4,
      "guard": 1
-    },
+    }, "on": {"easy": {"runner": 7, "guard": 2}, "medium": {"runner": 9, "guard": 3}, "hard": {"runner": 10, "guard": 4}},
     "twist": "a root no wider than a cart, with a drop on both sides"
    },
    {
@@ -1415,7 +1415,7 @@
     "id": "2.4F1",
     "foes": {
      "snapper": 4
-    },
+    }, "on": {"easy": {"snapper": 7}, "medium": {"snapper": 9}},
     "twist": "they pull you toward the drop, pull back together"
    },
    {
@@ -1446,7 +1446,7 @@
     "id": "2.4F2",
     "foes": {
      "runner": 5
-    },
+    }, "on": {"easy": {"runner": 8, "moths": 3}, "medium": {"runner": 9, "moths": 5}, "hard": {"runner": 11, "moths": 7}},
     "twist": "leaves that sink if you stand still"
    },
    {
@@ -1597,7 +1597,7 @@
      "weaver": 4,
      "runner": 4,
      "guard": 2
-    },
+    }, "on": {"hard": {"weaver": 3, "runner": 4, "guard": 2}},
     "twist": "everything is tied together, and you are four again"
    },
    {
@@ -1898,7 +1898,7 @@
      "runner": 4,
      "archer": 2,
      "guard": 2
-    },
+    }, "on": {"hard": {"runner": 6, "archer": 3, "guard": 2}},
     "twist": "the walls are moving"
    },
    {
@@ -1966,7 +1966,7 @@
     "id": "3.2F1",
     "foes": {
      "clinker": 4
-    },
+    }, "on": {"easy": {"clinker": 7}},
     "twist": "they roll downhill, use the hill"
    },
    {
@@ -2007,7 +2007,7 @@
     "foes": {
      "clinker": 3,
      "guard": 2
-    },
+    }, "on": {"medium": {"clinker": 6, "guard": 4}},
     "twist": "a shelf with an edge"
    },
    {
@@ -2126,7 +2126,7 @@
     "foes": {
      "guard": 4,
      "clinker": 2
-    },
+    }, "on": {"hard": {"guard": 6, "clinker": 3}},
     "twist": "nobody can stand still, chill them and they ring"
    },
    {
@@ -2204,7 +2204,7 @@
     "foes": {
      "clinker": 4,
      "runner": 4
-    },
+    }, "on": {"hard": {"clinker": 6, "runner": 7}},
     "twist": "upside down, one lantern, they hunt by sound"
    },
    {
@@ -2313,7 +2313,7 @@
      "bellman": 1,
      "clinker": 2,
      "guard": 2
-    },
+    }, "on": {"hard": {"bellman": 1, "clinker": 3, "guard": 3}},
     "twist": "every ring brings more"
    },
    {
@@ -2625,7 +2625,7 @@
     "id": "4.1F1",
     "foes": {
      "snowling": 7
-    },
+    }, "on": {"hard": {"snowling": 10}},
     "twist": "the drifts are giggling, warm them out"
    },
    {
@@ -2764,7 +2764,7 @@
     "foes": {
      "runner": 7,
      "archer": 2
-    },
+    }, "on": {"easy": {"runner": 11, "archer": 4}},
     "twist": "everyone is moving at the speed of the river"
    },
    {
@@ -2842,7 +2842,7 @@
     "id": "4.3F1",
     "foes": {
      "moths": 5
-    },
+    }, "on": {"easy": {"moths": 8, "runner": 5}, "medium": {"moths": 9, "runner": 8}, "hard": {"moths": 10, "runner": 10}},
     "twist": "stand round the light and face outward"
    },
    {
@@ -2901,7 +2901,7 @@
     "foes": {
      "snowling": 5,
      "moths": 3
-    },
+    }, "on": {"easy": {"snowling": 9, "moths": 5}},
     "twist": "protect the lamp while it dries"
    },
    {
@@ -3167,7 +3167,7 @@
     "foes": {
      "rider": 2,
      "snowling": 3
-    },
+    }, "on": {"easy": {"rider": 2, "snowling": 6}, "medium": {"rider": 2, "snowling": 6}},
     "twist": "stand in front of something solid, then do not"
    },
    {
@@ -3445,7 +3445,7 @@
      "guard": 3,
      "archer": 3,
      "runner": 3
-    },
+    }, "on": {"easy": {"guard": 6, "archer": 5, "runner": 5}, "medium": {"guard": 7, "archer": 6, "runner": 6}, "hard": {"guard": 8, "archer": 7, "runner": 6}},
     "twist": "one rank at a time, choose which"
    },
    {
@@ -3524,7 +3524,7 @@
     "id": "5.2F1",
     "foes": {
      "ledgeling": 4
-    },
+    }, "on": {"easy": {"ledgeling": 6}},
     "twist": "stone when watched, look two ways"
    },
    {
@@ -3574,7 +3574,7 @@
     "foes": {
      "ledgeling": 5,
      "weaver": 1
-    },
+    }, "on": {"easy": {"ledgeling": 8, "weaver": 1}},
     "twist": "the great beam sweeps, and it is on your side"
    },
    {
@@ -3654,7 +3654,7 @@
      "choir": 1,
      "bellman": 1,
      "guard": 2
-    },
+    }, "on": {"easy": {"choir": 1, "bellman": 1, "guard": 4}, "hard": {"choir": 1, "bellman": 1, "guard": 6}},
     "twist": "break the harmony in order, and do not listen"
    },
    {
@@ -3835,7 +3835,7 @@
     "foes": {
      "guard": 4,
      "clinker": 3
-    },
+    }, "on": {"easy": {"guard": 7, "clinker": 4}, "hard": {"guard": 9, "clinker": 8}},
     "twist": "tip them off"
    },
    {
@@ -3845,7 +3845,7 @@
      "rider": 1,
      "guard": 2,
      "runner": 3
-    },
+    }, "on": {"easy": {"rider": 1, "guard": 4, "runner": 5}, "hard": {"rider": 1, "guard": 5, "runner": 7, "ledgeling": 2}},
     "twist": "the floor leans toward the most feet"
    },
    {
@@ -4013,7 +4013,7 @@
      "runner": 8,
      "archer": 3,
      "weaver": 1
-    },
+    }, "on": {"medium": {"guard": 9, "runner": 10, "archer": 4, "weaver": 1}, "hard": {"guard": 11, "runner": 12, "archer": 4, "weaver": 1}},
     "twist": "there are too many, and that is the point"
    },
    {
@@ -4029,7 +4029,7 @@
      "archer": 6,
      "ledgeling": 2,
      "bellman": 1
-    },
+    }, "on": {"medium": {"archer": 8, "ledgeling": 2, "bellman": 1}, "hard": {"archer": 6, "ledgeling": 2, "bellman": 1}},
     "twist": "Old Vine puts you where they are"
    },
    {
@@ -4038,7 +4038,7 @@
     "foes": {
      "rider": 3,
      "guard": 4
-    },
+    }, "on": {"medium": {"rider": 3, "guard": 4}, "hard": {"rider": 2, "guard": 5}},
     "twist": "the street is on your side"
    },
    {
@@ -4176,7 +4176,7 @@
      "weaver": 3,
      "guard": 3,
      "moths": 2
-    },
+    }, "on": {"hard": {"weaver": 2, "guard": 3, "moths": 3}},
     "twist": "four walls, four jobs, hold until he hatches"
    },
    {
@@ -4209,7 +4209,7 @@
      "guard": 4,
      "archer": 2,
      "bellman": 1
-    },
+    }, "on": {"easy": {"guard": 7, "archer": 3, "bellman": 1}},
     "twist": "every wall that goes down has somebody behind it"
    },
    {
@@ -4368,7 +4368,7 @@
     "foes": {
      "guard": 3,
      "archer": 1
-    },
+    }, "on": {"easy": {"guard": 5, "archer": 2, "runner": 2}, "medium": {"guard": 6, "archer": 3, "runner": 4}, "hard": {"guard": 7, "archer": 4, "runner": 4, "ledgeling": 4}},
     "twist": "on a stair, whoever is higher wins"
    },
    {
@@ -4655,7 +4655,7 @@
      "bellman": 1,
      "rider": 1,
      "ledgeling": 2
-    },
+    }, "on": {"medium": {"guard": 4, "archer": 3, "runner": 5, "weaver": 1, "bellman": 1, "rider": 1, "ledgeling": 2}, "hard": {"guard": 4, "archer": 3, "runner": 5, "weaver": 1, "bellman": 1, "rider": 1, "ledgeling": 2}},
     "twist": "one of everything"
    },
    {

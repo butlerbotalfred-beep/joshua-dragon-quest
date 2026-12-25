@@ -1,0 +1,55 @@
+{
+ "at": "2026-12-25T00:23:04.456Z",
+ "commit": "7dcbbb3+",
+ "id": "1.4",
+ "runs": 4,
+ "fights": {
+  "1.4F1": {
+   "easy": {
+    "t": 28.1,
+    "share": 41.9,
+    "combos": 17,
+    "again": 0,
+    "masher": "0/3",
+    "single": "0/3"
+   },
+   "medium": {
+    "t": 27.4,
+    "share": 34.3,
+    "combos": 26,
+    "again": 0,
+    "masher": "0/3",
+    "single": "0/3"
+   },
+   "hard": {
+    "t": 28.1,
+    "share": 36.9,
+    "combos": 24,
+    "again": 0,
+    "masher": "0/3",
+    "single": "0/3"
+   }
+  }
+ },
+ "acts": {},
+ "chapter": {
+  "easy": {
+   "finished": 4,
+   "minutes": 3.34,
+   "caught": 0,
+   "again": 0
+  },
+  "medium": {
+   "finished": 4,
+   "minutes": 3,
+   "caught": 0,
+   "again": 0
+  },
+  "hard": {
+   "finished": 4,
+   "minutes": 2.3,
+   "caught": 0,
+   "again": 0
+  }
+ }
+}

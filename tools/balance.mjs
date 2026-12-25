@@ -1,4 +1,4 @@
-// npm run balance -- 1.4 [2.1 ...] | all | trials   [--runs 12]
+// npm run balance -- 1.4 [2.1 ...] | all | trials   [--runs 12] [--quick: without the two bots that only use one button or one hero]
 // Every fight, every guardian and every trial, played many times by people made of rules and held against the table in docs/longform/05-difficulty.md.
 // All times are model times. They say whether the numbers hang together, not whether it is fun.
 import os from 'node:os'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url';
@@ -25,9 +25,9 @@ async function trials() {
   for (const R of TRIALS) { const t = res.find((r) => r.id === R.id && r.bot === 'teen'), f = res.find((r) => r.id === R.id && r.bot === 'family'), ok = !t.error && !f.error && t.got.every(Boolean) && !!f.got[0]; if (!ok) bad++; const say = (r) => r.error || `${r.got.join('')} in ${r.runs.length} (${r.runs.map((q) => (q.t ? `${Math.round(q.t)}s/${q.hits}/${q.caught}` : `no, ${q.n} of ${q.of}`)).join(', ')})`; console.log(`${ok ? 'ok ' : 'NO '} ${R.id.padEnd(11)} teen ${say(t)}   family ${say(f)}`); rows.push({ row: `trial/${R.id}`, status: ok ? 'pass' : 'fail', by: 'bot', value: t.runs ? t.runs.length : 0 }); }
   record('balance/trials', { runs: res }, rows); console.log(`${TRIALS.length - bad} of ${TRIALS.length} trials as planned`); return bad;
 }
-async function chapter(id, runs) {
+async function chapter(id, runs, quick) {
   const c = (await load(id)).make(), fights = c.beats.map((b, i) => ({ ...b, i })).filter((b) => b.k === 'fight'), acts = c.beats.map((b, i) => ({ ...b, i })).filter((b) => b.k === 'boss'), seeds = Array.from({ length: runs }, (_, i) => i + 1);
-  const res = await many([...WHO.flatMap(([bot, diff]) => seeds.map((seed) => ({ do: 'play', ch: id, bot, diff, seed }))), ...fights.flatMap((f) => WHO.flatMap(([, diff]) => ['masher', 'single'].flatMap((bot) => [1, 2, 3].map((seed) => ({ do: 'alone', ch: id, i: f.i, bot, diff, seed })))))]);
+  const res = await many([...WHO.flatMap(([bot, diff]) => seeds.map((seed) => ({ do: 'play', ch: id, bot, diff, seed }))), ...(quick ? [] : fights).flatMap((f) => WHO.flatMap(([, diff]) => ['masher', 'single'].flatMap((bot) => [1, 2, 3].map((seed) => ({ do: 'alone', ch: id, i: f.i, bot, diff, seed })))))]);
   const rows = [], out = { id, runs, fights: {}, acts: {}, chapter: {} }; let bad = 0; const line = (ok, t) => { if (!ok) bad++; console.log(`${ok ? 'ok ' : 'NO '} ${t}`); };
   for (const [bot, d] of WHO) {
     const all = res.filter((r) => r.stats && r.bot === bot && r.diff === d), done = all.filter((r) => r.done); if (!done.length) { line(false, `${id} ${d}: never finished`); continue; }
@@ -39,5 +39,5 @@ async function chapter(id, runs) {
 }
 if (isMainThread && process.argv[1] === file) {
   const a = process.argv.slice(2), n = a.includes('--runs') ? +a[a.indexOf('--runs') + 1] : 12, ids = a.filter((x, i) => /^(s?\d|all|trials)/.test(x) && a[i - 1] !== '--runs'); let bad = 0;
-  for (const id of ids.includes('all') ? [...READY, 'trials'] : ids) bad += id === 'trials' ? await trials() : await chapter(id, n); process.exitCode = bad ? 1 : 0;
+  for (const id of ids.includes('all') ? [...READY, 'trials'] : ids) bad += id === 'trials' ? await trials() : await chapter(id, n, a.includes('--quick')); process.exitCode = bad ? 1 : 0;
 }

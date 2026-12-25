@@ -59,7 +59,7 @@ export default chapter('4.1', (c) => {
 
   // ---- a door under the snow. In, out through the roof, and next door by way of the neighbours' tunnel
   const door = { x: 6, z: 168.6, yaw: 0, fy: 0 }, foot = { x: 7.6, z: 178.6, yaw: 0, fy: 0 };
-  c.part('dig', 'prop', door, { st: 'deep', on: { deep: { slam: 'half', heavy: 'half', wheel: 'half', mightyPush: 'open' }, half: { slam: 'open', heavy: 'open', wheel: 'open', mightyPush: 'open' } }, r: 2.4, tall: 4, see: 'burieddoor' }); c.box(door, 1.9, 5, .9, { when: ['dig', 'deep', 'half'], see: false, surf: 'snow' });
+  c.part('dig', 'prop', door, { st: 'deep', on: { deep: { slam: 'half', heavy: 'half', wheel: 'half', mightyPush: 'open' }, half: { slam: 'open', heavy: 'open', wheel: 'open', mightyPush: 'open' } }, r: 2.4, tall: 4, off: (g) => g.s.beat.i < 4, see: 'burieddoor' }); c.box(door, 1.9, 5, .9, { when: ['dig', 'deep', 'half'], see: false, surf: 'snow' });
   c.part('hatch', 'slot', { x: 4, z: 176, yaw: 0, fy: 0 }, { y: .05, r: 1.3, see: 'propplace' }); c.blocks = [{ id: 'beam', x: 8.6, z: 174.6, r: .5, h: .9, w: 3, look: 'beam' }];
   c.part('chimney', 'ledge', foot, { tx: 7.6, ty: UP, tz: 182.4, off: (g) => S(g, 'hatch') !== 'filled' }); c.climb({ x: 7.6, z: 180.2, yaw: 0 }, 0, UP, { r: 1.1, when: ['chimney', 'roped'], see: 'rope' });
   const digBot = (g, h, inp, bot) => { if (h.id !== 'michael') { inp.pick = 'michael'; return; } if (h.z > 170 || Math.abs(h.x - 6) > 1 || h.z < 165.6) return bot.go(g, h, 6, 166.3, inp, .3); if (!(h.cd.slam > 0)) bot.hit('y', .07, 0); };

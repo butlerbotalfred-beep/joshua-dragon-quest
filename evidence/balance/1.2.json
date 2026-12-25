@@ -1,0 +1,93 @@
+{
+ "at": "2026-12-25T00:22:53.620Z",
+ "commit": "7dcbbb3+",
+ "id": "1.2",
+ "runs": 4,
+ "fights": {
+  "1.2F1": {
+   "easy": {
+    "t": 23.3,
+    "share": 43.4,
+    "combos": 15,
+    "again": 0,
+    "masher": "0/3",
+    "single": "0/3"
+   },
+   "medium": {
+    "t": 44.8,
+    "share": 33,
+    "combos": 33,
+    "again": 0,
+    "masher": "0/3",
+    "single": "0/3"
+   },
+   "hard": {
+    "t": 93.6,
+    "share": 30.3,
+    "combos": 61,
+    "again": 0,
+    "masher": "0/3",
+    "single": "0/3"
+   }
+  },
+  "1.2F2": {
+   "easy": {
+    "t": 23.8,
+    "share": 42.7,
+    "combos": 22,
+    "again": 0,
+    "masher": "0/3",
+    "single": "0/3"
+   },
+   "medium": {
+    "t": 36.7,
+    "share": 32.8,
+    "combos": 33,
+    "again": 0,
+    "masher": "0/3",
+    "single": "0/3"
+   },
+   "hard": {
+    "t": 65.3,
+    "share": 29.3,
+    "combos": 61,
+    "again": 0,
+    "masher": "0/3",
+    "single": "0/3"
+   }
+  }
+ },
+ "acts": {
+  "9": {
+   "easy": {
+    "t": 19.1
+   },
+   "medium": {
+    "t": 17.6
+   },
+   "hard": {
+    "t": 8.4
+   }
+  }
+ },
+ "chapter": {
+  "easy": {
+   "finished": 4,
+   "minutes": 3.75,
+   "caught": 0,
+   "again": 0
+  },
+  "medium": {
+   "finished": 4,
+   "minutes": 3.9,
+   "caught": 0,
+   "again": 0
+  },
+  "hard": {
+   "finished": 4,
+   "minutes": 4.71,
+   "caught": 0,
+   "again": 0
+  }
+ }
+}

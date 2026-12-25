@@ -27,7 +27,7 @@ const waves = (R, F, n) => { for (const [k, c] of Object.entries(R.waves[n % R.w
 export function trialChapter(base, R) {
   return { id: base.id, make() {
     const c = base.make(), b = c.beats[R.beat], endless = ENDLESS.includes(R.kind); c.trial = R; c.goals = { why: '', steps: [R.name] };
-    c.beats[R.beat] = { ...b, say: null, goal: 0, exact: true, more: null, foes: R.kind === 'hold' ? R.waves[0] : {}, max: R.max, gap: R.gap || (R.keep ? b.gap : { easy: 1.6, medium: 1.1, hard: .7 }), trig: 400, anew: 1, want: '', music: b.music && b.music !== 'none' ? b.music : 'guardian_encounter',
+    c.beats[R.beat] = { ...b, say: null, goal: 0, exact: true, more: null, on: null, foes: R.kind === 'hold' ? R.waves[0] : {}, max: R.max, gap: R.gap || (R.keep ? b.gap : { easy: 1.6, medium: 1.1, hard: .7 }), trig: 400, anew: 1, want: '', music: b.music && b.music !== 'none' ? b.music : 'guardian_encounter',
       start: (g, t) => { if (R.keep && b.start) b.start(g, t); g.s.queue = []; begin(g, R); },
       each: (g, F, dt) => { const s = g.s, T = s.trial; if (R.keep && b.each) { if (R.kind === 'hold') s.vars.hold.end = R.secs; b.each(g, F, dt); } s.queue = []; if (T.won) return; if (R.kind === 'hold') return watch(g, R, dt); const alive = s.foes.some((f) => !f.gone && !f.hidden); if (!F.list.length && (!alive || endless && s.foes.filter((f) => !f.gone).length < R.max - 1) && (endless || T.wave < R.waves.length)) { waves(R, F, T.wave++); F.next = Math.max(F.next, .6); } F.calm = 0; watch(g, R, dt); },
       bot: (g, h, inp, bot) => (KNOWS[R.kind] && KNOWS[R.kind](g, h, inp, bot, R)) || (R.keep && b.bot ? b.bot(g, h, inp, bot) : false), end: () => {} };

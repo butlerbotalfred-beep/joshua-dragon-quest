@@ -5,6 +5,7 @@ import { sceneOf, lineText } from './chapter.js';
 import { makeFoe } from './foes.js';
 import { groundAt } from './world.js';
 import { setPart } from './parts.js';
+import { shatter } from './combat.js';
 export const secondsOf = (g, id) => { const d = g.durations && g.durations[id]; if (d) return d + .25; const l = lineText(id); return l && l.text ? Math.max(1.3, .55 + l.text.split(/\s+/).length * .34) : 1; };
 
 export function stepBeats(g, dt) {
@@ -35,7 +36,7 @@ const RUN = {
   scene: (g) => !g.s.scene, rest: (g, b, t) => (b.sits ? b.done(g, t) : !g.s.scene),   // a rest with b.sits has no order: people sit about, and the player goes and sits by whom they like
  
   set: (g, b, t) => b.done ? b.done(g, t) : t.t >= (b.s || 5),
-  fight: (g, b, t, dt) => stepFight(g, b, dt), boss: (g, b, t, dt) => { if (b.steps) { hints(g, b, dt, true); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('knot', { n, of: b.steps.length }); } if (g.s.boss) g.s.boss.left = 1 - n / b.steps.length; } return b.done ? b.done(g, t) : t.n === b.steps.length; }, ride: (g, b, t) => b.done(g, t),
+  fight: (g, b, t, dt) => stepFight(g, b, dt), boss: (g, b, t, dt) => { if (b.steps) { hints(g, b, dt, true); const n = b.steps.filter((q) => q.done(g)).length; if (b.helps && n < b.steps.length && t.sent !== n && g.s.beat.t > 3) { t.sent = n; sendHelp(g, b, b.helps[n]); } if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('knot', { n, of: b.steps.length }); } if (g.s.boss) g.s.boss.left = 1 - n / b.steps.length; } return b.done ? b.done(g, t) : t.n === b.steps.length; }, ride: (g, b, t) => b.done(g, t),
 };
 const OPEN = ['open', 'frozen', 'fallen', 'down', 'lit', 'on', 'done', 'roped'];
 export function hints(g, b, dt, even) { const s = g.s, H = s.hint, at = dv(s, 'hintSeconds'); if (g.fighting() && !even || s.scene) return; H.t += dt; if (H.n < 4 && at[H.n] && H.t > at[H.n]) { H.n++; const txt = (b.hints || [])[H.n - 2]; g.ev('hint', { n: H.n, i: b.i, text: H.n === 2 || H.n === 3 ? txt || '' : '', at: b.steps ? stepAt(g, b) : b.part ? g.def.parts[b.part] : null }); s.count.hints++; if (H.n === 4) s.showing = 1; } }
@@ -83,14 +84,22 @@ export function stepScene(g, dt, skip, next, choose = 0, push = 0, angle = null)
 export function say(g, list) { for (const id of list) g.s.queue.push(id); if (g.s.queue.length > 24) g.s.queue.splice(0, g.s.queue.length - 24); }
 function talkStep(g, dt) { const s = g.s; if (s.scene) return; if (s.saying) { s.saying.t += dt; if (s.saying.t < s.saying.len) return; s.saying = null; } if (!s.queue.length || g.fighting() && !(s.fight || s.boss).said) return; const id = s.queue.shift(); s.saying = { id, t: 0, len: secondsOf(g, id) }; s.heard.push(id); g.ev('line', { id, len: s.saying.len }); }
 
+// the Binding looks after its knots: when one has come loose it sends somebody to stand before the next (b.helps, one list for each knot)
+function sendHelp(g, b, list) {
+  if (!list) return; const s = g.s, B = s.boss, l = g.leader(), k = { easy: .6, medium: 1, hard: 1.4 }[s.diff]; let i = 0;
+  for (const [kind, n] of Object.entries(list)) for (let q = Math.round(n * k); q > 0; q--) for (let a = 0; a < 12; a++) {
+    const u = g.rnd('f') * 6.283, r = 4.5 + 4 * g.rnd('f'), o = a < 8 && B && Math.abs(B.y - l.y) < 3 ? B : l, x = o.x + Math.sin(u) * r, z = o.z + Math.cos(u) * r, y = groundAt(g.world, s, x, z, l.y + 1).y;
+    if (Math.abs(y - l.y) > 1.2 || dist({ x, z }, l) < 3 || g.blocked({ x, y: y + .4, z, r: .5, h: 1.4 })) continue; makeFoe(g, kind, { x, y, z, yaw: yawTo(x, z, l.x, l.z) }); i++; break; }
+  if (i) g.ev('helpcomes', { n: i });
+}
 // ---- fights
 // a number, or one number for each difficulty
 const byDiff = (v, s) => (v && typeof v === 'object' ? v[s.diff] : v);
 const BIG = ['giant', 'rider', 'twin', 'choir', 'bellman', 'weaver'];
 export function startFight(g, b) {
-  const s = g.s, at = b.at || g.world.at(b.d + (b.ahead ?? 7)), foes = { ...b.foes }; if (b.more && b.more[s.diff]) for (const [k, n] of Object.entries(b.more[s.diff])) foes[k] = (foes[k] || 0) + n;
-  // small foes come in greater numbers on harder settings; large ones never do
-  if (!b.exact) for (const k in foes) if (!BIG.includes(k)) foes[k] = Math.max(foes[k], Math.round(foes[k] * dv(s, 'foeCount')));
+  const s = g.s, at = b.at || g.world.at(b.d + (b.ahead ?? 7)), own = b.on && b.on[s.diff], foes = { ...(own || b.foes) }; if (!own && b.more && b.more[s.diff]) for (const [k, n] of Object.entries(b.more[s.diff])) foes[k] = (foes[k] || 0) + n;
+  // small foes come in greater numbers on harder settings, large ones never do; a fight that has been measured has its own list for a setting (`on`)
+  if (!b.exact && !own) for (const k in foes) if (!BIG.includes(k)) foes[k] = Math.max(foes[k], Math.round(foes[k] * dv(s, 'foeCount')));
   const list = []; const kinds = Object.keys(foes); let any = true; while (any) { any = false; for (const k of kinds) if (foes[k] > 0) { foes[k]--; list.push(k); any = true; } }
   s.fight = { id: b.id || String(b.i), t: 0, list, arena: { x: at.x, y: groundAt(g.world, s, at.x, at.z, at.y + 2).y, z: at.z, r: b.r || 9 }, dp: 0, dc: 0, combos: 0, caught: 0, tries: (s.fight && s.fight.tries) || 0, want: b.want || '', pit: b.pit || 0, called: 0, next: .4, calm: 0 }; s.stats[s.fight.id] = s.stats[s.fight.id] || { tries: 0 }; g.ev('fight', { id: s.fight.id });
 }
@@ -98,6 +107,10 @@ export function stepFight(g, b, dt) {
   const s = g.s, F = s.fight; if (!F) return true; F.t += dt; F.next -= dt; const alive = s.foes.filter((f) => !f.gone && !f.hidden).length, max = byDiff(b.max, s) ?? { easy: 2, medium: 4, hard: 5 }[s.diff];
   if (F.list.length && alive < max && F.next <= 0) { const k = F.list.shift(), A = F.arena, l = g.leader(), a = b.from !== undefined ? b.from + (g.rnd('f') - .5) : yawTo(l.x, l.z, A.x, A.z) + (g.rnd('f') - .5) * 2.6, r = A.r * (.55 + .4 * g.rnd('f')), x = A.x + Math.sin(a) * r, z = A.z + Math.cos(a) * r; const q = b.place && b.place(g, F.n = (F.n || 0) + 1, k), X = q ? q.x : x, Z = q ? q.z : z; const f = makeFoe(g, k, { x: X, z: Z, y: groundAt(g.world, s, X, Z, A.y + 3).y, yaw: q ? yawTo(X, Z, l.x, l.z) : a + Math.PI }); if (q && q.put) Object.assign(f, q.put); F.next = byDiff(b.gap, s) ?? { easy: 2.2, medium: 1.3, hard: .8 }[s.diff]; }
   if (b.each) b.each(g, F, dt); for (const h of g.heroes) { const A = F.arena, e = dist(h, A), R = A.r + 4; if (e > R && !b.loose) { h.x = A.x + (h.x - A.x) / e * R; h.z = A.z + (h.z - A.z) / e * R; } }
+  // knocked into the ditch beside the arena, with the fight going on above: after a breath they are up again
+  if (!b.loose) for (const h of g.heroes) { const A = F.arena; h.below = h.on && !h.caught && h.y < A.y - 2.6 && !s.foes.some((f) => !f.gone && !f.hidden && Math.abs(f.y - h.y) < 2) ? (h.below || 0) + dt : 0; if (h.below > 1.4) { const x = A.x + (h.x - A.x) * .5, z = A.z + (h.z - A.z) * .5, y = groundAt(g.world, s, x, z, A.y + 1).y; if (Math.abs(y - A.y) < 1.5) { h.below = 0; Object.assign(h, { x, y: y + .05, z, vx: 0, vy: 0, vz: 0, invuln: 1, safe: { x, y, z } }); g.ev('caughtup', { id: h.id }); } } }
+  // the last one, cracked and out of everybody's reach, does not hold for ever
+  if (!F.list.length && alive === 1) { const f = s.foes.find((q) => !q.gone && !q.hidden); if (f && f.cracked && f.cracked.t > 12 && !f.own) shatter(g, f, f.cracked.by, false); }
   if (!F.list.length && !alive) { F.calm += dt; if (F.calm > .8) { const q = s.stats[F.id]; Object.assign(q, { t: Math.round(F.t * 10) / 10, dp: Math.round(F.dp), dc: Math.round(F.dc), combos: F.combos, caught: F.caught, tries: F.tries }); g.ev('fightWon', { id: F.id, ...q }); s.fight = null; s.kindness = 0; for (const h of g.heroes) if (h.caught) { h.caught = 0; h.vigor = T.heroes[h.id].vigor * .6; } return true; } }
   return false;
 }

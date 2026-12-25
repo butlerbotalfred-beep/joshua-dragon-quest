@@ -380,10 +380,15 @@
   "teleportBehind": 16,
   "protectRadius": 4
  },
+ "trial": {
+  "note": "The fifteen Guardian Trials are short and have a rule of their own, so their foes keep lighter numbers than the story.",
+  "medium": { "foeShell": 1.0, "damageTaken": 1.0, "attackGap": 1.6, "vigorBack": 8, "handTime": 0.8, "familyFinish": 1.5, "familyHurt": 0.55, "sameOld": 0 },
+  "hard": { "foeShell": 1.15, "damageTaken": 1.7, "attackGap": 1.0, "vigorBack": 0, "handTime": 1.2, "familyFinish": 1.5, "familyHurt": 0.55, "sameOld": 0 }
+ },
  "difficulty": {
-  "easy": {
+  "easy": { "familyFinish": 1.0, "sameOld": 0, "stoneChip": 0.4, "familyHurt": 0.55,
    "damageTaken": 0.35,
-   "foeShell": 0.8,
+   "foeShell": 1.15,
    "windUp": 1.45,
    "tokens": 1,
    "attackGap": 2.6,
@@ -414,12 +419,12 @@
    "simpleControls": true,
    "foeCount": 1.35
   },
-  "medium": {
-   "damageTaken": 1.0,
-   "foeShell": 1.0,
+  "medium": { "familyFinish": 3, "sameOld": 6, "stoneChip": 0, "familyHurt": 1.2,
+   "damageTaken": 2.4,
+   "foeShell": 1.55,
    "windUp": 1.0,
    "tokens": 2,
-   "attackGap": 1.6,
+   "attackGap": 1.0,
    "foeSpeed": 1.0,
    "sameHeroFinish": "after 3 more hits",
    "crackHeals": 0,
@@ -427,9 +432,9 @@
    "familyThink": 0.5,
    "dodgeSafe": 0.22,
    "perfectWindow": 0.2,
-   "handTime": 0.8,
+   "handTime": 1.0,
    "lastStands": false,
-   "vigorBack": 8,
+   "vigorBack": 3,
    "hintSeconds": [
     35,
     80,
@@ -447,12 +452,12 @@
    "simpleControls": false,
    "foeCount": 1.7
   },
-  "hard": {
-   "damageTaken": 1.7,
-   "foeShell": 1.15,
+  "hard": { "familyFinish": 4.5, "sameOld": 4, "stoneChip": 0, "familyHurt": 1.1,
+   "damageTaken": 2.2,
+   "foeShell": 1.78,
    "windUp": 0.76,
    "tokens": 3,
-   "attackGap": 1.0,
+   "attackGap": 0.75,
    "foeSpeed": 1.1,
    "sameHeroFinish": "heavy only",
    "crackHeals": 0.4,
@@ -460,7 +465,7 @@
    "familyThink": 0.8,
    "dodgeSafe": 0.18,
    "perfectWindow": 0.15,
-   "handTime": 1.2,
+   "handTime": 1.4,
    "lastStands": false,
    "vigorBack": 0,
    "hintSeconds": [
