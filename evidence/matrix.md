@@ -4,31 +4,31 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 
 | Area | pass | fail | stale | blocked | open | all |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Chapters | 212 | 0 | 3 | 0 | 0 | 215 |
+| Chapters | 215 | 0 | 0 | 0 | 0 | 215 |
 | Checkpoints | 159 | 0 | 0 | 0 | 0 | 159 |
 | Playing time | 0 | 1 | 0 | 0 | 53 | 54 |
 | Bugs | 106 | 0 | 0 | 0 | 0 | 106 |
-| Progression | 75 | 0 | 0 | 0 | 5 | 80 |
+| Progression | 80 | 0 | 0 | 0 | 0 | 80 |
 | Players | 60 | 0 | 0 | 0 | 0 | 60 |
 | Pictures | 0 | 109 | 4 | 0 | 0 | 113 |
-| Speed | 0 | 22 | 36 | 0 | 3 | 61 |
-| Sound | 63 | 1 | 1 | 0 | 0 | 65 |
+| Speed | 4 | 22 | 32 | 0 | 3 | 61 |
+| Sound | 64 | 1 | 0 | 0 | 0 | 65 |
 | Puzzles | 100 | 0 | 0 | 0 | 0 | 100 |
-| Fights | 0 | 26 | 124 | 0 | 22 | 172 |
+| Fights | 22 | 26 | 124 | 0 | 0 | 172 |
 | Guardians | 0 | 33 | 42 | 0 | 0 | 75 |
 | Rides | 26 | 0 | 0 | 0 | 0 | 26 |
-| Scenes | 0 | 3 | 43 | 0 | 103 | 149 |
-| Secrets | 3 | 0 | 0 | 0 | 24 | 27 |
+| Scenes | 43 | 0 | 0 | 0 | 106 | 149 |
+| Secrets | 27 | 0 | 0 | 0 | 0 | 27 |
 | Endings | 11 | 0 | 0 | 0 | 0 | 11 |
 | Difficulty | 1 | 0 | 0 | 0 | 0 | 1 |
-| Saves | 0 | 0 | 0 | 0 | 12 | 12 |
+| Saves | 11 | 0 | 0 | 0 | 1 | 12 |
 | Controls | 14 | 0 | 0 | 0 | 3 | 17 |
 | Accessibility | 9 | 1 | 0 | 0 | 3 | 13 |
 | Story | 6 | 0 | 0 | 0 | 0 | 6 |
-| Old faults | 3 | 0 | 0 | 0 | 12 | 15 |
+| Old faults | 15 | 0 | 0 | 0 | 0 | 15 |
 | Limits | 0 | 0 | 3 | 0 | 0 | 3 |
 | People | 0 | 0 | 0 | 0 | 9 | 9 |
-| **All** | 848 | 196 | 256 | 0 | 249 | 1549 |
+| **All** | 973 | 193 | 205 | 0 | 178 | 1549 |
 
 ## Waiting for a person or a device
 
@@ -329,7 +329,6 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `view/5.6/wide` 5.6, wide view: fail, strict reading of December 25, see evidence/art.md; pictures changed since are not read again
 - `view/5.6/play` 5.6, play view: fail, strict reading of December 25, see evidence/art.md; pictures changed since are not read again
 - `weight/5.6` 5.6 stays inside its limits on High and Medium: stale, 106/0.53M 110/0.50M 87/0.30M 91/0.37M
-- `sound/5.6` 5.6: every line, effect and silence as planned: stale
 - `guardian/5.6#0/easy` 5.6: the stair, the beam, easy: fail
 - `guardian/5.6#0/medium` 5.6: the stair, the beam, medium: fail
 - `guardian/5.6#0/hard` 5.6: the stair, the beam, hard: fail
@@ -423,52 +422,6 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `view/s5/wide` s5, wide view: fail, strict reading of December 25, see evidence/art.md; pictures changed since are not read again
 - `view/s5/play` s5, play view: fail, strict reading of December 25, see evidence/art.md; pictures changed since are not read again
 - `weight/s5` s5 stays inside its limits on High and Medium: stale, 160/0.44M 110/0.23M 129/0.33M 92/0.17M
-- `scene/2.4a` 2.4a One very large leaf: fail, skipped is not the same: parts fall0 fall1 fall2
-- `scene/6.1a` 6.1a On the step: fail, 6.1a-01 has no recording
-- `scene/6.7b` 6.7b Late: fail, skipped is not the same: parts wallroot
-- `talk/1.1a` 1.1a Among the sleepers: stale
-- `talk/1.3a` 1.3a The pup: stale
-- `talk/1.4a` 1.4a The flour loft: stale
-- `talk/2.1a` 2.1a Daniel goes up alone: stale
-- `talk/2.2a` 2.2a Staying behind: stale
-- `talk/2.3b` 2.3b The telescope: stale
-- `talk/2.7a` 2.7a Above the clouds: stale
-- `talk/3.2a` 3.2a The clinker child: stale
-- `talk/3.3a` 3.3a Before the guards: stale
-- `talk/3.4b` 3.4b Climbing out: stale
-- `talk/4.1b` 4.1b The shepherd's house: stale
-- `talk/4.2a` 4.2a Vanessa's river: stale
-- `talk/4.4b` 4.4b After the waltz: stale
-- `talk/4.5a` 4.5a Very quiet: stale
-- `talk/5.2a` 5.2a The great lamp: stale
-- `talk/5.5c` 5.5c What it looked like: stale
-- `rest/6.1d` 6.1d The last camp: stale
-- `talk/6.2a` 6.2a Somebody knocked: stale
-- `talk/6.3a` 6.3a What they are dreaming: stale
-- `bark/b.crack` b.crack When a companion cracks something and wants it finished: stale
-- `bark/b.mark` b.mark When a companion leaves a mark: stale
-- `bark/b.reaction` b.reaction When two gifts meet: stale
-- `bark/b.together` b.together Being called for a Together Move: stale
-- `bark/b.caught` b.caught Caught by the Binding: stale
-- `bark/b.coming` b.coming On the way to free somebody: stale
-- `bark/b.thanks` b.thanks Freed: stale
-- `bark/b.danger` b.danger Something is about to happen: stale
-- `bark/b.low` b.low Close to being caught: stale
-- `bark/b.perfect` b.perfect A perfect dodge or block: stale
-- `bark/b.royal` b.royal All Together is ready: stale
-- `bark/b.won` b.won After a fight, one of these, never all: stale
-- `bark/b.follow` b.follow "With me!": stale
-- `bark/b.stay` b.stay Asked to stay: stale
-- `bark/b.found` b.found Near something hidden: stale
-- `bark/b.berry` b.berry Finding gold berries, rarely: stale
-- `bark/b.idle` b.idle Standing about for 25 seconds: stale
-- `bark/b.hint1` b.hint1 First hint in any puzzle, if the chapter has none for the hero nearest: stale
-- `bark/b.fall` b.fall Coming back after a fall: stale
-- `bark/b.speedy` b.speedy Joshua to his dragon: stale
-- `bark/b.ember` b.ember Daniel to his: stale
-- `bark/b.frosty` b.frosty Vanessa to hers: stale
-- `bark/b.samson` b.samson Michael to his: stale
-- `bark/b.hidden` b.hidden The keepsake prompt at camp: stale, nobody ever says it
 - `trial/bear-1` Guardian Trial: Bear 1: stale
 - `trial/bear-2` Guardian Trial: Bear 2: stale
 - `trial/bear-3` Guardian Trial: Bear 3: stale
@@ -485,16 +438,9 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `trial/gargoyle-2` Guardian Trial: Gargoyle 2: stale
 - `trial/gargoyle-3` Guardian Trial: Gargoyle 3: stale
 - `lines/2` recorded lines of group 2 say what is written: fail, read back by a machine, not listened to; under 85%: 2.1p-05 2.3a-04 2.4a-01 2.6p-01
-- `whole/easy` the whole story in one go on easy, saves carried from chapter to chapter: stale
-- `whole/medium` the whole story in one go on medium, saves carried from chapter to chapter: stale
-- `whole/hard` the whole story in one go on hard, saves carried from chapter to chapter: stale
 - `whole/hours` main story, family bot, Medium: fail, 3.6 hours of model time; bots do not look around, and no person has played it
 - `access/spoken` menus and goals spoken: fail
-- `speed/leaks` all 53 chapters in a row, twice: stale
-- `speed/soak` two hours in one sitting: fail
-- `speed/first` first load: stale
-- `speed/stalls` longest pause in play, by what caused it: stale
-- `speed/offline` the network pulled out after loading: stale
+- `speed/first` first load: fail
 - `art/six-people-and` six people and their old models: stale, one strict fresh reader looked at the sheets evidence/frames/people-*.jpg
 - `art/six-dragons-and` six dragons and their old models: stale, one strict fresh reader looked at the sheets evidence/frames/people-*.jpg
 - `art/guardians` guardians: fail, one strict fresh reader looked at the sheets evidence/frames/people-*.jpg

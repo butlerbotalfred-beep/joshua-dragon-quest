@@ -1,8 +1,8 @@
 [
  {
   "evidence": "evidence/soak-old.json",
-  "commit": "c682544",
-  "at": "2026-12-25T15:03:35.703Z",
+  "commit": "639e36a",
+  "at": "2026-12-25T16:15:21.292Z",
   "row": "old/dispose",
   "status": "pass",
   "by": "browser",
