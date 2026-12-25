@@ -327,15 +327,6 @@
   "evidence": "evidence/browser.json",
   "commit": "c682544",
   "at": "2026-12-25T15:25:54.677Z",
-  "row": "browser/5.6",
-  "status": "pass",
-  "by": "browser",
-  "note": ""
- },
- {
-  "evidence": "evidence/browser.json",
-  "commit": "c682544",
-  "at": "2026-12-25T15:25:54.677Z",
   "row": "browser/5.7",
   "status": "pass",
   "by": "browser",
@@ -472,6 +463,15 @@
   "commit": "c682544",
   "at": "2026-12-25T15:38:53.168Z",
   "row": "browser/0",
+  "status": "pass",
+  "by": "browser",
+  "note": ""
+ },
+ {
+  "evidence": "evidence/results/browser.json",
+  "commit": "d103b87",
+  "at": "2026-12-25T15:53:32.264Z",
+  "row": "browser/5.6",
   "status": "pass",
   "by": "browser",
   "note": ""
