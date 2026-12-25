@@ -21,6 +21,7 @@
     "watch": "node tools/watch.mjs",
     "puzzles": "node tools/puzzles.mjs",
     "verdict": "node tools/verdict.mjs",
+    "rides": "node tools/rides.mjs",
     "scenes": "node tools/scenes.mjs",
     "matrix": "node tools/record.mjs"
   }

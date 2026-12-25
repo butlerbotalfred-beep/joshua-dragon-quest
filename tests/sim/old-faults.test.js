@@ -2,7 +2,8 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { Game, ORDER, blank, learnedBefore } from '../../src/sim/sim.js'; import { READY, load } from '../../src/chapters/index.js'; import { chapters } from '../../data/all.js'; import { follows } from '../../src/sim/order.js'; import { F } from '../../src/sim/tune.js';
 import { Saves } from '../../src/core/save.js'; import { newLab, step, as, put, onlyOne, foe } from './help.js';
-const GUARDIANS = ['The Great Bear', 'The Ember Golem', 'The Great Black Dragon'];   // these chapters are called after somebody
+import { Bot } from '../../src/sim/bot.js';
+const GIFT = { speedy: 'gale', ember: 'greatFlame', frosty: 'greatFreeze', samson: 'mightyPush' }, GUARDIANS = ['The Great Bear', 'The Ember Golem', 'The Great Black Dragon'];   // these chapters are called after somebody
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.posix.join(d, e.name)) : [path.posix.join(d, e.name)]));
 const shelf = () => { const m = new Map(); return { m, get: async (k) => m.get(k) ?? null, set: async (k, v) => void m.set(k, v), del: async (k) => void m.delete(k) }; };
@@ -44,4 +45,10 @@ test('icelock: cold does not stop a guardian', async () => {
   for (const id of ['1.7', '2.7', '3.7', '4.7', '5.6'].filter((q) => READY.includes(q))) { const def = await load(id), probe = new Game(def, { diff: 'medium', seed: 1 }), b = probe.def.beats.find((q) => q.k === 'boss'); if (!b) continue;
     const run = (cold) => { const g = new Game(def, { diff: 'medium', seed: 1 }); g.jump(b.i); let seen = 0; for (let i = 0; i < 60 * 40; i++) { for (const h of g.heroes) { h.invuln = 9; h.caught = 0; } if (cold && g.s.boss) for (const f of g.s.foes) if (!f.gone) g.hurt(f, 0, 'frost', 'vanessa', 'chilled'); g.step([{ ...blank(), rt: cold && i % 30 === 0 ? 1 : 0 }]); for (const e of g.take()) if (e.e === 'warn' || e.e === 'telegraph' || e.e === 'bosswarn') seen++; } return seen; };
     const free = run(false), iced = run(true); assert.ok(iced >= free * .5, `${id}: ${iced} warnings under constant cold, ${free} without`); }
+});
+test('hatching: skipping the scene in which one hatches keeps the dragon and the gift, also through a save', async () => {
+  const seen = []; for (const id of READY) { const def = await load(id), eggs = new Game(def, { diff: 'medium', seed: 1 }).def.beats.filter((b) => b.egg && GIFT[b.egg.who]); for (const b of eggs) { const gift = GIFT[b.egg.who]; seen.push(b.egg.who);
+    const run = (skip) => { const g = new Game(def, { diff: 'medium', seed: 1 }), bot = new Bot('family', 1, 0); g.jump(b.i); bot.skips = skip; let n = 0, after = 0; while (!g.s.over && n++ < 60 * 400 && after < 60 * 40 && !g.s.known.includes(gift)) { g.step([bot.think(g)]); if (g.s.beat.i > b.i && !g.s.scene) after++; } return g; };   // the gift is learned a few steps later, at the first thing that needs it
+    const a = run(false), k = run(true); assert.ok(a.s.known.includes(gift), `${id}: watched, but no ${gift}`); assert.ok(k.s.known.includes(gift), `${id}: skipped, and ${gift} is lost`); assert.deepEqual([...k.s.known].sort(), [...a.s.known].sort()); const back = new Game(def, { diff: 'medium', seed: 1, state: k.save() }); assert.ok(back.s.known.includes(gift), `${id}: ${gift} is not in the save`); } }
+  assert.deepEqual(seen.sort(), Object.keys(GIFT).sort());
 });

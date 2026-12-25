@@ -16,6 +16,7 @@ import { stepGuise } from './guise.js';
 import { fit, stepBoons, whistle, landed } from './boons.js';
 import { planOf } from './chapter.js';
 import { stepHelpers } from './firefly.js';
+import { Bot } from './bot.js';
 import { chapters as PLAN } from '../../data/all.js';
 export const DT = T.world.step;
 const ORDER = PLAN.map((c) => c.id);
@@ -83,12 +84,19 @@ export class Game {
   }
   fetchSecond(dt) { const l = this.leader(), b = this.def.beats[this.s.beat.i]; if (b && b.alone) return; for (const p of this.s.players.slice(1)) { const h = this.s.heroes[p.hero]; p.away = !h.caught && Math.hypot(h.x - l.x, h.z - l.z) + Math.abs(h.y - l.y) * 2 > (b && b.wide ? 44 : 24) ? (p.away || 0) + dt : 0; if (p.away > 2.5 && l.on) { if (this.leavePost(p, h, l) || this.leavePost(this.s.players[0], l, h)) { p.away = 0; continue; } let q = this.s.trail[Math.max(0, this.s.trail.length - 4)]; if (!q || Math.hypot(q[0] - l.x, q[2] - l.z) > 12) q = [l.x, l.y, l.z]; p.away = 0; h.x = q[0]; h.y = q[1] + .05; h.z = q[2]; h.vx = h.vy = h.vz = 0; h.act = null; h.safe = { x: q[0], y: q[1], z: q[2] }; this.ev('caughtup', { id: h.id }); } } }
 
+  // a chase on foot, on Easy: whoever lets go of everything is taken by the hand and runs with the others until they press something again
+  byTheHand(inputs, dt) {
+    const s = this.s, b = this.def.beats[s.beat.i], first = inputs[0] || blank(); if (s.diff !== 'easy' || !b || b.k !== 'ride' || s.beat.st !== 'on' || s.mount || s.scene || !b.bot && !s.chase) { this.led = null; return inputs; }
+    const still = inputs.every((i) => !i || !Object.entries(i).some(([k, v]) => (k === 'mx' || k === 'mz' ? Math.abs(v) > .15 : typeof v === 'number' && v))); if (!still) { this.led = null; return inputs; }
+    const L = this.led = this.led || { t: 0, bot: new Bot('child', s.seed, 0) }; L.t += dt; return L.t < 3 ? inputs : [{ ...first, ...L.bot.think(this) }, ...inputs.slice(1)];
+  }
   step(inputs = [], small = []) {
     const s = this.s, dt = DT; s.n++; s.t = s.n * dt; if (s.n % 12 === 0) this.refreshNear(); s.mu = Math.floor(s.t * 2);
     for (const k in s.cdT) if (s.cdT[k] > 0) s.cdT[k] -= dt; if (s.royal > 0) s.royal -= dt; if (s.allCaught > 0) { s.allCaught -= dt; if (s.allCaught <= 0) again(this); }
     // something is being shown: nobody has to do anything until it is over, or until somebody has seen enough
     if (s.watch > 0) { s.watch = inputs.some((i) => i && (i.skip || i.next)) && s.watchT > 1 ? 0 : s.watch - dt; s.watchT += dt; if (s.watch <= 0) { s.watch = 0; this.ev('watched', {}); } inputs = inputs.map(() => blank()); }
     if (this.def.guise && !inputs.length) inputs = [blank()]; if (this.def.hands) inputs = this.def.hands(this, inputs);   // two people may have one pair of hands between them
+    inputs = this.byTheHand(inputs, dt);
     const first = inputs[0] || blank(); stepScene(this, dt, !!first.skip && inputs.slice(0, s.players.length).every((i) => !i || i.skip), inputs.some((i) => i && i.next), (inputs.find((i) => i && i.choose) || first).choose || 0, Math.max(0, ...inputs.map((i) => (i ? Math.hypot(i.mx || 0, i.mz || 0) : 0))), angleOf(inputs));
     const holding = !!(!this.def.guise && first.rb && s.known.includes('holdHands') && this.leader().held.rb > .3 && !this.fighting()); if (holding !== !!s.hold.on) { s.hold.on = holding ? 1 : 0; this.ev('hands', { on: s.hold.on }); }
     s.players.forEach((p, i) => { const inp = inputs[i] || blank(); this.choose(p, inp); });

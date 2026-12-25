@@ -38,6 +38,7 @@ else if (process.argv[1] === file) {
   const ids = process.argv.slice(2).filter((x) => READY.includes(x)), todo = ids.length ? ids : [...READY], all = []; let next = 0;
   await Promise.all(Array.from({ length: Math.min(4, os.cpus().length, todo.length) }, () => new Promise((ok, no) => { const w = new Worker(file, { workerData: 'puzzles' }), more = () => { if (next >= todo.length) { w.terminate(); return ok(); } w.postMessage(todo[next++]); }; w.on('message', (r) => { all.push(...r); more(); }); w.on('error', no); more(); })));
   const bad = all.filter((r) => r.bad.length); for (const r of bad) for (const t of r.bad) console.log(`NO  ${r.id} ${t}`); console.log(`can be walked round, and then the story goes on: ${all.filter((r) => r.round).map((r) => r.id).sort().join(' ')}`); console.log(`${all.length - bad.length} of ${all.length} gates and puzzles are solved out of ${MESSES.length} kinds of mess on three settings and give their hints`);
-  if (!ids.length) record('bots/puzzles', { limit: LIMIT, messes: MESSES, checked: all });
+  const rows = all.filter((r) => r.k === 'puzzle').map((r) => ({ row: `puzzle/${r.id}`, status: r.bad.length ? 'fail' : 'pass', by: 'bot', value: MESSES.length * LEVELS.length, note: r.bad.length ? r.bad.join('; ') : 'by bots; that sight alone or sound alone is enough was not tried by a person' })), past = all.filter((r) => r.bad.some((t) => t.includes('walks past it')));
+  rows.push({ row: 'old/openpath', status: past.length ? 'fail' : 'pass', by: 'bot', value: all.length, note: past.map((r) => r.id).join(' ') }); if (!ids.length) record('bots/puzzles', { limit: LIMIT, messes: MESSES, checked: all }, rows);
   process.exitCode = bad.length ? 1 : 0;
 }

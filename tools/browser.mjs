@@ -1,6 +1,8 @@
 // The game in a real browser, driven by keys, as a person would: title, new game, half a minute of play, save, reload, go on.
 //   npm run browser -- 0              the first one, by way of the menu, or any other
 //   npm run browser -- 1.1 --shots d  also keep the pictures in a folder
+//   npm run browser -- all            every chapter after the other, three at a time, and the results are kept
+//   npm run browser -- again          an old chapter played again from the map: everything won since stays won
 //   npm run browser -- controls       every action and menu with a controller, the keys and fingers (tools/hands.mjs)
 // Software drawing is slow, so most of the half minute is played without drawing every frame. It says nothing about speed.
 import fs from 'node:fs'; import path from 'node:path'; import { open, wait, tap, until } from './page.mjs';
@@ -8,6 +10,25 @@ export * from './page.mjs';
 const main = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
 if (main && process.argv[2] === 'controls') process.exit(await (await import('./hands.mjs')).run(process.argv.slice(3)));
 if (main && process.argv[2] === 'access') process.exit(await (await import('./ease.mjs')).run(process.argv.slice(3)));
+if (main && process.argv[2] === 'all') process.exit(await all());
+if (main && process.argv[2] === 'again') process.exit(await again());
+// each in a browser of its own, so that one that hangs takes nobody with it
+async function all() {
+  const { READY } = await import('../src/chapters/index.js'), { spawn } = await import('node:child_process'), { record } = await import('./record.mjs'), todo = [...READY], got = {};
+  const run = (id) => new Promise((ok) => { let out = ''; const p = spawn('node', [import.meta.filename, id], { stdio: ['ignore', 'pipe', 'pipe'] }), t = setTimeout(() => p.kill(), 420000), add = (d) => { out += d; }; p.stdout.on('data', add); p.stderr.on('data', add); p.on('close', (code) => { clearTimeout(t); ok({ id, ok: code === 0, failed: out.split('\n').filter((l) => l.startsWith('FAILS')).map((l) => l.slice(6)), note: code === null ? 'stopped after seven minutes' : '' }); }); });
+  const one = async () => { while (todo.length) { const id = todo.shift(); let r = await run(id); if (!r.ok) r = { ...await run(id), first: r.failed }; got[id] = r; console.log(`${r.ok ? 'ok ' : 'NO '} ${id}  ${r.failed.join('; ').slice(0, 300)}${r.note}${r.first ? `  (the first time: ${r.first.join('; ').slice(0, 200)})` : ''}`); } }; await Promise.all([one(), one(), one()]);
+  record('browser', { chapters: got }, Object.values(got).map((r) => ({ row: `browser/${r.id}`, status: r.ok ? 'pass' : 'fail', by: 'browser', note: [...r.failed, r.note, r.first ? 'passed at the second try; the first time: ' + r.first.join('; ') : ''].filter(Boolean).join('; ').slice(0, 300) }))); return Object.values(got).every((r) => r.ok) ? 0 : 1;
+}
+async function again() {
+  const { record } = await import('./record.mjs'), T = await open(), { page } = T; let bad = [];
+  try {
+    await page.goto(T.url); await until(page, () => window.app && app.menus.open);
+    const was = await page.evaluate(async () => { const { ORDER } = await import('/src/sim/sim.js'), { taughtBy } = await import('/src/sim/boons.js'); app.slot = 0; const done = ORDER.slice(0, ORDER.indexOf('5.4')), m = { ...app.fresh('medium'), done, chapter: '5.4', checkpoint: 0, state: null, found: { '1.1/berry1': 1, '2.7/stone': 1 }, lessons: taughtBy('5.4', ORDER), story: { endings: ['lanterns'], name: 'Candle' }, worn: { joshua: 'wolfcord' } }; await app.saves.write(0, m); const { data } = await app.saves.read(0); app.me = { ...app.fresh(data.diff), ...data, story: { ...data.story, square: 0 }, again: '1.1' }; app.play('1.1'); return data; });
+    await until(page, () => app.playing, 120); await page.evaluate(async () => { app.draw = false; const { Bot } = await import('/src/sim/bot.js'); const b = new Bot('family', 1, 0); b.skips = true; app.robot = (g) => b.think(g); }); await until(page, () => app.game.s.cp.n > 1, 240); await wait(800); await page.evaluate(() => app.keep('hidden')); await wait(400);
+    const now = await page.evaluate(async () => (await app.saves.read(0)).data), same = (k) => JSON.stringify(now[k]) === JSON.stringify(was[k]); for (const k of Object.keys(was)) if (!['found', 'played', 'n'].includes(k) && !same(k)) bad.push(`${k}: ${JSON.stringify(was[k]).slice(0, 80)} became ${JSON.stringify(now[k]).slice(0, 80)}`); for (const k in was.found) if (!now.found[k]) bad.push(`${k} is no longer found`); console.log(`things found before ${Object.keys(was.found).length}, after ${Object.keys(now.found).length}`);
+  } catch (e) { bad.push(String(e.message).split('\n')[0]); }
+  bad.push(...T.errors.slice(0, 3)); await T.close(); console.log(bad.length ? 'NO  ' + bad.join('; ') : 'ok  a chapter played again changes nothing but what was found'); record('browser-again', { bad }, [{ row: 'old/select', status: bad.length ? 'fail' : 'pass', by: 'browser', note: bad.join('; ') }]); return bad.length ? 1 : 0;
+}
 if (main) {
   const id = process.argv.slice(2).find((a) => /^(\d|s\d)/.test(a)) || '1.1', i = process.argv.indexOf('--shots'), dir = i > 0 ? process.argv[i + 1] : ''; if (dir) fs.mkdirSync(dir, { recursive: true });
   const T = await open(), { page } = T, out = []; const ok = (n, v, note = '') => { out.push([n, !!v, note]); console.log((v ? 'ok    ' : 'FAILS ') + n + (note !== '' ? '  ' + note : '')); }; const shot = async (n) => { if (dir) await page.screenshot({ path: path.join(dir, n + '.png'), timeout: 90000 }); };

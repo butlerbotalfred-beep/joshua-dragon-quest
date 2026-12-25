@@ -1,0 +1,262 @@
+[
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/1.7#6",
+  "status": "pass",
+  "by": "bot",
+  "value": 52,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/2.4#7",
+  "status": "pass",
+  "by": "bot",
+  "value": 126,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/3.2#4",
+  "status": "pass",
+  "by": "bot",
+  "value": 58,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/1.6#1",
+  "status": "fail",
+  "by": "bot",
+  "value": 900,
+  "note": "nobody"
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/1.6#6",
+  "status": "fail",
+  "by": "bot",
+  "value": 900,
+  "note": "nobody"
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/4.35#4",
+  "status": "pass",
+  "by": "bot",
+  "value": 75,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/3.4#2",
+  "status": "pass",
+  "by": "bot",
+  "value": 195,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/4.2#6",
+  "status": "pass",
+  "by": "bot",
+  "value": 114,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/2.7#2",
+  "status": "fail",
+  "by": "bot",
+  "value": 900,
+  "note": "nobody"
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/2.7#6",
+  "status": "pass",
+  "by": "bot",
+  "value": 96,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/4.7#6",
+  "status": "pass",
+  "by": "bot",
+  "value": 97,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/4.5#1",
+  "status": "pass",
+  "by": "bot",
+  "value": 192,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/5.55#2",
+  "status": "pass",
+  "by": "bot",
+  "value": 85,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/6.5#3",
+  "status": "pass",
+  "by": "bot",
+  "value": 40,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/s2#1",
+  "status": "pass",
+  "by": "bot",
+  "value": 97,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/s2#3",
+  "status": "pass",
+  "by": "bot",
+  "value": 128,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/s2#5",
+  "status": "pass",
+  "by": "bot",
+  "value": 91,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/s3#2",
+  "status": "pass",
+  "by": "bot",
+  "value": 88,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/s3#4",
+  "status": "pass",
+  "by": "bot",
+  "value": 96,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/6.3#1",
+  "status": "pass",
+  "by": "bot",
+  "value": 108,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/6.3#5",
+  "status": "pass",
+  "by": "bot",
+  "value": 67,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/s5#4",
+  "status": "pass",
+  "by": "bot",
+  "value": 65,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/6.8#1",
+  "status": "pass",
+  "by": "bot",
+  "value": 108,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/6.8#2",
+  "status": "pass",
+  "by": "bot",
+  "value": 68,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/6.8#3",
+  "status": "pass",
+  "by": "bot",
+  "value": 137,
+  "note": ""
+ },
+ {
+  "evidence": "evidence/bots/rides.json",
+  "commit": "d419510",
+  "at": "2026-12-25T06:09:34.136Z",
+  "row": "ride/5.7#6",
+  "status": "pass",
+  "by": "bot",
+  "value": 75,
+  "note": ""
+ }
+]

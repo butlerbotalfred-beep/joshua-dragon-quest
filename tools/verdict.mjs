@@ -14,7 +14,7 @@ const TESTS = {
   ...Object.fromEntries(['bear', 'old-vine', 'golem', 'yeti', 'gargoyle'].map((g) => [`lesson/${g}`, ['every lesson and every keepsake', 'the choice is kept in a save']])),
   ...Object.fromEntries((keepsakes.keepsakes || keepsakes).map((k) => [`keepsake/${k.id}`, ['every lesson and every keepsake', 'one keepsake each']])),
   'save/closings': ['1,000 random closings'], 'save/full': ['a full or blocked place'], 'save/blocked': ['a full or blocked place'], 'save/damaged': ['one changed byte', 'all copies damaged'], 'save/older': ['version 0 is brought forward', 'unguarded'], 'save/newer': ['version 0 is brought forward', 'silent'], 'save/tabs': ['two tabs'], 'save/file': ['to a file and back'], 'save/slots': ['three kept, slots apart'], 'save/old': ["the old games' saves"], 'save/mac': ['the copy on the Mac'],
-  ...Object.fromEntries(['hardcoded', 'unguarded', 'silent', 'rescue', 'waiting', 'goalless', 'sameness', 'reload', 'cdn', 'pushes', 'icelock'].map((k) => [`old/${k}`, [`${k}:`]])),
+  ...Object.fromEntries(['hardcoded', 'unguarded', 'silent', 'rescue', 'waiting', 'goalless', 'sameness', 'reload', 'cdn', 'hatching', 'pushes', 'icelock'].map((k) => [`old/${k}`, [`${k}:`]])),
 };
 const dir = path.join(root, 'tests/sim'), files = fs.readdirSync(dir).filter((f) => f.endsWith('.test.js')).map((f) => path.join(dir, f));
 const run = spawnSync('node', ['--test', '--test-reporter=tap', `--test-concurrency=${os.cpus().length}`, ...files], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 }), seen = {};
