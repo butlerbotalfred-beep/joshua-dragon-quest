@@ -92,7 +92,12 @@ async function menus(T, H, ok) {
 }
 // buttons are changed the way a player does it: settings, the line, the new button
 async function changed(T, H, ok) {
-  const { page, dev } = { page: T.page, dev: H.dev }; if (dev === 'touch') { ok('touch/changed-buttons', null, 'the buttons on the screen cannot be moved yet'); return; }
+  const { page, dev } = { page: T.page, dev: H.dev }; if (dev === 'touch') {
+    await page.evaluate(() => { app.menus.clear(); app.playing = true; app.pause(); app.arrange(); }); await wait(300); const from = await H.middle('.touch button[data-k=x]'), to = [from[0] - 270, from[1] - 210]; 
+    await H.finger('touchStart', from); for (let i = 1; i <= 6; i++) { await H.finger('touchMove', [from[0] - 45 * i, from[1] - 35 * i]); await wait(40); } await H.finger('touchEnd'); await wait(100); const at = await H.middle('.touch button[data-k=x]'), done = await H.middle('.touch .bar i'); await H.finger('touchStart', done); await wait(60); await H.finger('touchEnd'); await wait(200); await page.evaluate(() => app.resume()); await wait(400);
+    const press = async (p) => { await fresh(page); await H.finger('touchStart', p); await wait(130); await H.finger('touchEnd'); return !!(await seen(page)).got.x; }, a = await press(to), kept = await page.evaluate(() => !!(JSON.parse(localStorage.getItem('rdr-longform-v1:settings')).binds.touch || {}).x), corner = await press([from[0], from[1]]); await page.evaluate(() => { app.set.binds = { ...app.set.binds, touch: null }; app.touch.place(); });
+    ok('touch/changed-buttons', a && !corner && kept && Math.hypot(at[0] - to[0], at[1] - to[1]) < 4, `strike dragged by 270 and 210 points: there ${a}, at the old place ${corner}, kept ${kept}`); return;
+  }
   const to = dev === 'pad' ? 10 : 'KeyB'; await page.evaluate((d) => { app.menus.clear(); app.playing = true; app.pause(); app.binds(d); const i = app.menus.top.els.findIndex((e) => /^Strike/.test(e.textContent)); app.menus.go(app.menus.top, i, true); }, dev); await wait(200); await H.press('a', 80); await wait(600); await H.press('x', 160, to); await wait(400);
   const set = await page.evaluate((d) => app.set.binds[d], dev); await page.evaluate(() => app.resume()); await wait(400); await fresh(page); await H.press('x', 130, to); const a = await seen(page); await fresh(page); await H.press('x', 130); const b = await seen(page); await page.evaluate((d) => { app.set.binds[d] = null; }, dev);
   ok(`${NAME[dev]}/changed-buttons`, !!a.got.x && !b.got.x, `${JSON.stringify(set)}, new ${!!a.got.x}, old ${!!b.got.x}`);

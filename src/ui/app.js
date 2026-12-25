@@ -81,7 +81,8 @@ export class App {
   }
   settings() { const P = pages(this.set, this); return this.menus.push({ title: 'Settings', cls: this.playing ? 'over' : 'mid', bg: this.playing ? '' : 'assets/ui/title.webp', list: 'list wide', tabs: P.map((p) => p.name), items: app_items(this), closed: () => this.savePrefs() }); }
   savePrefs() { if (this.ls) saveSettings(this.ls, this.set); }
-  changed(k) { if (k === 'second') [this.set.binds, this.set.other] = [this.set.other, this.set.binds]; this.hud.apply(); this.sound.levels(); if (this.view) this.view.screen.comfort(this.set); if (k === 'diff' && this.me) this.me.diff = this.game.s.diff; this.savePrefs(); }
+  changed(k) { if (k === 'second') [this.set.binds, this.set.other] = [this.set.other, this.set.binds]; this.hud.apply(); this.touch.place(); this.sound.levels(); if (this.view) this.view.screen.comfort(this.set); if (k === 'diff' && this.me) this.me.diff = this.game.s.diff; this.savePrefs(); }
+  arrange() { const r = this.menus.root; r.classList.add('aside'); this.touch.arrange(() => { r.classList.remove('aside'); this.savePrefs(); }); }
   binds(dev) { this.menus.push({ title: dev === 'pad' ? 'Controller buttons' : 'Keys', cls: this.playing ? 'over' : 'mid', bg: this.playing ? '' : 'assets/ui/title.webp', list: 'list wide', items: () => bindItems(this.set, dev, this.input, this) }); }
   catchBind(dev, act) { this.catching = { dev, act, t: .35 }; this.menus.noteOnly = true; const n = this.menus.top.noteE; if (n) n.textContent = 'Now press the new button …'; }
   grown() { return grown(this); }

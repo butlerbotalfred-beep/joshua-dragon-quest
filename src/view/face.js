@@ -57,11 +57,11 @@ export class Face {
     for (const l of body.lod) for (const o of l) if (o.material === body.mats[0]) o.material = mat;
   }
   feel(o) { Object.assign(this.mood, o); }
-  // jaw 0 to 1; look: a point in the world, or nothing
+  // jaw 0 to 1 (the skin around these painted lips stretches well only a good half of the way, so the widest is held back); look: a point in the world, or nothing
   update(dt, { jaw = 0, look = null } = {}) {
     if (!this.on) return; this.t += dt; const U = this.u, k = Math.min(1, dt * 22); this.jaw += (jaw - this.jaw) * k; if (this.t > this.next) { this.blink = 1; this.t = 0; this.next = (Math.random() < .14 ? .28 : 2 + Math.random() * 4) * (1 - .3 * this.mood.tired); if (!look) this.want = Math.random() < .6 ? [0, 0] : [(Math.random() - .5) * 1.2, (Math.random() - .5) * .5]; } if (this.blink > 0) this.blink = Math.max(0, this.blink - dt * 6.5);
     if (look) { this.head.updateWorldMatrix(true, false); A.setFromMatrixPosition(this.head.matrixWorld); B.copy(look).sub(A); M.extractRotation(this.head.matrixWorld).multiply(R0.extractRotation(this.rest || (this.rest = restWorld(this.b.m, 'Head'))).invert()).invert(); B.applyMatrix4(M).normalize(); this.want = [THREE.MathUtils.clamp(B.x * 1.7, -1, 1), THREE.MathUtils.clamp(B.y * 1.8, -1, 1)]; if (B.z < .1) this.want = [0, 0]; }
-    const e = Math.min(1, dt * 26); this.g[0] += (this.want[0] - this.g[0]) * e; this.g[1] += (this.want[1] - this.g[1]) * e; for (const n of ['smile', 'brow']) this.now[n] += (this.mood[n] - this.now[n]) * Math.min(1, dt * 5); const b = this.blink > 0 ? Math.sin(Math.min(1, this.blink) * Math.PI) ** .7 : 0; U.fLook.value.set(this.g[0], this.g[1], Math.min(1, Math.max(b, this.mood.tired * .45 - this.mood.wide * .2 + this.now.smile * .12)), 0); U.fMove.value.set(this.jaw, this.now.brow + this.jaw * .25, this.now.smile, .5 + .5 * Math.sin(this.t * 7) * this.jaw);
+    const e = Math.min(1, dt * 26); this.g[0] += (this.want[0] - this.g[0]) * e; this.g[1] += (this.want[1] - this.g[1]) * e; for (const n of ['smile', 'brow']) this.now[n] += (this.mood[n] - this.now[n]) * Math.min(1, dt * 5); const b = this.blink > 0 ? Math.sin(Math.min(1, this.blink) * Math.PI) ** .7 : 0; U.fLook.value.set(this.g[0], this.g[1], Math.min(1, Math.max(b, this.mood.tired * .45 - this.mood.wide * .2 + this.now.smile * .12)), 0); U.fMove.value.set(this.jaw * (1 - .4 * this.jaw), this.now.brow + this.jaw * .25, this.now.smile, .5 + .5 * Math.sin(this.t * 7) * this.jaw);
   }
 }
 const A = new THREE.Vector3(), B = new THREE.Vector3(), M = new THREE.Matrix4(), R0 = new THREE.Matrix4();

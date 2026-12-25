@@ -1,10 +1,10 @@
 [
  {
   "evidence": "evidence/soak-old.json",
-  "commit": "745c1de",
-  "at": "2026-12-25T05:24:40.996Z",
+  "commit": "413dbff",
+  "at": "2026-12-25T07:41:48.681Z",
   "row": "old/dispose",
-  "status": "fail",
+  "status": "pass",
   "by": "browser",
   "value": "106 chapters"
  }

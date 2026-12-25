@@ -55,3 +55,19 @@ Still open:
 - **Something the Look line names is missing or too small:** dunes and geysers (3.2), the lake (3.6-wide), mirrors (5.2-play), gears (5.3-play), the causeway (5.7-wide), autumn (s1-wide), the Button (s2-wide), the clinker (s3-wide), the hatchlings (s5-wide), the source of the beam (4.4), the Bear (1.7-wide, only his head in the mist).
 - **Repeated shapes:** towers, blocks, mushrooms, huts, copied soldiers.
 - **Light:** flat in 0; an orange outline that looks pasted on in 6.3; a figure cut off in 6.6; the Long Watch's legs in the battlement in 5.6-play.
+
+## Everybody who moves, reading of 413dbff
+
+Sheets made with `npm run people`: `evidence/frames/people-*.jpg`, plain light, plain wall. One fresh strict reader.
+
+| Sheet | Verdict | What is wrong, worst first |
+|---|---|---|
+| Six people, next to their old models | passes | flat collars from behind; stains on Renee's apron look like dirt |
+| Six dragons, next to their old models | passes | Samson's brow is heavy; Frosty's wings are thin; the big dragon's wing root overlaps her body |
+| Every movement of the four heroes | passes | coats and crossed legs run together when sitting |
+| Guardians and foes | **fails** | the Gargoyle's wings run through his arms and into his body; the wolf's legs are thin and stiff |
+| Faces, speaking | **fails** | a mouth that is wide open has no lips (Renee, the Keeper, Vanessa); closed and half open mouths are accepted |
+| Capes in wind | **fails** | too few folds: Daniel's is a stiff board, Joshua's hardly moves; Vanessa's cuts through her coat when she runs |
+| Pair moves | **fails** | the flash hides the first moment; hands do not visibly meet; one sees two people side by side rather than one act |
+
+Found while the sheets were made, and repaired: everybody bowed deeply every four seconds while standing. Small turns for breathing were added to bones the movement did not write again, so they piled up. The pictures read in the first two readings were taken with that fault.
