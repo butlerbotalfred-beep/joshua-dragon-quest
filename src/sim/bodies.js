@@ -34,8 +34,8 @@ export function rescueFall(g, h) { const tr = g.s.trail, own = g.isPlayer(h.id) 
 // how far below the road somebody stands, measured against the lowest piece of it near by
 const below = (g, h) => { let y = 1e9; for (let d = g.s.prog - 24; d <= g.s.prog + 24; d += 4) y = Math.min(y, g.world.at(Math.max(0, Math.min(g.world.length, d))).y); return y - h.y; };
 export function noteSafe(g, h, dt) {
-  // at the bottom of a hole one can climb down into bit by bit but not out of: after a while the way back up
-  if (h.on && g.isPlayer(h.id) && !g.s.scene && !g.fighting() && !h.caught) { h.deepT = (h.deepT || 0) + dt; if (h.deepT > 1) { h.deepT = 0; h.deep = below(g, h) > DEEP ? (h.deep || 0) + 1 : 0; if (h.deep > 5) { const q = roadBack(g, h); h.deep = 0; if (q) { h.safe = q; rescueFall(g, h); return; } } } }
+  // at the bottom of a hole one can climb down into bit by bit but not out of: after a while the way back up. In a fight only from far down: a stair with a guardian over it is a fight too
+  if (h.on && g.isPlayer(h.id) && !g.s.scene && !h.caught) { h.deepT = (h.deepT || 0) + dt; if (h.deepT > 1) { h.deepT = 0; h.deep = below(g, h) > (g.fighting() ? DEEP + 6 : DEEP) ? (h.deep || 0) + 1 : 0; if (h.deep > 5) { const q = roadBack(g, h); h.deep = 0; if (q) { h.safe = q; rescueFall(g, h); return; } } } }
   if (h.on && h.wet < .35 && !h.run) { h.safeT = (h.safeT || 0) + dt; if (h.safeT > .35) { h.safeT = 0; const e = 1.1; let ok = !(groundAt(g.world, g.s, h.x, h.z, h.y + .3).solid || h).brittle; for (const [a, c] of [[e, 0], [-e, 0], [0, e], [0, -e]]) { const q = groundAt(g.world, g.s, h.x + a, h.z + c, h.y + .4); if (h.y - q.y > 1.4 || waterAt(g.world, g.s, h.x + a, h.z + c) > q.y + .4) { ok = false; break; } } if (ok && !h.onSolid && h.y > g.world.voidY + 2) h.safe = { x: h.x, y: h.y, z: h.z }; } }
   if (h.wet > .75 && !h.run) { g.ev('splash', { id: h.id, x: h.x, y: h.y, z: h.z }); rescueFall(g, h); }
   else if (h.y < h.safe.y - g.world.fall || h.y < g.world.voidY) rescueFall(g, h);

@@ -4,22 +4,22 @@ Branch `claude/project-thread-10fwxi`, started from `build/claude` at `9cb4ea8`.
 
 ## Now
 
-Every chapter of the plan can be played from beginning to end, is drawn, voiced and sounded: 48 chapters, 5 side adventures, the opening film and the names at the end. The three rounds of Milestone 10 (balance, beauty, speed) have begun with balance.
+Every chapter of the plan can be played from beginning to end, is drawn, voiced and sounded: 48 chapters, 5 side adventures, the opening film and the names at the end. The three rounds of Milestone 10 (balance, beauty, speed) have been gone through once; what is still open is in `REPORT.md`.
 
 | Place | Playable | Drawn | Heard | Judged by a fresh reader |
 |---|---|---|---|---|
 | 1 Whispering Woods, with the prologue | yes | yes | yes | read twice, corrected since |
 | 2 Canopy | yes | yes | yes | read twice, corrected since |
-| 3 Caverns, 4 Frost Peaks, 5 Craglands | yes | yes | yes | read once, corrected since |
-| 6 Beneath, 7 the festival, side adventures | yes | yes | yes | not yet |
+| 3 Caverns, 4 Frost Peaks, 5 Craglands | yes | yes | yes | read twice, corrected since |
+| 6 Beneath, 7 the festival, side adventures | yes | yes | yes | read twice, corrected since |
 
-Strict readers have passed 12 of 78 views so far. "Playable" means that bots finish it on Easy, Medium and Hard. **No person has played any of it, and nobody has listened to the sound.**
+In the last strict reading 1 of 106 views passed, and 3 of the 7 sheets of figures (`evidence/art.md`). Most faults named there have been repaired since, and the repaired views have not been read again. "Playable" means that bots finish it on Easy, Medium and Hard. **No person has played any of it, and nobody has listened to the sound.**
 
 Around the chapters: the map with side adventures and fifteen Guardian Trials, 40 lessons, 24 keepsakes, 18 story stones as shadow plays, the album, the boys' crayon map, 47 recaps after a day away, one page for grown-ups, all accessibility switches, the Little Helper (a firefly for a small player), and up to four players who join by controller, touch or keyboard.
 
 ## Checked
 
-- Rule tests: 210 of 210 at `8c77952`.
+- Every check with its commit is a line in `evidence/matrix.md`; the summary is in `REPORT.md`.
 - Two bots together: every chapter on all three settings; 156 of 159 runs finished at the first try, the other three after repairs (`7dcbbb3`).
 - Balance: `evidence/balance/<chapter>.json`, made by `npm run balance`. Trials: 15 of 15.
 - Mac Studio (M4 Max) at `2135379`: Chrome 52.9, 59.2, 59.3 and 53.2 frames a second in the four test scenes; Safari 51.4, 59.2, 59.2 and 58.4 the second time round. Freezes up to 1.0 s in Chrome and 19.5 s in Safari's first fight. A warm-up has been added since and has not been measured there.
@@ -81,6 +81,11 @@ Around the chapters: the map with side adventures and fifteen Guardian Trials, 4
 - On Easy the plan wants every ride to arrive even if nobody presses anything. The three chases on foot (1.6, 2.7) did not: now whoever lets go for three seconds is taken by the hand and runs with the others.
 - The bookmarks for 7.1 photographed the dark hall of the last scene. The game itself was right.
 
+- In 2.2 the picture was lost for good when Michael's grip on the bridge slipped: an event of the same name moves the whole world in 3.7. No bot in the rules could notice. Since then `npm run whole` plays every chapter from end to end in the real page, fumbles on purpose, and watches the eye, the heroes, the sound and every error (`f090844`).
+- Everybody who stood still bowed deeply every four seconds, in the whole game: small movements piled up on bones that the clip does not write (`413dbff`).
+- In 7.1 the Keeper sat half inside the doorstep. In 3.5 on Hard whoever was thrown over the Giant could land outside the hall.
+- "Finishable with a stick and two buttons on Easy" was not true. Now it is: held long enough, X lets the family help with whatever needs another button (`npm run bots -- all --simple`).
+- Two sounds were asked for with a number that is none, which stopped the page's step (s1). `npm run sounds` now plays all chapters against a desk that refuses such things.
 - From `166b0d3` to `ee6d6e6` the difficulty settings that are words or lists arrived as "not a number": the pair rule and the hints did not work on any setting. A test now compares every value.
 - In 5.7 the fight round the last egg could go round in circles on Hard: the walls took back more warmth than four people could give. In 2.5 and 5.7 the weavers mended without end; their thread wears thin now. In 2.5 the moving hedges stopped wherever they were and could stand in the way.
 - In 4.6 the game stopped when Joshua was still on the Yeti's back as the bell fell.

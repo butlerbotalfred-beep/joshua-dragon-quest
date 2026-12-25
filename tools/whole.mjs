@@ -14,7 +14,7 @@ async function part() {
           const inp = () => [{ mx: 0, my: 0, lx: 0, ly: 0, a: 0, b: 0, x: 0, y: 0, menu: {} }], fine = (v) => Number.isFinite(v.x + v.y + v.z); try { for (let n = 0; n < 900 && app.playing && !app.menus.open; n++) {
             app.tick(1 / 30, inp()); const s = app.game.s, at = `${s.t.toFixed(0)} s, part ${s.beat && s.beat.i}`; if (!fine(app.view.cam3.position)) { odd.push('the eye is nowhere at ' + at); break; } for (const h of Object.values(s.heroes)) if (!fine(h) || !fine(app.view.heroes[h.id].b.root.position)) { odd.push(h.id + ' is nowhere at ' + at); break; }
             if (odd.length) break; if (n % 60 === 0) await new Promise((q) => setTimeout(q)); } } catch (e) { odd.push(String(e.stack).split('\n').slice(0, 3).map((l) => l.trim().replace(/http:.*?src/, 'src')).join(' < ')); }
-          return { odd, over: !!app.game.s.over || !app.playing, t: app.game.s.t, beat: app.game.s.beat && app.game.s.beat.i, menu: app.menus.open && app.menus.top.title };
+          return { odd, over: !!app.game.s.over || !app.playing, t: app.game.s.t, beat: app.game.s.beat && app.game.s.beat.i, menu: app.menus.open };
         }); if (r.odd.length || r.over) break; if (r.menu) await p.evaluate(() => app.resume());
       }
       r.odd.push(...new Set(T.errors.filter((e) => !/404/.test(e)).map((e) => e.slice(0, 200)))); if (!r.over && !r.odd.length) r.odd.push(`not at its end after ${(r.t / 60).toFixed(0)} minutes, part ${r.beat}`);
