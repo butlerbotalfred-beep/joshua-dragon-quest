@@ -1,7 +1,7 @@
 // One bot through one chapter, without pictures. Used by bots, balance and the tests.
 import { Game, ORDER } from '../src/sim/sim.js'; import { Bot } from '../src/sim/bot.js'; import { load } from '../src/chapters/index.js'; import { taughtBy } from '../src/sim/boons.js'; import { company } from './company.mjs';
 // which events say that somebody used something they had learned
-const USES = { gift: 1, dragon: 1, together: 1, lift: 'lift', slam: 'slam', royal: 'allTogether' };
+const USES = { gift: 1, dragon: 1, together: 1, lift: 'lift', slam: 'slam', allTogether: 'allTogether' };
 export async function play(id, { bot = 'family', diff = 'medium', seed = 1, limit = 2400, players = 1, reload = false, state = null, from = 0, on = null, nonsense = 0, how = '', lessons = taughtBy(id, ORDER) } = {}) {
   const ch = await load(id); let g = new Game(ch, { diff, seed, players, state, lessons }); if (from) g.jump(from); const bots = Array.from({ length: players }, (_, i) => new Bot(bot, seed, i)); let mess = nonsense ? 600 : 0; const t0 = performance.now(), log = { cps: [], ev: {}, uses: {}, errors: [], heard: 0, reloads: 0 }; let last = 0, lastBeat = -1, gap = 0, lastCp = 0;
   while (!g.s.over && g.s.t < limit) { if (mess && g.s.t > mess) { mess = 0; last = g.s.t; log.left = g.s.beat.i; bots.forEach((b, i) => { bots[i] = new Bot('family', seed, i); }); }   // after ten minutes of nonsense somebody sensible must still be able to finish
