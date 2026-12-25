@@ -5,6 +5,7 @@ import { load, READY } from '../chapters/index.js';
 import { planOf, lineText } from '../sim/chapter.js';
 import { lines as LINES } from '../../data/all.js';
 import { Saves, localStore, idbStore, Tab, oldGame } from '../core/save.js';
+import { Copy } from '../core/copy.js';
 import { loadSettings, saveSettings } from '../core/settings.js';
 import { Input, toWorld } from '../core/input.js';
 import { View } from '../view/view.js';
@@ -42,8 +43,9 @@ export class App {
   }
   async start(id) {
     this.album = await Album.open();
+    this.copy = new Copy(async (f) => { const r = await fetch('copy/' + f, { cache: 'no-store' }); if (!r.ok) throw new Error('no'); return r.text(); }, async (f, t) => { const r = await fetch('copy/' + f, { method: 'POST', body: t }); if (!r.ok) throw new Error('no'); });
     this.saves = new Saves([await idbStore(), localStore()].filter(Boolean)); if (this.tab) { if (this.tab.other()) this.saves.readonly = true; else { this.tab.beat(); setInterval(() => { if (!this.saves.readonly) this.tab.beat(); }, 1500); } } requestAnimationFrame(this.frame);
-    if (id) { this.me = this.fresh('medium'); return this.play(id); } this.title();
+    if (id) { this.me = this.fresh('medium'); return this.play(id); } if (this.set.macCopy && !this.timed && !this.saves.readonly) await this.copy.bring(this.saves); this.title();
   }
   fresh(diff) { return { made: Date.now(), played: 0, diff, sliders: {}, found: {}, lessons: {}, worn: {}, told: [], endings: [], done: [], best: {} }; }
   size() { if (this.view) this.view.screen.size(innerWidth, innerHeight); }
@@ -114,7 +116,7 @@ export class App {
   keep(why) {
     const g = this.game, m = this.me; if (!g || !m || g.def.trial || !this.playing && why !== 'end') return Promise.resolve(); m.found = { ...m.found, ...g.s.found }; if (/^s/.test(g.def.id) && m.again) { return this.aside(why); } Object.assign(m, { story: g.s.story, lessons: g.s.lessons, worn: g.s.worn, sliders: g.s.sliders, diff: this.passed || g.s.diff }); if (m.again) { return this.saves.read(this.slot).then((r) => r.data && this.saves.write(this.slot, { ...r.data, found: { ...r.data.found, ...m.found } })); }
     const state = why === 'end' ? null : why === 'checkpoint' || !this.cp ? (this.cp = g.save()) : this.cp; if (why === 'checkpoint') this.hud.saving(); const d = { ...m, chapter: why === 'end' ? this.next || g.def.id : g.def.id, checkpoint: g.s.cp.n, state, settings: { difficulty: m.diff, sliders: m.sliders, players: g.s.players.length } }; delete d.again;
-    return this.saves.write(this.slot, d).then((r) => { if (!r.ok && !this.told) { this.told = 1; this.hud.toast('<b>This browser will not keep saves. A save file can be made from the pause menu.</b>', 8); } return r; });
+    return this.saves.write(this.slot, d).then((r) => { if (r.ok && this.set.macCopy && !this.timed) this.copy.send({ ...d, slot: this.slot, n: r.n }); if (!r.ok && !this.told) { this.told = 1; this.hud.toast('<b>This browser will not keep saves. A save file can be made from the pause menu.</b>', 8); } return r; });
   }
   // a side adventure leaves the big one where it is, and one small thing in it
   aside(why) {

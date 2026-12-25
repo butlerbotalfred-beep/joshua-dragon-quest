@@ -4,11 +4,11 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 
 | Area | pass | fail | stale | blocked | open | all |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Chapters | 0 | 0 | 108 | 0 | 107 | 215 |
-| Checkpoints | 0 | 0 | 0 | 0 | 159 | 159 |
-| Playing time | 0 | 0 | 0 | 0 | 54 | 54 |
-| Bugs | 0 | 0 | 1 | 0 | 105 | 106 |
-| Progression | 0 | 0 | 0 | 0 | 80 | 80 |
+| Chapters | 0 | 0 | 215 | 0 | 0 | 215 |
+| Checkpoints | 0 | 0 | 159 | 0 | 0 | 159 |
+| Playing time | 0 | 1 | 0 | 0 | 53 | 54 |
+| Bugs | 0 | 0 | 53 | 0 | 53 | 106 |
+| Progression | 0 | 0 | 22 | 0 | 58 | 80 |
 | Players | 0 | 0 | 60 | 0 | 0 | 60 |
 | Pictures | 0 | 0 | 0 | 0 | 113 | 113 |
 | Speed | 0 | 0 | 0 | 0 | 61 | 61 |
@@ -17,10 +17,10 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 | Fights | 0 | 18 | 132 | 0 | 22 | 172 |
 | Guardians | 0 | 33 | 42 | 0 | 0 | 75 |
 | Rides | 0 | 0 | 0 | 0 | 26 | 26 |
-| Scenes | 0 | 0 | 0 | 0 | 149 | 149 |
-| Secrets | 0 | 0 | 0 | 0 | 27 | 27 |
-| Endings | 0 | 0 | 0 | 0 | 11 | 11 |
-| Difficulty | 0 | 0 | 0 | 0 | 1 | 1 |
+| Scenes | 0 | 7 | 39 | 0 | 103 | 149 |
+| Secrets | 0 | 0 | 3 | 0 | 24 | 27 |
+| Endings | 0 | 0 | 11 | 0 | 0 | 11 |
+| Difficulty | 0 | 0 | 1 | 0 | 0 | 1 |
 | Saves | 0 | 0 | 0 | 0 | 12 | 12 |
 | Controls | 0 | 0 | 0 | 0 | 17 | 17 |
 | Accessibility | 0 | 0 | 0 | 0 | 13 | 13 |
@@ -28,7 +28,7 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 | Old faults | 0 | 0 | 0 | 0 | 15 | 15 |
 | Limits | 0 | 0 | 0 | 0 | 3 | 3 |
 | People | 0 | 0 | 0 | 0 | 9 | 9 |
-| **All** | 0 | 51 | 343 | 0 | 1155 | 1549 |
+| **All** | 0 | 59 | 737 | 0 | 753 | 1549 |
 
 ## Waiting for a person or a device
 
@@ -54,16 +54,23 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 ## Failing, blocked or stale
 
 - `finish/0/easy` 0 The Last Basket can be finished on easy: stale
+- `lanterns/0/easy` every checkpoint of 0 (7) saves, closes, loads and goes on, easy: stale
 - `finish/0/medium` 0 The Last Basket can be finished on medium: stale
+- `lanterns/0/medium` every checkpoint of 0 (7) saves, closes, loads and goes on, medium: stale
 - `finish/0/hard` 0 The Last Basket can be finished on hard: stale
+- `lanterns/0/hard` every checkpoint of 0 (7) saves, closes, loads and goes on, hard: stale
 - `beats/0` all 10 beats of 0 happen, and nothing that is not in the plan: stale
+- `nuisance/0` ten minutes of nonsense in 0: stale
 - `two/0` 0 with two players, one joining and leaving: stale
 - `fight/0F1/easy` 0F1: nobody breaks it alone, easy: stale
 - `fight/0F1/medium` 0F1: nobody breaks it alone, medium: stale
 - `fight/0F1/hard` 0F1: nobody breaks it alone, hard: stale
 - `finish/1.1/easy` 1.1 The Quiet Road can be finished on easy: stale
+- `lanterns/1.1/easy` every checkpoint of 1.1 (6) saves, closes, loads and goes on, easy: stale
 - `finish/1.1/medium` 1.1 The Quiet Road can be finished on medium: stale
+- `lanterns/1.1/medium` every checkpoint of 1.1 (6) saves, closes, loads and goes on, medium: stale
 - `finish/1.1/hard` 1.1 The Quiet Road can be finished on hard: stale
+- `lanterns/1.1/hard` every checkpoint of 1.1 (6) saves, closes, loads and goes on, hard: stale
 - `beats/1.1` all 14 beats of 1.1 happen, and nothing that is not in the plan: stale
 - `nuisance/1.1` ten minutes of nonsense in 1.1: stale
 - `two/1.1` 1.1 with two players, one joining and leaving: stale
@@ -74,9 +81,13 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/1.1F2/medium` 1.1F2: they only want whoever is alone, medium: stale
 - `fight/1.1F2/hard` 1.1F2: they only want whoever is alone, hard: stale
 - `finish/1.2/easy` 1.2 The Old Oak can be finished on easy: stale
+- `lanterns/1.2/easy` every checkpoint of 1.2 (7) saves, closes, loads and goes on, easy: stale
 - `finish/1.2/medium` 1.2 The Old Oak can be finished on medium: stale
+- `lanterns/1.2/medium` every checkpoint of 1.2 (7) saves, closes, loads and goes on, medium: stale
 - `finish/1.2/hard` 1.2 The Old Oak can be finished on hard: stale
+- `lanterns/1.2/hard` every checkpoint of 1.2 (7) saves, closes, loads and goes on, hard: stale
 - `beats/1.2` all 11 beats of 1.2 happen, and nothing that is not in the plan: stale
+- `nuisance/1.2` ten minutes of nonsense in 1.2: stale
 - `two/1.2` 1.2 with two players, one joining and leaving: stale
 - `fight/1.2F1/easy` 1.2F1: clear yourself a floor first, easy: fail
 - `fight/1.2F1/medium` 1.2F1: clear yourself a floor first, medium: stale
@@ -88,9 +99,13 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `guardian/1.2#9/medium` 1.2: the Old Lady, three knots, medium: fail
 - `guardian/1.2#9/hard` 1.2: the Old Lady, three knots, hard: fail
 - `finish/1.3/easy` 1.3 Wolf Creek can be finished on easy: stale
+- `lanterns/1.3/easy` every checkpoint of 1.3 (5) saves, closes, loads and goes on, easy: stale
 - `finish/1.3/medium` 1.3 Wolf Creek can be finished on medium: stale
+- `lanterns/1.3/medium` every checkpoint of 1.3 (5) saves, closes, loads and goes on, medium: stale
 - `finish/1.3/hard` 1.3 Wolf Creek can be finished on hard: stale
+- `lanterns/1.3/hard` every checkpoint of 1.3 (5) saves, closes, loads and goes on, hard: stale
 - `beats/1.3` all 11 beats of 1.3 happen, and nothing that is not in the plan: stale
+- `nuisance/1.3` ten minutes of nonsense in 1.3: stale
 - `two/1.3` 1.3 with two players, one joining and leaving: stale
 - `fight/1.3F1/easy` 1.3F1: the one in front is bait, easy: fail
 - `fight/1.3F1/medium` 1.3F1: the one in front is bait, medium: fail
@@ -99,33 +114,49 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/1.3F2/medium` 1.3F2: her howl binds them again, medium: stale
 - `fight/1.3F2/hard` 1.3F2: her howl binds them again, hard: stale
 - `finish/1.4/easy` 1.4 Mill Pond can be finished on easy: stale
+- `lanterns/1.4/easy` every checkpoint of 1.4 (4) saves, closes, loads and goes on, easy: stale
 - `finish/1.4/medium` 1.4 Mill Pond can be finished on medium: stale
+- `lanterns/1.4/medium` every checkpoint of 1.4 (4) saves, closes, loads and goes on, medium: stale
 - `finish/1.4/hard` 1.4 Mill Pond can be finished on hard: stale
+- `lanterns/1.4/hard` every checkpoint of 1.4 (4) saves, closes, loads and goes on, hard: stale
 - `beats/1.4` all 9 beats of 1.4 happen, and nothing that is not in the plan: stale
+- `nuisance/1.4` ten minutes of nonsense in 1.4: stale
 - `two/1.4` 1.4 with two players, one joining and leaving: stale
 - `fight/1.4F1/easy` 1.4F1: single file on the dam, bowl them, easy: fail
 - `fight/1.4F1/medium` 1.4F1: single file on the dam, bowl them, medium: fail
 - `fight/1.4F1/hard` 1.4F1: single file on the dam, bowl them, hard: fail
 - `finish/1.5/easy` 1.5 Moonlit Hollow can be finished on easy: stale
+- `lanterns/1.5/easy` every checkpoint of 1.5 (5) saves, closes, loads and goes on, easy: stale
 - `finish/1.5/medium` 1.5 Moonlit Hollow can be finished on medium: stale
+- `lanterns/1.5/medium` every checkpoint of 1.5 (5) saves, closes, loads and goes on, medium: stale
 - `finish/1.5/hard` 1.5 Moonlit Hollow can be finished on hard: stale
+- `lanterns/1.5/hard` every checkpoint of 1.5 (5) saves, closes, loads and goes on, hard: stale
 - `beats/1.5` all 8 beats of 1.5 happen, and nothing that is not in the plan: stale
+- `nuisance/1.5` ten minutes of nonsense in 1.5: stale
 - `two/1.5` 1.5 with two players, one joining and leaving: stale
 - `fight/1.5F1/easy` 1.5F1: your light is your ground, and it shrinks, easy: fail
 - `fight/1.5F1/medium` 1.5F1: your light is your ground, and it shrinks, medium: stale
 - `fight/1.5F1/hard` 1.5F1: your light is your ground, and it shrinks, hard: stale
 - `finish/1.6/easy` 1.6 The Charge can be finished on easy: stale
+- `lanterns/1.6/easy` every checkpoint of 1.6 (7) saves, closes, loads and goes on, easy: stale
 - `finish/1.6/medium` 1.6 The Charge can be finished on medium: stale
+- `lanterns/1.6/medium` every checkpoint of 1.6 (7) saves, closes, loads and goes on, medium: stale
 - `finish/1.6/hard` 1.6 The Charge can be finished on hard: stale
+- `lanterns/1.6/hard` every checkpoint of 1.6 (7) saves, closes, loads and goes on, hard: stale
 - `beats/1.6` all 10 beats of 1.6 happen, and nothing that is not in the plan: stale
+- `nuisance/1.6` ten minutes of nonsense in 1.6: stale
 - `two/1.6` 1.6 with two players, one joining and leaving: stale
 - `fight/1.6F1/easy` 1.6F1: the Bear hits everybody, easy: stale
 - `fight/1.6F1/medium` 1.6F1: the Bear hits everybody, medium: stale
 - `fight/1.6F1/hard` 1.6F1: the Bear hits everybody, hard: stale
 - `finish/1.7/easy` 1.7 The Great Bear can be finished on easy: stale
+- `lanterns/1.7/easy` every checkpoint of 1.7 (7) saves, closes, loads and goes on, easy: stale
 - `finish/1.7/medium` 1.7 The Great Bear can be finished on medium: stale
+- `lanterns/1.7/medium` every checkpoint of 1.7 (7) saves, closes, loads and goes on, medium: stale
 - `finish/1.7/hard` 1.7 The Great Bear can be finished on hard: stale
+- `lanterns/1.7/hard` every checkpoint of 1.7 (7) saves, closes, loads and goes on, hard: stale
 - `beats/1.7` all 8 beats of 1.7 happen, and nothing that is not in the plan: stale
+- `nuisance/1.7` ten minutes of nonsense in 1.7: stale
 - `two/1.7` 1.7 with two players, one joining and leaving: stale
 - `guardian/1.7#2/easy` 1.7: four stones, easy: stale
 - `guardian/1.7#2/medium` 1.7: four stones, medium: fail
@@ -136,6 +167,14 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `guardian/1.7#4/easy` 1.7: the thorn, four people, with his breath, easy: stale
 - `guardian/1.7#4/medium` 1.7: the thorn, four people, with his breath, medium: stale
 - `guardian/1.7#4/hard` 1.7: the thorn, four people, with his breath, hard: stale
+- `finish/2.1/easy` 2.1 The Climbing Roots can be finished on easy: stale
+- `lanterns/2.1/easy` every checkpoint of 2.1 (6) saves, closes, loads and goes on, easy: stale
+- `finish/2.1/medium` 2.1 The Climbing Roots can be finished on medium: stale
+- `lanterns/2.1/medium` every checkpoint of 2.1 (6) saves, closes, loads and goes on, medium: stale
+- `finish/2.1/hard` 2.1 The Climbing Roots can be finished on hard: stale
+- `lanterns/2.1/hard` every checkpoint of 2.1 (6) saves, closes, loads and goes on, hard: stale
+- `beats/2.1` all 9 beats of 2.1 happen, and nothing that is not in the plan: stale
+- `nuisance/2.1` ten minutes of nonsense in 2.1: stale
 - `two/2.1` 2.1 with two players, one joining and leaving: stale
 - `fight/2.1F1/easy` 2.1F1: a walking wall of shields, go over it, easy: stale
 - `fight/2.1F1/medium` 2.1F1: a walking wall of shields, go over it, medium: stale
@@ -143,6 +182,14 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/2.1F2/easy` 2.1F2: a root no wider than a cart, with a drop on both sides, easy: stale
 - `fight/2.1F2/medium` 2.1F2: a root no wider than a cart, with a drop on both sides, medium: stale
 - `fight/2.1F2/hard` 2.1F2: a root no wider than a cart, with a drop on both sides, hard: stale
+- `finish/2.2/easy` 2.2 The Swinging Bridges can be finished on easy: stale
+- `lanterns/2.2/easy` every checkpoint of 2.2 (5) saves, closes, loads and goes on, easy: stale
+- `finish/2.2/medium` 2.2 The Swinging Bridges can be finished on medium: stale
+- `lanterns/2.2/medium` every checkpoint of 2.2 (5) saves, closes, loads and goes on, medium: stale
+- `finish/2.2/hard` 2.2 The Swinging Bridges can be finished on hard: stale
+- `lanterns/2.2/hard` every checkpoint of 2.2 (5) saves, closes, loads and goes on, hard: stale
+- `beats/2.2` all 8 beats of 2.2 happen, and nothing that is not in the plan: stale
+- `nuisance/2.2` ten minutes of nonsense in 2.2: stale
 - `two/2.2` 2.2 with two players, one joining and leaving: stale
 - `fight/2.2F1/easy` 2.2F1: cross under fire behind the wheel, easy: stale
 - `fight/2.2F1/medium` 2.2F1: cross under fire behind the wheel, medium: stale
@@ -151,10 +198,22 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/2.2F2/medium` 2.2F2: three swinging platforms, throw them off, medium: stale
 - `fight/2.2F2/hard` 2.2F2: three swinging platforms, throw them off, hard: stale
 - `finish/2.3/easy` 2.3 Owl Village can be finished on easy: stale
+- `lanterns/2.3/easy` every checkpoint of 2.3 (6) saves, closes, loads and goes on, easy: stale
 - `finish/2.3/medium` 2.3 Owl Village can be finished on medium: stale
+- `lanterns/2.3/medium` every checkpoint of 2.3 (6) saves, closes, loads and goes on, medium: stale
 - `finish/2.3/hard` 2.3 Owl Village can be finished on hard: stale
+- `lanterns/2.3/hard` every checkpoint of 2.3 (6) saves, closes, loads and goes on, hard: stale
 - `beats/2.3` all 9 beats of 2.3 happen, and nothing that is not in the plan: stale
+- `nuisance/2.3` ten minutes of nonsense in 2.3: stale
 - `two/2.3` 2.3 with two players, one joining and leaving: stale
+- `finish/2.4/easy` 2.4 The Waterfall Stair can be finished on easy: stale
+- `lanterns/2.4/easy` every checkpoint of 2.4 (5) saves, closes, loads and goes on, easy: stale
+- `finish/2.4/medium` 2.4 The Waterfall Stair can be finished on medium: stale
+- `lanterns/2.4/medium` every checkpoint of 2.4 (5) saves, closes, loads and goes on, medium: stale
+- `finish/2.4/hard` 2.4 The Waterfall Stair can be finished on hard: stale
+- `lanterns/2.4/hard` every checkpoint of 2.4 (5) saves, closes, loads and goes on, hard: stale
+- `beats/2.4` all 9 beats of 2.4 happen, and nothing that is not in the plan: stale
+- `nuisance/2.4` ten minutes of nonsense in 2.4: stale
 - `two/2.4` 2.4 with two players, one joining and leaving: stale
 - `fight/2.4F1/easy` 2.4F1: they pull you toward the drop, pull back together, easy: fail
 - `fight/2.4F1/medium` 2.4F1: they pull you toward the drop, pull back together, medium: stale
@@ -162,10 +221,26 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/2.4F2/easy` 2.4F2: leaves that sink if you stand still, easy: stale
 - `fight/2.4F2/medium` 2.4F2: leaves that sink if you stand still, medium: stale
 - `fight/2.4F2/hard` 2.4F2: leaves that sink if you stand still, hard: stale
+- `finish/2.5/easy` 2.5 The Tangle can be finished on easy: stale
+- `lanterns/2.5/easy` every checkpoint of 2.5 (7) saves, closes, loads and goes on, easy: stale
+- `finish/2.5/medium` 2.5 The Tangle can be finished on medium: stale
+- `lanterns/2.5/medium` every checkpoint of 2.5 (7) saves, closes, loads and goes on, medium: stale
+- `finish/2.5/hard` 2.5 The Tangle can be finished on hard: stale
+- `lanterns/2.5/hard` every checkpoint of 2.5 (7) saves, closes, loads and goes on, hard: stale
+- `beats/2.5` all 9 beats of 2.5 happen, and nothing that is not in the plan: stale
+- `nuisance/2.5` ten minutes of nonsense in 2.5: stale
 - `two/2.5` 2.5 with two players, one joining and leaving: stale
 - `fight/2.5F1/easy` 2.5F1: everything is tied together, and you are four again, easy: stale
 - `fight/2.5F1/medium` 2.5F1: everything is tied together, and you are four again, medium: stale
 - `fight/2.5F1/hard` 2.5F1: everything is tied together, and you are four again, hard: stale
+- `finish/2.6/easy` 2.6 Old Vine can be finished on easy: stale
+- `lanterns/2.6/easy` every checkpoint of 2.6 (6) saves, closes, loads and goes on, easy: stale
+- `finish/2.6/medium` 2.6 Old Vine can be finished on medium: stale
+- `lanterns/2.6/medium` every checkpoint of 2.6 (6) saves, closes, loads and goes on, medium: stale
+- `finish/2.6/hard` 2.6 Old Vine can be finished on hard: stale
+- `lanterns/2.6/hard` every checkpoint of 2.6 (6) saves, closes, loads and goes on, hard: stale
+- `beats/2.6` all 7 beats of 2.6 happen, and nothing that is not in the plan: stale
+- `nuisance/2.6` ten minutes of nonsense in 2.6: stale
 - `two/2.6` 2.6 with two players, one joining and leaving: stale
 - `guardian/2.6#3/easy` 2.6: four arms, shrinking floor, easy: fail
 - `guardian/2.6#3/medium` 2.6: four arms, shrinking floor, medium: fail
@@ -176,11 +251,35 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `guardian/2.6#5/easy` 2.6: loosen, the way it was wound, easy: stale
 - `guardian/2.6#5/medium` 2.6: loosen, the way it was wound, medium: stale
 - `guardian/2.6#5/hard` 2.6: loosen, the way it was wound, hard: stale
+- `finish/2.7/easy` 2.7 The Last Long Leap can be finished on easy: stale
+- `lanterns/2.7/easy` every checkpoint of 2.7 (5) saves, closes, loads and goes on, easy: stale
+- `finish/2.7/medium` 2.7 The Last Long Leap can be finished on medium: stale
+- `lanterns/2.7/medium` every checkpoint of 2.7 (5) saves, closes, loads and goes on, medium: stale
+- `finish/2.7/hard` 2.7 The Last Long Leap can be finished on hard: stale
+- `lanterns/2.7/hard` every checkpoint of 2.7 (5) saves, closes, loads and goes on, hard: stale
+- `beats/2.7` all 8 beats of 2.7 happen, and nothing that is not in the plan: stale
+- `nuisance/2.7` ten minutes of nonsense in 2.7: stale
 - `two/2.7` 2.7 with two players, one joining and leaving: stale
+- `finish/3.1/easy` 3.1 The Warm Door can be finished on easy: stale
+- `lanterns/3.1/easy` every checkpoint of 3.1 (5) saves, closes, loads and goes on, easy: stale
+- `finish/3.1/medium` 3.1 The Warm Door can be finished on medium: stale
+- `lanterns/3.1/medium` every checkpoint of 3.1 (5) saves, closes, loads and goes on, medium: stale
+- `finish/3.1/hard` 3.1 The Warm Door can be finished on hard: stale
+- `lanterns/3.1/hard` every checkpoint of 3.1 (5) saves, closes, loads and goes on, hard: stale
+- `beats/3.1` all 6 beats of 3.1 happen, and nothing that is not in the plan: stale
+- `nuisance/3.1` ten minutes of nonsense in 3.1: stale
 - `two/3.1` 3.1 with two players, one joining and leaving: stale
 - `fight/3.1F1/easy` 3.1F1: the walls are moving, easy: stale
 - `fight/3.1F1/medium` 3.1F1: the walls are moving, medium: stale
 - `fight/3.1F1/hard` 3.1F1: the walls are moving, hard: stale
+- `finish/3.2/easy` 3.2 The Ash Slope can be finished on easy: stale
+- `lanterns/3.2/easy` every checkpoint of 3.2 (5) saves, closes, loads and goes on, easy: stale
+- `finish/3.2/medium` 3.2 The Ash Slope can be finished on medium: stale
+- `lanterns/3.2/medium` every checkpoint of 3.2 (5) saves, closes, loads and goes on, medium: stale
+- `finish/3.2/hard` 3.2 The Ash Slope can be finished on hard: stale
+- `lanterns/3.2/hard` every checkpoint of 3.2 (5) saves, closes, loads and goes on, hard: stale
+- `beats/3.2` all 8 beats of 3.2 happen, and nothing that is not in the plan: stale
+- `nuisance/3.2` ten minutes of nonsense in 3.2: stale
 - `two/3.2` 3.2 with two players, one joining and leaving: stale
 - `fight/3.2F1/easy` 3.2F1: they roll downhill, use the hill, easy: stale
 - `fight/3.2F1/medium` 3.2F1: they roll downhill, use the hill, medium: fail
@@ -188,14 +287,38 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/3.2F2/easy` 3.2F2: a shelf with an edge, easy: stale
 - `fight/3.2F2/medium` 3.2F2: a shelf with an edge, medium: stale
 - `fight/3.2F2/hard` 3.2F2: a shelf with an edge, hard: stale
+- `finish/3.3/easy` 3.3 The Cooling Works can be finished on easy: stale
+- `lanterns/3.3/easy` every checkpoint of 3.3 (5) saves, closes, loads and goes on, easy: stale
+- `finish/3.3/medium` 3.3 The Cooling Works can be finished on medium: stale
+- `lanterns/3.3/medium` every checkpoint of 3.3 (5) saves, closes, loads and goes on, medium: stale
+- `finish/3.3/hard` 3.3 The Cooling Works can be finished on hard: stale
+- `lanterns/3.3/hard` every checkpoint of 3.3 (5) saves, closes, loads and goes on, hard: stale
+- `beats/3.3` all 7 beats of 3.3 happen, and nothing that is not in the plan: stale
+- `nuisance/3.3` ten minutes of nonsense in 3.3: stale
 - `two/3.3` 3.3 with two players, one joining and leaving: stale
 - `fight/3.3F1/easy` 3.3F1: nobody can stand still, chill them and they ring, easy: stale
 - `fight/3.3F1/medium` 3.3F1: nobody can stand still, chill them and they ring, medium: stale
 - `fight/3.3F1/hard` 3.3F1: nobody can stand still, chill them and they ring, hard: stale
+- `finish/3.4/easy` 3.4 The Runaway Cart can be finished on easy: stale
+- `lanterns/3.4/easy` every checkpoint of 3.4 (4) saves, closes, loads and goes on, easy: stale
+- `finish/3.4/medium` 3.4 The Runaway Cart can be finished on medium: stale
+- `lanterns/3.4/medium` every checkpoint of 3.4 (4) saves, closes, loads and goes on, medium: stale
+- `finish/3.4/hard` 3.4 The Runaway Cart can be finished on hard: stale
+- `lanterns/3.4/hard` every checkpoint of 3.4 (4) saves, closes, loads and goes on, hard: stale
+- `beats/3.4` all 7 beats of 3.4 happen, and nothing that is not in the plan: stale
+- `nuisance/3.4` ten minutes of nonsense in 3.4: stale
 - `two/3.4` 3.4 with two players, one joining and leaving: stale
 - `fight/3.4F1/easy` 3.4F1: upside down, one lantern, they hunt by sound, easy: stale
 - `fight/3.4F1/medium` 3.4F1: upside down, one lantern, they hunt by sound, medium: stale
 - `fight/3.4F1/hard` 3.4F1: upside down, one lantern, they hunt by sound, hard: stale
+- `finish/3.5/easy` 3.5 The Old Forge can be finished on easy: stale
+- `lanterns/3.5/easy` every checkpoint of 3.5 (7) saves, closes, loads and goes on, easy: stale
+- `finish/3.5/medium` 3.5 The Old Forge can be finished on medium: stale
+- `lanterns/3.5/medium` every checkpoint of 3.5 (7) saves, closes, loads and goes on, medium: stale
+- `finish/3.5/hard` 3.5 The Old Forge can be finished on hard: stale
+- `lanterns/3.5/hard` every checkpoint of 3.5 (7) saves, closes, loads and goes on, hard: stale
+- `beats/3.5` all 8 beats of 3.5 happen, and nothing that is not in the plan: stale
+- `nuisance/3.5` ten minutes of nonsense in 3.5: stale
 - `two/3.5` 3.5 with two players, one joining and leaving: stale
 - `fight/3.5F1/easy` 3.5F1: every ring brings more, easy: stale
 - `fight/3.5F1/medium` 3.5F1: every ring brings more, medium: stale
@@ -203,6 +326,14 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `guardian/3.5#6/easy` 3.5: the Giant, three knots, easy: fail
 - `guardian/3.5#6/medium` 3.5: the Giant, three knots, medium: fail
 - `guardian/3.5#6/hard` 3.5: the Giant, three knots, hard: fail
+- `finish/3.6/easy` 3.6 The Ember Golem can be finished on easy: stale
+- `lanterns/3.6/easy` every checkpoint of 3.6 (6) saves, closes, loads and goes on, easy: stale
+- `finish/3.6/medium` 3.6 The Ember Golem can be finished on medium: stale
+- `lanterns/3.6/medium` every checkpoint of 3.6 (6) saves, closes, loads and goes on, medium: stale
+- `finish/3.6/hard` 3.6 The Ember Golem can be finished on hard: stale
+- `lanterns/3.6/hard` every checkpoint of 3.6 (6) saves, closes, loads and goes on, hard: stale
+- `beats/3.6` all 7 beats of 3.6 happen, and nothing that is not in the plan: stale
+- `nuisance/3.6` ten minutes of nonsense in 3.6: stale
 - `two/3.6` 3.6 with two players, one joining and leaving: stale
 - `guardian/3.6#3/easy` 3.6: heat waves, manacles, easy: fail
 - `guardian/3.6#3/medium` 3.6: heat waves, manacles, medium: fail
@@ -213,15 +344,47 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `guardian/3.6#5/easy` 3.6: breathe with him, easy: stale
 - `guardian/3.6#5/medium` 3.6: breathe with him, medium: stale
 - `guardian/3.6#5/hard` 3.6: breathe with him, hard: stale
+- `finish/3.7/easy` 3.7 The Song in the Dark can be finished on easy: stale
+- `lanterns/3.7/easy` every checkpoint of 3.7 (6) saves, closes, loads and goes on, easy: stale
+- `finish/3.7/medium` 3.7 The Song in the Dark can be finished on medium: stale
+- `lanterns/3.7/medium` every checkpoint of 3.7 (6) saves, closes, loads and goes on, medium: stale
+- `finish/3.7/hard` 3.7 The Song in the Dark can be finished on hard: stale
+- `lanterns/3.7/hard` every checkpoint of 3.7 (6) saves, closes, loads and goes on, hard: stale
+- `beats/3.7` all 9 beats of 3.7 happen, and nothing that is not in the plan: stale
+- `nuisance/3.7` ten minutes of nonsense in 3.7: stale
 - `two/3.7` 3.7 with two players, one joining and leaving: stale
+- `finish/4.1/easy` 4.1 First Snow can be finished on easy: stale
+- `lanterns/4.1/easy` every checkpoint of 4.1 (6) saves, closes, loads and goes on, easy: stale
+- `finish/4.1/medium` 4.1 First Snow can be finished on medium: stale
+- `lanterns/4.1/medium` every checkpoint of 4.1 (6) saves, closes, loads and goes on, medium: stale
+- `finish/4.1/hard` 4.1 First Snow can be finished on hard: stale
+- `lanterns/4.1/hard` every checkpoint of 4.1 (6) saves, closes, loads and goes on, hard: stale
+- `beats/4.1` all 8 beats of 4.1 happen, and nothing that is not in the plan: stale
+- `nuisance/4.1` ten minutes of nonsense in 4.1: stale
 - `two/4.1` 4.1 with two players, one joining and leaving: stale
 - `fight/4.1F1/easy` 4.1F1: the drifts are giggling, warm them out, easy: stale
 - `fight/4.1F1/medium` 4.1F1: the drifts are giggling, warm them out, medium: stale
 - `fight/4.1F1/hard` 4.1F1: the drifts are giggling, warm them out, hard: stale
+- `finish/4.2/easy` 4.2 The Skating River can be finished on easy: stale
+- `lanterns/4.2/easy` every checkpoint of 4.2 (5) saves, closes, loads and goes on, easy: stale
+- `finish/4.2/medium` 4.2 The Skating River can be finished on medium: stale
+- `lanterns/4.2/medium` every checkpoint of 4.2 (5) saves, closes, loads and goes on, medium: stale
+- `finish/4.2/hard` 4.2 The Skating River can be finished on hard: stale
+- `lanterns/4.2/hard` every checkpoint of 4.2 (5) saves, closes, loads and goes on, hard: stale
+- `beats/4.2` all 7 beats of 4.2 happen, and nothing that is not in the plan: stale
+- `nuisance/4.2` ten minutes of nonsense in 4.2: stale
 - `two/4.2` 4.2 with two players, one joining and leaving: stale
 - `fight/4.2F1/easy` 4.2F1: everyone is moving at the speed of the river, easy: stale
 - `fight/4.2F1/medium` 4.2F1: everyone is moving at the speed of the river, medium: stale
 - `fight/4.2F1/hard` 4.2F1: everyone is moving at the speed of the river, hard: stale
+- `finish/4.3/easy` 4.3 Keep the Flame can be finished on easy: stale
+- `lanterns/4.3/easy` every checkpoint of 4.3 (6) saves, closes, loads and goes on, easy: stale
+- `finish/4.3/medium` 4.3 Keep the Flame can be finished on medium: stale
+- `lanterns/4.3/medium` every checkpoint of 4.3 (6) saves, closes, loads and goes on, medium: stale
+- `finish/4.3/hard` 4.3 Keep the Flame can be finished on hard: stale
+- `lanterns/4.3/hard` every checkpoint of 4.3 (6) saves, closes, loads and goes on, hard: stale
+- `beats/4.3` all 8 beats of 4.3 happen, and nothing that is not in the plan: stale
+- `nuisance/4.3` ten minutes of nonsense in 4.3: stale
 - `two/4.3` 4.3 with two players, one joining and leaving: stale
 - `fight/4.3F1/easy` 4.3F1: stand round the light and face outward, easy: stale
 - `fight/4.3F1/medium` 4.3F1: stand round the light and face outward, medium: stale
@@ -229,15 +392,47 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/4.3F2/easy` 4.3F2: protect the lamp while it dries, easy: stale
 - `fight/4.3F2/medium` 4.3F2: protect the lamp while it dries, medium: stale
 - `fight/4.3F2/hard` 4.3F2: protect the lamp while it dries, hard: stale
+- `finish/4.35/easy` 4.35 The Visitor can be finished on easy: stale
+- `lanterns/4.35/easy` every checkpoint of 4.35 (6) saves, closes, loads and goes on, easy: stale
+- `finish/4.35/medium` 4.35 The Visitor can be finished on medium: stale
+- `lanterns/4.35/medium` every checkpoint of 4.35 (6) saves, closes, loads and goes on, medium: stale
+- `finish/4.35/hard` 4.35 The Visitor can be finished on hard: stale
+- `lanterns/4.35/hard` every checkpoint of 4.35 (6) saves, closes, loads and goes on, hard: stale
+- `beats/4.35` all 7 beats of 4.35 happen, and nothing that is not in the plan: stale
+- `nuisance/4.35` ten minutes of nonsense in 4.35: stale
 - `two/4.35` 4.35 with two players, one joining and leaving: stale
+- `finish/4.4/easy` 4.4 The Ice Hall can be finished on easy: stale
+- `lanterns/4.4/easy` every checkpoint of 4.4 (5) saves, closes, loads and goes on, easy: stale
+- `finish/4.4/medium` 4.4 The Ice Hall can be finished on medium: stale
+- `lanterns/4.4/medium` every checkpoint of 4.4 (5) saves, closes, loads and goes on, medium: stale
+- `finish/4.4/hard` 4.4 The Ice Hall can be finished on hard: stale
+- `lanterns/4.4/hard` every checkpoint of 4.4 (5) saves, closes, loads and goes on, hard: stale
+- `beats/4.4` all 7 beats of 4.4 happen, and nothing that is not in the plan: stale
+- `nuisance/4.4` ten minutes of nonsense in 4.4: stale
 - `two/4.4` 4.4 with two players, one joining and leaving: stale
 - `fight/4.4F1/easy` 4.4F1: they fight in time with the music, easy: stale
 - `fight/4.4F1/medium` 4.4F1: they fight in time with the music, medium: stale
 - `fight/4.4F1/hard` 4.4F1: they fight in time with the music, hard: stale
+- `finish/4.5/easy` 4.5 The Great Sledge can be finished on easy: stale
+- `lanterns/4.5/easy` every checkpoint of 4.5 (4) saves, closes, loads and goes on, easy: stale
+- `finish/4.5/medium` 4.5 The Great Sledge can be finished on medium: stale
+- `lanterns/4.5/medium` every checkpoint of 4.5 (4) saves, closes, loads and goes on, medium: stale
+- `finish/4.5/hard` 4.5 The Great Sledge can be finished on hard: stale
+- `lanterns/4.5/hard` every checkpoint of 4.5 (4) saves, closes, loads and goes on, hard: stale
+- `beats/4.5` all 5 beats of 4.5 happen, and nothing that is not in the plan: stale
+- `nuisance/4.5` ten minutes of nonsense in 4.5: stale
 - `two/4.5` 4.5 with two players, one joining and leaving: stale
 - `fight/4.5F1/easy` 4.5F1: stand in front of something solid, then do not, easy: stale
 - `fight/4.5F1/medium` 4.5F1: stand in front of something solid, then do not, medium: stale
 - `fight/4.5F1/hard` 4.5F1: stand in front of something solid, then do not, hard: stale
+- `finish/4.6/easy` 4.6 The Yeti Who Wanted Quiet can be finished on easy: stale
+- `lanterns/4.6/easy` every checkpoint of 4.6 (6) saves, closes, loads and goes on, easy: stale
+- `finish/4.6/medium` 4.6 The Yeti Who Wanted Quiet can be finished on medium: stale
+- `lanterns/4.6/medium` every checkpoint of 4.6 (6) saves, closes, loads and goes on, medium: stale
+- `finish/4.6/hard` 4.6 The Yeti Who Wanted Quiet can be finished on hard: stale
+- `lanterns/4.6/hard` every checkpoint of 4.6 (6) saves, closes, loads and goes on, hard: stale
+- `beats/4.6` all 7 beats of 4.6 happen, and nothing that is not in the plan: stale
+- `nuisance/4.6` ten minutes of nonsense in 4.6: stale
 - `two/4.6` 4.6 with two players, one joining and leaving: stale
 - `guardian/4.6#3/easy` 4.6: noise draws the storm, easy: fail
 - `guardian/4.6#3/medium` 4.6: noise draws the storm, medium: fail
@@ -248,7 +443,23 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `guardian/4.6#5/easy` 4.6: take your hands off the controls, easy: stale
 - `guardian/4.6#5/medium` 4.6: take your hands off the controls, medium: stale
 - `guardian/4.6#5/hard` 4.6: take your hands off the controls, hard: stale
+- `finish/4.7/easy` 4.7 The Quiet Egg can be finished on easy: stale
+- `lanterns/4.7/easy` every checkpoint of 4.7 (7) saves, closes, loads and goes on, easy: stale
+- `finish/4.7/medium` 4.7 The Quiet Egg can be finished on medium: stale
+- `lanterns/4.7/medium` every checkpoint of 4.7 (7) saves, closes, loads and goes on, medium: stale
+- `finish/4.7/hard` 4.7 The Quiet Egg can be finished on hard: stale
+- `lanterns/4.7/hard` every checkpoint of 4.7 (7) saves, closes, loads and goes on, hard: stale
+- `beats/4.7` all 8 beats of 4.7 happen, and nothing that is not in the plan: stale
+- `nuisance/4.7` ten minutes of nonsense in 4.7: stale
 - `two/4.7` 4.7 with two players, one joining and leaving: stale
+- `finish/5.1/easy` 5.1 The Broken Road can be finished on easy: stale
+- `lanterns/5.1/easy` every checkpoint of 5.1 (5) saves, closes, loads and goes on, easy: stale
+- `finish/5.1/medium` 5.1 The Broken Road can be finished on medium: stale
+- `lanterns/5.1/medium` every checkpoint of 5.1 (5) saves, closes, loads and goes on, medium: stale
+- `finish/5.1/hard` 5.1 The Broken Road can be finished on hard: stale
+- `lanterns/5.1/hard` every checkpoint of 5.1 (5) saves, closes, loads and goes on, hard: stale
+- `beats/5.1` all 7 beats of 5.1 happen, and nothing that is not in the plan: stale
+- `nuisance/5.1` ten minutes of nonsense in 5.1: stale
 - `two/5.1` 5.1 with two players, one joining and leaving: stale
 - `fight/5.1F1/easy` 5.1F1: one rank at a time, choose which, easy: fail
 - `fight/5.1F1/medium` 5.1F1: one rank at a time, choose which, medium: stale
@@ -256,6 +467,14 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/5.1F2/easy` 5.1F2: hold the gatehouse, load the catapults, easy: stale
 - `fight/5.1F2/medium` 5.1F2: hold the gatehouse, load the catapults, medium: stale
 - `fight/5.1F2/hard` 5.1F2: hold the gatehouse, load the catapults, hard: stale
+- `finish/5.2/easy` 5.2 The Lamp Tower can be finished on easy: stale
+- `lanterns/5.2/easy` every checkpoint of 5.2 (6) saves, closes, loads and goes on, easy: stale
+- `finish/5.2/medium` 5.2 The Lamp Tower can be finished on medium: stale
+- `lanterns/5.2/medium` every checkpoint of 5.2 (6) saves, closes, loads and goes on, medium: stale
+- `finish/5.2/hard` 5.2 The Lamp Tower can be finished on hard: stale
+- `lanterns/5.2/hard` every checkpoint of 5.2 (6) saves, closes, loads and goes on, hard: stale
+- `beats/5.2` all 7 beats of 5.2 happen, and nothing that is not in the plan: stale
+- `nuisance/5.2` ten minutes of nonsense in 5.2: stale
 - `two/5.2` 5.2 with two players, one joining and leaving: stale
 - `fight/5.2F1/easy` 5.2F1: stone when watched, look two ways, easy: stale
 - `fight/5.2F1/medium` 5.2F1: stone when watched, look two ways, medium: stale
@@ -263,15 +482,35 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/5.2F2/easy` 5.2F2: the great beam sweeps, and it is on your side, easy: fail
 - `fight/5.2F2/medium` 5.2F2: the great beam sweeps, and it is on your side, medium: stale
 - `fight/5.2F2/hard` 5.2F2: the great beam sweeps, and it is on your side, hard: stale
+- `finish/5.3/easy` 5.3 The Bell Tower can be finished on easy: stale
+- `lanterns/5.3/easy` every checkpoint of 5.3 (5) saves, closes, loads and goes on, easy: stale
+- `finish/5.3/medium` 5.3 The Bell Tower can be finished on medium: stale
+- `lanterns/5.3/medium` every checkpoint of 5.3 (5) saves, closes, loads and goes on, medium: stale
+- `finish/5.3/hard` 5.3 The Bell Tower can be finished on hard: stale
+- `lanterns/5.3/hard` every checkpoint of 5.3 (5) saves, closes, loads and goes on, hard: stale
+- `beats/5.3` all 5 beats of 5.3 happen, and nothing that is not in the plan: stale
+- `nuisance/5.3` ten minutes of nonsense in 5.3: stale
 - `two/5.3` 5.3 with two players, one joining and leaving: stale
 - `fight/5.3F1/easy` 5.3F1: break the harmony in order, and do not listen, easy: stale
 - `fight/5.3F1/medium` 5.3F1: break the harmony in order, and do not listen, medium: stale
 - `fight/5.3F1/hard` 5.3F1: break the harmony in order, and do not listen, hard: stale
+- `finish/5.35/easy` 5.35 The Small Black Dragon can be finished on easy: stale
+- `lanterns/5.35/easy` every checkpoint of 5.35 (6) saves, closes, loads and goes on, easy: stale
+- `finish/5.35/medium` 5.35 The Small Black Dragon can be finished on medium: stale
+- `lanterns/5.35/medium` every checkpoint of 5.35 (6) saves, closes, loads and goes on, medium: stale
+- `finish/5.35/hard` 5.35 The Small Black Dragon can be finished on hard: stale
+- `lanterns/5.35/hard` every checkpoint of 5.35 (6) saves, closes, loads and goes on, hard: stale
+- `beats/5.35` all 7 beats of 5.35 happen, and nothing that is not in the plan: stale
+- `nuisance/5.35` ten minutes of nonsense in 5.35: stale
 - `two/5.35` 5.35 with two players, one joining and leaving: stale
 - `finish/5.4/easy` 5.4 The Weighing House can be finished on easy: stale
+- `lanterns/5.4/easy` every checkpoint of 5.4 (7) saves, closes, loads and goes on, easy: stale
 - `finish/5.4/medium` 5.4 The Weighing House can be finished on medium: stale
+- `lanterns/5.4/medium` every checkpoint of 5.4 (7) saves, closes, loads and goes on, medium: stale
 - `finish/5.4/hard` 5.4 The Weighing House can be finished on hard: stale
+- `lanterns/5.4/hard` every checkpoint of 5.4 (7) saves, closes, loads and goes on, hard: stale
 - `beats/5.4` all 7 beats of 5.4 happen, and nothing that is not in the plan: stale
+- `nuisance/5.4` ten minutes of nonsense in 5.4: stale
 - `two/5.4` 5.4 with two players, one joining and leaving: stale
 - `fight/5.4F1/easy` 5.4F1: tip them off, easy: stale
 - `fight/5.4F1/medium` 5.4F1: tip them off, medium: stale
@@ -279,14 +518,26 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/5.4F2/easy` 5.4F2: the floor leans toward the most feet, easy: fail
 - `fight/5.4F2/medium` 5.4F2: the floor leans toward the most feet, medium: stale
 - `fight/5.4F2/hard` 5.4F2: the floor leans toward the most feet, hard: stale
+- `finish/5.5/easy` 5.5 The Mirror Court can be finished on easy: stale
+- `lanterns/5.5/easy` every checkpoint of 5.5 (4) saves, closes, loads and goes on, easy: stale
+- `finish/5.5/medium` 5.5 The Mirror Court can be finished on medium: stale
+- `lanterns/5.5/medium` every checkpoint of 5.5 (4) saves, closes, loads and goes on, medium: stale
+- `finish/5.5/hard` 5.5 The Mirror Court can be finished on hard: stale
+- `lanterns/5.5/hard` every checkpoint of 5.5 (4) saves, closes, loads and goes on, hard: stale
+- `beats/5.5` all 7 beats of 5.5 happen, and nothing that is not in the plan: stale
+- `nuisance/5.5` ten minutes of nonsense in 5.5: stale
 - `two/5.5` 5.5 with two players, one joining and leaving: stale
 - `fight/5.5F1/easy` 5.5F1: they have your gifts and not each other, easy: stale
 - `fight/5.5F1/medium` 5.5F1: they have your gifts and not each other, medium: stale
 - `fight/5.5F1/hard` 5.5F1: they have your gifts and not each other, hard: stale
 - `finish/5.55/easy` 5.55 Three Hundred can be finished on easy: stale
+- `lanterns/5.55/easy` every checkpoint of 5.55 (6) saves, closes, loads and goes on, easy: stale
 - `finish/5.55/medium` 5.55 Three Hundred can be finished on medium: stale
+- `lanterns/5.55/medium` every checkpoint of 5.55 (6) saves, closes, loads and goes on, medium: stale
 - `finish/5.55/hard` 5.55 Three Hundred can be finished on hard: stale
+- `lanterns/5.55/hard` every checkpoint of 5.55 (6) saves, closes, loads and goes on, hard: stale
 - `beats/5.55` all 7 beats of 5.55 happen, and nothing that is not in the plan: stale
+- `nuisance/5.55` ten minutes of nonsense in 5.55: stale
 - `two/5.55` 5.55 with two players, one joining and leaving: stale
 - `fight/5.55F1/easy` 5.55F1: there are too many, and that is the point, easy: stale
 - `fight/5.55F1/medium` 5.55F1: there are too many, and that is the point, medium: stale
@@ -298,9 +549,13 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/5.55F3/medium` 5.55F3: the street is on your side, medium: stale
 - `fight/5.55F3/hard` 5.55F3: the street is on your side, hard: stale
 - `finish/5.6/easy` 5.6 The Long Watch can be finished on easy: stale
+- `lanterns/5.6/easy` every checkpoint of 5.6 (5) saves, closes, loads and goes on, easy: stale
 - `finish/5.6/medium` 5.6 The Long Watch can be finished on medium: stale
+- `lanterns/5.6/medium` every checkpoint of 5.6 (5) saves, closes, loads and goes on, medium: stale
 - `finish/5.6/hard` 5.6 The Long Watch can be finished on hard: stale
+- `lanterns/5.6/hard` every checkpoint of 5.6 (5) saves, closes, loads and goes on, hard: stale
 - `beats/5.6` all 5 beats of 5.6 happen, and nothing that is not in the plan: stale
+- `nuisance/5.6` ten minutes of nonsense in 5.6: stale
 - `two/5.6` 5.6 with two players, one joining and leaving: stale
 - `guardian/5.6#0/easy` 5.6: the stair, the beam, easy: fail
 - `guardian/5.6#0/medium` 5.6: the stair, the beam, medium: fail
@@ -312,9 +567,13 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `guardian/5.6#3/medium` 5.6: take the watch, medium: stale
 - `guardian/5.6#3/hard` 5.6: take the watch, hard: stale
 - `finish/5.7/easy` 5.7 The Purple Egg can be finished on easy: stale
+- `lanterns/5.7/easy` every checkpoint of 5.7 (8) saves, closes, loads and goes on, easy: stale
 - `finish/5.7/medium` 5.7 The Purple Egg can be finished on medium: stale
+- `lanterns/5.7/medium` every checkpoint of 5.7 (8) saves, closes, loads and goes on, medium: stale
 - `finish/5.7/hard` 5.7 The Purple Egg can be finished on hard: stale
+- `lanterns/5.7/hard` every checkpoint of 5.7 (8) saves, closes, loads and goes on, hard: stale
 - `beats/5.7` all 8 beats of 5.7 happen, and nothing that is not in the plan: stale
+- `nuisance/5.7` ten minutes of nonsense in 5.7: stale
 - `two/5.7` 5.7 with two players, one joining and leaving: stale
 - `fight/5.7F1/easy` 5.7F1: four walls, four jobs, hold until he hatches, easy: stale
 - `fight/5.7F1/medium` 5.7F1: four walls, four jobs, hold until he hatches, medium: stale
@@ -323,14 +582,22 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `fight/5.7F2/medium` 5.7F2: every wall that goes down has somebody behind it, medium: stale
 - `fight/5.7F2/hard` 5.7F2: every wall that goes down has somebody behind it, hard: stale
 - `finish/6.1/easy` 6.1 Home Again can be finished on easy: stale
+- `lanterns/6.1/easy` every checkpoint of 6.1 (5) saves, closes, loads and goes on, easy: stale
 - `finish/6.1/medium` 6.1 Home Again can be finished on medium: stale
+- `lanterns/6.1/medium` every checkpoint of 6.1 (5) saves, closes, loads and goes on, medium: stale
 - `finish/6.1/hard` 6.1 Home Again can be finished on hard: stale
+- `lanterns/6.1/hard` every checkpoint of 6.1 (5) saves, closes, loads and goes on, hard: stale
 - `beats/6.1` all 8 beats of 6.1 happen, and nothing that is not in the plan: stale
+- `nuisance/6.1` ten minutes of nonsense in 6.1: stale
 - `two/6.1` 6.1 with two players, one joining and leaving: stale
 - `finish/6.2/easy` 6.2 The Stone Gate can be finished on easy: stale
+- `lanterns/6.2/easy` every checkpoint of 6.2 (6) saves, closes, loads and goes on, easy: stale
 - `finish/6.2/medium` 6.2 The Stone Gate can be finished on medium: stale
+- `lanterns/6.2/medium` every checkpoint of 6.2 (6) saves, closes, loads and goes on, medium: stale
 - `finish/6.2/hard` 6.2 The Stone Gate can be finished on hard: stale
+- `lanterns/6.2/hard` every checkpoint of 6.2 (6) saves, closes, loads and goes on, hard: stale
 - `beats/6.2` all 6 beats of 6.2 happen, and nothing that is not in the plan: stale
+- `nuisance/6.2` ten minutes of nonsense in 6.2: stale
 - `two/6.2` 6.2 with two players, one joining and leaving: stale
 - `fight/6.2F1/easy` 6.2F1: on a stair, whoever is higher wins, easy: stale
 - `fight/6.2F1/medium` 6.2F1: on a stair, whoever is higher wins, medium: stale
@@ -339,30 +606,46 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `guardian/6.2#4/medium` 6.2: two Giants, let them hit each other, medium: stale
 - `guardian/6.2#4/hard` 6.2: two Giants, let them hit each other, hard: stale
 - `finish/6.3/easy` 6.3 The Black River can be finished on easy: stale
+- `lanterns/6.3/easy` every checkpoint of 6.3 (5) saves, closes, loads and goes on, easy: stale
 - `finish/6.3/medium` 6.3 The Black River can be finished on medium: stale
+- `lanterns/6.3/medium` every checkpoint of 6.3 (5) saves, closes, loads and goes on, medium: stale
 - `finish/6.3/hard` 6.3 The Black River can be finished on hard: stale
+- `lanterns/6.3/hard` every checkpoint of 6.3 (5) saves, closes, loads and goes on, hard: stale
 - `beats/6.3` all 6 beats of 6.3 happen, and nothing that is not in the plan: stale
+- `nuisance/6.3` ten minutes of nonsense in 6.3: stale
 - `two/6.3` 6.3 with two players, one joining and leaving: stale
 - `fight/6.3F1/easy` 6.3F1: everybody has a side of the raft, easy: stale
 - `fight/6.3F1/medium` 6.3F1: everybody has a side of the raft, medium: stale
 - `fight/6.3F1/hard` 6.3F1: everybody has a side of the raft, hard: stale
 - `finish/6.4/easy` 6.4 The Room of Five Chairs can be finished on easy: stale
+- `lanterns/6.4/easy` every checkpoint of 6.4 (4) saves, closes, loads and goes on, easy: stale
 - `finish/6.4/medium` 6.4 The Room of Five Chairs can be finished on medium: stale
+- `lanterns/6.4/medium` every checkpoint of 6.4 (4) saves, closes, loads and goes on, medium: stale
 - `finish/6.4/hard` 6.4 The Room of Five Chairs can be finished on hard: stale
+- `lanterns/6.4/hard` every checkpoint of 6.4 (4) saves, closes, loads and goes on, hard: stale
 - `beats/6.4` all 5 beats of 6.4 happen, and nothing that is not in the plan: stale
+- `nuisance/6.4` ten minutes of nonsense in 6.4: stale
 - `two/6.4` 6.4 with two players, one joining and leaving: stale
 - `finish/6.5/easy` 6.5 The Closing Doors can be finished on easy: stale
+- `lanterns/6.5/easy` every checkpoint of 6.5 (5) saves, closes, loads and goes on, easy: stale
 - `finish/6.5/medium` 6.5 The Closing Doors can be finished on medium: stale
+- `lanterns/6.5/medium` every checkpoint of 6.5 (5) saves, closes, loads and goes on, medium: stale
 - `finish/6.5/hard` 6.5 The Closing Doors can be finished on hard: stale
+- `lanterns/6.5/hard` every checkpoint of 6.5 (5) saves, closes, loads and goes on, hard: stale
 - `beats/6.5` all 6 beats of 6.5 happen, and nothing that is not in the plan: stale
+- `nuisance/6.5` ten minutes of nonsense in 6.5: stale
 - `two/6.5` 6.5 with two players, one joining and leaving: stale
 - `fight/6.5F1/easy` 6.5F1: one of everything, easy: stale
 - `fight/6.5F1/medium` 6.5F1: one of everything, medium: stale
 - `fight/6.5F1/hard` 6.5F1: one of everything, hard: fail
 - `finish/6.6/easy` 6.6 The Great Black Dragon can be finished on easy: stale
+- `lanterns/6.6/easy` every checkpoint of 6.6 (5) saves, closes, loads and goes on, easy: stale
 - `finish/6.6/medium` 6.6 The Great Black Dragon can be finished on medium: stale
+- `lanterns/6.6/medium` every checkpoint of 6.6 (5) saves, closes, loads and goes on, medium: stale
 - `finish/6.6/hard` 6.6 The Great Black Dragon can be finished on hard: stale
+- `lanterns/6.6/hard` every checkpoint of 6.6 (5) saves, closes, loads and goes on, hard: stale
 - `beats/6.6` all 6 beats of 6.6 happen, and nothing that is not in the plan: stale
+- `nuisance/6.6` ten minutes of nonsense in 6.6: stale
 - `two/6.6` 6.6 with two players, one joining and leaving: stale
 - `guardian/6.6#2/easy` 6.6: MY dragons, easy: stale
 - `guardian/6.6#2/medium` 6.6: MY dragons, medium: fail
@@ -374,9 +657,13 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `guardian/6.6#4/medium` 6.6: alone, medium: stale
 - `guardian/6.6#4/hard` 6.6: alone, hard: stale
 - `finish/6.7/easy` 6.7 The Heart can be finished on easy: stale
+- `lanterns/6.7/easy` every checkpoint of 6.7 (6) saves, closes, loads and goes on, easy: stale
 - `finish/6.7/medium` 6.7 The Heart can be finished on medium: stale
+- `lanterns/6.7/medium` every checkpoint of 6.7 (6) saves, closes, loads and goes on, medium: stale
 - `finish/6.7/hard` 6.7 The Heart can be finished on hard: stale
+- `lanterns/6.7/hard` every checkpoint of 6.7 (6) saves, closes, loads and goes on, hard: stale
 - `beats/6.7` all 6 beats of 6.7 happen, and nothing that is not in the plan: stale
+- `nuisance/6.7` ten minutes of nonsense in 6.7: stale
 - `two/6.7` 6.7 with two players, one joining and leaving: stale
 - `guardian/6.7#0/easy` 6.7: stand still, three times, easy: stale
 - `guardian/6.7#0/medium` 6.7: stand still, three times, medium: stale
@@ -391,40 +678,114 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `guardian/6.7#5/medium` 6.7: take the watch, medium: stale
 - `guardian/6.7#5/hard` 6.7: take the watch, hard: stale
 - `finish/6.8/easy` 6.8 Under Her Wings can be finished on easy: stale
+- `lanterns/6.8/easy` every checkpoint of 6.8 (5) saves, closes, loads and goes on, easy: stale
 - `finish/6.8/medium` 6.8 Under Her Wings can be finished on medium: stale
+- `lanterns/6.8/medium` every checkpoint of 6.8 (5) saves, closes, loads and goes on, medium: stale
 - `finish/6.8/hard` 6.8 Under Her Wings can be finished on hard: stale
+- `lanterns/6.8/hard` every checkpoint of 6.8 (5) saves, closes, loads and goes on, hard: stale
 - `beats/6.8` all 5 beats of 6.8 happen, and nothing that is not in the plan: stale
+- `nuisance/6.8` ten minutes of nonsense in 6.8: stale
 - `two/6.8` 6.8 with two players, one joining and leaving: stale
 - `finish/7.1/easy` 7.1 The Festival can be finished on easy: stale
+- `lanterns/7.1/easy` every checkpoint of 7.1 (7) saves, closes, loads and goes on, easy: stale
 - `finish/7.1/medium` 7.1 The Festival can be finished on medium: stale
+- `lanterns/7.1/medium` every checkpoint of 7.1 (7) saves, closes, loads and goes on, medium: stale
 - `finish/7.1/hard` 7.1 The Festival can be finished on hard: stale
+- `lanterns/7.1/hard` every checkpoint of 7.1 (7) saves, closes, loads and goes on, hard: stale
 - `beats/7.1` all 7 beats of 7.1 happen, and nothing that is not in the plan: stale
+- `nuisance/7.1` ten minutes of nonsense in 7.1: stale
 - `two/7.1` 7.1 with two players, one joining and leaving: stale
 - `finish/s1/easy` s1 Nineteen Doorsteps can be finished on easy: stale
+- `lanterns/s1/easy` every checkpoint of s1 (6) saves, closes, loads and goes on, easy: stale
 - `finish/s1/medium` s1 Nineteen Doorsteps can be finished on medium: stale
+- `lanterns/s1/medium` every checkpoint of s1 (6) saves, closes, loads and goes on, medium: stale
 - `finish/s1/hard` s1 Nineteen Doorsteps can be finished on hard: stale
+- `lanterns/s1/hard` every checkpoint of s1 (6) saves, closes, loads and goes on, hard: stale
 - `beats/s1` all 7 beats of s1 happen, and nothing that is not in the plan: stale
+- `nuisance/s1` ten minutes of nonsense in s1: stale
 - `two/s1` s1 with two players, one joining and leaving: stale
 - `finish/s2/easy` s2 The Owl Post can be finished on easy: stale
+- `lanterns/s2/easy` every checkpoint of s2 (6) saves, closes, loads and goes on, easy: stale
 - `finish/s2/medium` s2 The Owl Post can be finished on medium: stale
+- `lanterns/s2/medium` every checkpoint of s2 (6) saves, closes, loads and goes on, medium: stale
 - `finish/s2/hard` s2 The Owl Post can be finished on hard: stale
+- `lanterns/s2/hard` every checkpoint of s2 (6) saves, closes, loads and goes on, hard: stale
 - `beats/s2` all 7 beats of s2 happen, and nothing that is not in the plan: stale
+- `nuisance/s2` ten minutes of nonsense in s2: stale
 - `two/s2` s2 with two players, one joining and leaving: stale
 - `finish/s3/easy` s3 The Smallest Clinker can be finished on easy: stale
+- `lanterns/s3/easy` every checkpoint of s3 (6) saves, closes, loads and goes on, easy: stale
 - `finish/s3/medium` s3 The Smallest Clinker can be finished on medium: stale
+- `lanterns/s3/medium` every checkpoint of s3 (6) saves, closes, loads and goes on, medium: stale
 - `finish/s3/hard` s3 The Smallest Clinker can be finished on hard: stale
+- `lanterns/s3/hard` every checkpoint of s3 (6) saves, closes, loads and goes on, hard: stale
 - `beats/s3` all 7 beats of s3 happen, and nothing that is not in the plan: stale
+- `nuisance/s3` ten minutes of nonsense in s3: stale
 - `two/s3` s3 with two players, one joining and leaving: stale
 - `finish/s4/easy` s4 The Quiet Garden can be finished on easy: stale
+- `lanterns/s4/easy` every checkpoint of s4 (5) saves, closes, loads and goes on, easy: stale
 - `finish/s4/medium` s4 The Quiet Garden can be finished on medium: stale
+- `lanterns/s4/medium` every checkpoint of s4 (5) saves, closes, loads and goes on, medium: stale
 - `finish/s4/hard` s4 The Quiet Garden can be finished on hard: stale
+- `lanterns/s4/hard` every checkpoint of s4 (5) saves, closes, loads and goes on, hard: stale
 - `beats/s4` all 6 beats of s4 happen, and nothing that is not in the plan: stale
+- `nuisance/s4` ten minutes of nonsense in s4: stale
 - `two/s4` s4 with two players, one joining and leaving: stale
 - `finish/s5/easy` s5 While They Were Asleep can be finished on easy: stale
+- `lanterns/s5/easy` every checkpoint of s5 (5) saves, closes, loads and goes on, easy: stale
 - `finish/s5/medium` s5 While They Were Asleep can be finished on medium: stale
+- `lanterns/s5/medium` every checkpoint of s5 (5) saves, closes, loads and goes on, medium: stale
 - `finish/s5/hard` s5 While They Were Asleep can be finished on hard: stale
+- `lanterns/s5/hard` every checkpoint of s5 (5) saves, closes, loads and goes on, hard: stale
 - `beats/s5` all 6 beats of s5 happen, and nothing that is not in the plan: stale
+- `nuisance/s5` ten minutes of nonsense in s5: stale
 - `two/s5` s5 with two players, one joining and leaving: stale
+- `scene/2.4a` 2.4a One very large leaf: fail, skipped is not the same: parts fall0 fall1 fall2
+- `scene/6.1a` 6.1a On the step: fail, 6.1a-01 has no recording
+- `scene/6.7b` 6.7b Late: fail, skipped is not the same: parts wallroot
+- `talk/1.1a` 1.1a Among the sleepers: stale
+- `talk/1.3a` 1.3a The pup: stale
+- `talk/1.4a` 1.4a The flour loft: stale
+- `talk/2.1a` 2.1a Daniel goes up alone: stale
+- `talk/2.2a` 2.2a Staying behind: stale
+- `talk/2.3b` 2.3b The telescope: fail, holds whoever walks on
+- `talk/2.7a` 2.7a Above the clouds: stale
+- `talk/3.2a` 3.2a The clinker child: stale
+- `talk/3.3a` 3.3a Before the guards: stale
+- `talk/3.4b` 3.4b Climbing out: stale
+- `talk/4.1b` 4.1b The shepherd's house: stale
+- `talk/4.2a` 4.2a Vanessa's river: stale
+- `talk/4.4b` 4.4b After the waltz: stale
+- `talk/4.5a` 4.5a Very quiet: stale
+- `talk/5.2a` 5.2a The great lamp: fail, holds whoever walks on
+- `talk/5.5c` 5.5c What it looked like: fail, 5.5c-02 not said; 5.5c-03 not said; holds whoever walks on
+- `rest/6.1d` 6.1d The last camp: fail, 6.1d-01 not said; 6.1d-02 not said; 6.1d-03 not said
+- `talk/6.2a` 6.2a Somebody knocked: stale
+- `talk/6.3a` 6.3a What they are dreaming: stale
+- `bark/b.crack` b.crack When a companion cracks something and wants it finished: stale
+- `bark/b.mark` b.mark When a companion leaves a mark: stale
+- `bark/b.reaction` b.reaction When two gifts meet: stale
+- `bark/b.together` b.together Being called for a Together Move: stale
+- `bark/b.caught` b.caught Caught by the Binding: stale
+- `bark/b.coming` b.coming On the way to free somebody: stale
+- `bark/b.thanks` b.thanks Freed: stale
+- `bark/b.danger` b.danger Something is about to happen: stale
+- `bark/b.low` b.low Close to being caught: stale
+- `bark/b.perfect` b.perfect A perfect dodge or block: stale
+- `bark/b.royal` b.royal All Together is ready: stale
+- `bark/b.won` b.won After a fight, one of these, never all: stale
+- `bark/b.follow` b.follow "With me!": stale
+- `bark/b.stay` b.stay Asked to stay: stale
+- `bark/b.found` b.found Near something hidden: stale
+- `bark/b.berry` b.berry Finding gold berries, rarely: stale
+- `bark/b.idle` b.idle Standing about for 25 seconds: stale
+- `bark/b.hint1` b.hint1 First hint in any puzzle, if the chapter has none for the hero nearest: stale
+- `bark/b.fall` b.fall Coming back after a fall: stale
+- `bark/b.speedy` b.speedy Joshua to his dragon: stale
+- `bark/b.ember` b.ember Daniel to his: stale
+- `bark/b.frosty` b.frosty Vanessa to hers: stale
+- `bark/b.samson` b.samson Michael to his: stale
+- `bark/b.hidden` b.hidden The keepsake prompt at camp: stale, nobody ever says it
 - `trial/bear-1` Guardian Trial: Bear 1: stale
 - `trial/bear-2` Guardian Trial: Bear 2: stale
 - `trial/bear-3` Guardian Trial: Bear 3: stale
@@ -440,6 +801,47 @@ Made by `tools/matrix.mjs report`. "Open" means not tested. "Stale" means it pas
 - `trial/gargoyle-1` Guardian Trial: Gargoyle 1: stale
 - `trial/gargoyle-2` Guardian Trial: Gargoyle 2: stale
 - `trial/gargoyle-3` Guardian Trial: Gargoyle 3: stale
+- `ability/crawl` Daniel crawls: learned once, needed later, used at least three more times: stale
+- `ability/dash` Lightning Dash: learned once, needed later, used at least three more times: stale
+- `ability/spark` Spark: learned once, needed later, used at least three more times: stale
+- `ability/frost` Frost: learned once, needed later, used at least three more times: stale
+- `ability/slam` Slam: learned once, needed later, used at least three more times: stale
+- `ability/lift` Lift: learned once, needed later, used at least three more times: stale
+- `ability/icePath` Ice Path: learned once, needed later, used at least three more times: stale
+- `ability/iceBlock` Ice Block: learned once, needed later, used at least three more times: stale
+- `ability/littleSun` Little Sun: learned once, needed later, used at least three more times: stale
+- `ability/windRun` Wind Run: learned once, needed later, used at least three more times: stale
+- `ability/upYouGo` Up You Go: learned once, needed later, used at least three more times: stale
+- `ability/stay` Stay: learned once, needed later, used at least three more times: stale
+- `ability/comet` Comet: learned once, needed later, used at least three more times: stale
+- `ability/gale` Gale and glide: learned once, needed later, used at least three more times: stale
+- `ability/cloud` Cloud: learned once, needed later, used at least three more times: stale
+- `ability/forge` Forge: learned once, needed later, used at least three more times: stale
+- `ability/holdHands` Holding hands: learned once, needed later, used at least three more times: stale
+- `ability/greatFlame` Great Flame: learned once, needed later, used at least three more times: stale
+- `ability/skate` Skate: learned once, needed later, used at least three more times: stale
+- `ability/greatFreeze` Great Freeze: learned once, needed later, used at least three more times: stale
+- `ability/mightyPush` Mighty Push: learned once, needed later, used at least three more times: stale
+- `ability/allTogether` All Together: learned once, needed later, used at least three more times: stale
+- `secrets/berries` all 100 berries can be reached, are saved, and are counted once: stale
+- `secrets/stones` all 18 stones can be reached, are saved, and are counted once: stale
+- `secrets/friends` all 9 friends can be reached, are saved, and are counted once: stale
+- `ending/main` the ending with nothing found but the way: stale
+- `ending/lanterns` the ending with all berries: stale
+- `ending/tale` the ending with all stones: stale
+- `ending/home` the ending with all friends: stale
+- `ending/all` the ending with everything: stale
+- `ending/none-but-friends` the ending with friends without berries: stale
+- `ending/after` the ending with going back after the end to find the rest: stale
+- `name/Stormheart` she is called Stormheart: stale
+- `name/Candle` she is called Candle: stale
+- `name/Vesper` she is called Vesper: stale
+- `name/Marigold` she is called Marigold: stale
+- `whole/easy` the whole story in one go on easy, saves carried from chapter to chapter: stale
+- `whole/medium` the whole story in one go on medium, saves carried from chapter to chapter: stale
+- `whole/hard` the whole story in one go on hard, saves carried from chapter to chapter: stale
+- `whole/switching` the setting and all five sliders changed in the middle of fights, puzzles and scenes: stale
+- `whole/hours` main story, family bot, Medium: fail, 3.6 hours of model time; bots do not look around, and no person has played it
 - `players/join` join and leave at any moment, in fights and scenes too: stale
 - `players/same` both want the same hero: stale
 - `players/apart` walk apart as far as they can: stale

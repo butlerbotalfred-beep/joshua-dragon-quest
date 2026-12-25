@@ -10,6 +10,7 @@ export function serve({ port = 8080, host = '0.0.0.0', root = ROOT, perf = path.
     if (!homeOnly(req.socket.remoteAddress)) { res.writeHead(403); return res.end(); }
     let rel; try { rel = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); return res.end(); }
     if (req.method === 'POST') return take(req, res, rel);
+    if (rel === '/copy/' && saves) { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(fs.existsSync(saves) ? fs.readdirSync(saves).filter((f) => /^rdr-longform-v1-\d+\.json$/.test(f)) : [])); }
     if (rel.startsWith('/copy/') && saves) { const f = path.join(saves, path.basename(rel)); return fs.readFile(f, (e, b) => { res.writeHead(e ? 404 : 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(e ? '{}' : b); }); }
     if (rel === '/') rel = '/index.html'; const file = path.normalize(path.join(root, rel)), top = path.relative(root, file).split(path.sep)[0];
     if (!file.startsWith(root + path.sep) || !SHOWN.includes(top) && !more.includes(top)) { res.writeHead(404); return res.end('not here'); }
@@ -28,7 +29,7 @@ export function serve({ port = 8080, host = '0.0.0.0', root = ROOT, perf = path.
     req.on('end', () => { if (n > 5e6) return; const text = Buffer.concat(parts).toString('utf8'); let o; try { o = JSON.parse(text); } catch { res.writeHead(400); return res.end(); }
       const name = path.basename(rel).replace(/[^a-z0-9._-]/gi, '').slice(0, 60);
       if (rel.startsWith('/perf/') && name) { fs.mkdirSync(perf, { recursive: true }); fs.writeFileSync(path.join(perf, `${name}-${Date.now()}.json`), JSON.stringify(o, null, 1)); res.writeHead(200); return res.end('{"ok":true}'); }
-      if (rel.startsWith('/copy/') && saves && /^rdr-longform-v1-s[0-2]\.json$/.test(name)) { fs.mkdirSync(saves, { recursive: true }); fs.writeFileSync(path.join(saves, name + '.new'), text); fs.renameSync(path.join(saves, name + '.new'), path.join(saves, name)); res.writeHead(200); return res.end('{"ok":true}'); }
+      if (rel.startsWith('/copy/') && saves && /^rdr-longform-v1-\d{1,16}\.json$/.test(name)) { if (!fs.existsSync(path.join(saves, name)) && fs.existsSync(saves) && fs.readdirSync(saves).length >= 40) { res.writeHead(507); return res.end(); } fs.mkdirSync(saves, { recursive: true }); fs.writeFileSync(path.join(saves, name + '.new'), text); fs.renameSync(path.join(saves, name + '.new'), path.join(saves, name)); res.writeHead(200); return res.end('{"ok":true}'); }
       res.writeHead(404); res.end(); });
   }
   return new Promise((ok, no) => { server.once('error', no); server.listen(port, host, () => ok({ server, log, port: server.address().port, url: `http://127.0.0.1:${server.address().port}`, close: () => new Promise((r) => { server.closeAllConnections(); server.close(r); }) })); });

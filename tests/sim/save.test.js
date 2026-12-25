@@ -1,5 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { Saves, Tab, NAME, OLD, KEEP, seal, open, oldGame, localStore } from '../../src/core/save.js'; import { maker } from '../../src/core/rng.js'; import { crc32 } from '../../src/core/crc.js';
+import { Copy, fileOf } from '../../src/core/copy.js';
 class Box { constructor() { this.m = new Map(); this.wrote = new Set(); this.left = Infinity; this.max = Infinity; }
   tick() { if (this.left-- <= 0) throw Error('the page was closed'); } get(k) { this.tick(); return this.m.get(k) ?? null; }
   set(k, t) { this.tick(); this.wrote.add(k); if (t.length > this.max) throw Error('full'); if (this.left <= 0 && this.torn) { this.m.set(k, t.slice(0, Math.floor(t.length * this.torn))); throw Error('the page was closed'); } this.m.set(k, t); } del(k) { this.tick(); this.wrote.add(k); this.m.delete(k); }
@@ -24,3 +25,11 @@ test('three kept, slots apart, newest first', async () => { const a = new Box(),
 test('the old games\' saves are read and never written', async () => { const ls = new Box(); for (const k of OLD) ls.m.set(k, '{"level":6}'); const s = new Saves([localStore(ls)]); for (let i = 0; i < 9; i++) await s.write(i % 3, game(i)); for (let i = 0; i < 3; i++) await s.erase(i); assert.equal(oldGame(ls).data.level, 6); for (const k of ls.wrote) assert.ok(k.startsWith(NAME), k); for (const k of OLD) assert.equal(ls.m.get(k), '{"level":6}'); assert.throws(() => localStore(ls).del(OLD[0])); });
 test('two tabs: the second one sees the first', () => { const ls = new Box(); let t = 0; const a = new Tab(ls, () => t, 'a'), b = new Tab(ls, () => t, 'b'); assert.equal(a.other(), false); a.beat(); assert.equal(b.other(), true); assert.equal(a.other(), false); t = 6000; assert.equal(b.other(), false); b.beat(); assert.equal(a.other(), true); b.leave(); assert.equal(a.other(), false); });
 test('to a file and back', () => { const s = new Saves([]); assert.equal(s.fromFile(s.toFile(game(3))).data.state.n, 3); assert.equal(s.fromFile('hello').bad, 'damaged'); });
+test('the copy on the Mac: what is newer comes over, nothing is pushed off, a broken copy is left alone', async () => {
+  const mac = new Map(), copy = () => new Copy(async (f) => { if (!f) return JSON.stringify([...mac.keys()]); if (!mac.has(f)) throw new Error('404'); return mac.get(f); }, async (f, t) => void mac.set(f, t));
+  const a = new Saves([new Box()]), b = new Saves([new Box()]), one = { ...game(1), made: 111 }, r = await a.write(0, one); assert.ok(await copy().here()); await copy().send({ ...one, n: r.n }); await b.write(0, { ...game(2), made: 222 });
+  assert.equal(await copy().bring(b), 1); assert.equal((await b.read(0)).data.made, 222); assert.equal((await b.read(1)).data.made, 111); assert.equal(await copy().bring(b), 0);
+  const on = await b.write(1, { ...game(7), made: 111 }); await copy().send({ ...game(7), made: 111, n: on.n }); assert.equal(await copy().bring(a), 1); assert.equal((await a.read(0)).data.state.n, 7); assert.equal(await copy().send({ ...one, n: 1 }), false);
+  await b.write(2, { ...game(3), made: 333 }); mac.set(fileOf(444), mac.get(fileOf(111)).slice(5)); await copy().send({ ...game(5), made: 555, n: 9 }); assert.equal(await copy().bring(b), 0); assert.deepEqual((await b.list()).map((s) => s.data.made), [222, 111, 333]);
+  const off = new Copy(async () => { throw new Error('off'); }, async () => { throw new Error('off'); }); assert.equal(await off.here(), false); assert.equal(await off.send({ ...one, n: 5 }), false); assert.equal(await off.bring(a), 0);
+});
