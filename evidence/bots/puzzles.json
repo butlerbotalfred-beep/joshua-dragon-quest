@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:10:54.520Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T03:22:20.166Z",
+ "commit": "aec4d04+",
  "limit": 420,
  "messes": [
   20,
@@ -192,30 +192,13 @@
    "id": "2.2#4",
    "k": "puzzle",
    "round": false,
-   "bad": [
-    "medium, after 20 s of nonsense: not solved in 420 s, steps 100, daniel at 1.0,0.6,256.0",
-    "hard, after 20 s of nonsense: not solved in 420 s, steps 100, daniel at 0.8,0.6,255.6"
-   ]
+   "bad": []
   },
   {
    "id": "2.6#1",
    "k": "puzzle",
    "round": false,
    "bad": []
-  },
-  {
-   "id": "2.4#1",
-   "k": "puzzle",
-   "round": false,
-   "bad": []
-  },
-  {
-   "id": "2.4#3",
-   "k": "puzzle",
-   "round": true,
-   "bad": [
-    "medium, after 75 s of nonsense: not solved in 420 s, steps 0000, michael at 30.7,21.3,34.7"
-   ]
   },
   {
    "id": "2.5#2",
@@ -239,6 +222,18 @@
    "id": "2.5#6",
    "k": "puzzle",
    "round": false,
+   "bad": []
+  },
+  {
+   "id": "2.4#1",
+   "k": "puzzle",
+   "round": false,
+   "bad": []
+  },
+  {
+   "id": "2.4#3",
+   "k": "puzzle",
+   "round": true,
    "bad": []
   },
   {
@@ -419,10 +414,7 @@
    "id": "4.7#1",
    "k": "puzzle",
    "round": false,
-   "bad": [
-    "hard, after 45 s of nonsense: not solved in 420 s, steps 1100, vanessa at 0.0,9.4,125.9",
-    "hard, after 75 s of nonsense: not solved in 420 s, steps 1100, vanessa at 0.0,9.4,125.9"
-   ]
+   "bad": []
   },
   {
    "id": "4.7#5",
@@ -440,9 +432,7 @@
    "id": "5.2#3",
    "k": "puzzle",
    "round": false,
-   "bad": [
-    "medium, after 20 s of nonsense: not solved in 420 s, steps 000, daniel at 12.1,0.0,47.8"
-   ]
+   "bad": []
   },
   {
    "id": "5.3#0",
@@ -484,9 +474,7 @@
    "id": "5.4#1",
    "k": "puzzle",
    "round": false,
-   "bad": [
-    "medium, after 75 s of nonsense: not solved in 420 s, steps 0000, vanessa at 0.0,0.6,52.5"
-   ]
+   "bad": []
   },
   {
    "id": "6.2#2",
@@ -549,18 +537,6 @@
    "bad": []
   },
   {
-   "id": "6.3#0",
-   "k": "puzzle",
-   "round": true,
-   "bad": []
-  },
-  {
-   "id": "6.3#3",
-   "k": "puzzle",
-   "round": true,
-   "bad": []
-  },
-  {
    "id": "s2#2",
    "k": "puzzle",
    "round": false,
@@ -570,6 +546,18 @@
    "id": "s2#4",
    "k": "puzzle",
    "round": false,
+   "bad": []
+  },
+  {
+   "id": "6.3#0",
+   "k": "puzzle",
+   "round": true,
+   "bad": []
+  },
+  {
+   "id": "6.3#3",
+   "k": "puzzle",
+   "round": true,
    "bad": []
   },
   {

@@ -20,7 +20,7 @@ export default chapter('1.4', (c) => {
   c.beat({ k: 'walk', d: 0 });
   // a block for a step up the quay, then a block for a boat
   const foot = { x: 0, z: 57.2, yaw: 0 }, far = { x: 0, z: 82, yaw: 0 }, edge = { x: 0, z: 62.6, yaw: 0 }, afloat = (g) => g.s.blocks.find((b) => b.k === 'ice' && b.afloat && b.z > 64 && b.z < 82);
-  c.water({ x: 0, z: 72.7, yaw: 0 }, 26, 8, Q - .3, { pull: { x: 0, z: 81, v: 3, rider: 1 } }); const up = (g) => { const l = g.leader(); return l.on && l.y > Q - .15 && l.z > 59.8; };
+  c.water({ x: 0, z: 72.7, yaw: 0 }, 26, 8.6, Q - .3, { pull: { x: 0, z: 81, v: 3, rider: 1 } }); const up = (g) => { const l = g.leader(); return l.on && l.y > Q - .15 && l.z > 59.8; };
   const upQuay = block(foot, { x: 0, z: 60 }, (g, h, inp, bot) => { const b = g.s.blocks.find((q) => q.k === 'ice' && q.z > 58 && q.z < 60 && Math.abs(q.x) < 2); if (!b || Math.hypot(b.vx, b.vz) > .5) return false; if (h.on && dist(h, b) < 1.9 && h.z < 60) bot.press = { b: 'a', t: .34, len: .34, go: h.y > 1 ? [0, 1] : [(b.x - h.x) / 2, (b.z - h.z) / 1.4] }; else bot.go(g, h, b.x, h.y > 1 ? 62 : b.z, inp, .05); return true; });
   c.beat({ k: 'puzzle', d: Z(56), trig: 5, goal: 0, learn: ['iceBlock'], past: Z(81.6), way: 1, steps: [
     { who: 'vanessa', act: 'iceBlock', at: { x: 0, z: 60 }, done: (g) => g.s.vars.quay === 1 || up(g) && (g.s.vars.quay = 1) === 1, skip: (g) => { g.s.vars.quay = 1; }, bot: upQuay },

@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:05:35.983Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T03:24:46.904Z",
+ "commit": "aec4d04+",
  "runs": [
   {
    "id": "2.6",
@@ -8,9 +8,9 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 12.98,
-   "wall": 2.87,
-   "speed": 271,
+   "minutes": 12.99,
+   "wall": 3.91,
+   "speed": 200,
    "beats": 7,
    "of": 7,
    "times": {
@@ -18,7 +18,7 @@
     "1": 475.2,
     "2": 1.9,
     "3": 89.2,
-    "4": 35.6,
+    "4": 36.4,
     "5": 42,
     "6": 55
    },
@@ -43,14 +43,14 @@
      "t": 89.2
     },
     "boss4": {
-     "t": 35.6
+     "t": 36.4
     },
     "boss5": {
      "t": 42
     }
    },
    "gap": 487,
-   "hash": 4095147288,
+   "hash": 3738725961,
    "cps": [
     [
      2,
@@ -66,11 +66,11 @@
     ],
     [
      5,
-     681.8
+     682.6
     ],
     [
      6,
-     723.9
+     724.6
     ]
    ],
    "ev": {
@@ -79,14 +79,14 @@
     "gift": 166,
     "notyet": 62,
     "hands": 304,
-    "swing": 207,
+    "swing": 208,
     "windup": 149,
     "heavy": 129,
     "jump": 464,
     "breath": 176,
     "stance": 188,
     "climbup": 12,
-    "land": 278,
+    "land": 280,
     "swap": 100,
     "dodge": 85,
     "caughtup": 53,
@@ -122,22 +122,22 @@
     "foe": 13,
     "helpcomes": 3,
     "mark": 37,
-    "hit": 70,
+    "hit": 69,
     "hurt": 14,
     "reaction": 18,
-    "warn": 23,
-    "strike": 20,
+    "warn": 18,
+    "strike": 15,
     "boon": 6,
     "magicFull": 1,
     "crack": 9,
     "shatter": 6,
     "jumpfire": 1,
     "bossDone": 3,
-    "blocked": 4,
+    "blocked": 3,
     "heave": 4,
     "crackle": 4,
     "caught": 1,
-    "shaken": 1,
+    "shaken": 2,
     "use": 5,
     "coilfree": 4,
     "breathein": 1,
@@ -155,9 +155,9 @@
    "diff": "medium",
    "seed": 2,
    "done": true,
-   "minutes": 12.5,
-   "wall": 3.16,
-   "speed": 237,
+   "minutes": 12.51,
+   "wall": 4.49,
+   "speed": 167,
    "beats": 7,
    "of": 7,
    "times": {
@@ -165,7 +165,7 @@
     "1": 76.7,
     "2": 14.5,
     "3": 398.3,
-    "4": 42.8,
+    "4": 43.2,
     "5": 41.7,
     "6": 55
    },
@@ -190,14 +190,14 @@
      "t": 398.3
     },
     "boss4": {
-     "t": 42.8
+     "t": 43.2
     },
     "boss5": {
      "t": 41.7
     }
    },
    "gap": 398,
-   "hash": 214236680,
+   "hash": 1770422852,
    "cps": [
     [
      2,
@@ -213,11 +213,11 @@
     ],
     [
      5,
-     653.2
+     653.6
     ],
     [
      6,
-     694.9
+     695.3
     ]
    ],
    "ev": {
@@ -225,30 +225,30 @@
     "swing": 188,
     "beat": 7,
     "line": 19,
-    "jump": 662,
-    "land": 359,
+    "jump": 664,
+    "land": 358,
     "hands": 134,
     "climbup": 12,
     "dodge": 62,
     "breath": 74,
-    "gift": 187,
+    "gift": 189,
     "notyet": 52,
     "swap": 128,
     "windup": 83,
     "heavy": 74,
     "sun": 9,
-    "caughtup": 122,
+    "caughtup": 121,
     "beatdone": 7,
     "together": 100,
-    "shot": 62,
-    "shotend": 62,
+    "shot": 63,
+    "shotend": 63,
     "bump": 18,
     "brace": 69,
     "part": 165,
     "thrown": 3,
     "slam": 29,
     "step": 3,
-    "fell": 106,
+    "fell": 107,
     "needs": 18,
     "thud": 37,
     "hint": 6,
@@ -306,8 +306,8 @@
    "seed": 3,
    "done": true,
    "minutes": 12.54,
-   "wall": 2.59,
-   "speed": 290,
+   "wall": 3.29,
+   "speed": 228,
    "beats": 7,
    "of": 7,
    "times": {
@@ -378,7 +378,7 @@
     "notyet": 55,
     "stance": 189,
     "swap": 116,
-    "land": 246,
+    "land": 245,
     "breath": 190,
     "windup": 142,
     "swing": 182,
@@ -446,9 +446,9 @@
    "diff": "medium",
    "seed": 4,
    "done": true,
-   "minutes": 14.39,
-   "wall": 3.42,
-   "speed": 252,
+   "minutes": 14.38,
+   "wall": 3.98,
+   "speed": 217,
    "beats": 7,
    "of": 7,
    "times": {
@@ -486,7 +486,7 @@
     }
    },
    "gap": 661,
-   "hash": 1086029683,
+   "hash": 2725756921,
    "cps": [
     [
      2,
@@ -502,7 +502,7 @@
     ],
     [
      5,
-     764.4
+     764.3
     ],
     [
      6,
@@ -511,24 +511,24 @@
    ],
    "ev": {
     "dodge": 100,
-    "jump": 502,
+    "jump": 496,
     "beat": 7,
     "line": 19,
     "windup": 142,
     "heavy": 116,
-    "land": 244,
+    "land": 243,
     "stance": 174,
     "gift": 198,
     "notyet": 63,
     "hands": 338,
     "swing": 226,
     "breath": 212,
-    "caughtup": 55,
+    "caughtup": 54,
     "swap": 111,
     "together": 60,
     "bump": 40,
     "thud": 64,
-    "climbup": 45,
+    "climbup": 43,
     "beatdone": 7,
     "slam": 32,
     "shot": 53,

@@ -7,7 +7,7 @@ import { gusts, along, turnTo } from '../sim/canopy.js';
 import { dist, yawTo, clamp } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st;
 export default chapter('2.2', (c) => {
-  c.look('canopy-mist'); c.lights = [[0, 'canopy-mist']]; c.skyline = false; c.world.fall = 5; c.ground = 'bough'; c.world.voidY = -16;
+  c.look('canopy-pearl'); c.lights = [[0, 'canopy-pearl']]; c.skyline = false; c.world.fall = 5; c.ground = 'bough'; c.world.voidY = -16;
   c.route([[0, 0, 0, 4], [0, 9, 0, 4], [0, 12, 0, .8], [2, 24, -.6, .8], [0, 36, 0, .8], [0, 39, 0, 3.6], [-1, 46, 0, 3.6], [-1, 49, 0, .8], [-4, 61, -.7, .8], [-2, 73, 0, .8], [0, 76, 0, 3.6], [0, 84, .2, 3.6], [0, 87, .2, .8], [3, 102, -.7, .8], [0, 116, .4, .8],      // three spans in the wind
     [0, 120, .4, 5], [0, 128, .4, 5], [0, 131, .4, 1], [0, 151, -.4, 1], [0, 171, .6, 1], [0, 174, .6, 6], [0, 190, .6, 6],      // forty meters under fire
     [0, 198, .6, 4], [0, 201, .6, 1], [0, 219, .1, 1], [0, 237, .6, 1], [0, 241, .6, 5], [0, 256, .6, 5], [0, 296, 1, 5], [0, 308, 1, 5], [4, 316, 1, 1.6], [14, 340, 2, 1.6], [2, 366, 2.6, 1.6], [0, 388, 3, 4], [0, 396, 3, 4], [0, 424, 3, 5], [0, 432, 3, 4], [-8, 446, 3.4, 1.5], [-4, 470, 4, 1.5], [0, 486, 4, 5]], { kind: 'void' });

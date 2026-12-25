@@ -40,7 +40,8 @@ export class Game {
     for (const b of def.blocks || []) this.s.blocks.push({ id: b.id, k: b.k || 'stone', x: b.x, y: b.y ?? this.world.height(b.x, b.z), z: b.z, vx: 0, vy: 0, vz: 0, r: b.r || .5, h: b.h || .9, w: b.w || 3, life: 1e9, look: b.look || '', home: [b.x, b.y ?? this.world.height(b.x, b.z), b.z] });
     this.link(); if (def.init) def.init(this);
   }
-  load(state) { this.s = typeof state === 'string' ? JSON.parse(state) : JSON.parse(JSON.stringify(state)); for (const p of Object.values(this.def.parts)) if (!this.s.parts[p.id]) this.s.parts[p.id] = makePart(p); this.link(); }
+  // whatever a save does not say is as at the start of the chapter: an incomplete save is still a save
+  load(state) { const was = typeof state === 'string' ? JSON.parse(state) : JSON.parse(JSON.stringify(state)); this.fresh({}); const base = this.s; this.events = []; this.s = { ...base, ...was, heroes: { ...base.heroes, ...was.heroes } }; for (const id of HEROES) this.s.heroes[id] = { ...base.heroes[id], ...this.s.heroes[id] }; for (const p of Object.values(this.def.parts)) if (!this.s.parts[p.id]) this.s.parts[p.id] = makePart(p); this.link(); }
   link() { this.heroes = HEROES.map((id) => this.s.heroes[id]); fit(this); this.refreshNear(); }
   has(id) { return this.boons.has(id); }
   free(c, h) { free(this, c, h); }

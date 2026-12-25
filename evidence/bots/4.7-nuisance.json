@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:05:36.897Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T03:24:47.892Z",
+ "commit": "aec4d04+",
  "runs": [
   {
    "id": "4.7",
@@ -8,14 +8,14 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 16.83,
-   "wall": 1.41,
-   "speed": 719,
+   "minutes": 16.94,
+   "wall": 2.02,
+   "speed": 503,
    "beats": 8,
    "of": 8,
    "times": {
     "0": 90.7,
-    "1": 535.6,
+    "1": 542,
     "2": 28,
     "3": 47,
     "4": 85,
@@ -29,47 +29,47 @@
     "together": 38,
     "rescues": 0,
     "caught": 0,
-    "falls": 56,
+    "falls": 58,
     "restarts": 0,
     "hints": 4,
     "hurt": {}
    },
    "stats": {},
-   "gap": 650,
-   "hash": 83804465,
+   "gap": 657,
+   "hash": 2696156425,
    "cps": [
     [
      2,
-     650.3
+     656.7
     ],
     [
      3,
-     678.3
+     684.7
     ],
     [
      4,
-     725.3
+     731.8
     ],
     [
      5,
-     810.4
+     816.8
     ],
     [
      6,
-     835
+     841.4
     ],
     [
      7,
-     922.6
+     929
     ]
    ],
    "ev": {
     "beat": 8,
-    "gift": 123,
+    "gift": 124,
     "notyet": 17,
     "together": 38,
     "hands": 322,
-    "land": 144,
+    "land": 145,
     "swing": 137,
     "dragon": 12,
     "windup": 158,
@@ -86,16 +86,15 @@
     "brace": 9,
     "shot": 1,
     "shotend": 1,
-    "fell": 60,
+    "fell": 62,
     "bump": 6,
     "slam": 2,
     "beatdone": 8,
     "line": 29,
     "comealong": 158,
-    "galewarn": 52,
-    "part": 61,
-    "gale": 52,
-    "needs": 15,
+    "galewarn": 53,
+    "part": 60,
+    "gale": 53,
     "hint": 4,
     "melted": 10,
     "step": 6,
@@ -133,8 +132,8 @@
    "seed": 2,
    "done": true,
    "minutes": 16.77,
-   "wall": 1.38,
-   "speed": 728,
+   "wall": 1.78,
+   "speed": 565,
    "beats": 8,
    "of": 8,
    "times": {
@@ -160,7 +159,7 @@
    },
    "stats": {},
    "gap": 646,
-   "hash": 1741687152,
+   "hash": 4136734583,
    "cps": [
     [
      2,
@@ -221,7 +220,6 @@
     "hint": 4,
     "part": 58,
     "melted": 9,
-    "needs": 9,
     "step": 6,
     "solved": 2,
     "checkpoint": 6,
@@ -257,8 +255,8 @@
    "seed": 3,
    "done": true,
    "minutes": 16.74,
-   "wall": 1.35,
-   "speed": 741,
+   "wall": 2.01,
+   "speed": 499,
    "beats": 8,
    "of": 8,
    "times": {
@@ -284,7 +282,7 @@
    },
    "stats": {},
    "gap": 645,
-   "hash": 2455314826,
+   "hash": 2751955541,
    "cps": [
     [
      2,
@@ -344,7 +342,6 @@
     "galewarn": 50,
     "gale": 50,
     "hint": 4,
-    "needs": 18,
     "melted": 8,
     "step": 6,
     "solved": 2,
@@ -381,8 +378,8 @@
    "seed": 4,
    "done": true,
    "minutes": 16.69,
-   "wall": 1.35,
-   "speed": 741,
+   "wall": 2.11,
+   "speed": 476,
    "beats": 8,
    "of": 8,
    "times": {
@@ -408,7 +405,7 @@
    },
    "stats": {},
    "gap": 642,
-   "hash": 2919043348,
+   "hash": 306319591,
    "cps": [
     [
      2,
@@ -468,7 +465,6 @@
     "gale": 43,
     "part": 53,
     "hint": 4,
-    "needs": 12,
     "melted": 10,
     "step": 6,
     "solved": 2,
