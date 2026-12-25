@@ -23,6 +23,7 @@
     "verdict": "node tools/verdict.mjs",
     "rides": "node tools/rides.mjs",
     "whole": "node tools/whole.mjs",
+    "starts": "node tools/starts.mjs",
     "sounds": "node tools/sounds.mjs",
     "people": "node tools/people.mjs",
     "scenes": "node tools/scenes.mjs",

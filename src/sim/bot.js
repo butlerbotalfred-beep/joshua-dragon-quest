@@ -42,7 +42,7 @@ export class Bot {
     if (this.idle > 0) { this.idle -= dt; return inp; }
     if (this.want && this.t > this.want.until) { (this.gaveUp = this.gaveUp || []).push(this.want.id); this.want = null; }
     const up = g.def.way && !g.fighting() && !s.scene && !this.want && g.def.way(g, h); if (typeof up === 'function') { up(g, h, inp, this); return inp; } if (up) { this.go(g, h, up.x, up.z, inp, .05); return inp; }   // back up to where the family is, for somebody who has come down
-    const c = g.heroes.find((o) => o.caught && !o.taken && dist(o, h) < 9 && Math.abs(o.y - h.y) < 2.5); if (c && !h.caught) { if (dist(c, h) < 1.9) inp.rb = 1; else this.go(g, h, c.x, c.z, inp); return inp; }
+    const c = g.heroes.filter((o) => o.caught && !o.taken && dist(o, h) < 9 && Math.abs(o.y - h.y) < 2.5).sort((a, b) => dist(a, h) - dist(b, h))[0]; if (c && !h.caught) { if (dist(c, h) < 1.9) inp.rb = 1; else this.go(g, h, c.x, c.z, inp); return inp; }
     if (g.fighting()) { if (!s.boss) this.wait = this.o.wait; const b = g.def.beats[s.beat.i]; if (b.bot) { const r = b.bot(g, h, inp, this); if (r) return inp; } if (s.boss) { const w = clearOf(g, h, this.kind === 'child' ? .5 : .75); if (w && this.r() < this.o.dodge + .4) { inp.mx = w[0]; inp.mz = w[1]; if (s.boss.wind - s.boss.t < .22 && !this.press) this.hit('b', .06); return inp; } if (b.steps && !s.foes.some((f) => !f.gone && !f.hidden && dist(f, h) < 4.5 && Math.abs(f.y - h.y) < 3)) return this.solve(g, h, b, inp); } return this.fight(g, h, inp); }
     const b = g.def.beats[s.beat.i]; if (s.beat.st === 'on') { if (b.bot && b.bot(g, h, inp, this)) return inp; if (b.k === 'gate' || b.k === 'puzzle') return this.solve(g, h, b, inp); if (b.k === 'set' && !b.free) return inp; }
     return this.walk(g, h, b, inp);

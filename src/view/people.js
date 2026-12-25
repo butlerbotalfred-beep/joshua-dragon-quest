@@ -31,16 +31,20 @@ const halves = (m, n) => { if (m.split.has(n)) return m.split.get(n); const c = 
 // Both figures hang on the same bones, so nothing is moved twice. Whoever has left the scene is forgotten here too.
 const CASTERS = new Set(); export const noCasters = () => CASTERS.clear(); // at the end of a chapter
 export function coarseShadows(renderer) {
-  const map = renderer.shadowMap, draw = map.render; map.render = (...a) => {
-    const on = []; for (const b of CASTERS) { if (!b.root.parent) { if (b.stood) CASTERS.delete(b); continue; } b.stood = 1; const [fine, coarse] = [b.lod[0][0], b.lod[1][0]]; if (!fine.visible || !fine.castShadow) continue; fine.visible = false; coarse.visible = true; on.push(fine, coarse); }
-    draw.apply(map, a); for (let i = 0; i < on.length; i += 2) { on[i].visible = true; on[i + 1].visible = false; }
-  };
+  const map = renderer.shadowMap, draw = map.render; map.render = (...a) => coarsely(() => draw.apply(map, a));
+}
+// the same for whatever else shows the figures a second time, such as a floor that mirrors
+export function coarsely(draw, all = false) {
+  const on = []; for (const b of CASTERS) { if (!b.root.parent) { if (b.stood) CASTERS.delete(b); continue; } b.stood = 1; const [fine, coarse] = [b.lod[0][0], b.lod[1][0]]; if (!fine.visible || !(all || fine.castShadow)) continue; fine.visible = false; coarse.visible = true; on.push(fine, coarse); }
+  draw(); for (let i = 0; i < on.length; i += 2) { on[i].visible = true; on[i + 1].visible = false; }
 }
 const Q = new THREE.Quaternion(), QE = new THREE.Euler(), QW = new THREE.Quaternion(), QP = new THREE.Quaternion(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), AX = new THREE.Vector3();
 export class Body {
   constructor(m, { height = HEIGHT[m.name] || m.tall, mat = null, idle = 'Idle', walk = 'Walk', run = 'Run', shadow = true, seed = 0 } = {}) {
     this.m = m; this.root = new THREE.Group(); const s = this.inner = m.skinned ? clone(m.scene) : m.scene.clone(); this.k = height / m.tall; this.height = height; s.scale.multiplyScalar(this.k); s.position.y = -m.low * this.k; this.root.add(s); this.bones = {}; this.lod = []; this.mats = mat ? [mat] : [m.mat];
     s.traverse((o) => { if (o.isBone) this.bones[o.name.replace('.', '')] = o; if (o.isMesh) { if (mat) o.material = mat; o.castShadow = shadow; o.receiveShadow = true; o.frustumCulled = false; const i = /lod1/.test(o.name) || /lod1/.test(o.parent.name) ? 1 : 0; (this.lod[i] = this.lod[i] || []).push(o); } }); this.detail(0);
+    // whoever is out of the picture is not drawn. The size three.js works out is that of the figure at rest; this one has room for a leap or a somersault
+    if (m.skinned) { this.root.updateMatrixWorld(true); for (const l of this.lod) for (const o of l) { o.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, height * .5, 0), height * 1.8).applyMatrix4(new THREE.Matrix4().copy(o.matrixWorld).invert()); o.frustumCulled = true; } }
     if (m.skinned) { this.mx = new THREE.AnimationMixer(s); const A = (n) => { const c = m.clips[n]; if (!c) return null; const a = this.mx.clipAction(c); a.play(); a.setEffectiveWeight(0); a.time = (seed * .37 % 1) * c.duration; return a; }; this.idle = A(idle) || A('Walk'); this.walk = A(walk); this.run = A(run); if (!m.clips[idle] && this.idle) this.idle.timeScale = 0; this.still = !m.clips[idle]; }
     this.proud = idle !== 'Listening_Gesture' ? 0 : m.name === 'keeper' ? -.9 : .4; this.shots = []; this.w = { walk: 0, run: 0 }; this.lean = 0; this.turn = 0; this.look = null; this.lookK = 0; this.lookQ = [0, 0]; this.t = seed * 3.1; this.speed = 0; this.sway = 1; this.y0 = 0;
     if (m.skinned && this.lod.length > 1 && this.lod[0].length === 1 && this.lod[1].length === 1 && this.lod[0][0].skeleton.bones.length === this.lod[1][0].skeleton.bones.length) { this.lod[1][0].skeleton = this.lod[0][0].skeleton; CASTERS.add(this); }
