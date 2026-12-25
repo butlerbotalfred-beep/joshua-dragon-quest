@@ -1,12 +1,19 @@
 {
- "at": "2026-12-25T12:54:04.011Z",
- "commit": "818bc48",
+ "at": "2026-12-25T15:25:54.677Z",
+ "commit": "c682544",
  "chapters": {
   "0": {
    "id": "0",
-   "ok": true,
-   "failed": [],
-   "note": ""
+   "ok": false,
+   "failed": [
+    "finished  page.waitForFunction: TypeError: Cannot read properties of undefined (reading 'now') {\"playing\":false}",
+    "no errors in the browser  Cannot read properties of undefined (reading 'now')     at eval (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:21)"
+   ],
+   "note": "",
+   "first": [
+    "finished  page.waitForFunction: TypeError: Cannot read properties of undefined (reading 'now') {\"menu\":\"<small>Joshua and</small>The Royal<br>Dr\",\"playing\":false}",
+    "no errors in the browser  Cannot read properties of undefined (reading 'now')     at eval (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:21)"
+   ]
   },
   "1.2": {
    "id": "1.2",
@@ -38,14 +45,14 @@
    "failed": [],
    "note": ""
   },
-  "1.7": {
-   "id": "1.7",
+  "1.6": {
+   "id": "1.6",
    "ok": true,
    "failed": [],
    "note": ""
   },
-  "1.6": {
-   "id": "1.6",
+  "1.7": {
+   "id": "1.7",
    "ok": true,
    "failed": [],
    "note": ""
@@ -56,17 +63,20 @@
    "failed": [],
    "note": ""
   },
-  "2.2": {
-   "id": "2.2",
-   "ok": true,
-   "failed": [],
-   "note": ""
-  },
   "2.3": {
    "id": "2.3",
    "ok": true,
    "failed": [],
    "note": ""
+  },
+  "2.2": {
+   "id": "2.2",
+   "ok": true,
+   "failed": [],
+   "note": "",
+   "first": [
+    "finished  page.waitForFunction: Timeout 60000ms exceeded. {\"menu\":\"<small>Joshua and</small>The Royal<br>Dr\",\"playing\":false}"
+   ]
   },
   "2.4": {
    "id": "2.4",
@@ -74,14 +84,14 @@
    "failed": [],
    "note": ""
   },
-  "2.5": {
-   "id": "2.5",
+  "2.6": {
+   "id": "2.6",
    "ok": true,
    "failed": [],
    "note": ""
   },
-  "2.6": {
-   "id": "2.6",
+  "2.5": {
+   "id": "2.5",
    "ok": true,
    "failed": [],
    "note": ""
@@ -164,14 +174,14 @@
    "failed": [],
    "note": ""
   },
-  "4.5": {
-   "id": "4.5",
+  "4.6": {
+   "id": "4.6",
    "ok": true,
    "failed": [],
    "note": ""
   },
-  "4.6": {
-   "id": "4.6",
+  "4.5": {
+   "id": "4.5",
    "ok": true,
    "failed": [],
    "note": ""
@@ -218,14 +228,14 @@
    "failed": [],
    "note": ""
   },
-  "5.6": {
-   "id": "5.6",
+  "5.55": {
+   "id": "5.55",
    "ok": true,
    "failed": [],
    "note": ""
   },
-  "5.55": {
-   "id": "5.55",
+  "5.6": {
+   "id": "5.6",
    "ok": true,
    "failed": [],
    "note": ""
@@ -260,14 +270,14 @@
    "failed": [],
    "note": ""
   },
-  "6.6": {
-   "id": "6.6",
+  "6.5": {
+   "id": "6.5",
    "ok": true,
    "failed": [],
    "note": ""
   },
-  "6.5": {
-   "id": "6.5",
+  "6.6": {
+   "id": "6.6",
    "ok": true,
    "failed": [],
    "note": ""

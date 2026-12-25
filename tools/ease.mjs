@@ -1,7 +1,7 @@
 // The accessibility table of docs/longform/06-ux.md, one line after another, in a real browser.
 //   npm run browser -- access [silent captions text ...] [--shots dir]
 // What only an eye can judge (high contrast, no color, round spiders, gentler shadows) is measured as far as it goes and photographed for the look afterwards.
-import fs from 'node:fs'; import path from 'node:path'; import { open, wait, until, quick } from './page.mjs'; import { record } from './record.mjs'; import { Hands, begin, fakePad } from './hands.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { open, wait, until, quick } from './page.mjs'; import { record, again } from './record.mjs'; import { Hands, begin, fakePad } from './hands.mjs';
 import { READY, load } from '../src/chapters/index.js'; import { Game, ORDER } from '../src/sim/sim.js'; import { passBeat } from '../src/sim/beats.js'; import { Bot } from '../src/sim/bot.js'; import { HANDS } from '../src/core/input.js';
 let shots = '';
 const shot = (T, n) => (shots ? T.page.screenshot({ path: path.join(shots, n + '.jpg'), type: 'jpeg', quality: 88, timeout: 120000 }) : null);
@@ -69,5 +69,5 @@ const CHECKS = {
 export async function run(which) {
   const i = which.indexOf('--shots'); if (i >= 0) { shots = which.splice(i, 2)[1]; fs.mkdirSync(shots, { recursive: true }); } const rows = [], list = which.length ? which : Object.keys(CHECKS); let next = 0;
   const one = async () => { while (next < list.length) { const k = list[next++], ok = (n, v, note = '') => { rows.push({ row: 'access/' + n, status: v === null ? 'open' : v ? 'pass' : 'fail', by: 'browser', value: note }); console.log((v === null ? '?     ' : v ? 'ok    ' : 'FAILS ') + n + '  ' + note); }; let T = null; try { T = await CHECKS[k](ok); } catch (e) { ok(k, false, String(e.message).split('\n')[0]); } if (T) { const bad = [...new Set(T.errors)].filter((e) => !/favicon|\/copy\/|status of 404|localStorage/.test(e)); if (bad.length) console.log('errors in ' + k + ': ' + bad.slice(0, 3).join(' | ')); await T.close(); } } };
-  await Promise.all([one(), one(), one()]); if (!which.length) record('access', { rows }, rows); return rows.every((r) => r.status !== 'fail') ? 0 : 1;
+  await Promise.all([one(), one(), one()]); if (which.length) again('access', rows); else record('access', { rows }, rows); return rows.every((r) => r.status !== 'fail') ? 0 : 1;
 }

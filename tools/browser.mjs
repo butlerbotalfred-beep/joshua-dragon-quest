@@ -12,14 +12,14 @@ export * from './page.mjs';
 const main = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
 if (main && process.argv[2] === 'controls') process.exit(await (await import('./hands.mjs')).run(process.argv.slice(3)));
 if (main && process.argv[2] === 'access') process.exit(await (await import('./ease.mjs')).run(process.argv.slice(3)));
-if (main && process.argv[2] === 'all') process.exit(await all());
+if (main && process.argv[2] === 'all') process.exit(await all(process.argv.slice(3)));
 if (main && process.argv[2] === 'again') process.exit(await again());
 // each in a browser of its own, so that one that hangs takes nobody with it
-async function all() {
-  const { READY } = await import('../src/chapters/index.js'), { spawn } = await import('node:child_process'), { record } = await import('./record.mjs'), todo = [...READY], got = {};
+async function all(ids = []) {
+  const { READY } = await import('../src/chapters/index.js'), { spawn } = await import('node:child_process'), { record, again: put } = await import('./record.mjs'), todo = ids.length ? READY.filter((r) => ids.includes(r)) : [...READY], got = {};
   const run = (id) => new Promise((ok) => { let out = ''; const p = spawn('node', [import.meta.filename, id], { stdio: ['ignore', 'pipe', 'pipe'] }), t = setTimeout(() => p.kill(), 420000), add = (d) => { out += d; }; p.stdout.on('data', add); p.stderr.on('data', add); p.on('close', (code) => { clearTimeout(t); ok({ id, ok: code === 0, failed: out.split('\n').filter((l) => l.startsWith('FAILS')).map((l) => l.slice(6)), note: code === null ? 'stopped after seven minutes' : '' }); }); });
   const one = async () => { while (todo.length) { const id = todo.shift(); let r = await run(id); if (!r.ok) r = { ...await run(id), first: r.failed }; got[id] = r; console.log(`${r.ok ? 'ok ' : 'NO '} ${id}  ${r.failed.join('; ').slice(0, 300)}${r.note}${r.first ? `  (the first time: ${r.first.join('; ').slice(0, 200)})` : ''}`); } }; await Promise.all([one(), one(), one()]);
-  record('browser', { chapters: got }, Object.values(got).map((r) => ({ row: `browser/${r.id}`, status: r.ok ? 'pass' : 'fail', by: 'browser', note: [...r.failed, r.note, r.first ? 'passed at the second try; the first time: ' + r.first.join('; ') : ''].filter(Boolean).join('; ').slice(0, 300) }))); return Object.values(got).every((r) => r.ok) ? 0 : 1;
+  const rows = Object.values(got).map((r) => ({ row: `browser/${r.id}`, status: r.ok ? 'pass' : 'fail', by: 'browser', note: [...r.failed, r.note, r.first ? 'passed at the second try; the first time: ' + r.first.join('; ') : ''].filter(Boolean).join('; ').slice(0, 300) })); if (ids.length) put('browser', rows); else record('browser', { chapters: got }, rows); return Object.values(got).every((r) => r.ok) ? 0 : 1;
 }
 async function again() {
   const { record } = await import('./record.mjs'), T = await open(), { page } = T; let bad = [];

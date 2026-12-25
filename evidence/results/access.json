@@ -75,24 +75,6 @@
   "evidence": "evidence/access.json",
   "commit": "c1e2db9",
   "at": "2026-12-25T14:43:21.854Z",
-  "row": "access/contrast",
-  "status": "fail",
-  "by": "browser",
-  "value": "page.waitForFunction: Timeout 90000ms exceeded."
- },
- {
-  "evidence": "evidence/access.json",
-  "commit": "c1e2db9",
-  "at": "2026-12-25T14:43:21.854Z",
-  "row": "access/gentle",
-  "status": "fail",
-  "by": "browser",
-  "value": "page.waitForFunction: Timeout 90000ms exceeded."
- },
- {
-  "evidence": "evidence/access.json",
-  "commit": "c1e2db9",
-  "at": "2026-12-25T14:43:21.854Z",
   "row": "access/spoken",
   "status": "fail",
   "by": "browser",
@@ -106,5 +88,23 @@
   "status": "pass",
   "by": "browser",
   "value": "left: 152 m into 1.2 on Medium, 100 s from its first fight on, lantern 6, used y x b a lb; right: 155 m into 1.2 on Medium, 100 s from its first fight on, lantern 6, used y b x a lb"
+ },
+ {
+  "evidence": "evidence/results/access.json",
+  "commit": "c682544",
+  "at": "2026-12-25T15:40:47.426Z",
+  "row": "access/contrast",
+  "status": "open",
+  "by": "browser",
+  "value": "on: true,true; to be looked at"
+ },
+ {
+  "evidence": "evidence/results/access.json",
+  "commit": "c682544",
+  "at": "2026-12-25T15:45:43.918Z",
+  "row": "access/gentle",
+  "status": "pass",
+  "by": "browser",
+  "value": "4.35 192 s, gentler 181 s; 3.7 brightness 14 to 20; 4.35 brightness 52 to 68; before it: \"A word to the grown-ups first\""
  }
 ]
