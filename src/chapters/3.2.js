@@ -59,5 +59,5 @@ export default chapter('3.2', (c) => {
   c.beat({ k: 'walk', d: END + 34, to: L - 3 });
   c.part('berry0', 'berry', { x: -5.2, z: 17, yaw: 0, fy: 0 }, {}); c.part('berry1', 'berry', c.at(Z(140, 4), -3.2), {});
   c.dress('ashslope', { road: ROAD, hill: from, z: Z, shelf: SHELF, edge: FE }); c.cast = ['clinker'];
-  c.view('wide', { d: 1, back: 0, up: 2, side: 1, look: [Z(40), 3], fam: [7.8, 0.1], cast: {} }); c.view('play', { d: Z(90), back: 0, up: 2.2, side: 1.6, look: [Z(110), 4], fam: [Z(90) + 6.8, 0.46], cast: {}, pace: 2.6 });
+  c.view('wide', { d: 1, back: 0, up: 2, side: 1, look: [Z(40), 3], fam: [7.8, 0.1], cast: {} }); c.view('play', { d: 53.5, back: 0, up: 2, side: 1.4, look: [75.5, 2.4], fam: [60.3, .4], cast: {}, pace: 2.6 });
 });

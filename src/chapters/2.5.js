@@ -79,5 +79,5 @@ export default chapter('2.5', (c) => {
   const A = { x: 2, z: 309, y: 2 }; c.beat({ k: 'fight', d: Z(0, 300), goal: 3, at: A, r: 11, exact: true, music: 'guardian_encounter', start0: 1 });
   c.beat({ k: 'scene', d: Z(4, 318), trig: 40, stage: { at: { x: 5, z: 320, y: 2, yaw: .2 } } });
   c.part('berry0', 'berry', { x: 15.4, z: 169, yaw: 0 }, {}); c.part('berry1', 'berry', { x: -44.4, z: 237, yaw: 0 }, {}); c.part('berry2', 'berry', { x: -14, z: 279, yaw: 0 }, {}); c.part('ribbon', 'treasure', c.at(66.6, 1.4), { keepsake: 'ribbon', off: (g) => g.s.beat.i < 1 });
-  c.dress('tangle', { roses: ROSE, deer: [[-20.6, 274.2, .4, 1.15], [-23.4, 274.8, 2.3, 1], [-22, 276.6, -1.2, 1.25]] }); c.view('wide', { d: 19, back: 0, up: 2.1, side: .4, look: [36, 4.4], fam: [25.8, -0.26], cast: {} }); c.view('play', { d: Z(0, 89), back: 0, up: 3, side: -3, look: [Z(0, 106), 1.5], fam: [Z(0, 89) + 6.8, -2.3], cast: {}, pace: 2.6 });
+  c.dress('tangle', { roses: ROSE, deer: [[-20.6, 274.2, .4, 1.15], [-23.4, 274.8, 2.3, 1], [-22, 276.6, -1.2, 1.25]] }); c.view('wide', { d: 19, back: 0, up: 2.1, side: .4, look: [36, 4.4], fam: [25.8, -0.26], cast: {} }); c.view('play', { d: 37.3, back: 0, up: 2, side: 1.4, look: [59.3, 2.4], fam: [44.1, .4], cast: {}, pace: 2.6 });
 });

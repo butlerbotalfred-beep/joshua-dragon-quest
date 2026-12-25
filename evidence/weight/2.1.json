@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:44:16.759Z",
- "commit": "8a061be",
+ "at": "2026-12-25T05:54:56.380Z",
+ "commit": "92fe2f8+",
  "id": "2.1",
  "limits": {
   "high": {
@@ -16,15 +16,15 @@
  },
  "high": {
   "wide": {
-   "calls": 166,
-   "tris": 1023382,
+   "calls": 163,
+   "tris": 1008483,
    "programs": 73,
    "mb": 162,
    "ok": true
   },
   "play": {
-   "calls": 173,
-   "tris": 846954,
+   "calls": 100,
+   "tris": 430527,
    "programs": 73,
    "mb": 162,
    "ok": true
@@ -32,22 +32,22 @@
  },
  "medium": {
   "wide": {
-   "calls": 137,
-   "tris": 709595,
+   "calls": 129,
+   "tris": 631711,
    "most": {
-    "calls": 158,
-    "tris": 845365
+    "calls": 147,
+    "tris": 752366
    },
    "programs": 74,
    "mb": 162,
-   "ok": false
+   "ok": true
   },
   "play": {
-   "calls": 134,
-   "tris": 601845,
+   "calls": 81,
+   "tris": 342358,
    "most": {
-    "calls": 158,
-    "tris": 712414
+    "calls": 98,
+    "tris": 403012
    },
    "programs": 74,
    "mb": 162,

@@ -11,7 +11,7 @@ import { Contrast } from './contrast.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 export const LEVEL = {
   high:   { pixels: 2.1e6, dpr: 2, low: .70, shadow: 2048, reach: 34, ao: 'Medium', aoHalf: true, bloom: true, focus: true, grass: 1, leaves: 1, far: 130, parts: 2000, small: 190, near: 15, land: 45, shade: 1, tris: 0, tex: 1 },
-  medium: { pixels: 1.5e6, dpr: 1.5, low: .65, shadow: 1024, reach: 26, ao: 'Performance', aoHalf: true, bloom: true, focus: true, grass: .55, leaves: .8, far: 100, parts: 700, small: 115, near: 6.5, land: 20, shade: 2, tris: 0, tex: 1 },
+  medium: { pixels: 1.5e6, dpr: 1.5, low: .65, shadow: 1024, reach: 26, ao: 'Performance', aoHalf: true, bloom: true, focus: true, grass: .42, leaves: .8, far: 95, parts: 700, small: 100, near: 5.5, land: 20, shade: 2, tris: 0, tex: 1 },
   low:    { pixels: .9e6, dpr: 1, low: .6, shadow: 1024, reach: 22, ao: '', aoHalf: true, bloom: true, focus: false, grass: .3, leaves: .6, far: 80, parts: 400, small: 85, near: 3, land: 8, shade: 2, tris: 1, tex: .5 },
 };
 // one rung at a time, the cheapest loss first

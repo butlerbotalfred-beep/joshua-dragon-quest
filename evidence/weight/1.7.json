@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:44:16.687Z",
- "commit": "8a061be",
+ "at": "2026-12-25T05:54:56.316Z",
+ "commit": "92fe2f8+",
  "id": "1.7",
  "limits": {
   "high": {
@@ -32,11 +32,11 @@
  },
  "medium": {
   "wide": {
-   "calls": 139,
-   "tris": 802145,
+   "calls": 137,
+   "tris": 723761,
    "most": {
-    "calls": 160,
-    "tris": 921418
+    "calls": 158,
+    "tris": 843034
    },
    "programs": 86,
    "mb": 277,
@@ -44,14 +44,14 @@
   },
   "play": {
    "calls": 137,
-   "tris": 745342,
+   "tris": 672438,
    "most": {
     "calls": 155,
-    "tris": 837494
+    "tris": 764590
    },
    "programs": 86,
    "mb": 277,
-   "ok": false
+   "ok": true
   }
  },
  "note": "texture memory is worked out from the size of the pictures; thinking time is measured by the bots"

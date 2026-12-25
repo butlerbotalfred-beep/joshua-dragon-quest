@@ -73,5 +73,5 @@ export default chapter('3.3', (c) => {
     if (t.seen !== undefined && t.seen < WAKE.length - 1 && !(g.s.watch > 0) && t.t < WAKE[t.seen + 1][0] - .4) t.t = 40; const i = Math.min(WAKE.length - 1, WAKE.filter((q) => t.t >= q[0]).length - 1);
     if (i !== t.seen && t.t < 39) { t.seen = i; g.show(WAKE[i][1], WAKE[i][2]); } const n = t.t >= 39 ? 5 : t.t > WAKE[i][0] + 1.2 ? WAKE[i][3] : t.w || 0; if (n > (t.w || 0)) { t.w = n; g.ev('fan', { n }); if (n === 5) say(g, c.lines('3.3p', 7)); } } });
   c.part('berry0', 'berry', c.at(Z(34), -3.6), {}); c.part('berry1', 'berry', { x: B.x + 5, z: 92.4, yaw: 0, fy: U }, {}); c.part('berry2', 'berry', { x: -4, z: 139.6, yaw: 0, fy: U }, {});
-  c.dress('works', { U, A, B, C, eye: EYE, floor: [164.5, 187.5], pressure: part3 }); c.view('wide', { d: Z(72), back: 0, up: 4.6, side: 1.2, look: [Z(100), 5.6], fam: [Z(72) + 6.8, 0.22], cast: {} }); c.view('play', { d: Z(47), back: 0, up: 2, side: 1.4, look: [Z(60), 4.4], fam: [Z(47) + 6.8, 0.34], cast: {}, pace: 2.6 });
+  c.dress('works', { U, A, B, C, eye: EYE, floor: [164.5, 187.5], pressure: part3 }); c.view('wide', { d: Z(72), back: 0, up: 4.6, side: 1.2, look: [Z(100), 5.6], fam: [Z(72) + 6.8, 0.22], cast: {} }); c.view('play', { d: 82, back: 0, up: 2, side: 1.4, look: [104, 2.4], fam: [88.8, .4], cast: {}, pace: 2.6 });
 });

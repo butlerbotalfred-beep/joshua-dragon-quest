@@ -49,5 +49,5 @@ export default chapter('2.7', (c) => {
     { k: 'rock', d: 462, x: 4, y: 6, r: 3.2, see: 'bough' }, { k: 'berry', d: 492, x: 0, y: 13.6, id: 'berry2' }, { k: 'rock', d: 520, x: -5, y: 9, r: 3.2, see: 'bough' }, { k: 'mark', d: 540 }, { k: 'push', d: 548, len: 30, f: 6 }, { k: 'rock', d: 588, x: 3, y: 8, r: 3.4, see: 'bough' }, { k: 'ring', d: 616, x: 0, y: 6, w: 2.4 }, { k: 'ring', d: 640, x: 0, y: 4, w: 2.4 }] });
   c.beat({ k: 'ride', d: from, trig: 5, goal: 3, music: 'level2_treetop_canopy', ...R }); c.beat({ k: 'scene', d: from + LEN + 10, trig: 60, stage: { stay: 1 }, film: 'castle' });
   c.part('holdson', 'stone', { x: NEST.x - 4.6, z: NEST.z - 3, yaw: 0 }, { y: NEST.y });
-  c.dress('lastbranch', {}); c.view('wide', { d: Z(0, 31, Y), back: 0, up: 2.6, side: 1.4, look: [at(.5), 6], fam: [Z(0, 31, Y) + 6.8, 0.34], cast: {} }); c.view('play', { d: at(.36), back: 0, up: 2, look: [at(.5), 1], fam: [at(.36) + 6.8, -0.5], cast: {}, pace: 2.6 });
+  c.dress('lastbranch', {}); c.view('wide', { d: Z(0, 31, Y), back: 0, up: 2.6, side: 1.4, look: [at(.5), 6], fam: [Z(0, 31, Y) + 6.8, 0.34], cast: {} }); c.view('play', { d: 346.9, back: 0, up: 2, side: 1.4, look: [368.9, 2.4], fam: [353.7, .4], cast: {}, pace: 2.6 });
 });

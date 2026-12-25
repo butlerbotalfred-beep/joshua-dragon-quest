@@ -60,5 +60,5 @@ export default chapter('2.1', (c) => {
   c.beat({ k: 'fight', d: Z(246), at: c.at(Z(262)), r: 17, pit: 3, loose: true, place: (g, n) => along(g, g.s.prog + (n % 2 || g.s.prog < Z(250) ? 9 : -8), 0), each: (g) => { for (const f of g.s.foes) if (!f.gone) c.keepOn(g, f); } });
   c.beat({ k: 'climb', d: Z(288), to: L - 3 });
   c.part('berry0', 'berry', c.at(40, -4.2), {}); c.part('berry1', 'berry', { x: -15, z: 107.6, yaw: 0 }, { y: 12 }); c.part('berry2', 'berry', { x: 7, z: 181.6, yaw: 0 }, { y: B1 });
-  c.dress('roots', {}); c.view('wide', { d: Z(20), back: 0, up: 2, side: -1.4, look: [Z(66), 9], fam: [Z(20) + 6.8, -1.34], cast: {} }); c.view('play', { d: 184.5, back: 0, up: 2.3, side: -.6, look: [212, 3.4], fam: [191.3, -0.86], cast: {}, pace: 2.6 });
+  c.dress('roots', {}); c.view('wide', { d: 6, back: 0, up: 1.6, side: 1.4, look: [30, 9], fam: [12.8, .4], cast: {}, pace: 2.6 }); c.view('play', { d: 317.8, back: 0, up: 2, look: [339.8, 2.4], fam: [323.1, -.4], cast: { vanessa: [0, 1.2] }, pace: 2.6 });
 });
