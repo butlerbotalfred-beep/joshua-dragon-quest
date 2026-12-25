@@ -29,7 +29,7 @@ const halves = (m, n) => { if (m.split.has(n)) return m.split.get(n); const c = 
 
 // Whoever is near is drawn finely, but the shadow is cast by the coarse figure: nobody can tell, and it is half of the triangles.
 // Both figures hang on the same bones, so nothing is moved twice. Whoever has left the scene is forgotten here too.
-const CASTERS = new Set();
+const CASTERS = new Set(); export const noCasters = () => CASTERS.clear(); // at the end of a chapter
 export function coarseShadows(renderer) {
   const map = renderer.shadowMap, draw = map.render; map.render = (...a) => {
     const on = []; for (const b of CASTERS) { if (!b.root.parent) { if (b.stood) CASTERS.delete(b); continue; } b.stood = 1; const [fine, coarse] = [b.lod[0][0], b.lod[1][0]]; if (!fine.visible || !fine.castShadow) continue; fine.visible = false; coarse.visible = true; on.push(fine, coarse); }

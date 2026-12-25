@@ -29,7 +29,7 @@ import { Fx } from './fx.js';
 import { Camera } from './camera.js';
 import { Hero, Foe, modelsFor, setPeople, sleeperModels } from './cast.js';
 import { Weaver } from './weaver.js';
-import { model, loadGlb, Body, forget } from './people.js';
+import { model, loadGlb, Body, forget, noCasters } from './people.js';
 import { texturesReady, fresh, sweep } from './surface.js';
 import { HEROES, T } from '../sim/tune.js';
 import { block, at, join, ring } from './shapes.js';
@@ -125,10 +125,10 @@ export class View {
   // The end of a chapter: its shapes and pictures leave the graphics card, whatever is needed again goes back there with the next one.
   // May be called again after a chapter that could not be opened, so nothing is thrown away twice.
   dispose() {
-    if (this.director) this.director.stop(); this.old = this.old || new Set(); const later = this.old; if (this.kit) this.gone(this.kit.root, later);
-    for (const k of ['nest', 'boons', 'trial', 'lights', 'extras', 'beasts', 'kit', 'castle']) if (this[k]) { if (k === 'castle' && this[k].k) this.gone(this[k].k.root, later); this[k].dispose(later); this[k] = null; }
-    for (const o of [...this.people.children, ...this.scene.children.filter((q) => !this.stay.has(q))]) { this.gone(o, later); o.removeFromParent(); }
-    this.foes.clear(); this.shots.clear(); if (this.blocks) this.blocks.clear(); this.store = null; this.kept = 0;
+    if (this.director) this.director.stop(); const later = this.old = this.old || new Set(), all = () => [...this.people.children, ...this.scene.children.filter((q) => !this.stay.has(q))]; for (const o of all()) this.gone(o, later);
+    for (const k of ['nest', 'boons', 'trial', 'lights', 'extras', 'beasts', 'kit', 'castle']) if (this[k]) { this[k].dispose(later); this[k] = null; }
+    for (const o of all()) o.removeFromParent();
+    noCasters(); this.foes.clear(); this.shots.clear(); if (this.blocks) this.blocks.clear(); this.store = null; this.kept = 0;
   }
   // the materials are kept until the next chapter has been prepared: programs both of them use need not be made twice
   gone(root, later) {

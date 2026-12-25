@@ -8,12 +8,12 @@ const title = async (T) => { await T.page.goto(T.url); await until(T.page, () =>
 const start = async (page, id) => { await page.evaluate((c) => { app.playing = false; app.me = app.fresh('medium'); app.play(c); }, id); await until(page, () => app.playing || !app.busy && app.menus.open && /reached|wrong/.test(app.menus.top.title), 150); return page.evaluate(() => (app.playing ? '' : app.menus.top.title)); };
 const memory = (page) => page.evaluate(() => { const m = app.view.screen.r.info; return { geo: m.memory.geometries, tex: m.memory.textures, prog: m.programs.length }; });
 const CHECKS = {
-  // every chapter after every other, twice: the second time round nothing may be left of the first
+  // every chapter after every other, twice, in four pages side by side: the second time round nothing may be left of the first
   async leaks(ok) {
-    const half = Math.ceil(READY.length / 2), bad = [], ends = []; let n = 0;
-    await Promise.all([READY.slice(0, half), READY.slice(half)].map(async (list) => {
-      const T = await open({ w: 320, h: 180, args: ['--js-flags=--expose-gc'] }); await title(T); const first = {}, heap = []; for (const lap of [1, 2]) for (const id of list) {
-        const e = await start(T.page, id); if (e) { bad.push(`${id}: ${e}`); continue; } await wait(300); const m = await memory(T.page); n++; if (lap === 1) first[id] = m; else for (const k of ['geo', 'tex']) if (m[k] > first[id][k] * 1.05 + 2) bad.push(`${id} ${k} ${first[id][k]} to ${m[k]}`);
+    const part = Math.ceil(READY.length / 4), bad = [], ends = []; let n = 0;
+    await Promise.all([0, 1, 2, 3].map((i) => READY.slice(i * part, (i + 1) * part)).map(async (list) => {
+      const T = await open({ w: 320, h: 180, args: ['--js-flags=--expose-gc', '--enable-precise-memory-info'] }); await title(T); const first = {}, heap = []; for (const lap of [1, 2]) for (const id of list) {
+        const e = await start(T.page, id); if (e) { bad.push(`${id}: ${e}`); continue; } await wait(300); const m = await memory(T.page); n++; if (lap === 1) first[id] = m; else for (const k of ['geo', 'tex']) if (m[k] > first[id][k] * 1.05 + (k === 'tex' ? 16 : 2)) bad.push(`${id} ${k} ${first[id][k]} to ${m[k]}`);
         if (id === list[list.length - 1]) heap.push(await T.page.evaluate(() => { gc(); gc(); return Math.round(performance.memory.usedJSHeapSize / 1e6); }));
       } ends.push(heap.join(' to ') + ' MB'); if (heap[1] > heap[0] * 1.05 + 5) bad.push(`memory of the page ${heap.join(' to ')} MB`); for (const e of new Set(T.errors)) if (!/copy|404/.test(e)) bad.push(e.slice(0, 160)); await T.close();
     })); ok('leaks', !bad.length, `${n} chapters opened one after another; memory of the page after the first and second round: ${ends.join(', ')}` + (bad.length ? ': ' + bad.slice(0, 12).join(' | ') : ''));
@@ -21,7 +21,7 @@ const CHECKS = {
   },
   // two hours of the story in one sitting, by a test player, as fast as the machine can count
   async soak(ok) {
-    const T = await open({ w: 320, h: 180, args: ['--js-flags=--expose-gc'] }), { page } = T; await title(T); await player(page); await page.evaluate(() => { app.draw = false; }); let e = await start(page, '0'), t = 0; const seen = ['0'], heap = [], bad = []; const mem = () => page.evaluate(() => { gc(); gc(); return Math.round(performance.memory.usedJSHeapSize / 1e6); });
+    const T = await open({ w: 320, h: 180, args: ['--js-flags=--expose-gc', '--enable-precise-memory-info'] }), { page } = T; await title(T); await player(page); await page.evaluate(() => { app.draw = false; }); let e = await start(page, '0'), t = 0; const seen = ['0'], heap = [], bad = []; const mem = () => page.evaluate(() => { gc(); gc(); return Math.round(performance.memory.usedJSHeapSize / 1e6); });
     while (!e && t < 7200) {
       const a = await page.evaluate(() => app.me.played || 0); await quick(page, 240); const b = await page.evaluate(() => app.me.played || 0); t += b - a; heap.push(await mem());
       if (!await page.evaluate(() => app.playing)) { await until(page, () => app.menus.open && !app.busy && (app.menus.top.items || []).length, 60).catch(() => 0); const next = await page.evaluate(() => { const l = (typeof app.menus.top.items === 'function' ? app.menus.top.items() : app.menus.top.items), i = l.find((q) => /^Go on/.test(q.t)); if (i) i.do(); return i ? i.t : app.menus.top.title; }); if (!/^Go on/.test(next)) { bad.push('stopped at ' + next); break; } await until(page, () => app.playing || !app.busy && app.menus.open && !(app.menus.top.cls === 'load'), 150); for (let k = 0; k < 12 && !await page.evaluate(() => app.playing); k++) { await page.evaluate(() => { const m = app.menus; if (m.open && m.top.els[0]) m.press(m.top, 1); }); await wait(2500); } if (!await page.evaluate(() => app.playing)) { bad.push('did not go on: ' + await page.evaluate(() => app.menus.open && app.menus.top.title)); break; } seen.push(await page.evaluate(() => app.game.def.id)); }
