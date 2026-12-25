@@ -96,6 +96,8 @@ function merge(folder) {
     if (why) { refused.push(`${x.row}: ${why}`); continue; }
     Object.assign(r, { status: x.status, by: x.by, value: x.value, evidence: x.evidence, commit: x.commit, at: x.at, note: x.note }); ok++;
   }
+  // a check that names only what is wrong and no longer names a row, in a later whole run, takes its complaint back; that is not yet a pass
+  for (const r of m.rows) if (r.status === 'fail' && r.evidence && !/results\//.test(r.evidence) && fs.existsSync(path.join(root, r.evidence))) { const e = JSON.parse(fs.readFileSync(path.join(root, r.evidence), 'utf8')); if (e.at > r.at) { console.log(`${r.id}: no longer named in the run of ${e.commit}`); Object.assign(r, { status: 'open', note: `failed on ${r.commit}; no longer named in the run of ${e.commit}`, commit: undefined, at: undefined, evidence: undefined, by: undefined, value: undefined }); } }
   fs.writeFileSync(file, JSON.stringify(m, null, 0).replace(/\},\{/g, '},\n{')); console.log(ok, 'results recorded'); if (refused.length) { console.log('refused:\n ' + refused.join('\n ')); process.exitCode = 1; }
 }
 function stale(r) { if (r.status !== 'pass' || !r.commit) return false; try { execFileSync('git', ['diff', '--quiet', r.commit, '--', ...r.paths], { cwd: root, stdio: 'ignore' }); return false; } catch (e) { return true; } }

@@ -1,7 +1,7 @@
 // What only shows after a long time, or at the very first moment.
 //   npm run soak [leaks|soak|first|stalls|offline]
 // Memory is what the graphics library and the browser count; the machine draws in software, so nothing here says how fast the game is.
-import { open, wait, until, quick } from './page.mjs'; import { record } from './record.mjs'; import { READY } from '../src/chapters/index.js';
+import { open, wait, until, quick } from './page.mjs'; import { record, again } from './record.mjs'; import { READY } from '../src/chapters/index.js';
 const still = () => { app.robot = () => ({ mx: 0, mz: 0 }); };
 const player = async (page) => page.evaluate(async () => { const { Bot } = await import('/src/sim/bot.js'); let g0 = null, b = null; app.robot = (g) => { if (g !== g0) { g0 = g; b = new Bot('family', 1, 0); b.skips = true; } return b.think(g); }; });
 const title = async (T) => { await T.page.goto(T.url); await until(T.page, () => window.app && app.menus.open); await T.page.evaluate(still); };
@@ -44,4 +44,4 @@ const CHECKS = {
   },
 };
 const list = process.argv.slice(2).filter((a) => CHECKS[a]), rows = []; for (const k of list.length ? list : Object.keys(CHECKS)) { const ok = (n, v, note) => { rows.push({ row: 'speed/' + n, status: v ? 'pass' : 'fail', by: 'browser', value: note }); console.log((v ? 'ok    ' : 'FAILS ') + n + '  ' + note); }; try { await CHECKS[k](ok); } catch (e) { ok(k, false, String(e.message).split('\n').slice(0, 4).map((l) => l.trim().replace(/http:.*?src/, 'src')).join(' < ').slice(0, 400)); } }
-if (!list.length) record('soak', { rows }, rows); process.exit(rows.every((r) => r.status === 'pass') ? 0 : 1);
+if (list.length) again('soak', rows); else record('soak', { rows }, rows); process.exit(rows.every((r) => r.status === 'pass') ? 0 : 1);
