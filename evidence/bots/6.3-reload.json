@@ -1,0 +1,378 @@
+{
+ "at": "2026-12-25T02:32:00.008Z",
+ "commit": "5a4f64e+",
+ "runs": [
+  {
+   "id": "6.3",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.64,
+   "wall": 3.49,
+   "speed": 97,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 29.3,
+    "1": 107.5,
+    "2": 22.3,
+    "3": 48.6,
+    "4": 53.4,
+    "5": 67
+   },
+   "count": {
+    "foes": 9,
+    "reactions": 17,
+    "together": 7,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 12,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {
+    "6.3F1": {
+     "tries": 0,
+     "t": 53.4,
+     "dp": 222,
+     "dc": 190,
+     "combos": 17,
+     "caught": 0
+    }
+   },
+   "gap": 110,
+   "hash": 1408183399,
+   "cps": [
+    [
+     1,
+     31.4
+    ],
+    [
+     2,
+     141.2
+    ],
+    [
+     4,
+     212.1
+    ],
+    [
+     5,
+     271.6
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "swap": 1,
+    "jump": 13,
+    "together": 7,
+    "caughtup": 1,
+    "bump": 3,
+    "part": 10,
+    "step": 7,
+    "gift": 63,
+    "boon": 39,
+    "beatdone": 6,
+    "solved": 2,
+    "checkpoint": 4,
+    "goal": 4,
+    "line": 17,
+    "rideask": 6,
+    "rideanswer": 6,
+    "ridefork": 3,
+    "rideduck": 5,
+    "ridehit": 2,
+    "melted": 3,
+    "splash": 82,
+    "fell": 82,
+    "land": 7,
+    "dragon": 2,
+    "icecreaks": 1,
+    "riverruns": 1,
+    "washed": 3,
+    "use": 1,
+    "sluiceturns": 1,
+    "fight": 1,
+    "foe": 9,
+    "shot": 29,
+    "mark": 50,
+    "hit": 86,
+    "shotend": 29,
+    "reaction": 17,
+    "swing": 28,
+    "crack": 9,
+    "shatter": 9,
+    "middle": 6,
+    "warn": 7,
+    "boards": 3,
+    "slam": 6,
+    "strike": 3,
+    "magicFull": 1,
+    "fightWon": 1,
+    "rideramp": 3,
+    "rideland": 4,
+    "ridejump": 2,
+    "found": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 4
+  },
+  {
+   "id": "6.3",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.77,
+   "wall": 3.56,
+   "speed": 80,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 19.6,
+    "1": 92.2,
+    "2": 22.3,
+    "3": 27.4,
+    "4": 58.8,
+    "5": 58.2
+   },
+   "count": {
+    "foes": 12,
+    "reactions": 40,
+    "together": 7,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 26,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "michael": 32.08
+    }
+   },
+   "stats": {
+    "6.3F1": {
+     "tries": 0,
+     "t": 58.8,
+     "dp": 506,
+     "dc": 241,
+     "combos": 40,
+     "caught": 0
+    }
+   },
+   "gap": 94,
+   "hash": 560200519,
+   "cps": [
+    [
+     1,
+     21.4
+    ],
+    [
+     2,
+     115.2
+    ],
+    [
+     4,
+     164.8
+    ],
+    [
+     5,
+     227.8
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "swap": 10,
+    "together": 7,
+    "caughtup": 2,
+    "bump": 3,
+    "part": 12,
+    "step": 7,
+    "gift": 98,
+    "boon": 83,
+    "beatdone": 6,
+    "solved": 2,
+    "checkpoint": 4,
+    "goal": 4,
+    "line": 17,
+    "rideask": 6,
+    "rideanswer": 5,
+    "ridefork": 3,
+    "rideduck": 5,
+    "melted": 3,
+    "found": 3,
+    "use": 3,
+    "splash": 57,
+    "fell": 57,
+    "jump": 14,
+    "dragon": 2,
+    "icecreaks": 1,
+    "sluiceturns": 1,
+    "riverruns": 1,
+    "washed": 2,
+    "fight": 1,
+    "foe": 12,
+    "shot": 59,
+    "warn": 22,
+    "mark": 98,
+    "hit": 196,
+    "shotend": 59,
+    "reaction": 40,
+    "land": 12,
+    "swing": 49,
+    "slam": 13,
+    "dodge": 5,
+    "strike": 15,
+    "crack": 12,
+    "shatter": 12,
+    "middle": 8,
+    "boards": 15,
+    "brace": 3,
+    "jumpfire": 8,
+    "magicFull": 1,
+    "climbup": 1,
+    "hurt": 1,
+    "fightWon": 1,
+    "ridehit": 3,
+    "rideramp": 3,
+    "rideland": 3,
+    "ridejump": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 4
+  },
+  {
+   "id": "6.3",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.63,
+   "wall": 2.85,
+   "speed": 97,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 14.9,
+    "1": 82.4,
+    "2": 22.3,
+    "3": 19.5,
+    "4": 80.5,
+    "5": 51.3
+   },
+   "count": {
+    "foes": 14,
+    "reactions": 50,
+    "together": 46,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 35,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "michael": 30.08000000000001,
+     "vanessa": 24.720000000000006,
+     "daniel": 24.720000000000006
+    }
+   },
+   "stats": {
+    "6.3F1": {
+     "tries": 0,
+     "t": 80.5,
+     "dp": 1145,
+     "dc": 339,
+     "combos": 89,
+     "caught": 0
+    }
+   },
+   "gap": 84,
+   "hash": 2027865044,
+   "cps": [
+    [
+     1,
+     16.6
+    ],
+    [
+     2,
+     100.4
+    ],
+    [
+     4,
+     142.3
+    ],
+    [
+     5,
+     226.6
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "swap": 16,
+    "together": 46,
+    "caughtup": 5,
+    "bump": 3,
+    "part": 10,
+    "step": 7,
+    "gift": 119,
+    "boon": 107,
+    "beatdone": 6,
+    "solved": 2,
+    "checkpoint": 4,
+    "goal": 4,
+    "line": 17,
+    "rideask": 6,
+    "rideanswer": 6,
+    "ridefork": 3,
+    "rideduck": 5,
+    "melted": 11,
+    "splash": 61,
+    "fell": 61,
+    "jump": 41,
+    "dragon": 2,
+    "icecreaks": 2,
+    "use": 1,
+    "sluiceturns": 1,
+    "riverruns": 1,
+    "washed": 2,
+    "fight": 1,
+    "foe": 14,
+    "shot": 77,
+    "warn": 26,
+    "mark": 139,
+    "hit": 189,
+    "shotend": 77,
+    "thud": 10,
+    "land": 38,
+    "slam": 16,
+    "reaction": 50,
+    "swing": 55,
+    "strike": 21,
+    "dodge": 6,
+    "hurt": 4,
+    "crack": 31,
+    "magicFull": 1,
+    "middle": 12,
+    "mended": 17,
+    "shatter": 14,
+    "cometend": 6,
+    "boards": 13,
+    "brace": 4,
+    "jumpfire": 9,
+    "braced": 1,
+    "fightWon": 1,
+    "rideramp": 3,
+    "rideland": 4,
+    "ridejump": 2,
+    "found": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 4
+  }
+ ]
+}

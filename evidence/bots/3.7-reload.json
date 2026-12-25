@@ -1,0 +1,313 @@
+{
+ "at": "2026-12-25T02:31:57.365Z",
+ "commit": "5a4f64e+",
+ "runs": [
+  {
+   "id": "3.7",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 7.41,
+   "wall": 1.82,
+   "speed": 244,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 35,
+    "1": 17.8,
+    "2": 102.7,
+    "3": 40.4,
+    "4": 20.9,
+    "5": 36.4,
+    "6": 22.6,
+    "7": 69.6,
+    "8": 64.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 3,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 159,
+   "hash": 3121672515,
+   "cps": [
+    [
+     3,
+     158.5
+    ],
+    [
+     4,
+     202
+    ],
+    [
+     6,
+     262.8
+    ],
+    [
+     7,
+     285.4
+    ],
+    [
+     8,
+     379.7
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "placed": 9,
+    "scene": 4,
+    "line": 28,
+    "sceneEnd": 4,
+    "swap": 1,
+    "beatdone": 9,
+    "hands": 10017,
+    "part": 4,
+    "found": 1,
+    "goal": 3,
+    "chime": 6,
+    "tunnelhum": 18,
+    "step": 9,
+    "climbup": 4,
+    "land": 3,
+    "slip": 6,
+    "tunnelwrong": 3,
+    "caughtup": 6,
+    "hint": 3,
+    "tunnelright": 3,
+    "echo": 2,
+    "solved": 3,
+    "checkpoint": 5,
+    "stirwarn": 3,
+    "lantern": 6,
+    "stir": 3,
+    "stirgone": 3,
+    "letgo": 1,
+    "sings": 1,
+    "learned": 1,
+    "dragon": 2,
+    "joined": 1,
+    "painted": 1,
+    "watch": 1,
+    "watched": 1,
+    "jump": 9,
+    "handon": 1,
+    "handdone": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 5
+  },
+  {
+   "id": "3.7",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.99,
+   "wall": 1.32,
+   "speed": 272,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 35,
+    "1": 13.8,
+    "2": 42.8,
+    "3": 34.1,
+    "4": 16.1,
+    "5": 36.4,
+    "6": 14.5,
+    "7": 69.6,
+    "8": 64.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 93,
+   "hash": 1350585898,
+   "cps": [
+    [
+     3,
+     92.9
+    ],
+    [
+     4,
+     129.5
+    ],
+    [
+     6,
+     188.5
+    ],
+    [
+     7,
+     203
+    ],
+    [
+     8,
+     294.5
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "placed": 9,
+    "scene": 4,
+    "line": 28,
+    "sceneEnd": 4,
+    "swap": 1,
+    "beatdone": 9,
+    "hands": 5671,
+    "part": 6,
+    "found": 3,
+    "goal": 3,
+    "chime": 3,
+    "tunnelhum": 9,
+    "step": 9,
+    "slip": 3,
+    "tunnelright": 3,
+    "echo": 1,
+    "climbup": 2,
+    "land": 2,
+    "solved": 3,
+    "checkpoint": 5,
+    "stirwarn": 3,
+    "lantern": 6,
+    "stir": 3,
+    "stirgone": 3,
+    "use": 1,
+    "letgo": 1,
+    "sings": 1,
+    "learned": 1,
+    "dragon": 2,
+    "joined": 1,
+    "painted": 1,
+    "watch": 1,
+    "watched": 1,
+    "jump": 11,
+    "handon": 1,
+    "handdone": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 5
+  },
+  {
+   "id": "3.7",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.66,
+   "wall": 1.09,
+   "speed": 311,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 35,
+    "1": 12.6,
+    "2": 35.2,
+    "3": 33,
+    "4": 14.8,
+    "5": 36.4,
+    "6": 11.6,
+    "7": 69.6,
+    "8": 64.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 90,
+   "hash": 2182725679,
+   "cps": [
+    [
+     3,
+     84
+    ],
+    [
+     4,
+     119.2
+    ],
+    [
+     6,
+     172.7
+    ],
+    [
+     7,
+     184.3
+    ],
+    [
+     8,
+     274.6
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "placed": 9,
+    "scene": 4,
+    "line": 28,
+    "sceneEnd": 4,
+    "swap": 1,
+    "beatdone": 9,
+    "hands": 5050,
+    "goal": 3,
+    "chime": 3,
+    "tunnelhum": 9,
+    "step": 9,
+    "slip": 3,
+    "tunnelright": 3,
+    "echo": 1,
+    "climbup": 2,
+    "land": 2,
+    "solved": 3,
+    "checkpoint": 5,
+    "stirwarn": 3,
+    "lantern": 6,
+    "stir": 3,
+    "stirgone": 3,
+    "letgo": 1,
+    "sings": 1,
+    "learned": 1,
+    "dragon": 2,
+    "part": 3,
+    "joined": 1,
+    "painted": 1,
+    "watch": 1,
+    "watched": 1,
+    "jump": 8,
+    "caughtup": 1,
+    "handon": 1,
+    "handdone": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 5
+  }
+ ]
+}

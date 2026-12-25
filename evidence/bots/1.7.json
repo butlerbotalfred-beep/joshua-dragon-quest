@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:20:36.222Z",
- "commit": "02186e9+",
+ "at": "2026-12-25T03:03:44.923Z",
+ "commit": "5a4f64e+",
  "runs": [
   {
    "id": "1.7",
@@ -8,45 +8,49 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 6.66,
-   "wall": 1.89,
-   "speed": 211,
+   "minutes": 6.76,
+   "wall": 1.26,
+   "speed": 321,
    "beats": 8,
    "of": 8,
    "times": {
     "0": 9.2,
     "1": 19.5,
     "2": 80.4,
-    "3": 43.1,
-    "4": 42.4,
+    "3": 39.6,
+    "4": 51.6,
     "5": 70,
     "6": 51.6,
     "7": 82.4
    },
    "count": {
     "foes": 10,
-    "reactions": 20,
-    "together": 2,
+    "reactions": 19,
+    "together": 1,
     "rescues": 0,
     "caught": 0,
     "falls": 3,
     "restarts": 0,
-    "hints": 2,
-    "hurt": {}
+    "hints": 3,
+    "hurt": {
+     "joshua": 3.8500000000000005,
+     "vanessa": 1.7325000000000002,
+     "michael": 3.15
+    }
    },
    "stats": {
     "boss2": {
      "t": 80.4
     },
     "boss3": {
-     "t": 43.1
+     "t": 39.6
     },
     "boss4": {
-     "t": 42.4
+     "t": 51.6
     }
    },
    "gap": 81,
-   "hash": 664204743,
+   "hash": 702787957,
    "cps": [
     [
      2,
@@ -58,19 +62,19 @@
     ],
     [
      4,
-     153.4
+     149.8
     ],
     [
      5,
-     195.8
+     201.5
     ],
     [
      6,
-     265.8
+     271.5
     ],
     [
      7,
-     317.5
+     323.1
     ]
    ],
    "ev": {
@@ -85,40 +89,43 @@
     "beastwarn": 10,
     "charge": 10,
     "crash": 4,
-    "part": 16,
+    "part": 19,
     "plate": 4,
-    "foe": 11,
+    "foe": 12,
     "helpcomes": 5,
     "knot": 14,
-    "swing": 25,
-    "gift": 60,
-    "mark": 26,
-    "hit": 51,
-    "shot": 27,
-    "shotend": 27,
-    "reaction": 20,
-    "crack": 10,
-    "slam": 10,
-    "warn": 6,
+    "swing": 23,
+    "gift": 63,
+    "mark": 29,
+    "hit": 60,
+    "shot": 29,
+    "shotend": 29,
+    "reaction": 19,
+    "crack": 12,
+    "slam": 9,
+    "warn": 8,
     "shatter": 9,
-    "strike": 2,
+    "strike": 7,
     "dodge": 3,
-    "climbup": 5,
-    "land": 8,
-    "jump": 16,
-    "caughtup": 14,
-    "hint": 2,
+    "climbup": 7,
+    "land": 15,
+    "jump": 27,
+    "caughtup": 19,
+    "hint": 3,
     "notyet": 3,
     "fell": 3,
     "bossDone": 3,
     "goal": 2,
     "swap": 6,
-    "together": 2,
-    "melted": 2,
+    "found": 1,
+    "together": 1,
+    "hurt": 4,
+    "melted": 1,
+    "brace": 1,
     "unbound": 1,
     "heave": 1,
     "heaved": 1,
-    "breath": 15,
+    "breath": 19,
     "use": 4,
     "thorn": 1,
     "learned": 1,
@@ -138,8 +145,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.05,
-   "wall": 1.85,
-   "speed": 196,
+   "wall": 1.13,
+   "speed": 321,
    "beats": 8,
    "of": 8,
    "times": {
@@ -180,7 +187,7 @@
     }
    },
    "gap": 70,
-   "hash": 2775576582,
+   "hash": 1413261215,
    "cps": [
     [
      2,
@@ -278,8 +285,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.95,
-   "wall": 2.84,
-   "speed": 147,
+   "wall": 1.57,
+   "speed": 265,
    "beats": 8,
    "of": 8,
    "times": {
@@ -320,7 +327,7 @@
     }
    },
    "gap": 97,
-   "hash": 3686513150,
+   "hash": 1767232021,
    "cps": [
     [
      2,

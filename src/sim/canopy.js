@@ -7,7 +7,8 @@ const S = (g, id) => g.s.parts[id].st;
 export const along = (g, d, side = 0) => { const p = g.world.at(d, side); return { x: p.x, z: p.z, yaw: p.yaw }; };
 export const turnTo = (h, p, inp) => { const a = yawTo(h.x, h.z, p.x, p.z), e = Math.abs(((a - h.face + 9.42477) % 6.28318) - 3.14159); if (e < .12 || Math.hypot(h.x - p.x, h.z - p.z) < .5) return true; inp.mx = Math.sin(a) * .24; inp.mz = Math.cos(a) * .24; return false; };
 // bots: Michael or Joshua goes to the foot of a ledge and presses the family button, then up the rope
-export const throwUp = (c, id) => (g, h, inp, bot) => { const d = c.parts[id], st = S(g, id); if (st === 'roped') return bot.go(g, h, d.tx, d.tz, inp, .3); if (h.id !== 'michael' && h.id !== 'joshua') { inp.pick = 'michael'; return; } if (dist(h, d) > 1.2) return bot.go(g, h, d.x, d.z, inp, .5); if (st === 'bare' && !(g.s.cdT.upYouGo > 0)) bot.hit('rb', .07); };
+export const throwUp = (c, id) => (g, h, inp, bot) => { const d = c.parts[id], st = S(g, id); if (st === 'roped') { if (h.on && h.y < (d.ty ?? 1e9) - .9) { if (dist(h, d) < .9) bot.foot = bot.t; else if (!(bot.t - bot.foot < 4)) return bot.go(g, h, d.x, d.z, inp, .4); } return bot.go(g, h, d.tx, d.tz, inp, .3); }   // to the foot of the rope first, then straight up it
+  if (h.id !== 'michael' && h.id !== 'joshua') { inp.pick = 'michael'; return; } if (dist(h, d) > 1.2) return bot.go(g, h, d.x, d.z, inp, .5); if (st === 'bare' && !(g.s.cdT.upYouGo > 0)) bot.hit('rb', .07); };
 
 // two double knots far apart. The family splits by itself so that two people stand at each; when one side begins, the other side answers. Both must be loose together
 export function twoPlaces(c, id, at, o = {}) {

@@ -31,15 +31,28 @@ const START = {
 const RUN = {
   walk: (g, b) => g.s.prog >= b.to, climb: (g, b) => g.s.prog >= b.to, talk: (g, b) => !b.lookout || !g.s.queue.length && !g.s.saying,
   explore: (g, b, t, dt) => t.t > 1 && (b.done ? b.done(g, t) : g.s.prog >= (b.to ?? b.d + 10)),
-  gate: (g, b, t, dt) => { hints(g, b, dt); return b.done ? b.done(g, t) : (b.open || OPEN).includes(g.s.parts[b.part].st); },
-  puzzle: (g, b, t, dt) => { hints(g, b, dt); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('step', { i: b.i, n, of: b.steps.length }); } if (b.past && g.leader().on && g.s.prog >= b.past) { for (const q of b.steps) if (!q.done(g) && q.skip) q.skip(g); return true; } return (b.solved ? b.solved(g, t) : n === b.steps.length); },   // past: whoever got to the other side in a way of their own has solved it
+  gate: (g, b, t, dt) => { hints(g, b, dt); if (wentRound(g, b, t, dt)) { setPart(g, b.part, (b.open || OPEN)[0]); return true; } return b.done ? b.done(g, t) : (b.open || OPEN).includes(g.s.parts[b.part].st); },
+  puzzle: (g, b, t, dt) => { hints(g, b, dt); const n = b.steps.filter((q) => q.done(g)).length; if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('step', { i: b.i, n, of: b.steps.length }); } if (b.past && g.leader().on && g.s.prog >= b.past || wentRound(g, b, t, dt)) { for (const q of b.steps) if (!q.done(g) && q.skip) q.skip(g); return true; } return (b.solved ? b.solved(g, t) : n === b.steps.length); },   // past: whoever got to the other side in a way of their own has solved it
   scene: (g) => !g.s.scene, rest: (g, b, t) => (b.sits ? b.done(g, t) : !g.s.scene),   // a rest with b.sits has no order: people sit about, and the player goes and sits by whom they like
  
   set: (g, b, t) => b.done ? b.done(g, t) : t.t >= (b.s || 5),
   fight: (g, b, t, dt) => stepFight(g, b, dt), boss: (g, b, t, dt) => { if (b.steps) { hints(g, b, dt, true); const n = b.steps.filter((q) => q.done(g)).length; if (b.helps && n < b.steps.length && t.sent !== n && g.s.beat.t > 3) { t.sent = n; sendHelp(g, b, b.helps[n]); } if (n > (t.n || 0)) { t.n = n; g.s.hint = { n: 0, t: 0 }; g.ev('knot', { n, of: b.steps.length }); } if (g.s.boss) g.s.boss.left = 1 - n / b.steps.length; } return b.done ? b.done(g, t) : t.n === b.steps.length; }, ride: (g, b, t) => b.done(g, t),
 };
+// somebody has gone on without solving it: first they are told, and far past the place where the story goes on nobody is sent back for a riddle
+const ROUND = { told: 14, past: 55 };
+const wentRound = (g, b, t, dt) => {
+  if (b.past || b.past === 0) return false; if (b.round === undefined) { const q = g.def.beats.find((o) => o.i > b.i && o.d > b.d + 6); b.round = q ? q.d : 1e9; }
+  const l = g.leader(), off = !l.caught && !g.fighting() && !g.s.scene && Math.abs(g.world.at(g.s.prog).y - l.y) < 3 ? g.s.prog - b.round : -1; if (off > ROUND.told && !t.told) { t.told = 1; g.ev('leftbehind', { i: b.i }); } if (off < 0) t.told = 0;
+  t.round = off > ROUND.past ? (t.round || 0) + (l.on || l.y > l.safe.y - 2 ? dt : 0) : 0; if (t.round < 1.5) return false; g.ev('wentround', { i: b.i }); return true;
+};
 const OPEN = ['open', 'frozen', 'fallen', 'down', 'lit', 'on', 'done', 'roped'];
-export function hints(g, b, dt, even) { const s = g.s, H = s.hint, at = dv(s, 'hintSeconds'); if (g.fighting() && !even || s.scene) return; H.t += dt; if (H.n < 4 && at[H.n] && H.t > at[H.n]) { H.n++; const txt = (b.hints || [])[H.n - 2]; g.ev('hint', { n: H.n, i: b.i, text: H.n === 2 || H.n === 3 ? txt || '' : '', at: b.steps ? stepAt(g, b) : b.part ? g.def.parts[b.part] : null }); s.count.hints++; if (H.n === 4) s.showing = 1; } }
+// a gate in the road has no words of its own: what to notice about this sort of thing, and who might help
+const GATE = {
+  spark: ['Dry thorns. They would not like a flame.', 'Daniel carries one with him.'], slam: ['That stone is cracked right through already.', 'It wants somebody heavy. Ask Michael.'],
+  dash: ['It will not carry anybody who takes their time.', 'Joshua could be across before it notices.'], crawl: ['There is a gap down there, close to the ground.', 'Somebody small would fit. Daniel, perhaps.'],
+  frost: ['There is something behind that water.', 'If it stood still for a moment. Vanessa knows how.'], greatFlame: ['The ice is thick, but it is only ice.', 'Daniel and Ember together might be warm enough.'],
+};
+export function hints(g, b, dt, even) { const s = g.s, H = s.hint, at = dv(s, 'hintSeconds'); if (g.fighting() && !even || s.scene) return; H.t += dt; if (H.n < 4 && at[H.n] && H.t > at[H.n]) { H.n++; const txt = (b.hints || GATE[b.k === 'gate' && (b.needs || [])[0]] || [])[H.n - 2]; g.ev('hint', { n: H.n, i: b.i, text: H.n === 2 || H.n === 3 ? txt || '' : '', at: b.steps ? stepAt(g, b) : b.part ? g.def.parts[b.part] : null }); s.count.hints++; if (H.n === 4) s.showing = 1; } }
 export const stepAt = (g, b) => { const q = b.steps.find((x) => !x.done(g)); return q ? q.at : null; };
 
 // some lines answer what the family wrote in the letter: "if Joshua A". Without a letter it was the first of each pair

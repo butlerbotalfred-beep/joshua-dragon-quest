@@ -33,6 +33,8 @@ export default chapter('s1', (c) => {
     const v = V(g), as = v.as; h.slow = 1; if (v.weir) return weir(g, h, inp, dt); if (v.run) return row(g, h, inp, press, dt);
     v.as = ''; for (const k in SHAPES) if (inp[SHAPES[k][0]] && h.held[SHAPES[k][0]] > .02 && (v.can || '').includes(k)) v.as = k; if (v.as) { if (v.as !== as) g.ev('beas', { as: v.as, x: h.x, y: h.y, z: h.z }); h.vx = h.vz = 0; h.slow = 0; } else if (as) g.ev('beas', { as: '', x: h.x, y: h.y, z: h.z }); return false;
   } });
+  // he is too big to climb a river bank: whoever wades in beside the weir comes out where he went in
+  c.step((g, dt) => { const v = V(g), h = g.leader(); if (v.weir || v.run || g.s.scene || h.y > -1 || h.z < 102 || h.z > 134) { v.wade = 0; return; } v.wade = (v.wade || 0) + dt; if (v.wade < 1.4) return; v.wade = 0; const over = !!v.over, z = over ? 136 : 98, x = over ? 0 : clamp(h.x, -6, 6); g.ev('splash', { id: h.id, x: h.x, y: h.y, z: h.z }); g.place(x, groundAt(g.world, g.s, x, z, 6).y, z, over ? 0 : PI); });
   // how loud he is: turf is quiet, the road is not, and a fence is a tragedy
   c.step((g, dt) => {
     const s = g.s, v = V(g), h = g.leader(), sp = Math.hypot(h.vx, h.vz); if (v.weir || v.run) { v.loud = 0; return; } h.surf = Math.abs(h.x) < 1.6 && h.z < 100 ? 'gravel' : 'grass';

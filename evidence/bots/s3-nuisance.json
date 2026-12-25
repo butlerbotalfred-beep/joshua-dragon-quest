@@ -1,0 +1,377 @@
+{
+ "at": "2026-12-25T03:05:38.090Z",
+ "commit": "5a4f64e+",
+ "runs": [
+  {
+   "id": "s3",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 17.98,
+   "wall": 0.84,
+   "speed": 1277,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 17.5,
+    "1": 627,
+    "2": 70.1,
+    "3": 218.5,
+    "4": 78.3,
+    "5": 48.2,
+    "6": 18.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 7,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 645,
+   "hash": 188747136,
+   "cps": [
+    [
+     2,
+     644.5
+    ],
+    [
+     3,
+     714.7
+    ],
+    [
+     4,
+     933.2
+    ],
+    [
+     5,
+     1011.5
+    ],
+    [
+     6,
+     1059.7
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 13,
+    "scene": 2,
+    "line": 4,
+    "sceneEnd": 2,
+    "beatdone": 7,
+    "goal": 2,
+    "ballknock": 201,
+    "hint": 7,
+    "platetoo": 8,
+    "cousin": 11,
+    "step": 11,
+    "platedown": 2,
+    "bridgedown": 1,
+    "ballland": 12,
+    "sawtip": 1,
+    "solved": 3,
+    "checkpoint": 5,
+    "runin": 2,
+    "bellhit": 21,
+    "jetpush": 5,
+    "balllip": 5,
+    "runout": 2,
+    "jetthrow": 3,
+    "wallburst": 2,
+    "outside": 1,
+    "inside": 1,
+    "wallcrack": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  },
+  {
+   "id": "s3",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 2,
+   "done": true,
+   "minutes": 18.06,
+   "wall": 0.81,
+   "speed": 1339,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 7.3,
+    "1": 637.8,
+    "2": 70,
+    "3": 221.4,
+    "4": 78.3,
+    "5": 49.6,
+    "6": 18.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 7,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 645,
+   "hash": 672617551,
+   "cps": [
+    [
+     2,
+     645.1
+    ],
+    [
+     3,
+     715.2
+    ],
+    [
+     4,
+     936.6
+    ],
+    [
+     5,
+     1014.8
+    ],
+    [
+     6,
+     1064.5
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 13,
+    "scene": 2,
+    "line": 4,
+    "skipped": 1,
+    "beatdone": 7,
+    "goal": 2,
+    "ballknock": 203,
+    "hint": 7,
+    "platetoo": 7,
+    "cousin": 11,
+    "step": 11,
+    "platedown": 2,
+    "bridgedown": 1,
+    "ballland": 12,
+    "sawtip": 1,
+    "solved": 3,
+    "checkpoint": 5,
+    "runin": 2,
+    "bellhit": 20,
+    "jetpush": 5,
+    "balllip": 5,
+    "runout": 2,
+    "jetthrow": 3,
+    "wallburst": 2,
+    "outside": 1,
+    "inside": 1,
+    "wallcrack": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  },
+  {
+   "id": "s3",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 3,
+   "done": true,
+   "minutes": 17.99,
+   "wall": 0.88,
+   "speed": 1230,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 12.4,
+    "1": 633.8,
+    "2": 70,
+    "3": 217,
+    "4": 78.3,
+    "5": 49.3,
+    "6": 18.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 7,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 646,
+   "hash": 3952847342,
+   "cps": [
+    [
+     2,
+     646.2
+    ],
+    [
+     3,
+     716.2
+    ],
+    [
+     4,
+     933.2
+    ],
+    [
+     5,
+     1011.5
+    ],
+    [
+     6,
+     1060.8
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 13,
+    "scene": 2,
+    "line": 4,
+    "skipped": 1,
+    "beatdone": 7,
+    "goal": 2,
+    "ballknock": 211,
+    "hint": 7,
+    "platetoo": 5,
+    "cousin": 11,
+    "step": 11,
+    "platedown": 2,
+    "bridgedown": 1,
+    "ballland": 11,
+    "sawtip": 1,
+    "solved": 3,
+    "checkpoint": 5,
+    "runin": 2,
+    "bellhit": 20,
+    "jetpush": 5,
+    "balllip": 5,
+    "runout": 2,
+    "jetthrow": 3,
+    "wallburst": 2,
+    "outside": 1,
+    "inside": 1,
+    "wallcrack": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  },
+  {
+   "id": "s3",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 4,
+   "done": true,
+   "minutes": 17.99,
+   "wall": 0.87,
+   "speed": 1246,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 15.3,
+    "1": 630.9,
+    "2": 70.2,
+    "3": 216.7,
+    "4": 78.3,
+    "5": 49.2,
+    "6": 18.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 7,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 646,
+   "hash": 1204403342,
+   "cps": [
+    [
+     2,
+     646.3
+    ],
+    [
+     3,
+     716.5
+    ],
+    [
+     4,
+     933.2
+    ],
+    [
+     5,
+     1011.5
+    ],
+    [
+     6,
+     1060.7
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 13,
+    "scene": 2,
+    "line": 4,
+    "skipped": 1,
+    "beatdone": 7,
+    "goal": 2,
+    "ballknock": 227,
+    "hint": 7,
+    "platetoo": 13,
+    "cousin": 11,
+    "step": 11,
+    "platedown": 2,
+    "bridgedown": 1,
+    "ballland": 12,
+    "sawtip": 1,
+    "solved": 3,
+    "checkpoint": 5,
+    "runin": 2,
+    "bellhit": 21,
+    "jetpush": 5,
+    "balllip": 5,
+    "runout": 2,
+    "jetthrow": 3,
+    "wallburst": 2,
+    "outside": 1,
+    "inside": 1,
+    "wallcrack": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  }
+ ]
+}

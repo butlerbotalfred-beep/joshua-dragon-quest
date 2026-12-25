@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:21:55.228Z",
- "commit": "02186e9+",
+ "at": "2026-12-25T03:03:47.404Z",
+ "commit": "5a4f64e+",
  "runs": [
   {
    "id": "s5",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.24,
-   "wall": 3.42,
-   "speed": 74,
+   "wall": 0.63,
+   "speed": 403,
    "beats": 6,
    "of": 6,
    "times": {
@@ -34,7 +34,7 @@
    },
    "stats": {},
    "gap": 65,
-   "hash": 4179535026,
+   "hash": 2311882342,
    "cps": [
     [
      2,
@@ -68,7 +68,7 @@
     "jump": 20,
     "caughtup": 7,
     "gift": 10,
-    "climbup": 2,
+    "climbup": 3,
     "railon": 1,
     "railoff": 1,
     "railland": 1,
@@ -105,8 +105,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.31,
-   "wall": 1.98,
-   "speed": 100,
+   "wall": 0.28,
+   "speed": 706,
    "beats": 6,
    "of": 6,
    "times": {
@@ -130,7 +130,7 @@
    },
    "stats": {},
    "gap": 56,
-   "hash": 3223174381,
+   "hash": 3720210695,
    "cps": [
     [
      2,
@@ -161,7 +161,7 @@
     "part": 13,
     "thrown": 2,
     "step": 12,
-    "jump": 66,
+    "jump": 46,
     "gift": 5,
     "caughtup": 7,
     "climbup": 2,
@@ -200,8 +200,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.03,
-   "wall": 1.74,
-   "speed": 104,
+   "wall": 0.3,
+   "speed": 615,
    "beats": 6,
    "of": 6,
    "times": {
@@ -225,7 +225,7 @@
    },
    "stats": {},
    "gap": 50,
-   "hash": 26095071,
+   "hash": 904059723,
    "cps": [
     [
      2,
@@ -251,12 +251,12 @@
     "line": 5,
     "sceneEnd": 2,
     "beatdone": 6,
-    "land": 11,
+    "land": 12,
     "together": 3,
     "part": 13,
     "thrown": 2,
     "step": 12,
-    "jump": 72,
+    "jump": 60,
     "gift": 5,
     "caughtup": 5,
     "railon": 1,

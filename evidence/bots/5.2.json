@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:22:03.060Z",
- "commit": "02186e9+",
+ "at": "2026-12-25T03:03:46.223Z",
+ "commit": "5a4f64e+",
  "runs": [
   {
    "id": "5.2",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.98,
-   "wall": 8.95,
-   "speed": 27,
+   "wall": 0.94,
+   "speed": 253,
    "beats": 7,
    "of": 7,
    "times": {
@@ -54,7 +54,7 @@
     }
    },
    "gap": 68,
-   "hash": 3632901007,
+   "hash": 41076701,
    "cps": [
     [
      1,
@@ -145,8 +145,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.32,
-   "wall": 10.4,
-   "speed": 25,
+   "wall": 1.11,
+   "speed": 234,
    "beats": 7,
    "of": 7,
    "times": {
@@ -193,7 +193,7 @@
     }
    },
    "gap": 64,
-   "hash": 2284740814,
+   "hash": 1408541234,
    "cps": [
     [
      1,
@@ -287,9 +287,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 4.07,
-   "wall": 9.39,
-   "speed": 26,
+   "minutes": 3.97,
+   "wall": 0.96,
+   "speed": 249,
    "beats": 7,
    "of": 7,
    "times": {
@@ -297,24 +297,24 @@
     "1": 46.8,
     "2": 11.8,
     "3": 23.7,
-    "4": 65.9,
+    "4": 60,
     "5": 35,
     "6": 21.8
    },
    "count": {
     "foes": 19,
-    "reactions": 86,
-    "together": 39,
-    "rescues": 9,
-    "caught": 5,
+    "reactions": 79,
+    "together": 34,
+    "rescues": 5,
+    "caught": 3,
     "falls": 0,
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "michael": 501.60000000000014,
-     "joshua": 217.80000000000004,
-     "vanessa": 247.50000000000006,
-     "daniel": 267.3
+     "michael": 310.20000000000005,
+     "joshua": 102.30000000000001,
+     "vanessa": 211.20000000000005,
+     "daniel": 171.60000000000002
     }
    },
    "stats": {
@@ -328,15 +328,15 @@
     },
     "5.2F2": {
      "tries": 0,
-     "t": 65.9,
-     "dp": 1301,
-     "dc": 390,
-     "combos": 76,
-     "caught": 3
+     "t": 60,
+     "dp": 1170,
+     "dc": 359,
+     "combos": 64,
+     "caught": 1
     }
    },
-   "gap": 66,
-   "hash": 3927910359,
+   "gap": 60,
+   "hash": 4206434945,
    "cps": [
     [
      1,
@@ -344,7 +344,7 @@
     ],
     [
      2,
-     85.8
+     85.7
     ],
     [
      3,
@@ -352,11 +352,11 @@
     ],
     [
      4,
-     121.4
+     121.3
     ],
     [
      5,
-     187.3
+     181.4
     ]
    ],
    "ev": {
@@ -364,64 +364,62 @@
     "beat": 7,
     "fight": 2,
     "foe": 19,
-    "gift": 147,
-    "shot": 59,
-    "boon": 120,
-    "mark": 191,
-    "hit": 447,
-    "shotend": 59,
-    "warn": 65,
-    "reaction": 86,
-    "clink": 68,
+    "gift": 144,
+    "shot": 61,
+    "boon": 129,
+    "mark": 192,
+    "hit": 463,
+    "shotend": 61,
+    "warn": 51,
+    "reaction": 79,
+    "clink": 73,
     "dodge": 19,
-    "strike": 56,
-    "slam": 28,
-    "swing": 104,
-    "together": 39,
-    "cometend": 7,
-    "jumpfire": 14,
-    "swap": 20,
-    "hurt": 35,
-    "jump": 16,
-    "land": 40,
-    "crack": 30,
+    "strike": 45,
+    "slam": 30,
+    "swing": 111,
+    "together": 34,
+    "cometend": 5,
+    "jumpfire": 12,
+    "swap": 18,
+    "hurt": 23,
+    "jump": 126,
+    "land": 27,
+    "crack": 24,
     "unbound": 18,
     "magicFull": 1,
-    "melted": 6,
-    "caught": 9,
-    "freed": 9,
+    "melted": 7,
+    "caught": 5,
+    "freed": 5,
     "part": 21,
     "use": 10,
-    "mirrorturns": 9,
+    "mirrorturns": 10,
     "fightWon": 2,
     "beatdone": 7,
     "checkpoint": 5,
     "goal": 2,
-    "climbup": 5,
+    "climbup": 3,
     "beamfurther": 4,
     "step": 8,
-    "caughtup": 12,
+    "caughtup": 11,
     "lift": 1,
     "putdown": 1,
     "eyelit": 1,
     "raised": 1,
     "solved": 2,
-    "found": 2,
+    "found": 1,
     "lensset": 2,
     "dragon": 3,
     "lensfire": 3,
     "farlamplit": 3,
     "bump": 1,
     "greatlamp": 1,
-    "linked": 9,
-    "swept": 30,
-    "brace": 3,
-    "mended": 11,
-    "fell": 1,
-    "thud": 2,
+    "linked": 6,
+    "swept": 27,
+    "brace": 4,
+    "mended": 5,
+    "fell": 3,
     "shatter": 1,
-    "windup": 1,
-    "heavy": 1,
+    "thud": 1,
     "chapterEnd": 1
    },
    "errors": [],

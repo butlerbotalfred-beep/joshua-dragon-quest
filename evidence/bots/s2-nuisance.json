@@ -1,0 +1,349 @@
+{
+ "at": "2026-12-25T03:05:38.036Z",
+ "commit": "5a4f64e+",
+ "runs": [
+  {
+   "id": "s2",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 16.55,
+   "wall": 0.87,
+   "speed": 1144,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 17.1,
+    "1": 706.4,
+    "2": 4.5,
+    "3": 116.5,
+    "4": 5,
+    "5": 87.6,
+    "6": 56.1
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 724,
+   "hash": 741533279,
+   "cps": [
+    [
+     2,
+     723.5
+    ],
+    [
+     3,
+     728
+    ],
+    [
+     4,
+     844.6
+    ],
+    [
+     5,
+     849.5
+    ],
+    [
+     6,
+     937.1
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 11,
+    "scene": 2,
+    "line": 8,
+    "sceneEnd": 2,
+    "beatdone": 7,
+    "mothon": 524,
+    "owlbump": 15,
+    "owlbeat": 497,
+    "owlskim": 23,
+    "postlamp": 65,
+    "mothsoff": 21,
+    "owlland": 3,
+    "checkpoint": 5,
+    "goal": 4,
+    "sortmove": 12,
+    "sorted": 8,
+    "step": 2,
+    "solved": 2,
+    "feathercold": 1,
+    "bigbreath": 21,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  },
+  {
+   "id": "s2",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 2,
+   "done": true,
+   "minutes": 16.28,
+   "wall": 0.73,
+   "speed": 1342,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 7.3,
+    "1": 709.1,
+    "2": 4.6,
+    "3": 116.5,
+    "4": 5,
+    "5": 78.1,
+    "6": 56.1
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 716,
+   "hash": 2443499578,
+   "cps": [
+    [
+     2,
+     716.4
+    ],
+    [
+     3,
+     721
+    ],
+    [
+     4,
+     837.6
+    ],
+    [
+     5,
+     842.5
+    ],
+    [
+     6,
+     920.6
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 11,
+    "scene": 2,
+    "line": 8,
+    "skipped": 1,
+    "beatdone": 7,
+    "owlbeat": 477,
+    "mothon": 514,
+    "owlskim": 25,
+    "owlbump": 19,
+    "postlamp": 65,
+    "mothsoff": 21,
+    "owlland": 3,
+    "checkpoint": 5,
+    "goal": 4,
+    "sortmove": 12,
+    "sorted": 8,
+    "step": 2,
+    "solved": 2,
+    "feathercold": 1,
+    "bigbreath": 19,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  },
+  {
+   "id": "s2",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 3,
+   "done": true,
+   "minutes": 16.19,
+   "wall": 0.84,
+   "speed": 1158,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 12.4,
+    "1": 698.6,
+    "2": 4.6,
+    "3": 116.5,
+    "4": 5,
+    "5": 78.4,
+    "6": 56.1
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 711,
+   "hash": 3259148565,
+   "cps": [
+    [
+     2,
+     711
+    ],
+    [
+     3,
+     715.5
+    ],
+    [
+     4,
+     832.1
+    ],
+    [
+     5,
+     837
+    ],
+    [
+     6,
+     915.5
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 11,
+    "scene": 2,
+    "line": 8,
+    "skipped": 1,
+    "beatdone": 7,
+    "owlbeat": 469,
+    "mothon": 519,
+    "owlbump": 8,
+    "owlskim": 19,
+    "postlamp": 65,
+    "mothsoff": 21,
+    "owlland": 3,
+    "checkpoint": 5,
+    "goal": 4,
+    "sortmove": 12,
+    "sorted": 8,
+    "step": 2,
+    "solved": 2,
+    "feathercold": 1,
+    "bigbreath": 18,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  },
+  {
+   "id": "s2",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 4,
+   "done": true,
+   "minutes": 16.15,
+   "wall": 0.8,
+   "speed": 1214,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 15.3,
+    "1": 694,
+    "2": 4.6,
+    "3": 116.5,
+    "4": 5,
+    "5": 77.3,
+    "6": 56.1
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 709,
+   "hash": 1554867008,
+   "cps": [
+    [
+     2,
+     709.4
+    ],
+    [
+     3,
+     714
+    ],
+    [
+     4,
+     830.6
+    ],
+    [
+     5,
+     835.5
+    ],
+    [
+     6,
+     912.8
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 11,
+    "scene": 2,
+    "line": 8,
+    "skipped": 1,
+    "beatdone": 7,
+    "owlbeat": 513,
+    "mothon": 487,
+    "postlamp": 65,
+    "mothsoff": 21,
+    "owlbump": 68,
+    "owlskim": 12,
+    "owlland": 3,
+    "checkpoint": 5,
+    "goal": 4,
+    "sortmove": 12,
+    "sorted": 8,
+    "step": 2,
+    "solved": 2,
+    "feathercold": 1,
+    "bigbreath": 18,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  }
+ ]
+}

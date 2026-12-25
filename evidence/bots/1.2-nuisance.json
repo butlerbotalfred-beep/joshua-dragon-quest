@@ -1,0 +1,643 @@
+{
+ "at": "2026-12-25T03:05:35.358Z",
+ "commit": "5a4f64e+",
+ "runs": [
+  {
+   "id": "1.2",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 13.44,
+   "wall": 4.25,
+   "speed": 190,
+   "beats": 11,
+   "of": 11,
+   "times": {
+    "0": 21.1,
+    "1": 25.8,
+    "2": 544.5,
+    "3": 14.9,
+    "4": 47.3,
+    "5": 13.6,
+    "6": 45.4,
+    "7": 5.1,
+    "8": 6.7,
+    "9": 37.9,
+    "10": 35
+   },
+   "count": {
+    "foes": 31,
+    "reactions": 73,
+    "together": 0,
+    "rescues": 1,
+    "caught": 0,
+    "falls": 6,
+    "restarts": 0,
+    "hints": 8,
+    "hurt": {
+     "joshua": 190.07999999999998,
+     "michael": 237.59999999999997,
+     "vanessa": 69.11999999999999,
+     "daniel": 103.67999999999998
+    }
+   },
+   "stats": {
+    "1.2F1": {
+     "tries": 0,
+     "t": 47.3,
+     "dp": 351,
+     "dc": 191,
+     "combos": 26,
+     "caught": 0
+    },
+    "1.2F2": {
+     "tries": 0,
+     "t": 45.4,
+     "dp": 400,
+     "dc": 206,
+     "combos": 38,
+     "caught": 0
+    },
+    "boss9": {
+     "t": 37.9
+    }
+   },
+   "gap": 550,
+   "hash": 966513502,
+   "cps": [
+    [
+     2,
+     47.5
+    ],
+    [
+     3,
+     597.7
+    ],
+    [
+     4,
+     612.7
+    ],
+    [
+     6,
+     675.2
+    ],
+    [
+     9,
+     733.3
+    ],
+    [
+     10,
+     771.3
+    ]
+   ],
+   "ev": {
+    "gift": 346,
+    "beat": 11,
+    "dodge": 137,
+    "jump": 394,
+    "swing": 353,
+    "windup": 135,
+    "land": 270,
+    "heavy": 127,
+    "stance": 188,
+    "swap": 108,
+    "caughtup": 26,
+    "shot": 183,
+    "shotend": 183,
+    "notyet": 35,
+    "beatdone": 11,
+    "placed": 7,
+    "scene": 2,
+    "hung": 2,
+    "line": 22,
+    "freed": 2,
+    "skipped": 1,
+    "checkpoint": 6,
+    "goal": 3,
+    "brace": 86,
+    "learned": 1,
+    "slam": 61,
+    "hint": 8,
+    "climbup": 93,
+    "lift": 4,
+    "throw": 2,
+    "bump": 7,
+    "thud": 4,
+    "putdown": 2,
+    "part": 31,
+    "step": 5,
+    "solved": 3,
+    "logdown": 3,
+    "fight": 2,
+    "foe": 36,
+    "mark": 135,
+    "hit": 318,
+    "reaction": 73,
+    "warn": 63,
+    "strike": 48,
+    "webbed": 16,
+    "crack": 26,
+    "unbound": 17,
+    "fightWon": 2,
+    "found": 3,
+    "shatter": 14,
+    "fell": 15,
+    "hurt": 23,
+    "overboard": 6,
+    "jumpfire": 3,
+    "caught": 1,
+    "use": 2,
+    "boss": 1,
+    "bosswarn": 12,
+    "helpcomes": 3,
+    "bossstrike": 11,
+    "knot": 3,
+    "bossact": 2,
+    "bossDone": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 3
+  },
+  {
+   "id": "1.2",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 2,
+   "done": true,
+   "minutes": 13.27,
+   "wall": 4.22,
+   "speed": 188,
+   "beats": 11,
+   "of": 11,
+   "times": {
+    "0": 28.5,
+    "1": 30,
+    "2": 51.4,
+    "3": 505.3,
+    "4": 45.5,
+    "5": 9.7,
+    "6": 36.8,
+    "7": 5.2,
+    "8": 6.7,
+    "9": 32.4,
+    "10": 35
+   },
+   "count": {
+    "foes": 32,
+    "reactions": 75,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 1,
+    "restarts": 0,
+    "hints": 5,
+    "hurt": {
+     "joshua": 77.75999999999999,
+     "daniel": 129.6,
+     "michael": 138.23999999999998
+    }
+   },
+   "stats": {
+    "1.2F1": {
+     "tries": 0,
+     "t": 45.5,
+     "dp": 377,
+     "dc": 165,
+     "combos": 28,
+     "caught": 0
+    },
+    "1.2F2": {
+     "tries": 0,
+     "t": 36.8,
+     "dp": 417,
+     "dc": 237,
+     "combos": 31,
+     "caught": 0
+    },
+    "boss9": {
+     "t": 32.4
+    }
+   },
+   "gap": 505,
+   "hash": 1838639962,
+   "cps": [
+    [
+     2,
+     59
+    ],
+    [
+     3,
+     116.8
+    ],
+    [
+     4,
+     622.1
+    ],
+    [
+     6,
+     679.4
+    ],
+    [
+     9,
+     728.6
+    ],
+    [
+     10,
+     761.1
+    ]
+   ],
+   "ev": {
+    "stance": 178,
+    "swing": 308,
+    "beat": 11,
+    "jump": 621,
+    "land": 273,
+    "dodge": 144,
+    "gift": 368,
+    "swap": 143,
+    "windup": 126,
+    "heavy": 114,
+    "caughtup": 62,
+    "shot": 197,
+    "shotend": 197,
+    "brace": 53,
+    "slam": 67,
+    "beatdone": 11,
+    "placed": 8,
+    "scene": 2,
+    "hung": 2,
+    "line": 22,
+    "freed": 1,
+    "sceneEnd": 2,
+    "checkpoint": 6,
+    "goal": 3,
+    "learned": 1,
+    "climbup": 110,
+    "hint": 5,
+    "part": 40,
+    "solved": 3,
+    "step": 4,
+    "notyet": 29,
+    "found": 4,
+    "mess": 2,
+    "use": 3,
+    "logdown": 3,
+    "fight": 2,
+    "foe": 37,
+    "mark": 124,
+    "hit": 295,
+    "warn": 64,
+    "reaction": 75,
+    "strike": 46,
+    "webbed": 18,
+    "crack": 29,
+    "unbound": 18,
+    "fightWon": 2,
+    "hurt": 14,
+    "shatter": 14,
+    "overboard": 3,
+    "jumpfire": 12,
+    "fell": 10,
+    "boss": 1,
+    "bosswarn": 10,
+    "helpcomes": 3,
+    "bossstrike": 9,
+    "knot": 3,
+    "bossact": 2,
+    "thud": 2,
+    "lift": 1,
+    "throw": 1,
+    "bossDone": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 3
+  },
+  {
+   "id": "1.2",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 3,
+   "done": true,
+   "minutes": 13.07,
+   "wall": 3.97,
+   "speed": 197,
+   "beats": 11,
+   "of": 11,
+   "times": {
+    "0": 44.6,
+    "1": 14.4,
+    "2": 32.4,
+    "3": 495.7,
+    "4": 35,
+    "5": 9.7,
+    "6": 48.9,
+    "7": 4.6,
+    "8": 6.7,
+    "9": 29.4,
+    "10": 35
+   },
+   "count": {
+    "foes": 31,
+    "reactions": 78,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 4,
+    "restarts": 0,
+    "hints": 4,
+    "hurt": {
+     "vanessa": 43.199999999999996,
+     "michael": 136.79999999999998,
+     "daniel": 47.519999999999996,
+     "joshua": 47.519999999999996
+    }
+   },
+   "stats": {
+    "1.2F1": {
+     "tries": 0,
+     "t": 35,
+     "dp": 365,
+     "dc": 177,
+     "combos": 26,
+     "caught": 0
+    },
+    "1.2F2": {
+     "tries": 0,
+     "t": 48.9,
+     "dp": 493,
+     "dc": 238,
+     "combos": 38,
+     "caught": 0
+    },
+    "boss9": {
+     "t": 29.4
+    }
+   },
+   "gap": 496,
+   "hash": 3234711666,
+   "cps": [
+    [
+     2,
+     69.3
+    ],
+    [
+     3,
+     117.2
+    ],
+    [
+     4,
+     612.9
+    ],
+    [
+     6,
+     658.9
+    ],
+    [
+     9,
+     719.8
+    ],
+    [
+     10,
+     749.3
+    ]
+   ],
+   "ev": {
+    "dodge": 175,
+    "beat": 11,
+    "gift": 321,
+    "stance": 189,
+    "swap": 130,
+    "jump": 531,
+    "land": 273,
+    "windup": 154,
+    "swing": 309,
+    "heavy": 140,
+    "caughtup": 59,
+    "slam": 62,
+    "part": 37,
+    "found": 5,
+    "beatdone": 11,
+    "shot": 169,
+    "shotend": 169,
+    "brace": 57,
+    "placed": 8,
+    "scene": 2,
+    "hung": 2,
+    "line": 20,
+    "skipped": 1,
+    "freed": 1,
+    "checkpoint": 6,
+    "goal": 3,
+    "learned": 1,
+    "climbup": 99,
+    "solved": 3,
+    "step": 4,
+    "hint": 4,
+    "notyet": 22,
+    "mess": 1,
+    "logdown": 3,
+    "fight": 2,
+    "foe": 36,
+    "mark": 106,
+    "hit": 281,
+    "warn": 55,
+    "reaction": 78,
+    "crack": 30,
+    "strike": 40,
+    "webbed": 14,
+    "unbound": 17,
+    "fightWon": 2,
+    "shatter": 14,
+    "hurt": 11,
+    "fell": 11,
+    "overboard": 2,
+    "jumpfire": 8,
+    "use": 2,
+    "boss": 1,
+    "bosswarn": 9,
+    "helpcomes": 3,
+    "bossstrike": 8,
+    "perfect": 1,
+    "knot": 3,
+    "bossact": 2,
+    "thud": 2,
+    "lift": 1,
+    "throw": 1,
+    "bossDone": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 3
+  },
+  {
+   "id": "1.2",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 4,
+   "done": true,
+   "minutes": 13.51,
+   "wall": 4.17,
+   "speed": 194,
+   "beats": 11,
+   "of": 11,
+   "times": {
+    "0": 51.2,
+    "1": 1.3,
+    "2": 192.8,
+    "3": 353.4,
+    "4": 56.1,
+    "5": 10.1,
+    "6": 47.6,
+    "7": 4.3,
+    "8": 6.7,
+    "9": 33.7,
+    "10": 35
+   },
+   "count": {
+    "foes": 32,
+    "reactions": 86,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 1,
+    "restarts": 0,
+    "hints": 7,
+    "hurt": {
+     "michael": 117.216,
+     "joshua": 138.23999999999998,
+     "vanessa": 64.8,
+     "daniel": 21.599999999999998
+    }
+   },
+   "stats": {
+    "1.2F1": {
+     "tries": 0,
+     "t": 56.1,
+     "dp": 338,
+     "dc": 204,
+     "combos": 32,
+     "caught": 0
+    },
+    "1.2F2": {
+     "tries": 0,
+     "t": 47.6,
+     "dp": 478,
+     "dc": 237,
+     "combos": 41,
+     "caught": 0
+    },
+    "boss9": {
+     "t": 33.7
+    }
+   },
+   "gap": 353,
+   "hash": 2216836320,
+   "cps": [
+    [
+     2,
+     53.4
+    ],
+    [
+     3,
+     260.2
+    ],
+    [
+     4,
+     613.7
+    ],
+    [
+     6,
+     682
+    ],
+    [
+     9,
+     741.6
+    ],
+    [
+     10,
+     775.4
+    ]
+   ],
+   "ev": {
+    "dodge": 168,
+    "jump": 738,
+    "beat": 11,
+    "windup": 147,
+    "heavy": 137,
+    "land": 301,
+    "stance": 174,
+    "gift": 398,
+    "caughtup": 41,
+    "notyet": 31,
+    "swing": 373,
+    "swap": 125,
+    "slam": 66,
+    "shot": 228,
+    "shotend": 228,
+    "brace": 62,
+    "beatdone": 11,
+    "placed": 8,
+    "scene": 2,
+    "hung": 2,
+    "line": 16,
+    "skipped": 1,
+    "freed": 1,
+    "checkpoint": 6,
+    "goal": 3,
+    "learned": 1,
+    "climbup": 98,
+    "hint": 7,
+    "part": 31,
+    "solved": 3,
+    "step": 4,
+    "found": 3,
+    "logdown": 3,
+    "fight": 2,
+    "foe": 37,
+    "mark": 141,
+    "hit": 355,
+    "reaction": 86,
+    "warn": 68,
+    "strike": 55,
+    "webbed": 20,
+    "crack": 31,
+    "unbound": 18,
+    "jumpfire": 12,
+    "fightWon": 2,
+    "fell": 11,
+    "shatter": 14,
+    "overboard": 3,
+    "braced": 2,
+    "hurt": 15,
+    "use": 2,
+    "boss": 1,
+    "bosswarn": 10,
+    "helpcomes": 3,
+    "bossstrike": 10,
+    "knot": 3,
+    "bossact": 2,
+    "thud": 2,
+    "lift": 1,
+    "throw": 1,
+    "bossDone": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 3
+  }
+ ]
+}

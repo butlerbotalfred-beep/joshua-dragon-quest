@@ -1,0 +1,321 @@
+{
+ "at": "2026-12-25T03:05:38.143Z",
+ "commit": "5a4f64e+",
+ "runs": [
+  {
+   "id": "s4",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 15.31,
+   "wall": 1.59,
+   "speed": 577,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 20,
+    "1": 619,
+    "2": 100.6,
+    "3": 104.6,
+    "4": 46.3,
+    "5": 28
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 5,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 639,
+   "hash": 1376025657,
+   "cps": [
+    [
+     2,
+     639
+    ],
+    [
+     3,
+     739.7
+    ],
+    [
+     4,
+     844.3
+    ],
+    [
+     5,
+     890.7
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "scene": 2,
+    "sceneEnd": 2,
+    "beatdone": 6,
+    "rakedown": 316,
+    "rakeup": 316,
+    "raked": 767,
+    "scuffed": 28,
+    "smoothed": 6,
+    "crossed": 9,
+    "hint": 5,
+    "ringdone": 19,
+    "step": 11,
+    "gardendone": 6,
+    "nextgarden": 6,
+    "solved": 3,
+    "checkpoint": 4,
+    "drawn": 169,
+    "placed": 4,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  },
+  {
+   "id": "s4",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 2,
+   "done": true,
+   "minutes": 15.31,
+   "wall": 1.41,
+   "speed": 652,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 7.3,
+    "1": 631.6,
+    "2": 100.7,
+    "3": 104.6,
+    "4": 46.3,
+    "5": 28
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 5,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 639,
+   "hash": 4105554228,
+   "cps": [
+    [
+     2,
+     638.9
+    ],
+    [
+     3,
+     739.6
+    ],
+    [
+     4,
+     844.2
+    ],
+    [
+     5,
+     890.6
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "scene": 2,
+    "skipped": 1,
+    "beatdone": 6,
+    "rakedown": 324,
+    "rakeup": 324,
+    "raked": 895,
+    "smoothed": 26,
+    "scuffed": 128,
+    "hint": 5,
+    "crossed": 11,
+    "ringdone": 19,
+    "step": 11,
+    "gardendone": 6,
+    "nextgarden": 6,
+    "solved": 3,
+    "checkpoint": 4,
+    "drawn": 169,
+    "placed": 4,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  },
+  {
+   "id": "s4",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 3,
+   "done": true,
+   "minutes": 15.29,
+   "wall": 1.46,
+   "speed": 628,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 12.4,
+    "1": 625.5,
+    "2": 100.6,
+    "3": 104.6,
+    "4": 46.3,
+    "5": 28
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 5,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 638,
+   "hash": 697761028,
+   "cps": [
+    [
+     2,
+     637.9
+    ],
+    [
+     3,
+     738.6
+    ],
+    [
+     4,
+     843.2
+    ],
+    [
+     5,
+     889.5
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "scene": 2,
+    "skipped": 1,
+    "beatdone": 6,
+    "rakedown": 306,
+    "rakeup": 306,
+    "raked": 742,
+    "smoothed": 4,
+    "crossed": 5,
+    "ringdone": 19,
+    "step": 11,
+    "hint": 5,
+    "scuffed": 3,
+    "gardendone": 6,
+    "nextgarden": 6,
+    "solved": 3,
+    "checkpoint": 4,
+    "drawn": 169,
+    "placed": 4,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  },
+  {
+   "id": "s4",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 4,
+   "done": true,
+   "minutes": 15.32,
+   "wall": 1.43,
+   "speed": 645,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 15.3,
+    "1": 624.1,
+    "2": 100.7,
+    "3": 104.6,
+    "4": 46.3,
+    "5": 28
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 5,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 639,
+   "hash": 3178749929,
+   "cps": [
+    [
+     2,
+     639.5
+    ],
+    [
+     3,
+     740.2
+    ],
+    [
+     4,
+     844.8
+    ],
+    [
+     5,
+     891.2
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "scene": 2,
+    "skipped": 1,
+    "beatdone": 6,
+    "rakedown": 315,
+    "rakeup": 315,
+    "raked": 851,
+    "smoothed": 23,
+    "scuffed": 85,
+    "crossed": 16,
+    "hint": 5,
+    "ringdone": 19,
+    "step": 11,
+    "gardendone": 6,
+    "nextgarden": 6,
+    "solved": 3,
+    "checkpoint": 4,
+    "drawn": 169,
+    "placed": 4,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 1
+  }
+ ]
+}

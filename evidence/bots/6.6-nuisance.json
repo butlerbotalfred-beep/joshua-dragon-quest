@@ -1,0 +1,561 @@
+{
+ "at": "2026-12-25T03:05:37.750Z",
+ "commit": "5a4f64e+",
+ "runs": [
+  {
+   "id": "6.6",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 13.27,
+   "wall": 1.17,
+   "speed": 684,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 103.1,
+    "1": 45,
+    "2": 253.4,
+    "3": 63.5,
+    "4": 49.6,
+    "5": 16
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 107,
+    "rescues": 15,
+    "caught": 3,
+    "falls": 0,
+    "restarts": 1,
+    "hints": 4,
+    "hurt": {
+     "michael": 1828.4799999999993,
+     "joshua": 1068.8800000000003,
+     "vanessa": 1433.6799999999996,
+     "daniel": 1307.2479999999998
+    }
+   },
+   "stats": {
+    "boss2": {
+     "t": 253.4
+    },
+    "boss3": {
+     "t": 63.5
+    },
+    "boss4": {
+     "t": 49.6
+    }
+   },
+   "gap": 519,
+   "hash": 2925649862,
+   "cps": [
+    [
+     2,
+     148.2
+    ],
+    [
+     3,
+     667.3
+    ],
+    [
+     4,
+     730.9
+    ],
+    [
+     5,
+     780.4
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "gift": 88,
+    "notyet": 33,
+    "together": 107,
+    "hands": 84,
+    "swing": 134,
+    "dragon": 65,
+    "windup": 89,
+    "heavy": 78,
+    "stance": 188,
+    "jump": 332,
+    "land": 198,
+    "caughtup": 40,
+    "swap": 95,
+    "climbup": 55,
+    "dodge": 71,
+    "line": 25,
+    "sun": 8,
+    "brace": 52,
+    "beatdone": 6,
+    "goal": 3,
+    "placed": 4,
+    "scene": 2,
+    "sceneEnd": 2,
+    "part": 31,
+    "checkpoint": 4,
+    "boss": 4,
+    "bosswarn": 94,
+    "slam": 15,
+    "hatchshield": 4,
+    "bossstrike": 94,
+    "flinch": 4,
+    "hurt": 124,
+    "stuckfast": 41,
+    "cometend": 17,
+    "melted": 19,
+    "hint": 4,
+    "magicFull": 9,
+    "boon": 57,
+    "allTogether": 8,
+    "bump": 13,
+    "thud": 8,
+    "shot": 17,
+    "shotend": 17,
+    "caught": 22,
+    "freed": 15,
+    "turned": 7,
+    "knotcloses": 9,
+    "again": 1,
+    "perfect": 2,
+    "braced": 2,
+    "knot": 8,
+    "bossDone": 3,
+    "shegoesup": 1,
+    "slabready": 4,
+    "slabhop": 4,
+    "slab": 4,
+    "onherback": 1,
+    "pullthread": 24,
+    "sherolls": 1,
+    "shefalls": 1,
+    "taken": 3,
+    "hatchtaken": 1,
+    "crackcloses": 38,
+    "putsdown": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 2
+  },
+  {
+   "id": "6.6",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 2,
+   "done": true,
+   "minutes": 14.24,
+   "wall": 1.37,
+   "speed": 625,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 91.6,
+    "1": 12.6,
+    "2": 620.7,
+    "3": 63.5,
+    "4": 49.6,
+    "5": 16
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 136,
+    "rescues": 24,
+    "caught": 4,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 4,
+    "hurt": {
+     "michael": 1652.8,
+     "joshua": 991.3600000000002,
+     "daniel": 1099.8400000000001,
+     "vanessa": 1247.28
+    }
+   },
+   "stats": {
+    "boss2": {
+     "t": 620.7
+    },
+    "boss3": {
+     "t": 63.5
+    },
+    "boss4": {
+     "t": 49.6
+    }
+   },
+   "gap": 621,
+   "hash": 3499040547,
+   "cps": [
+    [
+     2,
+     104.1
+    ],
+    [
+     3,
+     725.1
+    ],
+    [
+     4,
+     788.6
+    ],
+    [
+     5,
+     838.1
+    ]
+   ],
+   "ev": {
+    "stance": 178,
+    "swing": 135,
+    "beat": 6,
+    "jump": 487,
+    "together": 136,
+    "land": 230,
+    "hands": 68,
+    "dragon": 76,
+    "dodge": 77,
+    "gift": 92,
+    "notyet": 36,
+    "swap": 139,
+    "windup": 72,
+    "heavy": 67,
+    "sun": 8,
+    "caughtup": 70,
+    "line": 19,
+    "shot": 22,
+    "boon": 79,
+    "shotend": 22,
+    "beatdone": 6,
+    "goal": 3,
+    "placed": 4,
+    "scene": 2,
+    "skipped": 1,
+    "part": 23,
+    "checkpoint": 4,
+    "boss": 3,
+    "bosswarn": 115,
+    "bossstrike": 115,
+    "melted": 29,
+    "hurt": 112,
+    "stuckfast": 51,
+    "brace": 81,
+    "cometend": 28,
+    "slam": 18,
+    "magicFull": 11,
+    "allTogether": 10,
+    "bump": 13,
+    "thud": 12,
+    "hatchshield": 4,
+    "flinch": 4,
+    "hint": 4,
+    "climbup": 115,
+    "turned": 10,
+    "caught": 24,
+    "freed": 24,
+    "knotcloses": 8,
+    "perfect": 4,
+    "knot": 8,
+    "bossDone": 3,
+    "shegoesup": 1,
+    "slabready": 4,
+    "slabhop": 4,
+    "slab": 4,
+    "onherback": 1,
+    "pullthread": 24,
+    "sherolls": 1,
+    "shefalls": 1,
+    "taken": 3,
+    "hatchtaken": 1,
+    "crackcloses": 38,
+    "putsdown": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 2
+  },
+  {
+   "id": "6.6",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 3,
+   "done": true,
+   "minutes": 13.41,
+   "wall": 1.4,
+   "speed": 573,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 138.9,
+    "1": 0.2,
+    "2": 127.3,
+    "3": 63.5,
+    "4": 49.5,
+    "5": 16
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 136,
+    "rescues": 19,
+    "caught": 4,
+    "falls": 0,
+    "restarts": 1,
+    "hints": 5,
+    "hurt": {
+     "joshua": 723.5200000000001,
+     "michael": 1624.9599999999996,
+     "daniel": 1317.7599999999998,
+     "vanessa": 1440.6399999999999
+    }
+   },
+   "stats": {
+    "boss2": {
+     "t": 127.3
+    },
+    "boss3": {
+     "t": 63.5
+    },
+    "boss4": {
+     "t": 49.5
+    }
+   },
+   "gap": 536,
+   "hash": 2037193197,
+   "cps": [
+    [
+     2,
+     139.2
+    ],
+    [
+     3,
+     675.4
+    ],
+    [
+     4,
+     739
+    ],
+    [
+     5,
+     788.5
+    ]
+   ],
+   "ev": {
+    "dodge": 85,
+    "beat": 6,
+    "together": 136,
+    "hands": 84,
+    "dragon": 69,
+    "gift": 86,
+    "notyet": 21,
+    "stance": 189,
+    "swap": 124,
+    "jump": 456,
+    "land": 240,
+    "climbup": 48,
+    "swing": 147,
+    "windup": 102,
+    "heavy": 93,
+    "boon": 84,
+    "thud": 11,
+    "caughtup": 78,
+    "slam": 16,
+    "bump": 12,
+    "line": 19,
+    "shot": 21,
+    "shotend": 21,
+    "brace": 42,
+    "melted": 30,
+    "beatdone": 6,
+    "goal": 3,
+    "placed": 4,
+    "scene": 2,
+    "skipped": 1,
+    "part": 25,
+    "checkpoint": 4,
+    "boss": 4,
+    "bosswarn": 99,
+    "hatchshield": 4,
+    "bossstrike": 99,
+    "flinch": 4,
+    "hurt": 115,
+    "stuckfast": 44,
+    "cometend": 25,
+    "magicFull": 9,
+    "hint": 5,
+    "knotcloses": 10,
+    "allTogether": 8,
+    "knot": 9,
+    "caught": 25,
+    "freed": 19,
+    "sun": 3,
+    "turned": 9,
+    "again": 1,
+    "perfect": 1,
+    "bossDone": 3,
+    "shegoesup": 1,
+    "slabready": 4,
+    "slabhop": 4,
+    "slab": 4,
+    "onherback": 1,
+    "pullthread": 24,
+    "sherolls": 1,
+    "shefalls": 1,
+    "taken": 3,
+    "hatchtaken": 1,
+    "crackcloses": 38,
+    "putsdown": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 2
+  },
+  {
+   "id": "6.6",
+   "bot": "nuisance",
+   "diff": "medium",
+   "seed": 4,
+   "done": true,
+   "minutes": 13.44,
+   "wall": 1.22,
+   "speed": 660,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 112.7,
+    "1": 43.2,
+    "2": 220.2,
+    "3": 63.5,
+    "4": 49.6,
+    "5": 16
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 102,
+    "rescues": 16,
+    "caught": 7,
+    "falls": 0,
+    "restarts": 1,
+    "hints": 4,
+    "hurt": {
+     "joshua": 1031.2800000000002,
+     "michael": 1487.2799999999997,
+     "vanessa": 1250.72,
+     "daniel": 1206
+    }
+   },
+   "stats": {
+    "boss2": {
+     "t": 220.2
+    },
+    "boss3": {
+     "t": 63.5
+    },
+    "boss4": {
+     "t": 49.6
+    }
+   },
+   "gap": 521,
+   "hash": 3645045604,
+   "cps": [
+    [
+     2,
+     156
+    ],
+    [
+     3,
+     677.1
+    ],
+    [
+     4,
+     740.6
+    ],
+    [
+     5,
+     790.2
+    ]
+   ],
+   "ev": {
+    "dragon": 67,
+    "dodge": 60,
+    "jump": 393,
+    "beat": 6,
+    "windup": 81,
+    "heavy": 72,
+    "stance": 174,
+    "together": 102,
+    "hands": 80,
+    "gift": 97,
+    "notyet": 32,
+    "climbup": 56,
+    "swing": 159,
+    "caughtup": 71,
+    "swap": 98,
+    "shot": 26,
+    "boon": 59,
+    "shotend": 26,
+    "land": 200,
+    "bump": 10,
+    "thud": 10,
+    "slam": 22,
+    "line": 25,
+    "brace": 72,
+    "melted": 22,
+    "beatdone": 6,
+    "goal": 3,
+    "placed": 4,
+    "scene": 2,
+    "skipped": 1,
+    "part": 25,
+    "checkpoint": 4,
+    "boss": 4,
+    "bosswarn": 97,
+    "hatchshield": 4,
+    "bossstrike": 97,
+    "flinch": 4,
+    "hurt": 111,
+    "stuckfast": 42,
+    "cometend": 16,
+    "magicFull": 8,
+    "hint": 4,
+    "allTogether": 7,
+    "sun": 10,
+    "turned": 16,
+    "caught": 23,
+    "freed": 16,
+    "again": 1,
+    "perfect": 4,
+    "knotcloses": 8,
+    "knot": 8,
+    "bossDone": 3,
+    "shegoesup": 1,
+    "slabready": 4,
+    "slabhop": 4,
+    "slab": 4,
+    "onherback": 1,
+    "pullthread": 24,
+    "sherolls": 1,
+    "shefalls": 1,
+    "taken": 3,
+    "hatchtaken": 1,
+    "crackcloses": 39,
+    "putsdown": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0,
+   "left": 2
+  }
+ ]
+}

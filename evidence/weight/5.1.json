@@ -1,0 +1,58 @@
+{
+ "at": "2026-12-25T02:44:18.329Z",
+ "commit": "8a061be",
+ "id": "5.1",
+ "limits": {
+  "high": {
+   "calls": 250,
+   "tris": 1500000,
+   "mb": 600
+  },
+  "medium": {
+   "calls": 150,
+   "tris": 700000,
+   "mb": 300
+  }
+ },
+ "high": {
+  "wide": {
+   "calls": 153,
+   "tris": 1358574,
+   "programs": 92,
+   "mb": 177,
+   "ok": true
+  },
+  "play": {
+   "calls": 157,
+   "tris": 1077259,
+   "programs": 92,
+   "mb": 177,
+   "ok": true
+  }
+ },
+ "medium": {
+  "wide": {
+   "calls": 127,
+   "tris": 1097104,
+   "most": {
+    "calls": 137,
+    "tris": 1194936
+   },
+   "programs": 93,
+   "mb": 177,
+   "ok": false
+  },
+  "play": {
+   "calls": 129,
+   "tris": 779475,
+   "most": {
+    "calls": 144,
+    "tris": 982153
+   },
+   "programs": 93,
+   "mb": 177,
+   "ok": false
+  }
+ },
+ "note": "texture memory is worked out from the size of the pictures; thinking time is measured by the bots"
+}

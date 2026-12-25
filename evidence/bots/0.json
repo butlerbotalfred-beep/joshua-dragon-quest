@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:20:35.714Z",
- "commit": "02186e9+",
+ "at": "2026-12-25T03:03:44.536Z",
+ "commit": "5a4f64e+",
  "runs": [
   {
    "id": "0",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.25,
-   "wall": 3.31,
-   "speed": 113,
+   "wall": 1.15,
+   "speed": 325,
    "beats": 10,
    "of": 10,
    "times": {
@@ -47,7 +47,7 @@
     }
    },
    "gap": 104,
-   "hash": 2147188790,
+   "hash": 1532523054,
    "cps": [
     [
      1,
@@ -104,6 +104,7 @@
     "learned": 4,
     "gift": 13,
     "step": 4,
+    "leftbehind": 1,
     "slam": 2,
     "shot": 6,
     "notyet": 2,
@@ -132,8 +133,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.8,
-   "wall": 3.19,
-   "speed": 109,
+   "wall": 1.11,
+   "speed": 314,
    "beats": 10,
    "of": 10,
    "times": {
@@ -174,7 +175,7 @@
     }
    },
    "gap": 103,
-   "hash": 2799248059,
+   "hash": 1575628128,
    "cps": [
     [
      1,
@@ -231,6 +232,7 @@
     "learned": 4,
     "gift": 24,
     "step": 4,
+    "leftbehind": 1,
     "slam": 3,
     "shot": 11,
     "notyet": 2,
@@ -262,8 +264,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.97,
-   "wall": 3.91,
-   "speed": 92,
+   "wall": 1.15,
+   "speed": 311,
    "beats": 10,
    "of": 10,
    "times": {
@@ -305,7 +307,7 @@
     }
    },
    "gap": 103,
-   "hash": 4026770507,
+   "hash": 934996452,
    "cps": [
     [
      1,
@@ -362,6 +364,7 @@
     "learned": 4,
     "gift": 92,
     "step": 4,
+    "leftbehind": 1,
     "slam": 13,
     "shot": 41,
     "notyet": 2,

@@ -18,10 +18,10 @@ export default chapter('0', (c) => {
   bk('joshua', c.at(70, 3.2), 'joshua'); const wall = c.at(96, 6.6); c.box(wall, .5, 1.9, 6, { see: 'gardenwall' }); bk('vanessa', wall, 'vanessa', { y: undefined, r: 2.4, high: 1.9 }); bk('michael', c.at(126, -1.6), 'michael', { off: (g) => g.s.parts.cart.st !== 'open' }); bk('daniel', c.at(163.6, 1.4), 'daniel');
   c.say(3, '0p', 1, 2); c.say(34, '0p', 3, 4); c.say(118, '0p', 6, 9);
   const cart = c.gate('cart', 'prop', 130, { st: 'shut', on: { shut: { use: 'heaving' } }, after: { heaving: [1.6, 'open'] }, use: true, who: ['michael'], r: 2.4, thick: 1.4, wide: 12, shut: ['shut', 'heaving'] });
-  c.beat({ k: 'walk', d: 1, to: 152, bot: (g, h, inp, bot) => { if (g.s.parts.cart.st !== 'shut' || g.s.prog < 122) return false; if (h.id !== 'michael') { inp.pick = 'michael'; return true; } if (bot.go(g, h, cart.x, cart.z, inp, 2.2)) bot.hit('rb', .07, yawTo(h.x, h.z, cart.x, cart.z)); return true; } });
+  c.beat({ k: 'walk', d: 1, to: 152, skipTo: (g) => { g.s.parts.cart.st = 'open'; }, bot: (g, h, inp, bot) => { if (g.s.parts.cart.st !== 'shut' || g.s.prog < 122) return false; if (h.id !== 'michael') { inp.pick = 'michael'; return true; } if (bot.go(g, h, cart.x, cart.z, inp, 2.2)) bot.hit('rb', .07, yawTo(h.x, h.z, cart.x, cart.z)); return true; } });
   // the thorn hedge: only somebody small gets under it, and the latch is on the other side
   const latch = c.at(164.5); c.gate('hedge', 'prop', 161, { st: 'shut', on: {}, only: 'daniel', wide: 18, high: 3, thick: .8, crawl: 1 }); c.part('latch', 'lever', latch, { on: { off: { use: 'on' } }, who: ['daniel'], r: 2, did: (g) => setPart(g, 'hedge', 'open', 'daniel') });
-  c.beat({ k: 'gate', d: 160, part: 'hedge', at: latch, act: 'use', say: c.lines('0p', 5), end: (g) => { for (const w of ['joshua', 'vanessa', 'michael', 'daniel']) if (g.s.parts['basket-' + w].st !== 'full') setPart(g, 'basket-' + w, 'full', w); }, skipTo: (g) => { g.s.parts.cart.st = 'open'; } });
+  c.beat({ k: 'gate', d: 160, part: 'hedge', at: latch, act: 'use', say: c.lines('0p', 5), end: (g) => { for (const w of ['joshua', 'vanessa', 'michael', 'daniel']) if (g.s.parts['basket-' + w].st !== 'full') setPart(g, 'basket-' + w, 'full', w); } });
   c.beat({ k: 'scene', d: 204, goal: 1, stage: { at: rug, marks: { joshua: [-1.1, -.6], daniel: [.9, -1], vanessa: [-.4, .9], michael: [1.4, .5] } } });
   // from here until the wave has gone over, the player is Joshua
   c.only = (g) => g.s.beat.i === 4 || g.s.beat.i === 5;

@@ -1,0 +1,10 @@
+[
+ {
+  "evidence": "evidence/weight/4.7.json",
+  "commit": "8a061be",
+  "at": "2026-12-25T02:44:18.250Z",
+  "id": "weight/4.7",
+  "ok": false,
+  "note": "125/0.98M 78/0.54M 113/0.77M 69/0.39M"
+ }
+]

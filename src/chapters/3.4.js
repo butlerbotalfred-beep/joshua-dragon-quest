@@ -47,7 +47,7 @@ export default chapter('3.4', (c) => {
   // at the points the rails go apart, eighteen meters from each other, and come together again behind the mountain
   const ease = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }, APART = 9, bend = (d, f) => f * APART * ease(562, 590, d) * (1 - ease(928, 948, d)); c.world.hide = (d) => d > FROM + 3 && d < END - 6;
   const R = ride(c, 'cart', { kind: 'cart', bend, hang: 1.25, from: FROM, len: LEN, up: .5, sit: .15, off: 6, steer: 6.4, drift: .5, speed: [[0, 5], [30, 8.6], [400, 10], [486, 8], [562, 9.4], [940, 8.2], [1072, 10], [1304, 11.4]], things: T1, each: (g, m) => { if (m.ask && m.ask.call === 'stoke') m.steam = 1; } });
-  c.beat({ k: 'ride', d: FROM, trig: 4, goal: 1, ...R, start: (g) => { setPart(g, 'barrier', 'open'); R.start(g); }, end: (g) => { R.end(g); g.ev('wreck', { x: W.x, y: W.y, z: W.z }); } }); c.only = null;
+  c.beat({ k: 'ride', d: FROM, trig: 5.5, goal: 1, ...R, start: (g) => { setPart(g, 'barrier', 'open'); R.start(g); }, end: (g) => { R.end(g); g.ev('wreck', { x: W.x, y: W.y, z: W.z }); } }); c.only = null;
 
   // ---- upside down, one lantern under a cart, and runners that go by what they hear
   for (const [a, b, r] of [[-5, 2, 1.1], [4.6, -1, 1.3], [1.4, 6, 1]]) c.cyl({ x: W.x + a, z: W.z + b, fy: W.y }, r, 1.3, { see: 'wreckage', surf: 'wood' });

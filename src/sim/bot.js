@@ -16,6 +16,7 @@ export const BOTS = {
 };
 // nobody walks off a ledge on purpose: where the straight way goes over an edge and does not come back within a jump, turn until the ground goes on
 function brink(g, h, x, z, d) { const deep = (a, b, e) => h.y - groundAt(g.world, g.s, h.x + a * e, h.z + b * e, h.y + 1.1).y > 2.6, bad = (a, b) => deep(a, b, .9) && (d < 1.2 || [1.8, 2.6, 3.4, 4.2].every((e) => e > d + .5 || deep(a, b, e))); if (d < .9 || !bad(x, z)) return null; for (const t of [.35, -.35, .7, -.7, 1.05, -1.05, 1.4, -1.4, 1.8, -1.8]) { const c = Math.cos(t), q = Math.sin(t), a = x * c + z * q, b = z * c - x * q; if (!deep(a, b, .9) && !deep(a, b, 1.5)) return [a, b]; } return null; }
+const KEEPS = ['o', 'kind', 'r', 'p', 't', 'next', 'press', 'log', 'wait', 'idle', 'step', 'gaveUp', 'wAt', 'skips', 'likes'];
 export class Bot {
   constructor(kind, seed = 1, player = 0) { this.o = BOTS[kind]; this.kind = kind; this.r = maker(seed * 7919 + kind.length * 31 + player); this.p = player; this.t = 0; this.next = 0; this.press = null; this.log = []; this.wait = this.o.wait; this.idle = 0; this.step = null; }
   think(g) {
@@ -25,6 +26,8 @@ export class Bot {
     const s = g.s, inp = blank(), dt = 1 / 60; this.t += dt; if (s.over) return inp; const h = s.heroes[s.players[this.p].hero]; if (this.o.mad) return this.mad(g, h, inp);
     if (s.scene && s.scene.lock) { inp.skip = this.skips ? 1 : 0; const q = s.scene.pend, many = q && q.opts.length > 2; if (many) { const n = (this.likes ?? this.o.gifts + this.p) % q.opts.length, u = (q.t - 1.2) / .4; inp.choose = u > 0 && u < n && u % 1 < .5 ? 1 : 0; inp.next = u > n + .5 ? 1 : 0; } else if (q && q.t > 1.5) { inp.choose = (s.scene.pend.i + this.p + this.o.gifts) % 2 ? 1 : -1; inp.next = s.scene.pend.t > 2.5 ? 1 : 0; } return inp; }
     if (this.press) { const q = this.press; q.t -= dt; if (q.t > 0) { if (q.b) inp[q.b] = 1; if (q.face !== undefined && q.t > q.len - .05) { inp.mx = Math.sin(q.face) * .16; inp.mz = Math.cos(q.face) * .16; } if (q.go) { inp.mx = q.go[0]; inp.mz = q.go[1]; } return inp; } this.press = null; }
+    if (this.again(g, inp)) return inp;
+    if (s.needs && s.t - s.needs.t < 12 && h.id !== s.needs.id && !this.p && !g.isPlayer(s.needs.id)) { inp.pick = s.needs.id; return inp; }   // the game has just said who can do this
     if (this.idle > 0) { this.idle -= dt; return inp; }
     if (this.want && this.t > this.want.until) { (this.gaveUp = this.gaveUp || []).push(this.want.id); this.want = null; }
     const up = g.def.way && !g.fighting() && !s.scene && !this.want && g.def.way(g, h); if (typeof up === 'function') { up(g, h, inp, this); return inp; } if (up) { this.go(g, h, up.x, up.z, inp, .05); return inp; }   // back up to where the family is, for somebody who has come down
@@ -32,6 +35,14 @@ export class Bot {
     if (g.fighting()) { if (!s.boss) this.wait = this.o.wait; const b = g.def.beats[s.beat.i]; if (b.bot) { const r = b.bot(g, h, inp, this); if (r) return inp; } if (s.boss) { const w = clearOf(g, h, this.kind === 'child' ? .5 : .75); if (w && this.r() < this.o.dodge + .4) { inp.mx = w[0]; inp.mz = w[1]; if (s.boss.wind - s.boss.t < .22 && !this.press) this.hit('b', .06); return inp; } if (b.steps && !s.foes.some((f) => !f.gone && !f.hidden && dist(f, h) < 4.5 && Math.abs(f.y - h.y) < 3)) return this.solve(g, h, b, inp); } return this.fight(g, h, inp); }
     const b = g.def.beats[s.beat.i]; if (s.beat.st === 'on') { if (b.bot && b.bot(g, h, inp, this)) return inp; if (b.k === 'gate' || b.k === 'puzzle') return this.solve(g, h, b, inp); if (b.k === 'set' && !b.free) return inp; }
     return this.walk(g, h, b, inp);
+  }
+  // a minute at a puzzle without getting anywhere: call everybody together, forget what was planned, and begin again
+  again(g, inp) {
+    const s = g.s, b = g.def.beats[s.beat.i]; if (s.beat.st !== 'on' || b.k !== 'puzzle' || g.fighting()) { this.same = null; return false; }
+    const n = b.steps.filter((q) => q.done(g)).length; if (!this.same || this.same.i !== s.beat.i || n > this.same.n) { this.same = { i: s.beat.i, n, t: this.t }; return false; }
+    const over = this.t - this.same.t - 60; if (over < 0) return false;
+    if (over < 4 && !this.p && g.heroes.some((h) => h.ai.asked)) { inp.lt = over % .4 < .1 ? 1 : 0; return true; }
+    for (const k of Object.keys(this)) if (!KEEPS.includes(k)) delete this[k]; this.same = { i: s.beat.i, n, t: this.t }; this.wait = this.o.wait; return false;
   }
   hit(b, len = .07, face) { this.press = { b, t: len, len, face }; }
   go(g, h, x, z, inp, near = .35) { const dx = x - h.x, dz = z - h.z, d = Math.hypot(dx, dz); if (d < near) return true; const k = Math.min(1, d) * this.o.pace; inp.mx = dx / d * k; inp.mz = dz / d * k; const w = h.on && !this.press && brink(g, h, dx / d, dz / d, d); if (w) { inp.mx = w[0] * this.o.pace; inp.mz = w[1] * this.o.pace; } const L = this.was || (this.was = { x: h.x, z: h.z, v: 9 }); L.v += (Math.hypot(h.x - L.x, h.z - L.z) * 60 - L.v) * .2; L.x = h.x; L.z = h.z; const sp = Math.min(Math.hypot(h.vx, h.vz), L.v); this.stuck = sp < .8 ? (this.stuck || 0) + (h.on ? 1 / 60 : 0) : 0; if (this.stuck > .4) { const Q = this.round && this.t - this.round.t < 20 && Math.hypot(h.x - this.round.x, h.z - this.round.z) < 1.8 && Math.abs(h.y - this.round.y) < .6 ? this.round : (this.round = { x: h.x, y: h.y, z: h.z, t: this.t }), long = this.t - Q.t > 3; if (this.stuck < .43 && !long) this.press = { b: 'a', t: .32, len: .32, go: [dx / d, dz / d] }; if (this.stuck > .7 || long) { const far = long ? .5 + this.r() : .35; this.stuck = 0; this.press = { t: far, len: far, go: [Math.cos(this.r() * 6.28), Math.sin(this.r() * 6.28)] }; } } return false; }

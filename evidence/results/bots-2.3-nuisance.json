@@ -1,0 +1,38 @@
+[
+ {
+  "evidence": "evidence/bots/2.3-nuisance.json",
+  "commit": "5a4f64e",
+  "at": "2026-12-25T03:05:35.813Z",
+  "row": "nuisance/2.3",
+  "status": "pass",
+  "by": "bot",
+  "value": 12.44
+ },
+ {
+  "evidence": "evidence/bots/2.3-nuisance.json",
+  "commit": "5a4f64e",
+  "at": "2026-12-25T03:05:35.813Z",
+  "row": "nuisance/2.3",
+  "status": "pass",
+  "by": "bot",
+  "value": 12.48
+ },
+ {
+  "evidence": "evidence/bots/2.3-nuisance.json",
+  "commit": "5a4f64e",
+  "at": "2026-12-25T03:05:35.813Z",
+  "row": "nuisance/2.3",
+  "status": "pass",
+  "by": "bot",
+  "value": 12.52
+ },
+ {
+  "evidence": "evidence/bots/2.3-nuisance.json",
+  "commit": "5a4f64e",
+  "at": "2026-12-25T03:05:35.813Z",
+  "row": "nuisance/2.3",
+  "status": "pass",
+  "by": "bot",
+  "value": 12.52
+ }
+]
