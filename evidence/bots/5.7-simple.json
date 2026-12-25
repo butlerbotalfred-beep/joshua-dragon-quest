@@ -1,0 +1,164 @@
+{
+ "at": "2026-12-25T07:08:34.760Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "5.7",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 6.77,
+   "wall": 2.28,
+   "speed": 178,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 21.8,
+    "1": 41.2,
+    "2": 51.3,
+    "3": 18.9,
+    "4": 50.6,
+    "5": 40,
+    "6": 74.2,
+    "7": 98.4
+   },
+   "count": {
+    "foes": 20,
+    "reactions": 36,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {
+    "5.7F1": {
+     "tries": 0,
+     "t": 41.2,
+     "dp": 246,
+     "dc": 199,
+     "combos": 20,
+     "caught": 0
+    },
+    "5.7F2": {
+     "tries": 0,
+     "t": 50.6,
+     "dp": 662,
+     "dc": 448,
+     "combos": 16,
+     "caught": 0
+    }
+   },
+   "gap": 74,
+   "hash": 1542568624,
+   "cps": [
+    [
+     1,
+     22
+    ],
+    [
+     2,
+     65.3
+    ],
+    [
+     3,
+     116.6
+    ],
+    [
+     4,
+     135.5
+    ],
+    [
+     5,
+     187.8
+    ],
+    [
+     6,
+     233.2
+    ],
+    [
+     7,
+     307.5
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "line": 26,
+    "swing": 167,
+    "windup": 33,
+    "heavy": 33,
+    "lent": 7,
+    "swap": 4,
+    "dragon": 5,
+    "part": 69,
+    "step": 5,
+    "caughtup": 1,
+    "beatdone": 8,
+    "solved": 2,
+    "checkpoint": 7,
+    "fight": 2,
+    "land": 9,
+    "foe": 20,
+    "warn": 25,
+    "gift": 136,
+    "shot": 89,
+    "boon": 123,
+    "mark": 102,
+    "hit": 343,
+    "shotend": 89,
+    "reaction": 36,
+    "slam": 14,
+    "wallheld": 27,
+    "crack": 18,
+    "shatter": 20,
+    "jump": 11,
+    "blocked": 111,
+    "notyet": 11,
+    "strike": 16,
+    "brace": 2,
+    "perfect": 2,
+    "linked": 2,
+    "jumpfire": 2,
+    "wallsings": 1,
+    "eggwakes": 1,
+    "fightWon": 2,
+    "placed": 7,
+    "scene": 3,
+    "sceneEnd": 3,
+    "goal": 2,
+    "learned": 1,
+    "wallgoes": 2,
+    "morning": 2,
+    "dodge": 2,
+    "found": 2,
+    "innerfalls": 1,
+    "samsonleans": 1,
+    "ridejump": 3,
+    "rideland": 3,
+    "ridehit": 4,
+    "rideduck": 1,
+    "ridefast": 1,
+    "handon": 1,
+    "handdone": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "greatFlame": 1,
+    "greatFreeze": 1,
+    "gale": 1,
+    "spark": 69,
+    "frost": 39,
+    "slam": 28,
+    "dash": 14,
+    "mightyPush": 2
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

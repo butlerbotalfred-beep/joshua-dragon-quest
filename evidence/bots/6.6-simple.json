@@ -1,0 +1,133 @@
+{
+ "at": "2026-12-25T07:08:35.276Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "6.6",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.64,
+   "wall": 1.45,
+   "speed": 150,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 25.4,
+    "1": 45,
+    "2": 29.7,
+    "3": 53.2,
+    "4": 49,
+    "5": 16
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 2,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {
+    "boss2": {
+     "t": 29.7
+    },
+    "boss3": {
+     "t": 53.2
+    },
+    "boss4": {
+     "t": 49
+    }
+   },
+   "gap": 70,
+   "hash": 4013464527,
+   "cps": [
+    [
+     2,
+     70.5
+    ],
+    [
+     3,
+     100.2
+    ],
+    [
+     4,
+     153.4
+    ],
+    [
+     5,
+     202.5
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "line": 23,
+    "caughtup": 4,
+    "beatdone": 6,
+    "goal": 3,
+    "placed": 4,
+    "scene": 2,
+    "sceneEnd": 2,
+    "part": 13,
+    "checkpoint": 4,
+    "boss": 3,
+    "bosswarn": 11,
+    "swing": 51,
+    "hatchshield": 4,
+    "bossstrike": 10,
+    "flinch": 4,
+    "windup": 8,
+    "heavy": 8,
+    "lent": 10,
+    "gift": 3,
+    "knotcloses": 4,
+    "knot": 8,
+    "swap": 8,
+    "boon": 11,
+    "together": 2,
+    "slam": 1,
+    "shot": 1,
+    "shotend": 1,
+    "jump": 2,
+    "bossDone": 3,
+    "shegoesup": 1,
+    "slabready": 4,
+    "dragon": 4,
+    "slabhop": 4,
+    "melted": 1,
+    "slab": 4,
+    "webbed": 2,
+    "onherback": 1,
+    "land": 1,
+    "pullthread": 16,
+    "sherolls": 1,
+    "hint": 1,
+    "shefalls": 1,
+    "taken": 3,
+    "hatchtaken": 1,
+    "crackcloses": 41,
+    "putsdown": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 1,
+    "frost": 1,
+    "forge": 1,
+    "slam": 2,
+    "iceBlock": 1,
+    "gale": 1,
+    "greatFreeze": 1,
+    "greatFlame": 1,
+    "mightyPush": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

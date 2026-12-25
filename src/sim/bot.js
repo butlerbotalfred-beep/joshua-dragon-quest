@@ -12,15 +12,25 @@ export const BOTS = {
   teen:   { react: .24, miss: .04, wait: 1.2, wander: 0, gifts: 9, swap: true, dodge: .85, pace: 1, together: true },
   masher: { react: .3, miss: .1, wait: 3, wander: 0, gifts: 0, swap: false, dodge: 0, pace: 1 },
   single: { react: .3, miss: .08, wait: 2, wander: 0, gifts: 9, swap: false, dodge: .6, pace: 1 },
+  simple: { react: .4, miss: .12, wait: 2, wander: 0, gifts: 2, swap: false, dodge: 0, pace: .92, two: true },   // a stick, X and A, and nothing else
+  helper: { react: .45, miss: .06, wait: .5, wander: 0, gifts: 9, swap: false, dodge: .5, pace: .92 },   // the family, using the hands of somebody who holds X
   nuisance: { react: .1, miss: .5, wait: 0, wander: 1, gifts: 9, swap: true, dodge: .5, pace: 1, mad: true },
 };
 // nobody walks off a ledge on purpose: where the straight way goes over an edge and does not come back within a jump, turn until the ground goes on
 function brink(g, h, x, z, d) { const deep = (a, b, e) => h.y - groundAt(g.world, g.s, h.x + a * e, h.z + b * e, h.y + 1.1).y > 2.6, bad = (a, b) => deep(a, b, .9) && (d < 1.2 || [1.8, 2.6, 3.4, 4.2].every((e) => e > d + .5 || deep(a, b, e))); if (d < .9 || !bad(x, z)) return null; for (const t of [.35, -.35, .7, -.7, 1.05, -1.05, 1.4, -1.4, 1.8, -1.8]) { const c = Math.cos(t), q = Math.sin(t), a = x * c + z * q, b = z * c - x * q; if (!deep(a, b, .9) && !deep(a, b, 1.5)) return [a, b]; } return null; }
+const nearFoe = (g, h) => g.s.foes.some((f) => !f.gone && !f.hidden && dist(f, h) < 6);
 const KEEPS = ['o', 'kind', 'r', 'p', 't', 'next', 'press', 'log', 'wait', 'idle', 'step', 'gaveUp', 'wAt', 'skips', 'likes'];
 export class Bot {
-  constructor(kind, seed = 1, player = 0) { this.o = BOTS[kind]; this.kind = kind; this.r = maker(seed * 7919 + kind.length * 31 + player); this.p = player; this.t = 0; this.next = 0; this.press = null; this.log = []; this.wait = this.o.wait; this.idle = 0; this.step = null; }
+  constructor(kind, seed = 1, player = 0) { this.o = BOTS[kind]; this.kind = kind === 'simple' ? 'child' : kind; this.r = maker(seed * 7919 + kind.length * 31 + player); this.p = player; this.t = 0; this.next = 0; this.press = null; this.log = []; this.wait = this.o.wait; this.idle = 0; this.step = null; }
   think(g) {
-    const inp = this.decide(g), s = g.s; if (inp.pick && s.players.length > 1) { const o = s.players.find((q, i) => i !== this.p && q.hero === inp.pick); if (o) { inp.pick = undefined; const h = s.heroes[s.players[this.p].hero], q = s.heroes[o.hero], b = g.def.beats[s.beat.i]; if (dist(h, q) > 3 && !(b && b.stay && b.stay(g, h))) this.go(g, h, q.x, q.z, inp, 1); } } return inp;   // that one belongs to the other person: go along and keep near
+    const inp = this.o.two ? this.two(g, this.decide(g)) : this.decide(g), s = g.s; if (inp.pick && s.players.length > 1) { const o = s.players.find((q, i) => i !== this.p && q.hero === inp.pick); if (o) { inp.pick = undefined; const h = s.heroes[s.players[this.p].hero], q = s.heroes[o.hero], b = g.def.beats[s.beat.i]; if (dist(h, q) > 3 && !(b && b.stay && b.stay(g, h))) this.go(g, h, q.x, q.z, inp, 1); } } return inp;   // that one belongs to the other person: go along and keep near
+  }
+  // whoever has only a stick and two buttons holds X wherever more is needed
+  two(g, w) {
+    const s = g.s, i = blank(); if (s.scene && s.scene.lock) return Object.assign(i, { skip: w.skip, next: w.next, choose: w.choose });
+    const near = nearFoe(g, s.heroes[s.players[this.p].hero]), b = g.def.beats[s.beat.i], n = s.beat.i * 100 + (b.steps ? b.steps.filter((q) => q.done(g)).length : 0); if (n !== this.got) { this.got = n; this.gotT = this.t; this.need = 0; }
+    if (w.pick || ['y', 'b', 'rb', 'lb', 'rt', 'lt'].some((k) => w[k])) this.need = this.t + 6; if (this.t < this.need || b.steps && s.beat.st === 'on' && (this.t - this.gotT) % 40 > 25) { if (g.fighting() && near) return Object.assign(i, { mx: w.mx, mz: w.mz, a: w.a, x: w.x || w.y }); i.x = 1; return i; }
+    return Object.assign(i, { mx: w.mx, mz: w.mz, a: w.a, x: w.x });
   }
   decide(g) {
     const s = g.s, inp = blank(), dt = 1 / 60; this.t += dt; if (s.over) return inp; const h = s.heroes[s.players[this.p].hero]; if (this.o.mad) return this.mad(g, h, inp);

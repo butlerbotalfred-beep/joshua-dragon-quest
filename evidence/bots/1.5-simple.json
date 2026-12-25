@@ -1,0 +1,124 @@
+{
+ "at": "2026-12-25T07:08:30.388Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "1.5",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 7.1,
+   "wall": 3.41,
+   "speed": 125,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 11.3,
+    "1": 35,
+    "2": 7.9,
+    "3": 6.8,
+    "4": 168.3,
+    "5": 49,
+    "6": 21.7,
+    "7": 110
+   },
+   "count": {
+    "foes": 12,
+    "reactions": 15,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 1,
+    "restarts": 0,
+    "hints": 6,
+    "hurt": {
+     "joshua": 4.8125,
+     "daniel": 9.45,
+     "vanessa": 1.54,
+     "michael": 1.54
+    }
+   },
+   "stats": {
+    "1.5F1": {
+     "tries": 0,
+     "t": 49,
+     "dp": 277,
+     "dc": 219,
+     "combos": 15,
+     "caught": 0
+    }
+   },
+   "gap": 169,
+   "hash": 754908,
+   "cps": [
+    [
+     2,
+     47
+    ],
+    [
+     4,
+     62.2
+    ],
+    [
+     5,
+     231.4
+    ],
+    [
+     7,
+     309.5
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "beatdone": 8,
+    "caughtup": 4,
+    "learned": 2,
+    "placed": 6,
+    "scene": 2,
+    "lightout": 1,
+    "line": 26,
+    "sceneEnd": 2,
+    "checkpoint": 4,
+    "goal": 3,
+    "swing": 145,
+    "windup": 31,
+    "heavy": 31,
+    "lent": 8,
+    "swap": 1,
+    "gift": 45,
+    "part": 12,
+    "sun": 5,
+    "step": 8,
+    "solved": 3,
+    "fell": 159,
+    "land": 7,
+    "hint": 6,
+    "jump": 3,
+    "fight": 1,
+    "foe": 12,
+    "hit": 140,
+    "mark": 25,
+    "warn": 16,
+    "reaction": 15,
+    "crack": 12,
+    "slam": 17,
+    "shatter": 12,
+    "strike": 6,
+    "hurt": 8,
+    "fightWon": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "littleSun": 5,
+    "frost": 22,
+    "slam": 34,
+    "dash": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

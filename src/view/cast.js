@@ -15,7 +15,7 @@ import { bellShape } from './forge.js';
 import { kindle, kindling } from './cavern.js';
 import { dist } from '../core/math.js';
 const V = new THREE.Vector3(), lerp = (a, b, t) => a + (b - a) * t;
-const CAPES = { michael: { tint: 0x6a2434, wide: .3, hem: .5, long: .72, back: .155, up: .05, chest: .135, skirt: .11 }, vanessa: { tint: 0x7d95bb, wide: .22, hem: .5, long: .66, back: .085, skirt: .125 }, daniel: { tint: 0xc4622a, wide: .27, hem: .5, long: .6, back: .09, chest: .1, skirt: .125 }, joshua: { tint: 0x2c6e4f, wide: .23, hem: .42, long: .5 }, keeper: { tint: 0x3a4660, wide: .28, hem: .56, long: .74 } };
+export const CAPES = { michael: { tint: 0x6a2434, wide: .3, hem: .5, long: .72, back: .155, up: .05, chest: .135, skirt: .11 }, vanessa: { tint: 0x7d95bb, wide: .22, hem: .5, long: .66, back: .085, skirt: .125 }, daniel: { tint: 0xc4622a, wide: .27, hem: .5, long: .6, back: .09, chest: .1, skirt: .125 }, joshua: { tint: 0x2c6e4f, wide: .23, hem: .42, long: .5 } };
 // a whittled toy: real grain along the blade, darkened by hands
 export const wooden = () => new THREE.MeshStandardMaterial({ map: color('planks'), normalMap: bumps('planks'), color: 0x9c8468, roughness: .85 });
 const grain = (g) => { const p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = (p.getX(i) + p.getZ(i)) * 1.1 + .31; uv[i * 2 + 1] = p.getY(i) * .55; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return g; };

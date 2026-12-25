@@ -1,0 +1,164 @@
+{
+ "at": "2026-12-25T07:08:34.316Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "5.4",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 8.26,
+   "wall": 9.38,
+   "speed": 53,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 235.7,
+    "1": 32.3,
+    "2": 46.5,
+    "3": 61.5,
+    "4": 52.9,
+    "5": 40,
+    "6": 16.9
+   },
+   "count": {
+    "foes": 21,
+    "reactions": 96,
+    "together": 8,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 21,
+    "restarts": 0,
+    "hints": 5,
+    "hurt": {
+     "joshua": 8.399999999999999,
+     "michael": 6.352499999999999,
+     "vanessa": 1.7325000000000002
+    }
+   },
+   "stats": {
+    "5.4F1": {
+     "tries": 0,
+     "t": 46.5,
+     "dp": 518,
+     "dc": 392,
+     "combos": 52,
+     "caught": 0
+    },
+    "5.4F2": {
+     "tries": 0,
+     "t": 61.5,
+     "dp": 453,
+     "dc": 325,
+     "combos": 44,
+     "caught": 0
+    }
+   },
+   "gap": 238,
+   "hash": 2887196080,
+   "cps": [
+    [
+     1,
+     237.6
+    ],
+    [
+     2,
+     270.5
+    ],
+    [
+     3,
+     317.7
+    ],
+    [
+     4,
+     382.5
+    ],
+    [
+     5,
+     438.9
+    ],
+    [
+     6,
+     479
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "swing": 180,
+    "scalemoves": 151,
+    "land": 94,
+    "windup": 27,
+    "heavy": 27,
+    "lent": 16,
+    "asked": 16,
+    "scaleeven": 4,
+    "part": 5,
+    "step": 8,
+    "climbup": 19,
+    "line": 20,
+    "jump": 98,
+    "fell": 180,
+    "hint": 5,
+    "caughtup": 51,
+    "comealong": 4,
+    "swap": 8,
+    "together": 8,
+    "weighed": 3,
+    "beatdone": 7,
+    "solved": 2,
+    "checkpoint": 6,
+    "goal": 1,
+    "fight": 2,
+    "foe": 21,
+    "gift": 200,
+    "shot": 80,
+    "blocked": 103,
+    "hit": 545,
+    "boon": 158,
+    "shotend": 80,
+    "mark": 180,
+    "reaction": 96,
+    "slam": 34,
+    "unbound": 4,
+    "overboard": 3,
+    "warn": 24,
+    "jumpfire": 14,
+    "shatter": 17,
+    "brace": 1,
+    "strike": 9,
+    "perfect": 1,
+    "crack": 18,
+    "magicFull": 1,
+    "fightWon": 2,
+    "melted": 3,
+    "hurt": 4,
+    "ridercrash": 1,
+    "beam": 8,
+    "chainsnaps": 1,
+    "bears": 3,
+    "chainhooked": 1,
+    "rivetset": 1,
+    "icebeam": 1,
+    "beamup": 1,
+    "placed": 3,
+    "scene": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "cloud": 2,
+    "skate": 3,
+    "iceBlock": 3,
+    "spark": 80,
+    "frost": 46,
+    "slam": 69,
+    "dash": 39
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

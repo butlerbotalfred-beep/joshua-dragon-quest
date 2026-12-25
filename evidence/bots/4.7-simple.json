@@ -1,0 +1,117 @@
+{
+ "at": "2026-12-25T07:08:33.612Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "4.7",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 7.33,
+   "wall": 2.1,
+   "speed": 209,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 15.2,
+    "1": 52,
+    "2": 25.8,
+    "3": 47,
+    "4": 85,
+    "5": 23.2,
+    "6": 97.5,
+    "7": 87.4
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 5,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 101,
+   "hash": 2628287199,
+   "cps": [
+    [
+     2,
+     67.7
+    ],
+    [
+     3,
+     93.5
+    ],
+    [
+     4,
+     140.5
+    ],
+    [
+     5,
+     225.5
+    ],
+    [
+     6,
+     251.6
+    ],
+    [
+     7,
+     352.3
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "caughtup": 14,
+    "jump": 17,
+    "beatdone": 8,
+    "swap": 1,
+    "line": 29,
+    "gift": 5,
+    "part": 14,
+    "windup": 7,
+    "lent": 8,
+    "heavy": 7,
+    "galewarn": 4,
+    "gale": 4,
+    "fell": 5,
+    "swing": 3,
+    "hint": 1,
+    "step": 6,
+    "solved": 2,
+    "checkpoint": 6,
+    "goal": 3,
+    "bindingcomes": 1,
+    "bindingcloses": 1,
+    "threadcrack": 3,
+    "threadbreaks": 1,
+    "joined": 1,
+    "scene": 3,
+    "sceneEnd": 3,
+    "placed": 3,
+    "learned": 1,
+    "dragon": 2,
+    "ridefast": 3,
+    "found": 3,
+    "ridejump": 4,
+    "rideland": 4,
+    "rideramp": 1,
+    "handon": 3,
+    "handdone": 3,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "frost": 3,
+    "icePath": 2,
+    "greatFreeze": 2
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

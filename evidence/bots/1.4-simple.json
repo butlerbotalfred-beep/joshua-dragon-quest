@@ -1,0 +1,135 @@
+{
+ "at": "2026-12-25T07:08:30.303Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "1.4",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.66,
+   "wall": 3.36,
+   "speed": 47,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 8.7,
+    "1": 33.3,
+    "2": 21.5,
+    "3": 0,
+    "4": 7.5,
+    "5": 15.6,
+    "6": 28.4,
+    "7": 14,
+    "8": 20
+   },
+   "count": {
+    "foes": 11,
+    "reactions": 10,
+    "together": 3,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 5,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {
+     "michael": 3.15,
+     "vanessa": 3.4650000000000003,
+     "joshua": 1.7325000000000002
+    }
+   },
+   "stats": {
+    "1.4F1": {
+     "tries": 0,
+     "t": 28.4,
+     "dp": 267,
+     "dc": 202,
+     "combos": 10,
+     "caught": 0
+    }
+   },
+   "gap": 42,
+   "hash": 779171772,
+   "cps": [
+    [
+     2,
+     42
+    ],
+    [
+     3,
+     63.5
+    ],
+    [
+     6,
+     92.1
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "beatdone": 9,
+    "learned": 1,
+    "swing": 64,
+    "windup": 12,
+    "heavy": 12,
+    "lent": 6,
+    "swap": 723,
+    "together": 3,
+    "bump": 1,
+    "jump": 253,
+    "land": 18,
+    "step": 10,
+    "caughtup": 27,
+    "thud": 2,
+    "line": 15,
+    "splash": 6,
+    "fell": 7,
+    "needs": 1,
+    "hint": 1,
+    "solved": 3,
+    "checkpoint": 3,
+    "goal": 3,
+    "part": 15,
+    "gift": 34,
+    "use": 4,
+    "wheel": 1,
+    "climbup": 16,
+    "lift": 1,
+    "putdown": 1,
+    "fight": 1,
+    "foe": 11,
+    "shot": 25,
+    "shotend": 25,
+    "shatter": 8,
+    "overboard": 2,
+    "warn": 6,
+    "mark": 19,
+    "hit": 68,
+    "reaction": 10,
+    "strike": 3,
+    "dodge": 1,
+    "hurt": 4,
+    "melted": 2,
+    "crack": 9,
+    "unbound": 3,
+    "jumpfire": 1,
+    "fightWon": 1,
+    "placed": 3,
+    "scene": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "iceBlock": 3,
+    "frost": 10,
+    "lift": 2,
+    "spark": 20,
+    "dash": 3
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

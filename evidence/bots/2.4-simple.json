@@ -1,0 +1,158 @@
+{
+ "at": "2026-12-25T07:08:30.968Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "2.4",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.56,
+   "wall": 5.36,
+   "speed": 62,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 9.7,
+    "1": 33.1,
+    "2": 55.9,
+    "3": 31.2,
+    "4": 8.9,
+    "5": 35.2,
+    "6": 20,
+    "7": 124.7,
+    "8": 10.3
+   },
+   "count": {
+    "foes": 18,
+    "reactions": 33,
+    "together": 6,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 5,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "vanessa": 17.849999999999998,
+     "joshua": 5.005,
+     "daniel": 2.31,
+     "michael": 7.315
+    }
+   },
+   "stats": {
+    "2.4F1": {
+     "tries": 0,
+     "t": 55.9,
+     "dp": 269,
+     "dc": 205,
+     "combos": 18,
+     "caught": 0
+    },
+    "2.4F2": {
+     "tries": 0,
+     "t": 35.2,
+     "dp": 278,
+     "dc": 200,
+     "combos": 15,
+     "caught": 0
+    }
+   },
+   "gap": 145,
+   "hash": 1644990206,
+   "cps": [
+    [
+     2,
+     42.8
+    ],
+    [
+     4,
+     132.3
+    ],
+    [
+     6,
+     178.7
+    ],
+    [
+     8,
+     323.4
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "beatdone": 9,
+    "swing": 211,
+    "windup": 52,
+    "heavy": 51,
+    "lent": 9,
+    "swap": 1,
+    "gift": 110,
+    "part": 15,
+    "step": 8,
+    "jump": 110,
+    "land": 27,
+    "climbup": 10,
+    "icecrack": 3,
+    "icebreak": 3,
+    "solved": 2,
+    "checkpoint": 4,
+    "fight": 2,
+    "foe": 18,
+    "shot": 69,
+    "shotend": 69,
+    "warn": 28,
+    "hit": 258,
+    "strike": 18,
+    "hurt": 16,
+    "mark": 67,
+    "caughtup": 2,
+    "crack": 18,
+    "slam": 26,
+    "reaction": 33,
+    "unbound": 7,
+    "fell": 9,
+    "pulled": 3,
+    "brace": 1,
+    "dodge": 4,
+    "perfect": 2,
+    "boon": 9,
+    "jumpfire": 2,
+    "fightWon": 2,
+    "goal": 2,
+    "together": 6,
+    "bump": 2,
+    "basinfull": 1,
+    "shatter": 11,
+    "leafsink": 2,
+    "placed": 4,
+    "scene": 1,
+    "line": 8,
+    "sceneEnd": 1,
+    "melted": 3,
+    "ridefork": 2,
+    "rideduck": 5,
+    "found": 2,
+    "ridejump": 3,
+    "rideland": 5,
+    "aboard": 2,
+    "rideknock": 10,
+    "ridefast": 5,
+    "ridehit": 3,
+    "rideramp": 2,
+    "leafland": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "frost": 4,
+    "spark": 69,
+    "slam": 54,
+    "dash": 9,
+    "iceBlock": 6
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

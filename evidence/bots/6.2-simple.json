@@ -1,0 +1,147 @@
+{
+ "at": "2026-12-25T07:08:34.976Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "6.2",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.63,
+   "wall": 1.82,
+   "speed": 87,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 12.5,
+    "1": 35.2,
+    "2": 29.2,
+    "3": 12.9,
+    "4": 33.4,
+    "5": 24.8
+   },
+   "count": {
+    "foes": 9,
+    "reactions": 32,
+    "together": 2,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {
+    "6.2F1": {
+     "tries": 0,
+     "t": 35.2,
+     "dp": 413,
+     "dc": 343,
+     "combos": 32,
+     "caught": 0
+    },
+    "boss4": {
+     "t": 33.4
+    }
+   },
+   "gap": 35,
+   "hash": 434305911,
+   "cps": [
+    [
+     1,
+     12.5
+    ],
+    [
+     2,
+     48
+    ],
+    [
+     3,
+     80.9
+    ],
+    [
+     4,
+     95.8
+    ],
+    [
+     5,
+     129.2
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "line": 15,
+    "caughtup": 6,
+    "beatdone": 6,
+    "checkpoint": 5,
+    "fight": 1,
+    "foe": 9,
+    "swing": 68,
+    "warn": 6,
+    "gift": 55,
+    "boon": 56,
+    "mark": 50,
+    "hit": 143,
+    "strike": 4,
+    "reaction": 32,
+    "shot": 23,
+    "slam": 9,
+    "shotend": 23,
+    "jumpfire": 7,
+    "crack": 9,
+    "climbup": 2,
+    "shatter": 9,
+    "jump": 17,
+    "windup": 19,
+    "heavy": 19,
+    "land": 4,
+    "blocked": 1,
+    "dodge": 2,
+    "perfect": 1,
+    "magicFull": 1,
+    "fightWon": 1,
+    "lent": 8,
+    "swap": 5,
+    "lift": 2,
+    "putdown": 1,
+    "thud": 2,
+    "pinsout": 1,
+    "step": 5,
+    "part": 15,
+    "dragon": 1,
+    "gateturns": 1,
+    "solved": 1,
+    "goal": 2,
+    "boss": 1,
+    "bosswarn": 2,
+    "throw": 1,
+    "bossstrike": 2,
+    "giantdown": 2,
+    "giantknot": 4,
+    "knot": 4,
+    "together": 2,
+    "thrown": 1,
+    "giantwakes": 1,
+    "bossDone": 1,
+    "giantsstand": 1,
+    "found": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 12,
+    "slam": 18,
+    "frost": 13,
+    "spark": 19,
+    "lift": 4,
+    "mightyPush": 1,
+    "upYouGo": 1,
+    "forge": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

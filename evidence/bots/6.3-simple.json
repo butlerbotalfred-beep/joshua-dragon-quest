@@ -1,0 +1,137 @@
+{
+ "at": "2026-12-25T07:08:35.035Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "6.3",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.44,
+   "wall": 2.1,
+   "speed": 155,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 18.3,
+    "1": 107.8,
+    "2": 22.3,
+    "3": 23.3,
+    "4": 79.3,
+    "5": 66.7
+   },
+   "count": {
+    "foes": 9,
+    "reactions": 13,
+    "together": 7,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 22,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {
+    "6.3F1": {
+     "tries": 0,
+     "t": 79.3,
+     "dp": 236,
+     "dc": 176,
+     "combos": 13,
+     "caught": 0
+    }
+   },
+   "gap": 110,
+   "hash": 2320073348,
+   "cps": [
+    [
+     1,
+     20.1
+    ],
+    [
+     2,
+     130.4
+    ],
+    [
+     4,
+     176
+    ],
+    [
+     5,
+     259.5
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "swing": 84,
+    "windup": 60,
+    "heavy": 59,
+    "lent": 12,
+    "swap": 1,
+    "together": 7,
+    "caughtup": 1,
+    "bump": 3,
+    "part": 8,
+    "step": 7,
+    "gift": 61,
+    "boon": 59,
+    "beatdone": 6,
+    "solved": 2,
+    "checkpoint": 4,
+    "goal": 4,
+    "line": 17,
+    "climbup": 1,
+    "jump": 13,
+    "rideask": 6,
+    "rideanswer": 6,
+    "ridefork": 3,
+    "rideduck": 4,
+    "ridehit": 2,
+    "melted": 3,
+    "splash": 47,
+    "fell": 47,
+    "dragon": 1,
+    "use": 1,
+    "sluiceturns": 1,
+    "icecreaks": 1,
+    "fight": 1,
+    "foe": 9,
+    "shot": 43,
+    "mark": 57,
+    "hit": 127,
+    "shotend": 43,
+    "reaction": 13,
+    "land": 8,
+    "slam": 9,
+    "warn": 12,
+    "middle": 6,
+    "strike": 9,
+    "crack": 9,
+    "boards": 6,
+    "shatter": 9,
+    "dodge": 1,
+    "brace": 1,
+    "braced": 1,
+    "fightWon": 1,
+    "rideramp": 3,
+    "rideland": 4,
+    "ridejump": 2,
+    "found": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "iceBlock": 7,
+    "frost": 1,
+    "greatFreeze": 1,
+    "spark": 37,
+    "dash": 14,
+    "slam": 18
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

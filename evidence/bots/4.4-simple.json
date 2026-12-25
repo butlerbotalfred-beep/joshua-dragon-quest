@@ -1,0 +1,130 @@
+{
+ "at": "2026-12-25T07:08:33.168Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "4.4",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.02,
+   "wall": 1.23,
+   "speed": 147,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 6.8,
+    "1": 43,
+    "2": 29.1,
+    "3": 45.8,
+    "4": 42.4,
+    "5": 0,
+    "6": 7.6
+   },
+   "count": {
+    "foes": 7,
+    "reactions": 15,
+    "together": 4,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {
+    "4.4F1": {
+     "tries": 0,
+     "t": 42.4,
+     "dp": 461,
+     "dc": 229,
+     "combos": 15,
+     "caught": 0
+    }
+   },
+   "gap": 50,
+   "hash": 1687941519,
+   "cps": [
+    [
+     2,
+     50.2
+    ],
+    [
+     3,
+     79.3
+    ],
+    [
+     4,
+     125.1
+    ],
+    [
+     5,
+     167.6
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "part": 7,
+    "found": 1,
+    "climbup": 9,
+    "jump": 76,
+    "beatdone": 7,
+    "placed": 4,
+    "scene": 1,
+    "line": 15,
+    "sceneEnd": 1,
+    "checkpoint": 4,
+    "beamhome": 5,
+    "swing": 89,
+    "windup": 26,
+    "heavy": 26,
+    "lent": 4,
+    "swap": 1,
+    "together": 4,
+    "melted": 4,
+    "step": 8,
+    "gift": 59,
+    "solved": 2,
+    "goal": 2,
+    "bar": 24,
+    "stepright": 22,
+    "stepmissed": 2,
+    "phrase": 3,
+    "fight": 1,
+    "foe": 7,
+    "shot": 32,
+    "blocked": 40,
+    "hit": 136,
+    "shotend": 32,
+    "waltz": 23,
+    "warn": 12,
+    "mark": 27,
+    "slam": 14,
+    "reaction": 15,
+    "onthree": 13,
+    "boon": 11,
+    "crack": 7,
+    "shatter": 7,
+    "dodge": 1,
+    "strike": 2,
+    "linked": 1,
+    "land": 3,
+    "fightWon": 1,
+    "caughtup": 2,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "iceBlock": 4,
+    "frost": 8,
+    "spark": 32,
+    "slam": 28,
+    "dash": 5
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

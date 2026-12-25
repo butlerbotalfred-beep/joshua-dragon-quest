@@ -1,0 +1,148 @@
+{
+ "at": "2026-12-25T07:08:33.781Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "5.1",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.61,
+   "wall": 2.4,
+   "speed": 90,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 25,
+    "1": 27,
+    "2": 34.8,
+    "3": 14,
+    "4": 60.4,
+    "5": 18,
+    "6": 18.1
+   },
+   "count": {
+    "foes": 15,
+    "reactions": 40,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 2,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "vanessa": 16.589999999999996,
+     "michael": 8.084999999999999
+    }
+   },
+   "stats": {
+    "5.1F1": {
+     "tries": 0,
+     "t": 34.8,
+     "dp": 285,
+     "dc": 209,
+     "combos": 23,
+     "caught": 0
+    },
+    "5.1F2": {
+     "tries": 0,
+     "t": 60.4,
+     "dp": 419,
+     "dc": 313,
+     "combos": 17,
+     "caught": 0
+    }
+   },
+   "gap": 61,
+   "hash": 2297240653,
+   "cps": [
+    [
+     2,
+     58.3
+    ],
+    [
+     3,
+     95
+    ],
+    [
+     4,
+     110.3
+    ],
+    [
+     5,
+     171.3
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 5,
+    "scene": 2,
+    "line": 15,
+    "sceneEnd": 2,
+    "beatdone": 7,
+    "land": 16,
+    "jump": 13,
+    "step": 6,
+    "part": 20,
+    "found": 1,
+    "fell": 2,
+    "caughtup": 13,
+    "solved": 2,
+    "checkpoint": 4,
+    "fight": 2,
+    "rankwakes": 2,
+    "foe": 15,
+    "gift": 126,
+    "boon": 98,
+    "blocked": 62,
+    "hit": 294,
+    "shot": 66,
+    "shotend": 66,
+    "swing": 136,
+    "warn": 16,
+    "mark": 99,
+    "slam": 26,
+    "reaction": 40,
+    "jumpfire": 2,
+    "crack": 15,
+    "shatter": 15,
+    "windup": 41,
+    "heavy": 41,
+    "fightWon": 2,
+    "goal": 2,
+    "lent": 1,
+    "swap": 1,
+    "dragon": 1,
+    "throughbars": 1,
+    "wave": 3,
+    "ratchet": 24,
+    "strike": 9,
+    "lift": 4,
+    "putdown": 3,
+    "catapult": 3,
+    "stonelands": 3,
+    "climbup": 1,
+    "dodge": 2,
+    "hurt": 4,
+    "magicFull": 1,
+    "gateup": 1,
+    "use": 1,
+    "towerchosen": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 8,
+    "spark": 67,
+    "frost": 21,
+    "slam": 52,
+    "greatFreeze": 1,
+    "lift": 8
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

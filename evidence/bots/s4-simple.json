@@ -1,0 +1,87 @@
+{
+ "at": "2026-12-25T07:08:35.960Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "s4",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.76,
+   "wall": 1.89,
+   "speed": 151,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 20,
+    "1": 41.1,
+    "2": 67.1,
+    "3": 82.8,
+    "4": 46.3,
+    "5": 28
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 3,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 83,
+   "hash": 4101842789,
+   "cps": [
+    [
+     2,
+     61.2
+    ],
+    [
+     3,
+     128.3
+    ],
+    [
+     4,
+     211.1
+    ],
+    [
+     5,
+     257.5
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "scene": 2,
+    "sceneEnd": 2,
+    "beatdone": 6,
+    "rakedown": 26,
+    "raked": 496,
+    "lent": 22,
+    "ringdone": 18,
+    "step": 11,
+    "rakeup": 26,
+    "gardendone": 6,
+    "nextgarden": 6,
+    "scuffed": 10,
+    "solved": 3,
+    "checkpoint": 4,
+    "hint": 3,
+    "napstir": 5,
+    "napup": 4,
+    "napdown": 4,
+    "drawn": 169,
+    "placed": 4,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

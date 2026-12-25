@@ -1,0 +1,144 @@
+{
+ "at": "2026-12-25T07:08:31.220Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "2.6",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.18,
+   "wall": 3.37,
+   "speed": 57,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 4.8,
+    "1": 25.6,
+    "2": 20,
+    "3": 16.1,
+    "4": 36.7,
+    "5": 30.3,
+    "6": 55
+   },
+   "count": {
+    "foes": 5,
+    "reactions": 10,
+    "together": 5,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 4.199999999999999,
+     "vanessa": 2.3099999999999996,
+     "michael": 2.3099999999999996
+    }
+   },
+   "stats": {
+    "boss3": {
+     "t": 16.1
+    },
+    "boss4": {
+     "t": 36.7
+    },
+    "boss5": {
+     "t": 30.3
+    }
+   },
+   "gap": 37,
+   "hash": 1517905507,
+   "cps": [
+    [
+     2,
+     30.4
+    ],
+    [
+     3,
+     52.4
+    ],
+    [
+     4,
+     68.5
+    ],
+    [
+     5,
+     105.3
+    ],
+    [
+     6,
+     135.6
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "line": 19,
+    "jump": 88,
+    "beatdone": 7,
+    "breath": 18,
+    "swing": 42,
+    "windup": 7,
+    "heavy": 7,
+    "lent": 11,
+    "together": 5,
+    "part": 36,
+    "thrown": 3,
+    "caughtup": 25,
+    "step": 4,
+    "land": 27,
+    "gift": 26,
+    "notyet": 2,
+    "solved": 1,
+    "checkpoint": 5,
+    "placed": 5,
+    "scene": 2,
+    "sceneEnd": 2,
+    "goal": 3,
+    "boss": 3,
+    "knot": 11,
+    "bosswarn": 3,
+    "foe": 8,
+    "helpcomes": 3,
+    "slab": 2,
+    "shot": 10,
+    "mark": 15,
+    "hit": 35,
+    "shotend": 10,
+    "armfree": 2,
+    "reaction": 10,
+    "crack": 7,
+    "slam": 6,
+    "warn": 4,
+    "strike": 1,
+    "bossstrike": 1,
+    "hurt": 3,
+    "shatter": 5,
+    "bossDone": 3,
+    "blocked": 5,
+    "fell": 5,
+    "heave": 3,
+    "cometend": 2,
+    "crackle": 2,
+    "swap": 4,
+    "use": 5,
+    "coilfree": 4,
+    "breathein": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "upYouGo": 3,
+    "windRun": 2,
+    "spark": 10,
+    "slam": 12,
+    "frost": 8,
+    "comet": 2
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

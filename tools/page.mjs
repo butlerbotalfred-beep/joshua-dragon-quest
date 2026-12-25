@@ -2,8 +2,8 @@
 import { createRequire } from 'node:module'; import { serve } from './serve.mjs';
 const require = createRequire(import.meta.url); let pw; try { pw = require('playwright'); } catch { pw = require(process.execPath.replace(/bin\/node$/, 'lib/node_modules/playwright')); }
 export const ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl', '--mute-audio'];
-export async function open({ w = 640, h = 360, settings = {}, args = [], touch = false } = {}) {
-  const server = await serve({ port: 0, host: '127.0.0.1' }), port = server.port;
+export async function open({ w = 640, h = 360, settings = {}, args = [], touch = false, more = [] } = {}) {
+  const server = await serve({ port: 0, host: '127.0.0.1', more }), port = server.port;
   const browser = await pw.chromium.launch({ args: [...ARGS, ...args] }), ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch }), errors = [];
   await ctx.addInitScript((s) => { if (!localStorage.getItem('rdr-longform-v1:settings')) localStorage.setItem('rdr-longform-v1:settings', JSON.stringify(s)); }, { quality: 'low', ...settings });
   const page = await ctx.newPage(); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); }); page.on('pageerror', (e) => errors.push(e.message + ' ' + (e.stack || '').split('\n')[1])); page.on('response', (r) => { if (r.status() >= 400) errors.push(r.status() + ' ' + new URL(r.url()).pathname); });

@@ -1,0 +1,145 @@
+{
+ "at": "2026-12-25T07:08:33.471Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "4.6",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.46,
+   "wall": 1.62,
+   "speed": 128,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 6.7,
+    "1": 29.2,
+    "2": 17.2,
+    "3": 32.4,
+    "4": 38.5,
+    "5": 20,
+    "6": 60
+   },
+   "count": {
+    "foes": 6,
+    "reactions": 10,
+    "together": 3,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {
+     "michael": 5.775,
+     "daniel": 3.8500000000000005,
+     "vanessa": 3.8500000000000005
+    }
+   },
+   "stats": {
+    "boss3": {
+     "t": 32.4
+    },
+    "boss4": {
+     "t": 38.5
+    },
+    "boss5": {
+     "t": 20
+    }
+   },
+   "gap": 38,
+   "hash": 3861809078,
+   "cps": [
+    [
+     2,
+     36.4
+    ],
+    [
+     3,
+     55.7
+    ],
+    [
+     4,
+     89.1
+    ],
+    [
+     5,
+     127.6
+    ],
+    [
+     6,
+     147.6
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "beatdone": 7,
+    "lent": 10,
+    "hands": 6,
+    "line": 17,
+    "step": 3,
+    "solved": 1,
+    "checkpoint": 5,
+    "placed": 8,
+    "scene": 2,
+    "sceneEnd": 2,
+    "goal": 3,
+    "boss": 3,
+    "knot": 6,
+    "part": 23,
+    "use": 2,
+    "hears": 2,
+    "greatbell": 5,
+    "bosswarn": 10,
+    "windup": 6,
+    "heavy": 6,
+    "bossstrike": 5,
+    "caughtup": 8,
+    "swing": 24,
+    "hint": 1,
+    "bossDone": 3,
+    "bellloose": 1,
+    "foe": 6,
+    "helpcomes": 3,
+    "gift": 25,
+    "shot": 16,
+    "swap": 10,
+    "boon": 8,
+    "mark": 14,
+    "hit": 29,
+    "shotend": 16,
+    "reaction": 10,
+    "warn": 4,
+    "dodge": 5,
+    "hurt": 7,
+    "strike": 3,
+    "crack": 6,
+    "slam": 4,
+    "unbound": 6,
+    "perfect": 4,
+    "together": 3,
+    "thrown": 3,
+    "strapcut": 3,
+    "setdown": 3,
+    "jump": 2,
+    "dragon": 1,
+    "bellfalls": 1,
+    "winddrops": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "spark": 13,
+    "dash": 1,
+    "slam": 8,
+    "frost": 7,
+    "upYouGo": 3,
+    "greatFlame": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

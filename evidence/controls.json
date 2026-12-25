@@ -1,13 +1,7 @@
 {
- "at": "2026-12-25T04:07:18.571Z",
- "commit": "e1a5681+",
+ "at": "2026-12-25T06:46:19.419Z",
+ "commit": "0072108+",
  "rows": [
-  {
-   "row": "controls/touch/every-action",
-   "status": "fail",
-   "by": "browser",
-   "value": "way {\"got\":{},\"ev\":[],\"hero\":\"joshua\",\"menu\":\"\"} | pick1 {\"got\":{\"pick\":\"joshua\"},\"ev\":[],\"hero\":\"daniel\",\"menu\":\"\"} | pick2 {\"got\":{\"pick\":\"daniel\"},\"ev\":[],\"hero\":\"joshua\",\"menu\":\"\"} | pick3 {\"got\":{\"pick\":\"vanessa\"},\"ev\":[],\"hero\":\"joshua\",\"menu\":\"\"} | pick4 {\"got\":{\"pick\":\"michael\"},\"ev\":[],\"hero\":\"joshua\",\"menu\":\"\"}"
-  },
   {
    "row": "controls/controller/every-action",
    "status": "pass",
@@ -21,28 +15,22 @@
    "value": ""
   },
   {
-   "row": "controls/keyboard/unplugged-and",
+   "row": "controls/touch/every-action",
    "status": "pass",
    "by": "browser",
-   "value": "in a fight: false, {\"t\":\"\",\"time\":2.0666708,\"keys\":0}, goes on true, strikes true"
+   "value": ""
   },
   {
    "row": "controls/controller/unplugged-and",
    "status": "pass",
    "by": "browser",
-   "value": "in a fight: false, {\"t\":\"The controller is asleep\",\"time\":1.6666699999999999,\"keys\":0}, goes on true, strikes true"
+   "value": "in a fight: true, {\"t\":\"The controller is asleep\",\"time\":2.7500055,\"keys\":0}, goes on true, strikes true"
   },
   {
-   "row": "controls/touch/changed-buttons",
-   "status": "open",
-   "by": "browser",
-   "value": "the buttons on the screen cannot be moved yet"
-  },
-  {
-   "row": "controls/keyboard/changed-buttons",
+   "row": "controls/keyboard/unplugged-and",
    "status": "pass",
    "by": "browser",
-   "value": "{\"x\":[\"KeyB\"]}, new true, old false"
+   "value": "in a fight: true, {\"t\":\"\",\"time\":3.3833401,\"keys\":0}, goes on true, strikes true"
   },
   {
    "row": "controls/controller/changed-buttons",
@@ -51,40 +39,52 @@
    "value": "{\"x\":[10]}, new true, old false"
   },
   {
-   "row": "controls/touch/every-menu",
-   "status": "fail",
+   "row": "controls/keyboard/changed-buttons",
+   "status": "pass",
    "by": "browser",
-   "value": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')"
+   "value": "{\"x\":[\"KeyB\"]}, new true, old false"
   },
   {
-   "row": "controls/keyboard/every-menu",
-   "status": "fail",
+   "row": "controls/touch/changed-buttons",
+   "status": "open",
    "by": "browser",
-   "value": "20 screens, 201 lines: Settings > Calmer backgroundOff: nothing changed | The Broken Road > Settings: lost after \"Gentler shadowsOff\" | The Broken Road > Settings: lost after \"Controls\" | The Broken Road > Settings: lost after \"Comfort\" | The Broken Road > Settings: lost after \"Hearing\" | Settings: does not go back (2 against 1) | The Broken Road > Stop here: closed everything | Credits and licenses: does not go back (1 against 2) | grown-ups > For grown-ups: lost after \"Back\""
+   "value": "the buttons on the screen cannot be moved yet"
   },
   {
    "row": "controls/controller/every-menu",
-   "status": "fail",
-   "by": "browser",
-   "value": "20 screens, 201 lines: Settings > Calmer backgroundOff: nothing changed | The Broken Road > Settings: lost after \"Gentler shadowsOff\" | The Broken Road > Settings: lost after \"Controls\" | The Broken Road > Settings: lost after \"Comfort\" | The Broken Road > Settings: lost after \"Hearing\" | Settings: does not go back (2 against 1) | The Broken Road > Stop here: closed everything | Credits and licenses: does not go back (1 against 2) | grown-ups > For grown-ups: lost after \"Back\""
-  },
-  {
-   "row": "controls/touch/simple-controls",
    "status": "pass",
    "by": "browser",
-   "value": "1.2 on Easy with the stick and two buttons for 100 s: 72 m, lantern 2; other buttons used {}"
+   "value": "21 screens, 238 lines"
+  },
+  {
+   "row": "controls/touch/every-menu",
+   "status": "pass",
+   "by": "browser",
+   "value": "21 screens, 238 lines"
+  },
+  {
+   "row": "controls/keyboard/every-menu",
+   "status": "pass",
+   "by": "browser",
+   "value": "21 screens, 238 lines"
   },
   {
    "row": "controls/controller/simple-controls",
-   "status": "pass",
+   "status": "fail",
    "by": "browser",
-   "value": "1.2 on Easy with the stick and two buttons for 100 s: 72 m, lantern 2; other buttons used {}"
+   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 120 m, lantern 4; buttons used {\"y\":1184,\"b\":30,\"a\":57}"
   },
   {
    "row": "controls/keyboard/simple-controls",
-   "status": "pass",
+   "status": "fail",
    "by": "browser",
-   "value": "1.2 on Easy with the stick and two buttons for 100 s: 72 m, lantern 2; other buttons used {}"
+   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 124 m, lantern 4; buttons used {\"y\":1080,\"b\":24,\"a\":19}"
+  },
+  {
+   "row": "controls/touch/simple-controls",
+   "status": "fail",
+   "by": "browser",
+   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 100 m, lantern 4; buttons used {\"y\":1180,\"b\":30,\"a\":19}"
   }
  ]
 }

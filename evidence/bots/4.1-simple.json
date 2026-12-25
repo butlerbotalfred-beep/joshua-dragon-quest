@@ -1,0 +1,145 @@
+{
+ "at": "2026-12-25T07:08:32.577Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "4.1",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.96,
+   "wall": 2.11,
+   "speed": 113,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 48,
+    "1": 20,
+    "2": 24.4,
+    "3": 74.5,
+    "4": 16.4,
+    "5": 12.5,
+    "6": 0,
+    "7": 26.8
+   },
+   "count": {
+    "foes": 9,
+    "reactions": 47,
+    "together": 1,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "michael": 2.3099999999999996,
+     "vanessa": 2.3099999999999996
+    }
+   },
+   "stats": {
+    "4.1F1": {
+     "tries": 0,
+     "t": 74.5,
+     "dp": 194,
+     "dc": 282,
+     "combos": 47,
+     "caught": 0
+    }
+   },
+   "gap": 78,
+   "hash": 4112517573,
+   "cps": [
+    [
+     1,
+     49.4
+    ],
+    [
+     3,
+     97.6
+    ],
+    [
+     4,
+     176.1
+    ],
+    [
+     5,
+     195.2
+    ],
+    [
+     6,
+     207.8
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "line": 22,
+    "snowthrow": 123,
+    "snowsplat": 66,
+    "snowhit": 57,
+    "climbup": 20,
+    "land": 24,
+    "icequeen": 1,
+    "beatdone": 8,
+    "checkpoint": 5,
+    "jump": 60,
+    "caughtup": 11,
+    "placed": 3,
+    "scene": 1,
+    "sceneEnd": 1,
+    "whiteout": 1,
+    "goal": 2,
+    "flagfound": 3,
+    "step": 7,
+    "noflag": 1,
+    "howl": 4,
+    "packgone": 4,
+    "solved": 2,
+    "fight": 1,
+    "giggle": 9,
+    "popout": 9,
+    "foe": 9,
+    "gift": 102,
+    "swing": 86,
+    "shot": 59,
+    "part": 41,
+    "shotend": 59,
+    "mark": 54,
+    "hit": 188,
+    "warn": 17,
+    "reaction": 47,
+    "crack": 9,
+    "slam": 22,
+    "unbound": 9,
+    "boon": 25,
+    "windup": 53,
+    "heavy": 53,
+    "dodge": 1,
+    "strike": 8,
+    "hurt": 2,
+    "fightWon": 1,
+    "lent": 2,
+    "swap": 1,
+    "lift": 1,
+    "putdown": 1,
+    "found": 1,
+    "use": 1,
+    "together": 1,
+    "thrown": 1,
+    "cloudtears": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "spark": 50,
+    "frost": 29,
+    "slam": 44,
+    "lift": 2,
+    "upYouGo": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

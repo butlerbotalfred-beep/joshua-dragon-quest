@@ -1,0 +1,144 @@
+{
+ "at": "2026-12-25T07:08:34.662Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "5.6",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.66,
+   "wall": 1.63,
+   "speed": 98,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 26,
+    "1": 15,
+    "2": 48.7,
+    "3": 23.8,
+    "4": 38.1
+   },
+   "count": {
+    "foes": 1,
+    "reactions": 3,
+    "together": 4,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {
+     "joshua": 26.949999999999996,
+     "daniel": 6.737500000000001,
+     "vanessa": 3.08
+    }
+   },
+   "stats": {
+    "boss0": {
+     "t": 26
+    },
+    "boss2": {
+     "t": 48.7
+    },
+    "boss3": {
+     "t": 23.8
+    }
+   },
+   "gap": 49,
+   "hash": 2308614207,
+   "cps": [
+    [
+     1,
+     29.7
+    ],
+    [
+     2,
+     49.1
+    ],
+    [
+     3,
+     97.8
+    ],
+    [
+     4,
+     121.6
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "boss": 3,
+    "land": 4,
+    "caughtup": 19,
+    "swing": 6,
+    "jump": 44,
+    "windup": 5,
+    "bosswarn": 6,
+    "heavy": 5,
+    "beamcomes": 2,
+    "lent": 5,
+    "together": 4,
+    "part": 36,
+    "thrown": 2,
+    "knot": 6,
+    "line": 12,
+    "ropeup": 1,
+    "bossstrike": 6,
+    "stoned": 2,
+    "gift": 9,
+    "notyet": 1,
+    "wakes": 1,
+    "perches": 1,
+    "hurt": 7,
+    "bossDone": 3,
+    "beatdone": 5,
+    "checkpoint": 4,
+    "placed": 8,
+    "scene": 2,
+    "sceneEnd": 2,
+    "goal": 2,
+    "foe": 1,
+    "helpcomes": 1,
+    "shot": 4,
+    "boon": 6,
+    "mark": 7,
+    "hit": 9,
+    "shotend": 4,
+    "reaction": 3,
+    "slam": 1,
+    "crack": 1,
+    "dragon": 2,
+    "platerings": 4,
+    "unbound": 1,
+    "parries": 9,
+    "hint": 1,
+    "cometend": 1,
+    "dodge": 1,
+    "perfect": 1,
+    "platecracks": 1,
+    "launched": 1,
+    "threadshines": 3,
+    "threadpulled": 3,
+    "threadgone": 1,
+    "found": 1,
+    "lightningwalks": 3,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "upYouGo": 2,
+    "windRun": 1,
+    "spark": 4,
+    "frost": 3,
+    "slam": 2,
+    "gale": 2,
+    "comet": 1,
+    "skate": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "at": "2026-12-25T07:08:31.520Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "3.1",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.02,
+   "wall": 2.55,
+   "speed": 71,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 11.5,
+    "1": 14.3,
+    "2": 18.4,
+    "3": 16.3,
+    "4": 84.1,
+    "5": 25
+   },
+   "count": {
+    "foes": 11,
+    "reactions": 40,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 9,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 3.15,
+     "michael": 14.4375,
+     "vanessa": 1.7325000000000002
+    }
+   },
+   "stats": {
+    "3.1F1": {
+     "tries": 0,
+     "t": 84.1,
+     "dp": 262,
+     "dc": 227,
+     "combos": 40,
+     "caught": 0
+    }
+   },
+   "gap": 87,
+   "hash": 3489931876,
+   "cps": [
+    [
+     1,
+     12.4
+    ],
+    [
+     3,
+     46.4
+    ],
+    [
+     4,
+     64.2
+    ],
+    [
+     5,
+     151
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "line": 13,
+    "piston": 35,
+    "swing": 105,
+    "windup": 54,
+    "heavy": 54,
+    "lent": 4,
+    "asked": 3,
+    "gift": 141,
+    "part": 18,
+    "step": 10,
+    "shot": 67,
+    "shotend": 67,
+    "slam": 26,
+    "dooropen": 1,
+    "beatdone": 6,
+    "solved": 3,
+    "checkpoint": 4,
+    "goal": 2,
+    "climbup": 5,
+    "jump": 16,
+    "caughtup": 8,
+    "swap": 2,
+    "dragon": 3,
+    "wheelon": 3,
+    "fight": 1,
+    "liftgo": 1,
+    "foe": 11,
+    "land": 13,
+    "mark": 60,
+    "hit": 217,
+    "reaction": 40,
+    "boon": 33,
+    "warn": 18,
+    "strike": 11,
+    "hurt": 8,
+    "crack": 7,
+    "shatter": 11,
+    "overboard": 4,
+    "blocked": 33,
+    "fell": 12,
+    "dodge": 2,
+    "fightWon": 1,
+    "liftstop": 1,
+    "placed": 1,
+    "scene": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 12,
+    "spark": 64,
+    "frost": 39,
+    "slam": 52,
+    "gale": 3
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

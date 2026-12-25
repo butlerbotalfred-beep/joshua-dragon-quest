@@ -35,7 +35,7 @@ export class Game {
   }
   fresh(o) {
     const def = this.def, seed = (o.seed ?? 1) | 0, a = def.start, known = o.known || [...learnedBefore(def.id), ...(def.data.knownAtStart || [])];
-    this.s = { v: 1, chapter: def.id, t: 0, n: 0, seed, rf: seedOf('f' + seed), rp: seedOf('p' + seed), diff: o.diff || 'medium', sliders: o.sliders || {}, players: Array.from({ length: o.players || 1 }, (_, i) => ({ hero: (o.heroes || ['joshua', 'michael', 'vanessa', 'daniel'])[i], lb: 0, lt: 0 })), heroes: {}, foes: [], shots: [], blocks: [], ice: [], suns: [], clouds: [], lines: [], parts: {}, known, magic: 0, royal: 0, stance: 'attack', cdT: {}, trail: [], nextId: 1, prog: 0, off: 0, far: 0, beat: { i: 0, st: 'before', t: 0 }, fired: [], times: {}, goal: 0, comet: null, hint: { n: 0, t: 0 }, fight: null, scene: null, saying: null, queue: [], said: [], heard: [], cp: { n: 0, x: a.x, y: a.y, z: a.z, yaw: a.yaw || 0 }, found: { ...(o.found || {}) }, worn: o.worn || {}, lessons: o.lessons || {}, hold: { on: 0 }, stats: {}, count: { foes: 0, reactions: 0, together: 0, rescues: 0, caught: 0, falls: 0, restarts: 0, hints: 0, hurt: {} }, over: 0, story: JSON.parse(JSON.stringify(o.story || {})), vars: {} };
+    this.lent = 0; this.s = { v: 1, chapter: def.id, t: 0, n: 0, seed, rf: seedOf('f' + seed), rp: seedOf('p' + seed), diff: o.diff || 'medium', sliders: o.sliders || {}, players: Array.from({ length: o.players || 1 }, (_, i) => ({ hero: (o.heroes || ['joshua', 'michael', 'vanessa', 'daniel'])[i], lb: 0, lt: 0 })), heroes: {}, foes: [], shots: [], blocks: [], ice: [], suns: [], clouds: [], lines: [], parts: {}, known, magic: 0, royal: 0, stance: 'attack', cdT: {}, trail: [], nextId: 1, prog: 0, off: 0, far: 0, beat: { i: 0, st: 'before', t: 0 }, fired: [], times: {}, goal: 0, comet: null, hint: { n: 0, t: 0 }, fight: null, scene: null, saying: null, queue: [], said: [], heard: [], cp: { n: 0, x: a.x, y: a.y, z: a.z, yaw: a.yaw || 0 }, found: { ...(o.found || {}) }, worn: o.worn || {}, lessons: o.lessons || {}, hold: { on: 0 }, stats: {}, count: { foes: 0, reactions: 0, together: 0, rescues: 0, caught: 0, falls: 0, restarts: 0, hints: 0, hurt: {} }, over: 0, story: JSON.parse(JSON.stringify(o.story || {})), vars: {} };
     HEROES.forEach((id, i) => { this.s.heroes[id] = makeHero(id, { x: a.x - i * .7 * Math.sin(a.yaw || 0) + (i % 2 ? .8 : -.8) * Math.cos(a.yaw || 0), y: a.y + .4, z: a.z - i * .7 * Math.cos(a.yaw || 0) - (i % 2 ? .8 : -.8) * Math.sin(a.yaw || 0), yaw: a.yaw }); });
     for (const p of Object.values(def.parts)) this.s.parts[p.id] = makePart(p, this.s.found[def.id + '/' + p.id] ? FOUND[p.k] || p.foundState : undefined);
     for (const b of def.blocks || []) this.s.blocks.push({ id: b.id, k: b.k || 'stone', x: b.x, y: b.y ?? this.world.height(b.x, b.z), z: b.z, vx: 0, vy: 0, vz: 0, r: b.r || .5, h: b.h || .9, w: b.w || 3, life: 1e9, look: b.look || '', home: [b.x, b.y ?? this.world.height(b.x, b.z), b.z] });
@@ -90,13 +90,21 @@ export class Game {
     const still = inputs.every((i) => !i || !Object.entries(i).some(([k, v]) => (k === 'mx' || k === 'mz' ? Math.abs(v) > .15 : typeof v === 'number' && v))); if (!still) { this.led = null; return inputs; }
     const L = this.led = this.led || { t: 0, bot: new Bot('child', s.seed, 0) }; L.t += dt; return L.t < 3 ? inputs : [{ ...first, ...L.bot.think(this) }, ...inputs.slice(1)];
   }
+  // simple controls: a tap of X does the sensible thing. Holding it, away from a common fight, lets the family use the player's hands
+  // for as long as it is held: whoever is needed comes forward and does the next thing. So a stick and two buttons are enough for everything
+  lendHands(inputs) {
+    const s = this.s, f = inputs[0], b = this.def.beats[s.beat.i], stop = () => { this.lent = 0; return inputs; }; if (!f || !f.x || s.scene || !b || !(s.simple > 0 || s.simple !== -1 && dv(s, 'simpleControls'))) return stop();
+    const l = this.leader(); if (this.fighting() && !s.boss && !b.steps && !this.heroes.some((h) => h.caught && !h.taken && dist(h, l) < 3)) return stop();
+    this.lent += DT; if (this.lent < .8) return inputs; if (this.lent - DT < .8) this.ev('lent', { id: l.id }); if (!this.helper || this.helper.beat !== s.beat.i) this.helper = { beat: s.beat.i, bot: new Bot('helper', s.seed, 0) };
+    return [{ ...f, x: 0, ...this.helper.bot.think(this) }, ...inputs.slice(1)];
+  }
   step(inputs = [], small = []) {
     const s = this.s, dt = DT; s.n++; s.t = s.n * dt; if (s.n % 12 === 0) this.refreshNear(); s.mu = Math.floor(s.t * 2);
     for (const k in s.cdT) if (s.cdT[k] > 0) s.cdT[k] -= dt; if (s.royal > 0) s.royal -= dt; if (s.allCaught > 0) { s.allCaught -= dt; if (s.allCaught <= 0) again(this); }
     // something is being shown: nobody has to do anything until it is over, or until somebody has seen enough
     if (s.watch > 0) { s.watch = inputs.some((i) => i && (i.skip || i.next)) && s.watchT > 1 ? 0 : s.watch - dt; s.watchT += dt; if (s.watch <= 0) { s.watch = 0; this.ev('watched', {}); } inputs = inputs.map(() => blank()); }
     if (this.def.guise && !inputs.length) inputs = [blank()]; if (this.def.hands) inputs = this.def.hands(this, inputs);   // two people may have one pair of hands between them
-    inputs = this.byTheHand(inputs, dt);
+    inputs = this.lendHands(this.byTheHand(inputs, dt));
     const first = inputs[0] || blank(); stepScene(this, dt, !!first.skip && inputs.slice(0, s.players.length).every((i) => !i || i.skip), inputs.some((i) => i && i.next), (inputs.find((i) => i && i.choose) || first).choose || 0, Math.max(0, ...inputs.map((i) => (i ? Math.hypot(i.mx || 0, i.mz || 0) : 0))), angleOf(inputs));
     const holding = !!(!this.def.guise && first.rb && s.known.includes('holdHands') && this.leader().held.rb > .3 && !this.fighting()); if (holding !== !!s.hold.on) { s.hold.on = holding ? 1 : 0; this.ev('hands', { on: s.hold.on }); }
     s.players.forEach((p, i) => { const inp = inputs[i] || blank(); this.choose(p, inp); });

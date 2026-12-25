@@ -1,0 +1,140 @@
+{
+ "at": "2026-12-25T07:08:30.750Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "2.2",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.47,
+   "wall": 3.22,
+   "speed": 83,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 28,
+    "1": 91.4,
+    "2": 23.3,
+    "3": 0,
+    "4": 46.5,
+    "5": 18.7,
+    "6": 31.4,
+    "7": 13
+   },
+   "count": {
+    "foes": 10,
+    "reactions": 36,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 8,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {
+     "joshua": 3.92,
+     "michael": 6.006,
+     "vanessa": 6.3
+    }
+   },
+   "stats": {
+    "2.2F1": {
+     "tries": 0,
+     "t": 91.4,
+     "dp": 48,
+     "dc": 111,
+     "combos": 21,
+     "caught": 0
+    },
+    "2.2F2": {
+     "tries": 0,
+     "t": 31.4,
+     "dp": 258,
+     "dc": 192,
+     "combos": 15,
+     "caught": 0
+    }
+   },
+   "gap": 121,
+   "hash": 2352875859,
+   "cps": [
+    [
+     1,
+     28
+    ],
+    [
+     3,
+     149.2
+    ],
+    [
+     5,
+     196.5
+    ],
+    [
+     7,
+     249
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "gustwarn": 4,
+    "gust": 3,
+    "step": 10,
+    "jump": 69,
+    "land": 54,
+    "climbup": 4,
+    "fell": 38,
+    "caughtup": 23,
+    "beatdone": 8,
+    "solved": 3,
+    "checkpoint": 4,
+    "fight": 2,
+    "foe": 10,
+    "brace": 1,
+    "warn": 34,
+    "strike": 27,
+    "shot": 83,
+    "braced": 14,
+    "hurt": 16,
+    "shotend": 83,
+    "gift": 109,
+    "mark": 54,
+    "hit": 192,
+    "swing": 117,
+    "reaction": 36,
+    "slam": 18,
+    "crack": 9,
+    "shatter": 10,
+    "windup": 61,
+    "heavy": 61,
+    "fightWon": 2,
+    "goal": 2,
+    "line": 9,
+    "lent": 4,
+    "swap": 4,
+    "part": 24,
+    "use": 3,
+    "learned": 1,
+    "asked": 1,
+    "hint": 1,
+    "found": 1,
+    "boon": 3,
+    "blocked": 20,
+    "overboard": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "spark": 57,
+    "slam": 37,
+    "frost": 28,
+    "icePath": 2,
+    "dash": 3
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

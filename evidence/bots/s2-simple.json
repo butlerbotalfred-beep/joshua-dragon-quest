@@ -1,0 +1,91 @@
+{
+ "at": "2026-12-25T07:08:35.774Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "s2",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 6.58,
+   "wall": 1.48,
+   "speed": 267,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 17.1,
+    "1": 94.4,
+    "2": 4.9,
+    "3": 127.6,
+    "4": 4.9,
+    "5": 89.6,
+    "6": 56.1
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 128,
+   "hash": 850577350,
+   "cps": [
+    [
+     2,
+     111.6
+    ],
+    [
+     3,
+     116.5
+    ],
+    [
+     4,
+     244.2
+    ],
+    [
+     5,
+     249
+    ],
+    [
+     6,
+     338.6
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 11,
+    "scene": 2,
+    "line": 8,
+    "sceneEnd": 2,
+    "beatdone": 7,
+    "mothon": 41,
+    "owlbeat": 150,
+    "postlamp": 65,
+    "mothsoff": 21,
+    "owlland": 3,
+    "checkpoint": 5,
+    "goal": 4,
+    "sortmove": 12,
+    "sorted": 8,
+    "step": 2,
+    "solved": 2,
+    "feathercold": 2,
+    "lent": 8,
+    "bigbreath": 21,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

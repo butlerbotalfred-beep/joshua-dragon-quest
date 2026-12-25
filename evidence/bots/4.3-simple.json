@@ -1,0 +1,151 @@
+{
+ "at": "2026-12-25T07:08:32.911Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "4.3",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.64,
+   "wall": 2.42,
+   "speed": 140,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 40.3,
+    "1": 66.1,
+    "2": 22.1,
+    "3": 25,
+    "4": 22.6,
+    "5": 9.3,
+    "6": 110.8,
+    "7": 24.5
+   },
+   "count": {
+    "foes": 27,
+    "reactions": 71,
+    "together": 1,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 22.714999999999993,
+     "daniel": 68.60000000000002,
+     "michael": 22.522499999999994,
+     "vanessa": 1.7325000000000002
+    }
+   },
+   "stats": {
+    "4.3F1": {
+     "tries": 0,
+     "t": 66.1,
+     "dp": 240,
+     "dc": 284,
+     "combos": 29,
+     "caught": 0
+    },
+    "4.3F2": {
+     "tries": 0,
+     "t": 110.8,
+     "dp": 175,
+     "dc": 485,
+     "combos": 42,
+     "caught": 0
+    }
+   },
+   "gap": 121,
+   "hash": 69626058,
+   "cps": [
+    [
+     1,
+     40.3
+    ],
+    [
+     4,
+     161.7
+    ],
+    [
+     5,
+     184.9
+    ],
+    [
+     6,
+     196.6
+    ],
+    [
+     7,
+     307.4
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "line": 16,
+    "swing": 410,
+    "windup": 155,
+    "heavy": 146,
+    "lent": 10,
+    "swap": 3,
+    "galewarn": 4,
+    "gale": 4,
+    "brace": 9,
+    "climbup": 5,
+    "jump": 31,
+    "gift": 155,
+    "shot": 26,
+    "notyet": 2,
+    "part": 13,
+    "shotend": 26,
+    "step": 9,
+    "caughtup": 7,
+    "land": 8,
+    "found": 1,
+    "beatdone": 8,
+    "solved": 3,
+    "checkpoint": 5,
+    "goal": 4,
+    "fight": 2,
+    "foe": 27,
+    "warn": 59,
+    "mark": 97,
+    "hit": 505,
+    "reaction": 71,
+    "crack": 27,
+    "slam": 56,
+    "shatter": 18,
+    "strike": 36,
+    "hurt": 43,
+    "boon": 14,
+    "fightWon": 2,
+    "placed": 3,
+    "scene": 1,
+    "sceneEnd": 1,
+    "organ": 14,
+    "rowpast": 3,
+    "together": 1,
+    "unbound": 9,
+    "dragon": 1,
+    "beaconlit": 1,
+    "watch": 1,
+    "answer": 6,
+    "watched": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "spark": 3,
+    "frost": 78,
+    "slam": 114,
+    "dash": 16,
+    "forge": 1,
+    "greatFlame": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

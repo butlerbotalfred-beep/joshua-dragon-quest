@@ -48,10 +48,15 @@ export class Hud {
   }
   goalNow(t = 5) { this.goalT = t; }
   // help with buttons must never be able to stop the game
+  // with simple controls: whoever has been standing at something for a while is told that the family can do it
+  handy(g, dt) {
+    const s = g.s, b = g.def.beats[s.beat.i], H = this.stood || (this.stood = {}); if (s.scene || !b || !b.steps || s.beat.st !== 'on' || !(s.simple > 0 || s.simple !== -1 && g.dv('simpleControls'))) { H.t = 0; return null; }
+    const n = s.beat.i * 100 + b.steps.filter((q) => q.done(g)).length; if (n !== H.n) { H.n = n; H.t = 0; } H.t += dt; return H.t > 24 ? { act: 'x', text: 'Hold it: the family helps' } : null;
+  }
   taught(g, dt) { if (this.first && !g.def.guise) try { return this.first.show(g, dt, this.view_); } catch (e) { console.warn('first lessons are off:', e); this.first = null; } return g.s.teach || null; }
   // a button is shown when the thing it does is wanted now and has not been done for a while
   lesson(g, dt, h, quiet) {
-    const s = g.s, b = g.def.beats[s.beat.i]; let t = null; const hd = s.scene && s.scene.hand; if (hd && hd.text) t = { act: hd.act, text: hd.text }; if (!quiet) { t = this.taught(g, dt); } else if (!s.scene && s.teach && !s.teach.text) t = s.teach; // a place without words may still show a button
+    const s = g.s, b = g.def.beats[s.beat.i]; let t = null; const hd = s.scene && s.scene.hand; if (hd && hd.text) t = { act: hd.act, text: hd.text }; if (!quiet) { t = this.handy(g, dt); if (!t || s.teach) t = this.taught(g, dt); } else if (!s.scene && s.teach && !s.teach.text) t = s.teach; // a place without words may still show a button
     const me = s.players[0].hero, sw = t && t.hero && t.hero !== me && !g.isPlayer(t.hero), key = t ? [t.hero, t.act, t.text, sw, this.input && this.input.last].join() : ''; this.put('teach', key, () => { this.teachE.classList.toggle('on', !!t); this.teachE.classList.toggle('mute', !!t && !t.text); if (!t) return; this.teachE.innerHTML = sw ? `<span class="mini">${face(as(g, t.hero))}</span>${this.input && this.input.last === 'touch' ? '' : button(this.input, 'lb')}<span>${HERO[as(g, t.hero)]}</span>` : `${button(this.input, t.act)}${t.icon ? icon(t.icon) : ''}<span>${t.hold ? 'Hold: ' : ''}${t.text}</span>`; }); this.put('glow', sw ? t.hero : '', (v) => { for (const id of ORDER) this.p[id].e.classList.toggle('glow', id === v); });
   }
   compass(g, view, quiet) {

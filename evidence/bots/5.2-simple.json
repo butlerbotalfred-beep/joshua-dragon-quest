@@ -1,0 +1,160 @@
+{
+ "at": "2026-12-25T07:08:33.941Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "5.2",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.29,
+   "wall": 2.8,
+   "speed": 92,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 39.9,
+    "1": 71.4,
+    "2": 12.9,
+    "3": 27.5,
+    "4": 45,
+    "5": 35,
+    "6": 21.8
+   },
+   "count": {
+    "foes": 15,
+    "reactions": 23,
+    "together": 1,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {
+     "daniel": 2.8875,
+     "vanessa": 8.662500000000001,
+     "joshua": 13.3875,
+     "michael": 2.8875
+    }
+   },
+   "stats": {
+    "5.2F1": {
+     "tries": 0,
+     "t": 39.9,
+     "dp": 248,
+     "dc": 180,
+     "combos": 12,
+     "caught": 0
+    },
+    "5.2F2": {
+     "tries": 0,
+     "t": 45,
+     "dp": 432,
+     "dc": 233,
+     "combos": 11,
+     "caught": 0
+    }
+   },
+   "gap": 71,
+   "hash": 649613468,
+   "cps": [
+    [
+     1,
+     43.5
+    ],
+    [
+     2,
+     115
+    ],
+    [
+     3,
+     127.9
+    ],
+    [
+     4,
+     155.4
+    ],
+    [
+     5,
+     200.4
+    ]
+   ],
+   "ev": {
+    "line": 11,
+    "beat": 7,
+    "fight": 2,
+    "foe": 15,
+    "gift": 58,
+    "shot": 20,
+    "warn": 17,
+    "clink": 36,
+    "hit": 174,
+    "boon": 33,
+    "shotend": 20,
+    "mark": 45,
+    "strike": 12,
+    "swing": 106,
+    "reaction": 23,
+    "windup": 75,
+    "slam": 16,
+    "heavy": 75,
+    "jump": 28,
+    "land": 20,
+    "part": 19,
+    "found": 2,
+    "hurt": 8,
+    "crack": 16,
+    "unbound": 14,
+    "fightWon": 2,
+    "beatdone": 7,
+    "checkpoint": 5,
+    "goal": 2,
+    "caughtup": 10,
+    "climbup": 6,
+    "use": 9,
+    "mirrorturns": 9,
+    "lent": 8,
+    "beamfurther": 3,
+    "step": 6,
+    "swap": 2,
+    "hint": 1,
+    "lift": 2,
+    "throw": 1,
+    "thud": 1,
+    "putdown": 1,
+    "eyelit": 1,
+    "raised": 1,
+    "solved": 2,
+    "together": 1,
+    "lensset": 1,
+    "melted": 1,
+    "dragon": 3,
+    "lensfire": 3,
+    "farlamplit": 3,
+    "sun": 2,
+    "greatlamp": 1,
+    "swept": 13,
+    "mended": 1,
+    "linked": 1,
+    "shatter": 1,
+    "jumpfire": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "spark": 16,
+    "frost": 18,
+    "slam": 33,
+    "lift": 4,
+    "iceBlock": 1,
+    "greatFlame": 3,
+    "littleSun": 2,
+    "dash": 3
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

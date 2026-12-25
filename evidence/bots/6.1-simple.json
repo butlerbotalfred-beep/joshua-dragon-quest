@@ -1,0 +1,102 @@
+{
+ "at": "2026-12-25T07:08:34.874Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "6.1",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.44,
+   "wall": 2.19,
+   "speed": 122,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 78.1,
+    "1": 5.4,
+    "2": 56.6,
+    "3": 10.8,
+    "4": 15.8,
+    "5": 28.5,
+    "6": 23.2,
+    "7": 41
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 79,
+   "hash": 1357550515,
+   "cps": [
+    [
+     1,
+     79
+    ],
+    [
+     3,
+     142.2
+    ],
+    [
+     4,
+     155.4
+    ],
+    [
+     6,
+     202.3
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "placed": 7,
+    "scene": 3,
+    "line": 60,
+    "sceneEnd": 3,
+    "beatdone": 8,
+    "checkpoint": 4,
+    "swing": 1,
+    "windup": 1,
+    "heavy": 1,
+    "lent": 9,
+    "swap": 1,
+    "part": 28,
+    "use": 9,
+    "solved": 2,
+    "goal": 3,
+    "traytaken": 1,
+    "step": 5,
+    "climbup": 7,
+    "jump": 29,
+    "land": 3,
+    "folklook": 2,
+    "caughtup": 2,
+    "bows": 2,
+    "bowwait": 1,
+    "tablesit": 2,
+    "chair": 4,
+    "tablegood": 4,
+    "tablerise": 2,
+    "hint": 1,
+    "traydown": 1,
+    "found": 1,
+    "righttune": 1,
+    "sitsby": 4,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

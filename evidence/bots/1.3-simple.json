@@ -1,0 +1,145 @@
+{
+ "at": "2026-12-25T07:08:30.207Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "1.3",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.09,
+   "wall": 5.09,
+   "speed": 60,
+   "beats": 11,
+   "of": 11,
+   "times": {
+    "0": 10.4,
+    "1": 10.6,
+    "2": 16.9,
+    "3": 27.6,
+    "4": 30.3,
+    "5": 0,
+    "6": 17.1,
+    "7": 127.8,
+    "8": 30,
+    "9": 6.7,
+    "10": 14.3
+   },
+   "count": {
+    "foes": 17,
+    "reactions": 52,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 40.2325,
+     "michael": 40.2325,
+     "vanessa": 2.1175
+    }
+   },
+   "stats": {
+    "1.3F1": {
+     "tries": 0,
+     "t": 27.6,
+     "dp": 233,
+     "dc": 177,
+     "combos": 10,
+     "caught": 0
+    },
+    "1.3F2": {
+     "tries": 0,
+     "t": 127.8,
+     "dp": 134,
+     "dc": 452,
+     "combos": 42,
+     "caught": 0
+    }
+   },
+   "gap": 147,
+   "hash": 2236847439,
+   "cps": [
+    [
+     2,
+     20.9
+    ],
+    [
+     4,
+     68.8
+    ],
+    [
+     5,
+     102.6
+    ],
+    [
+     8,
+     249.7
+    ]
+   ],
+   "ev": {
+    "beat": 11,
+    "beatdone": 11,
+    "learned": 1,
+    "swing": 300,
+    "windup": 146,
+    "heavy": 145,
+    "lent": 4,
+    "swap": 3,
+    "gift": 144,
+    "part": 20,
+    "step": 8,
+    "caughtup": 10,
+    "solved": 3,
+    "checkpoint": 4,
+    "goal": 2,
+    "climbup": 2,
+    "jump": 17,
+    "line": 13,
+    "fight": 2,
+    "foe": 17,
+    "shot": 22,
+    "mark": 85,
+    "hit": 406,
+    "shotend": 22,
+    "reaction": 52,
+    "warn": 56,
+    "strike": 40,
+    "hurt": 39,
+    "crack": 17,
+    "unbound": 17,
+    "slam": 46,
+    "brace": 7,
+    "dodge": 7,
+    "perfect": 2,
+    "jumpfire": 1,
+    "land": 22,
+    "fightWon": 2,
+    "splash": 5,
+    "fell": 5,
+    "notyet": 3,
+    "found": 1,
+    "howl": 2,
+    "rebound": 1,
+    "pupheard": 1,
+    "placed": 4,
+    "scene": 1,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "icePath": 3,
+    "spark": 22,
+    "dash": 16,
+    "slam": 95,
+    "frost": 54
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "at": "2026-12-25T07:08:31.072Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "2.5",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.35,
+   "wall": 2.84,
+   "speed": 92,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 11.6,
+    "1": 25,
+    "2": 26.2,
+    "3": 25,
+    "4": 8,
+    "5": 8.7,
+    "6": 18.7,
+    "7": 73.4,
+    "8": 35
+   },
+   "count": {
+    "foes": 10,
+    "reactions": 46,
+    "together": 1,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 6.3,
+     "michael": 3.4650000000000003
+    }
+   },
+   "stats": {
+    "2.5F1": {
+     "tries": 0,
+     "t": 73.4,
+     "dp": 355,
+     "dc": 315,
+     "combos": 46,
+     "caught": 0
+    }
+   },
+   "gap": 80,
+   "hash": 426059749,
+   "cps": [
+    [
+     2,
+     41.5
+    ],
+    [
+     3,
+     70.7
+    ],
+    [
+     5,
+     109.9
+    ],
+    [
+     6,
+     120.5
+    ],
+    [
+     7,
+     145.7
+    ],
+    [
+     8,
+     225.9
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "line": 24,
+    "taken": 3,
+    "beatdone": 9,
+    "part": 30,
+    "placed": 6,
+    "scene": 3,
+    "sceneEnd": 3,
+    "checkpoint": 6,
+    "foe": 14,
+    "step": 13,
+    "spotted": 4,
+    "threadwarn": 5,
+    "tangled": 2,
+    "thread": 2,
+    "jump": 5,
+    "land": 6,
+    "solved": 4,
+    "released": 3,
+    "goal": 3,
+    "swing": 126,
+    "windup": 41,
+    "heavy": 41,
+    "lent": 5,
+    "together": 1,
+    "cometend": 1,
+    "swap": 3,
+    "use": 3,
+    "gift": 117,
+    "notyet": 1,
+    "roofrests": 1,
+    "found": 1,
+    "fight": 1,
+    "warn": 22,
+    "shot": 56,
+    "mark": 71,
+    "hit": 222,
+    "shotend": 56,
+    "strike": 10,
+    "linked": 2,
+    "reaction": 46,
+    "slam": 21,
+    "dodge": 3,
+    "crack": 10,
+    "shatter": 10,
+    "blocked": 12,
+    "hurt": 4,
+    "perfect": 1,
+    "boon": 6,
+    "jumpfire": 1,
+    "fightWon": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "comet": 1,
+    "frost": 32,
+    "dash": 7,
+    "spark": 56,
+    "slam": 43
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

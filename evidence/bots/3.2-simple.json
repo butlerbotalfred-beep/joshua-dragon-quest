@@ -1,0 +1,151 @@
+{
+ "at": "2026-12-25T07:08:31.667Z",
+ "commit": "0072108+",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "3.2",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.98,
+   "wall": 2.63,
+   "speed": 91,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 24.8,
+    "1": 43.2,
+    "2": 22.5,
+    "3": 18.4,
+    "4": 57.9,
+    "5": 0,
+    "6": 42.6,
+    "7": 14.3
+   },
+   "count": {
+    "foes": 14,
+    "reactions": 48,
+    "together": 3,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 1,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 14.7,
+     "michael": 16.8245,
+     "daniel": 2.695
+    }
+   },
+   "stats": {
+    "3.2F1": {
+     "tries": 0,
+     "t": 43.2,
+     "dp": 302,
+     "dc": 221,
+     "combos": 24,
+     "caught": 0
+    },
+    "3.2F2": {
+     "tries": 0,
+     "t": 42.6,
+     "dp": 338,
+     "dc": 267,
+     "combos": 24,
+     "caught": 0
+    }
+   },
+   "gap": 79,
+   "hash": 2144912835,
+   "cps": [
+    [
+     1,
+     25.5
+    ],
+    [
+     3,
+     99.5
+    ],
+    [
+     5,
+     178.3
+    ],
+    [
+     7,
+     222.5
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "swing": 154,
+    "windup": 42,
+    "heavy": 42,
+    "lent": 4,
+    "dragon": 4,
+    "ashblown": 4,
+    "part": 5,
+    "found": 2,
+    "sank": 3,
+    "step": 7,
+    "beatdone": 8,
+    "solved": 2,
+    "checkpoint": 4,
+    "caughtup": 65,
+    "fight": 2,
+    "foe": 14,
+    "jump": 87,
+    "warn": 19,
+    "strike": 13,
+    "hit": 267,
+    "gift": 127,
+    "hurt": 9,
+    "shot": 65,
+    "boon": 47,
+    "mark": 73,
+    "shotend": 65,
+    "reaction": 48,
+    "slam": 24,
+    "land": 13,
+    "crack": 13,
+    "unbound": 11,
+    "dodge": 1,
+    "fightWon": 2,
+    "goal": 2,
+    "line": 9,
+    "geyser": 24,
+    "swap": 2,
+    "together": 3,
+    "flung": 1,
+    "fell": 11,
+    "hillgoes": 1,
+    "ridehit": 3,
+    "ridejump": 8,
+    "rideland": 9,
+    "ridefork": 1,
+    "ridefast": 2,
+    "rideduck": 1,
+    "rideramp": 1,
+    "chaindown": 1,
+    "melted": 1,
+    "blocked": 13,
+    "shatter": 3,
+    "overboard": 1,
+    "brace": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 4,
+    "spark": 61,
+    "frost": 36,
+    "slam": 50,
+    "iceBlock": 3,
+    "dash": 4
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}
