@@ -127,3 +127,9 @@ All are repaired. Three new checks look for more of the kind: all 53 chapters fr
 2. `bench.html` is opened on the Mac mini and the iPad and its button pressed once.
 3. Another round on the pictures, starting with the list in `evidence/art.md`.
 4. The family's own voices, if they want to record them.
+
+## Three questions only Michael can answer
+
+1. Which Mac mini and which iPad will the family play on?
+2. Does the Meshy plan renew? If so, more models and movements are possible.
+3. Would the family like to record their own voices?
