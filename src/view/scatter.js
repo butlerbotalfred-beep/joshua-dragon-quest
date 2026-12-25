@@ -34,7 +34,7 @@ export class Field {
   }
 }
 // what is far away or thinned out for speed is not drawn
-export function cull(group, cam, far, thin) { for (const m of group.children) { const u = m.userData; if (!u.far) continue; const s = m.boundingSphere, d = Math.hypot(s.center.x - cam.x, s.center.z - cam.z) - s.radius; m.visible = d < Math.min(u.far, far); if (u.thin && m.visible) m.count = Math.ceil(u.full * thin * (d > 26 ? .55 : 1)); } }
+export function cull(group, cam, far, thin) { for (const m of group.children) { const u = m.userData; if (!u.far) continue; const s = m.boundingSphere, d = Math.hypot(s.center.x - cam.x, s.center.z - cam.z) - s.radius; m.visible = d < Math.min(u.far, far); if (u.cast === undefined) u.cast = m.castShadow; m.castShadow = u.cast && d < 24; if (u.thin && m.visible) m.count = Math.ceil(u.full * thin * (d > 26 ? .55 : 1)); } }
 
 const quad = () => new THREE.PlaneGeometry(1, 1);
 let mats = null; const plants = () => mats || (mats = { leaf: leafy(leafTex('leaf'), { cut: .5, thru: 1.7, sway: .07, atlas: true, crown: true }), fern: leafy(leafTex('fern'), { cut: .45, thru: 1.5, sway: .05, tall: .62, feet: true }), grass: (() => { const m = leafy(null, { thru: .42, sway: .09, tall: 1, feet: true }); m.vertexColors = true; return m; })() });

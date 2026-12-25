@@ -14,6 +14,8 @@ function fits(m) {
 export class Gather {
   constructor(root) {
     this.root = root; this.groups = []; this.single = []; root.updateMatrixWorld(true); const by = new Map(), ok = new Map();
+    // glass, water and light with two sides are drawn once and not twice
+    root.traverse((o) => { for (const m of [o.material].flat()) if (m && m.transparent && m.side === THREE.DoubleSide) m.forceSinglePass = true; });
     root.traverse((o) => {
       if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || !o.frustumCulled || Array.isArray(o.material) || o.onBeforeRender !== THREE.Object3D.prototype.onBeforeRender) return;
       if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); if (!ok.has(o.material)) ok.set(o.material, fits(o.material)); if (!ok.get(o.material)) { this.single.push(o); return; }

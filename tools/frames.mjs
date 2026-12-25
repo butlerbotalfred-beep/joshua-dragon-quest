@@ -15,7 +15,9 @@ async function one({ id, view }) {
       const w = await page.evaluate((q) => {
         const v = window.view, S = v.screen; if (q !== 'high') { S.quality = q; v.apply(); S.build(); S.setLook(S.look); for (const b of Object.values(v.kit.batches)) b.eye = null; v.update(1 / 60, 1, true); }
         const seen = new Set(); let bytes = 0; v.scene.traverse((o) => { for (const m of [o.material].flat()) if (m) for (const k in m) { const t = m[k]; if (t && t.isTexture && !seen.has(t.source.uuid)) { seen.add(t.source.uuid); const s = t.image || {}; bytes += (s.width || 0) * (s.height || 0) * 4 * (t.generateMipmaps ? 4 / 3 : 1); } } });
-        const i = q === 'high' ? window.info : v.info(); return { calls: i.calls, tris: i.tris, programs: S.r.info.programs.length, mb: Math.round(bytes / 1048576) };
+        // where shadows are drawn for every second picture only, what counts is the middle of two pictures; the heavier one is written down too
+        let i = window.info, most; if (q !== 'high') { const a = v.info(); v.update(1 / 60, 1, true); const b = v.info(); i = { calls: Math.round((a.calls + b.calls) / 2), tris: Math.round((a.tris + b.tris) / 2) }; most = { calls: Math.max(a.calls, b.calls), tris: Math.max(a.tris, b.tris) }; }
+        return { calls: i.calls, tris: i.tris, most, programs: S.r.info.programs.length, mb: Math.round(bytes / 1048576) };
       }, quality);
       const L = LIMIT[quality]; ((got[id] = got[id] || {})[quality] = got[id][quality] || {})[view] = w; w.ok = !bad.length && w.calls <= L.calls && w.tris <= L.tris && w.mb <= L.mb; if (bad.length) w.errors = bad.slice(0, 3);
       console.log((w.ok ? 'ok   ' : 'NO   ') + `${id}-${view}`.padEnd(11) + quality.padEnd(7) + String(w.calls).padStart(5) + ' calls ' + (w.tris / 1e6).toFixed(2).padStart(5) + ' M triangles ' + String(w.mb).padStart(4) + ' MB' + (bad.length ? '  ' + bad[0] : ''));

@@ -10,9 +10,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Contrast } from './contrast.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 export const LEVEL = {
-  high:   { pixels: 2.1e6, dpr: 2, low: .70, shadow: 2048, reach: 34, ao: 'Medium', aoHalf: true, bloom: true, focus: true, grass: 1, leaves: 1, far: 130, parts: 2000, small: 190, near: 15, tris: 0, tex: 1 },
-  medium: { pixels: 1.5e6, dpr: 1.5, low: .65, shadow: 1024, reach: 26, ao: 'Performance', aoHalf: true, bloom: true, focus: true, grass: .55, leaves: .8, far: 100, parts: 700, small: 115, near: 6.5, tris: 0, tex: 1 },
-  low:    { pixels: .9e6, dpr: 1, low: .6, shadow: 1024, reach: 22, ao: '', aoHalf: true, bloom: true, focus: false, grass: .3, leaves: .6, far: 80, parts: 400, small: 85, near: 3, tris: 1, tex: .5 },
+  high:   { pixels: 2.1e6, dpr: 2, low: .70, shadow: 2048, reach: 34, ao: 'Medium', aoHalf: true, bloom: true, focus: true, grass: 1, leaves: 1, far: 130, parts: 2000, small: 190, near: 15, land: 45, shade: 1, tris: 0, tex: 1 },
+  medium: { pixels: 1.5e6, dpr: 1.5, low: .65, shadow: 1024, reach: 26, ao: 'Performance', aoHalf: true, bloom: true, focus: true, grass: .55, leaves: .8, far: 100, parts: 700, small: 115, near: 6.5, land: 20, shade: 2, tris: 0, tex: 1 },
+  low:    { pixels: .9e6, dpr: 1, low: .6, shadow: 1024, reach: 22, ao: '', aoHalf: true, bloom: true, focus: false, grass: .3, leaves: .6, far: 80, parts: 400, small: 85, near: 3, land: 8, shade: 2, tris: 1, tex: .5 },
 };
 // one rung at a time, the cheapest loss first
 export const LADDER = [['scale', .85], ['grass', .6], ['aoOff', 1], ['reach', .75], ['scale', .72], ['bloomOff', 1], ['tris', 1], ['scale', .6], ['shadowOff', 1]];
@@ -27,7 +27,7 @@ const BLUR = { uniforms: { tDiffuse: { value: null }, tDepth: { value: null }, f
 export class Screen {
   constructor(canvas, scene, camera, { quality = 'high', keep = false } = {}) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: keep, stencil: false });
-    r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.info.autoReset = false; this.scene = scene; this.camera = camera; this.scale = 1; this.rung = 0; this.w = 1280; this.h = 720; this.cut = {}; this.quality = quality; r.shadowMap.autoUpdate = false; coarseShadows(r); this.build();
+    r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.info.autoReset = false; this.scene = scene; this.camera = camera; this.scale = 1; this.rung = 0; this.w = 1280; this.h = 720; this.cut = {}; this.drawn = 0; this.quality = quality; r.shadowMap.autoUpdate = false; coarseShadows(r); this.build();
   }
   get level() { return LEVEL[this.quality] || LEVEL.high; }
   build() {
@@ -43,5 +43,6 @@ export class Screen {
   comfort(s) { const g = this.grade.uniforms; g.grain.value = s.grain ? .014 : 0; g.bright.value = s.bright || 1; this.blurOk = s.blur; if (!!s.contrast !== !!this.sharp) { this.sharp = !!s.contrast; this.build(); } }
   // slow for a while: give up one rung. Returns its name.
   stepDown() { if (this.rung >= LADDER.length) return ''; const [k, v] = LADDER[this.rung++]; if (k === 'scale') this.scale = v; else this.cut[k] = v; this.build(); return k; }
-  render(dt) { if (this.focus && this.focus.enabled) { const u = this.focus.uniforms, C = this.camera; u.near.value = C.near; u.far.value = C.far; u.aspect.value = this.pw / this.ph; } this.grade.uniforms.t.value = (this.grade.uniforms.t.value + dt) % 10; this.r.info.reset(); this.r.shadowMap.needsUpdate = true; this.comp.render(dt); }
+  render(dt) { if (this.focus && this.focus.enabled) { const u = this.focus.uniforms, C = this.camera; u.near.value = C.near; u.far.value = C.far; u.aspect.value = this.pw / this.ph; } this.grade.uniforms.t.value = (this.grade.uniforms.t.value + dt) % 10; this.r.info.reset(); // on the lighter settings shadows are drawn for every second picture only: a sixtieth of a second later nobody can tell
+    this.r.shadowMap.needsUpdate = this.drawn++ % (this.level.shade || 1) === 0; this.comp.render(dt); }
 }
