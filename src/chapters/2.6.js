@@ -36,7 +36,8 @@ export default chapter('2.6', (c) => {
     { who: 'michael', act: 'upYouGo', at: lift2, done: beyond(89.6, Y, 3), skip: (g) => { pass(3)(g); g.s.parts.up2.st = 'roped'; }, bot: thrown('up2', lift2) }];
   c.beat({ k: 'puzzle', d: Z(34), goal: 0, past: Z(93), say: c.lines('2.6q', 4), steps: stair });
   // somebody who has gone back down does that part of the stair again
-  c.way = (g, h) => { const i = g.s.beat.i, up = g.s.vars.up || 0; if (i < 1 || i > 2 || !h.on && !(h.run > 0)) return null; const n = h.z > 37 && h.y < 9 && h.z < 41 ? 0 : h.z > 40 && h.z < 58.6 ? 1 : h.z > 58.5 && h.z < 81.3 ? 2 : h.z > 81.2 && h.z < 91 && h.y < Y - 1 ? 3 : 9; return n < up || i === 2 && n < 4 ? stair[n].bot : null; };
+  c.wayBack = (h) => h.z < 90 && h.y < Y - .5 && Math.abs(h.x) < 9;   // somebody who has run back over the gap in the middle of the fight
+  c.way = (g, h) => { const i = g.s.beat.i, up = g.s.vars.up || 0; if (i < 1 || i > 2 && !c.wayBack(h) || !h.on && !(h.run > 0)) return null; const n = h.z > 37 && h.y < 9 && h.z < 41 ? 0 : h.z > 40 && h.z < 58.6 ? 1 : h.z > 58.5 && h.z < 81.3 ? 2 : h.z > 81.2 && h.z < 91 && h.y < Y - 1 ? 3 : 9; return n < up || i >= 2 && n < 4 ? stair[n].bot : null; };
   c.beat({ k: 'scene', d: Z(107), trig: 4, stage: { ahead: 3.5 } });
 
   // act one, Hold On: four arms take hold of the floor and pull it down. Two people cut the thread on an arm, and it lets go
