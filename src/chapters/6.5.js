@@ -7,7 +7,7 @@ import { say } from '../sim/beats.js';
 import { dist } from '../core/math.js';
 const PI = Math.PI, S = (g, id) => g.s.parts[id].st;
 export default chapter('6.5', (c) => {
-  c.look('doors-dark'); c.skyline = false; c.ground = 'ribfloor'; c.world.fall = 9; c.world.voidY = -40; c.world.hide = () => true;
+  c.look('doors-dark'); c.skyline = false; c.ground = 'ribfloor'; c.world.fall = 9; c.world.voidY = -40; c.world.hide = () => true; c.cast = ['golem'];
   const DZ = [44, 86, 134, 176, 216], GAP = [90, 100], ARENA = 262, HOLD = [306, 330, 354], RUN = 366, LEN = 330, END = RUN + LEN, BACK = [END - 26, END - 46, END - 66], LAST = END - 8;
   c.route([[0, 0, 0, 5], [0, 30, 0, 5], [0, 240, 0, 5], [0, 248, 0, 10.5], [0, 278, 0, 10.5], [0, 286, 0, 5], [0, END + 80, 0, 5]], { kind: 'wall', rise: 14, from: .2, to: 1.2 });
   c.shape((x, z, n, y) => (z > GAP[0] && z < GAP[1] && Math.abs(x) < 6 ? -16 : y)); const D = (z) => z, L = (a, b = a) => c.lines('6.5p', a, b), beat = (g) => g.s.beat.i;
@@ -43,9 +43,12 @@ export default chapter('6.5', (c) => {
   c.holds = (g, id) => { const i = who.indexOf(id), h = g.s.heroes[id]; return i >= 0 && [HOLD[i], BACK[2 - i]].some((z, j) => S(g, j ? 'back' + (2 - i) : 'hold' + i) === 'held' && Math.hypot(h.x, h.z - z) < .4); };
   // ---- the last door, a long way off, and one boy
   const alone = (g) => !!V(g).alone; c.only = (g) => alone(g); c.bare = alone; const T = [], add = (d, k, o = {}) => T.push({ k, d, ...o }), rib = (d, x, r = .8) => add(d, 'rock', { x, r, see: 'fallenrib' }), duck = (d) => add(d, 'beam', { see: 'dropdoor' }), hole = (d, len = 3.6) => add(d, 'gap', { len, see: 'hallgap' });
-  add(0, 'mark'); rib(26, -1.6); duck(44); rib(60, 1.6); hole(76); add(98, 'ask', { who: 'joshua', len: 24, call: 'dash', f: (g, m) => { m.fast = 1.6; } }); duck(116); rib(130, 0, 1); hole(146); add(158, 'mark'); rib(172, 2); rib(180, -2); duck(194); add(206, 'ramp', { len: 4, v: 6.8 }); add(236, 'ask', { who: 'joshua', len: 26, call: 'gale', f: (g, m, ok) => { m.fast = ok ? 3 : 0; } }); rib(250, .4, 1); duck(320);
+  add(0, 'mark'); rib(26, -1.6); duck(44); rib(60, 1.6); hole(76); add(98, 'ask', { who: 'joshua', len: 24, call: 'dash', f: (g, m) => { m.fast = 1.6; } }); duck(116); rib(130, 0, 1); hole(146); add(158, 'mark'); rib(172, 2); rib(180, -2); duck(194); add(206, 'ramp', { len: 4, v: 6.8 }); add(236, 'ask', { who: 'joshua', len: 26, call: 'gale', f: (g, m, ok) => { m.fast = ok ? 3 : 0; } }); rib(250, .4, 1); add(272, 'mark', { on: 'hard' }); add(286, 'rock', { x: -1.5, r: 1.5, see: 'hallgiant', on: 'hard' }); add(295, 'beam', { see: 'hallgianthand', on: 'hard' }); duck(320);
   const R = ride(c, 'lastrun', { kind: 'run', from: RUN, len: LEN - 4, up: 0, sit: 0, off: 5, steer: 7, drift: .2, seats: [['joshua', 0, 0]], speed: [[0, 6], [16, 8.6], [120, 9.8], [236, 11.4]], things: T });
-  c.beat({ k: 'ride', d: RUN - 8, trig: 99, music: 'every-place', ...R, start: (g) => { R.start(g); }, end: (g) => { R.end(g); who.forEach((id, i) => { const h = g.s.heroes[id]; h.x = 0; h.z = BACK[2 - i]; h.y = 0; h.face = 0; setPart(g, 'back' + (2 - i), 'held'); }); setPart(g, 'lastdoor', 'shut'); put(g, 'joshua', 0, END + 3); g.ev('lastdoorshuts', { x: 0, y: 0, z: LAST }); V(g).alone = 2; } });
+  c.beat({ k: 'ride', d: RUN - 8, trig: 99, music: 'every-place', ...R, start: (g) => { R.start(g); V(g).alone = 1; who.forEach((id, i) => { setPart(g, 'hold' + i, 'held'); if (!g.s.heroes[id].busy) lend(g, id, { x: 0, y: 0, z: HOLD[i] }); }); }, end: (g) => { R.end(g); who.forEach((id, i) => { const h = g.s.heroes[id]; h.x = 0; h.z = BACK[2 - i]; h.y = 0; h.face = 0; setPart(g, 'back' + (2 - i), 'held'); }); setPart(g, 'lastdoor', 'shut'); put(g, 'joshua', 0, END + 3); g.ev('lastdoorshuts', { x: 0, y: 0, z: LAST }); V(g).alone = 2; } });
+
+  // the eye has to come under the same doors as he does
+  const LOW = T.filter((q) => q.k === 'beam').map((q) => q.d); c.camera = (g) => { const m = g.s.mount; if (!m || m.id !== 'lastrun') return null; let u = 0; for (const d of LOW) u = Math.max(u, Math.min(1, 1.5 - Math.abs(m.d - 7.4 - d) / 4.4)); return { under: Math.max(0, u) ** 2 * (3 - 2 * Math.max(0, u)), low: .92 }; };
 
   // ---- he is in front, exactly where he has always wanted to be. There is a wheel on this side
   c.solid({ k: 'box', x: 0, z: LAST, yaw: 0, hx: 7, hz: .5, h: 10, y: 0, when: ['lastdoor', 'shut'], see: false, surf: 'wood' }); c.part('wheel', 'lever', { x: 2.6, z: LAST + 1.6, yaw: PI, fy: 0 }, { on: { off: { use: 'on' } }, r: 1.9, see: 'doorwheel', off: (g) => beat(g) !== 4 || g.s.beat.t < 3, did: (g) => { setPart(g, 'lastdoor', 'up'); g.ev('wheelturns', { x: 2.6, y: 1, z: LAST + 1.6 }); say(g, L(9)); } });

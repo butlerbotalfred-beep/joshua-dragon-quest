@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { SEE, PART, DRESS, addMaterial } from './kit.js';
 import { block, tube, ball, ring, cord, lathe, at, join } from './shapes.js';
-import { mesh, lamp, near, clamp, wall, frames, city, tower, bare, ray, boards, pavers, littleOne, fallen, boulder, soldier, C, TAU, STORM, RED } from './crag.js';
+import { mesh, lamp, near, clamp, wall, frames, city, tower, bare, ray, boards, pavers, littleOne, fallen, boulder, soldier, thief, C, TAU, STORM, RED } from './crag.js';
 import { Gargoyle, spearShape, spearPoint, skirtShape, plateShape, leafShape } from './gargoyle.js';
 import { surface } from './surface.js';
 import { addLook, AIR } from './air.js';
@@ -79,7 +79,7 @@ DRESS.watchtower = (k, { M, H, W, TOP, G2, G3, X, Z2, Z4 }) => {
   // what he sits down on, in the end: a stone out of his own wall
   const seat = mesh(k.own('hisseat', () => block(1.9, .98, 1.3, { cut: .1, wob: .05 })), k.mat('wetstone'), 0, TOP, M.z + 1.45); seat.visible = false; root.add(seat);
   // the small one and the sandwich
-  const LO = new THREE.Group(); root.add(LO); { const g = soldier(k, 'gargoyle', 'Listening_Gesture', 1.3, .05); if (g) { const b = mesh(g.clone(), k.mat('smallstone')); b.scale.setScalar(.2); LO.add(b); } } const bread = mesh(join([at(block(.34, .05, .22, { cut: .02 }), 0, 0, 0), at(block(.33, .035, .2, { cut: .01 }), 0, .05, 0), at(block(.34, .05, .22, { cut: .02 }), 0, .085, 0), at(ball(.02, 6), .1, .14, 0)]), k.mat('sailcloth')); root.add(bread);
+  const { cat: LO, bread } = thief(k, root);
 
   k.ticks.push((g, dt, cam) => {
     const s = g.s, i = s.beat.i, B = s.boss, on = s.beat.st === 'on', T = s.t, wv = s.vars.wall || {}, sc = s.scene, bm = c.beam(g), fly = c.flight(g), L = g.leader(), wingsAt = s.parts.wings.st; dt = Math.min(dt, .05);

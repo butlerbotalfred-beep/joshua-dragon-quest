@@ -3,7 +3,7 @@
 // soldiers, and its light; what belongs to one chapter is in a file of its own.
 import * as THREE from 'three';
 import { SEE, GROUND, addMaterial } from './kit.js';
-import { block, tube, ring, lathe, at, join, weld, cord } from './shapes.js';
+import { block, tube, ball, ring, lathe, at, join, weld, cord } from './shapes.js';
 import { surface } from './surface.js';
 import { AIR, AIR_PARS, addLook, patch } from './air.js';
 import { mesh, lamp, near, clamp, smooth, flatOver } from './cavern.js';
@@ -119,6 +119,13 @@ export function ray(k, group, { r = .2, color, power = 1, to = r } = {}) { const
 addMaterial('smokeglass', () => new THREE.MeshStandardMaterial({ color: 0x6e6476, roughness: .09, metalness: .96, envMapIntensity: 1.25 })); addMaterial('brightglass', () => new THREE.MeshStandardMaterial({ color: 0xe8dccb, roughness: .05, metalness: 1, envMapIntensity: 1.7 })); addMaterial('smallstone', () => surface('rock', { scale: 1.1, color: C(1.15, .98, .84), bump: .7 }));
 // an oval looking glass in a worn frame, its foot at 0; and one of the small stone people who live on every ledge here
 export const ovalFrame = (w = .62, h = 1.05, t = .085) => join([at(ring(1, t, 40, 8), 0, 0, 0, 0, 0, 0, [w, h, .8]), ...Array.from({ length: 12 }, (_, i) => at(ball_(.07), Math.sin(i / 12 * TAU) * w * 1.08, Math.cos(i / 12 * TAU) * h * 1.06, 0)), at(ball_(.13), 0, h * 1.13, 0)]), ball_ = (r) => { const g = new THREE.SphereGeometry(r, 9, 7); return bare(g); }, ovalPane = (w = .62, h = 1.05) => at(bare(new THREE.CircleGeometry(1, 40)), 0, 0, 0, 0, 0, 0, [w, h, 1]);
+addMaterial('loaf', () => surface('cloth', { scale: 5, color: C(.86, .56, .30) })); addMaterial('cheese', () => new THREE.MeshStandardMaterial({ color: 0xffb728, roughness: .45 })); addMaterial('lettuce', () => new THREE.MeshStandardMaterial({ color: 0x5f9a2c, roughness: .6 }));
+// the one the size of a cat, and what he is after
+export function thief(k, root) {
+  const cat = new THREE.Group(), g = soldier(k, 'gargoyle', 'Listening_Gesture', 1.3, .05); if (g) { const b = mesh(g.clone(), k.mat('smallstone')); b.scale.setScalar(.2); cat.add(b); }
+  const slice = (w, d, t, y) => { const S = new THREE.Shape(); S.moveTo(-w * .42, -d / 2); S.lineTo(w * .42, -d / 2); S.quadraticCurveTo(w * .5, -d / 2, w * .5, -d * .3); S.lineTo(w * .47, d * .12); S.bezierCurveTo(w * .62, d * .55, -w * .62, d * .55, -w * .47, d * .12); S.lineTo(-w * .5, -d * .3); S.quadraticCurveTo(-w * .5, -d / 2, -w * .42, -d / 2); return new THREE.ExtrudeGeometry(S, { depth: t, bevelEnabled: true, bevelSize: .006, bevelThickness: .006, bevelSegments: 2, curveSegments: 10 }).rotateX(-Math.PI / 2).translate(0, y, 0); };
+  const bread = new THREE.Group(); for (const [m, g] of [['loaf', join([slice(.2, .19, .022, 0), slice(.2, .19, .022, .052)])], ['cheese', slice(.215, .2, .012, .034)], ['lettuce', join([-1, 0, 1].map((i) => at(ball(.07, 10), i * .055, .032, i % 2 ? .02 : -.015, i, 0, .06 * i, [1.15, .09, 1.45])))]]) bread.add(mesh(g, k.mat(m))); root.add(cat, bread); return { cat, bread };
+}
 export function littleOne(k, x, y, z, yaw, s = .5, v = 0, m = 'smallstone') { const [clip, t] = [['Kneel_on_One_Knee_and_Stand', 1.1], ['Sit_Cross_Legged', 2], ['Listening_Gesture', 1.3], ['Kneel_on_One_Knee_and_Stand', .8]][Math.abs(v) % 4], g = soldier(k, 'gargoyle', clip, t, .05); if (g) k.put(m, 'little' + Math.abs(v) % 4, () => g.clone(), x, y, z, s, yaw); }
 // a passage: walls, a paved floor and a vault with a rib every few meters. holes are for the walls
 export function hall(k, a, b, { w = 3.2, h = 3.4, step = 4, holes = null, right = holes, floor = true, vault = true, m = 'bone', open = null, depth = 1.1, ribs = true, y = null } = {}) { const n = Math.max(1, Math.round((b - a) / step)), L = (b - a) / n; for (let i = 0; i < n; i++) { const d = a + (i + .5) * L, p = k.w.at(d), Y = y ?? p.y, yaw = p.yaw, key = 'hall' + [w, h, step, vault].join(); for (const [e, H, id] of [[1, holes, 'l'], [-1, right, 'r']]) { if (open && open(i, e)) continue; const q = k.w.at(d, e * w), t = H && (i % 2 || H.each) ? H : null; k.put(m, key + id + (t ? 'o' : ''), () => wall(step + .04, h, t || [], { depth, foot: -.4 }), q.x, Y, q.z, [L / step, 1, 1], Math.atan2(p.x - q.x, p.z - q.z)); }

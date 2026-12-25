@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { SEE, PART, DRESS, SHAPE } from './kit.js';
 import { block, tube, ball, ring, lathe, at, join, cord, plate } from './shapes.js';
-import { mesh, near, clamp, smooth, tower, city, house, wall, frames, grid, arched, bare, archface, archtrim, aqueduct, crowd, places, boulder, fallen, strew, mesas, figure, cityhill, TAU } from './crag.js';
+import { mesh, near, clamp, smooth, tower, city, house, wall, frames, grid, arched, bare, thief, archface, archtrim, aqueduct, crowd, places, boulder, fallen, strew, mesas, figure, cityhill, TAU } from './crag.js';
 import { fallMat } from './woods.js';
 import { water } from './surface.js';
 import { motes } from './sky.js';
@@ -80,5 +80,13 @@ DRESS.road = (k, { W, CH, PIER, SQ, RS }) => {
   cityhill(k, { x: SQ.x, z: SQ.z + 14, front: 211 });
   // the hill where the family comes from, and what lies along the road
   strew(k, { a: 0, b: 34, per: 1.4, min: .4, max: 13, size: [.5, 2.2], rocks: .8 }); const r = maker(5); for (let i = 0; i < 26; i++) { const s = r() < .5 ? -1 : 1, z = 47 + 74 * r(); fallen(k, s * (W - 1.2 * r() - .9), 0, z, .4 + .5 * r(), i, i % 3 ? 'bone' : 'paving'); } for (let i = 0; i < 12; i++) fallen(k, (r() - .5) * 17, -4.6, 48 + 70 * r(), .7 + .6 * r(), i);
+  // the good cheese. He drops off the arch, he looks at it, he looks at Michael; and that is the last anybody sees of it until the evening
+  { const { cat, bread } = thief(k, k.root); let u = 0; const V = new THREE.Vector3(); cat.scale.setScalar(.62); bread.scale.setScalar(1.25); const table = mesh(k.own('lunchstone', () => block(.62, .52, .5, { cut: .05, wob: .04, seed: 3, n: 3 })), k.mat('bone')); k.root.add(table);
+    k.ticks.push((g, dt) => {
+      const sc = g.s.beat.i === 5 ? g.s.scene : null, m = g.s.heroes.michael; table.visible = !!sc; cat.visible = bread.visible = !!sc && u < 6.2; if (!sc) { u = 0; return; } if (sc.n >= 1 || sc.t > 5) u += dt;
+      const f = m.face, X = Math.sin(f), Z = Math.cos(f), at0 = [m.x + X * 1.35 + Z * .25, m.z + Z * 1.35 - X * .25], bx = m.x + X * .85, bz = m.z + Z * .85, top = m.y + .53, fall = clamp(u / .5), run = Math.max(0, u - 3.1), leap = Math.abs(Math.sin(run * 9)) * .16;
+      cat.position.set(at0[0] + X * run * 3.4 + Z * run * 1.2, near(5.4, .02, fall * fall) + (run ? leap : .34 * Math.sin(clamp((u - 2.3) / .5) * Math.PI)), at0[1] + Z * run * 3.4 - X * run * 1.2); cat.rotation.set(run ? .5 : 0, f + (run ? .3 : Math.PI), 0); cat.visible = cat.visible && u > 0;
+      table.position.set(bx, m.y, bz); table.rotation.y = f + .2; if (u < 2.6) { V.set(bx, top, bz); bread.rotation.set(0, f, 0); } else { const e = clamp((u - 2.6) / .3); V.set(near(bx, cat.position.x, e), near(top, cat.position.y + .5, e), near(bz, cat.position.z, e)); bread.rotation.set(0, f + run * 2, run ? .2 * Math.sin(run * 18) : 0); } bread.position.copy(V);
+    }); }
   mesas(k, { gap: [0, .7] }); if (motes) motes(k, { kind: 'pollen' });
 };

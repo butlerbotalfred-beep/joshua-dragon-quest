@@ -113,3 +113,5 @@ html, body { margin: 0; height: 100%; background: #0b1013; overflow: hidden; tou
 .touch.fly button { display: none !important; } .touch.fly button[data-k=x], .touch.fly button[data-k=pause] { display: flex !important; }
 .sharedtouch .teach { bottom: auto; top: calc(9 * var(--u)); } .sharedtouch .fam { bottom: auto; top: calc(14.5 * var(--u)); }
 .por.p1 { order: -3; } .por.p2, .por.p3, .por.p4 { order: -2; }
+/* the journal: what a move looks like, beside its name */
+.journal .note { position: absolute; right: calc(5 * var(--u)); bottom: calc(14 * var(--u)); width: calc(38 * var(--u)); max-width: 46%; } .journal .note .sketch { display: block; width: 100%; margin-bottom: .5em; border-radius: .5em; background: radial-gradient(ellipse at 50% 60%, #22313a, #141c21 75%); }

@@ -7,7 +7,7 @@ import { by } from '../sim/frostpeak.js';
 import { groundAt } from '../sim/world.js';
 const PI = Math.PI, near = (h, p, r) => Math.hypot(h.x - p.x, h.z - p.z) < r;
 // what he can be: which button, and what to say about it
-export const SHAPES = { hill: ['b', 'Hold: be a hill'], hay: ['x', 'Hold: be a haystack'], church: ['a', 'Hold: be a church'] };
+export const SHAPES = { tree: ['y', 'Hold: be a tree'], hill: ['b', 'Hold: be a hill'], hay: ['x', 'Hold: be a haystack'], church: ['a', 'Hold: be a church'] };
 export default chapter('s1', (c) => {
   c.look('honey-night'); c.ground = { path: 'earth', ground: 'meadow', steep: 'rock', pathScale: .3, scale: .33, bare: 60 }; c.world.fall = 30; c.skyline = false; c.margin = 40;
   c.route([[0, -26, 0, 3], [0, -6, 0, 1.7], [0, 20, 0, 1.5], [0, 60, 0, 1.6], [0, 92, 1, 1.5], [0, 104, 1, 1.4], [0, 132, 1, 1.4], [0, 146, 3, 1.6], [0, 154, 3, 2.4], [0, 236, -8, 2.4], [0, 248, -8, 3], [0, 292, -8, 3]], { kind: 'hill', rise: 5, from: 10, to: 26 });
@@ -15,7 +15,7 @@ export default chapter('s1', (c) => {
   // ---- the houses. front: where the door looks; step: where the pot goes; hide: the places to be something else in
   const house = (id, x, z, yaw, who, hide = []) => { const f = [Math.sin(yaw), Math.cos(yaw)], y = Y(z); c.area({ x, z, y }, 6, { y, soft: 5 }); c.box({ x, z, yaw, fy: y }, 2.6, 5.6, 2.6, { see: 'sleepyhouse', id: id }); return { id, x, z, y, yaw, who, hide, step: { x: x + f[0] * 4.3, z: z + f[1] * 4.3 }, stand: { x: x + f[0] * 7.2, z: z + f[1] * 7.2 } }; };
   const H = c.houses = [
-    house('dog', 10.6, 30, -PI / 2, 'townsman', [{ x: -6, z: 38, r: 3, as: 'hill' }]),
+    house('dog', 10.6, 30, -PI / 2, 'townsman', [{ x: -6, z: 38, r: 3, as: 'tree' }]),
     house('baker', -10.6, 68, PI / 2, 'baker', [{ x: 5.6, z: 77, r: 3, as: 'hill' }]),
   ];
   const ROW = c.row = [166, 176, 187, 198, 209, 220].map((z, i) => house('row' + i, i % 2 ? 9.8 : -9.8, z, i % 2 ? -PI / 2 : PI / 2, i % 3 ? 'townswoman' : 'townsman')); c.stack = { x: 4.4, z: 240, r: 3.4, as: 'hay' };

@@ -9,7 +9,7 @@ const near = (a, b, k) => a + (b - a) * k, arc = (a, b, k) => { let d = b - a; w
 // how each pose sits on the ground: sink (part of the height), pitch, roll, how far the head goes down (+) or up (-), and the pace of the breath
 const POSE = { stand: [0, 0, 0, 0, 1.6], look: [0, 0, 0, -.12, 1.6], lie: [.36, 0, .04, .42, 1.1], sleep: [.38, 0, .1, .5, .8], kneel: [.2, .2, 0, .3, 2.6], sit: [.1, -.36, 0, .15, 1.4], howl: [.02, -.12, 0, -.85, 1], wind: [.05, .06, 0, .45, 5], dazed: [.04, .03, .05, .5, 3], limp: [.02, .03, .03, .25, 2],
   // what a bear can be when he holds still, and how he carries things
-  hill: [.4, .06, 0, .75, .9], hay: [.12, -.46, 0, .62, 1.1], church: [-.24, -1.12, 0, .55, 1.2], reach: [.1, .14, 0, .5, 1.6], carry: [0, 0, 0, -.08, 2.2], barrow: [.03, -.04, 0, .1, 3] };
+  tree: [-.2, -1.3, .05, -.7, .7], hill: [.4, .06, 0, .75, .9], hay: [.12, -.46, 0, .62, 1.1], church: [-.24, -1.12, 0, .55, 1.2], reach: [.1, .14, 0, .5, 1.6], carry: [0, 0, 0, -.08, 2.2], barrow: [.03, -.04, 0, .1, 3] };
 const WHAT = { bear: ['bear', 4.4], oldlady: ['tickler', 4.1], gray: ['wolf', 1.75], wolf: ['wolf', 1.1], pup: ['wolf', .52], biscuit: ['horse', 2.05], owlet: ['owl', .34] };
 export const beastModel = (id) => (WHAT[id.replace(/\d+$/, '')] || [id])[0];
 

@@ -5,7 +5,7 @@ import { dv } from './tune.js';
 import { setPart, touch } from './parts.js';
 import { say } from './beats.js';
 const SEATS = [['joshua', .1, 1.7], ['daniel', .62, .35], ['vanessa', -.62, .1], ['michael', .05, -1.35]];
-// fork: from here on only the things of the side we leaned to are there (things with fork: -1 or 1). ask: this one is for one person: they press Y in time, or are asked to
+// on: only on that setting. fork: from here on only the things of the side we leaned to are there (things with fork: -1 or 1). ask: this one is for one person: they press Y in time, or are asked to
 // rock: go round it, or over it if it is low. beam: duck. gap: be in the air. island: a wall between two ways. push: something leans on us. ramp: up we go
 export const SOLID = { rock: 1, beam: 1, gap: 1, island: 1 };
 const JUMP = 5.6, G = 13, FLAT = { s: 0, f: 0, y: 0, k: 1, roll: 0, pitch: 0 };
@@ -14,9 +14,9 @@ export function ride(c, id, o) {
   for (const q of things) if (q.k === 'berry') { const p = c.at(o.from + q.d, q.x + (o.bend && q.fork ? o.bend(q.d, q.fork) : 0)); c.part(q.id, 'berry', { ...p, fy: undefined }, { y: p.y + (q.y || 0) + (o.up || 0), r: 0 }); }
   // where the rails split, each side goes its own way for a while: how far across from the middle of the road, and the turn that comes with it
   const off = (d, f) => (o.bend && f ? o.bend(d, f) : 0);
-  const gone = (m, q) => q.fork && q.fork !== (m.fork || -1);
+  const gone = (m, q) => q.on && q.on !== m.diff || q.fork && q.fork !== (m.fork || -1);
   const speed = (g, m) => { let v = 8; for (const [d, s] of o.speed) if (m.d >= d) v = s; return v * { easy: .86, medium: 1, hard: 1.12 }[g.s.diff]; }, help = (g) => dv(g.s, 'rideHelp');
-  const start = (g, at = 0) => { g.s.mount = { id, kind: o.kind, d: at, side: 0, v: 0, h: o.air ? (o.air[0] + o.air[1]) / 2 : 0, vh: 0, sp: speed(g, { d: at }) * .5, t: 0, n: 0, hp: 6, duck: 0, up: 0, lean: 0, bump: 0, aboard: [], mark: at }; const m = g.s.mount; while (m.n < things.length && things[m.n].d < at) m.n++; for (const h of g.heroes) { h.caught = 0; h.act = null; h.ai = {}; h.carry = 0; h.ride = 2; } seat(g, m); };
+  const start = (g, at = 0) => { g.s.mount = { id, kind: o.kind, diff: g.s.diff, d: at, side: 0, v: 0, h: o.air ? (o.air[0] + o.air[1]) / 2 : 0, vh: 0, sp: speed(g, { d: at }) * .5, t: 0, n: 0, hp: 6, duck: 0, up: 0, lean: 0, bump: 0, aboard: [], mark: at }; const m = g.s.mount; while (m.n < things.length && things[m.n].d < at) m.n++; for (const h of g.heroes) { h.caught = 0; h.act = null; h.ai = {}; h.carry = 0; h.ride = 2; } seat(g, m); };
   const seat = (g, m) => { if (o.warp) return seatWarped(g, m); const p = c.world.at(o.from + m.d, m.side + off(m.d, m.fork)), y = p.y + (o.up || 0) + m.h, f = [Math.sin(p.yaw), Math.cos(p.yaw)], r = [-f[1], f[0]]; m.x = p.x; m.y = y; m.z = p.z; m.yaw = p.yaw -= Math.atan(off(m.d + .5, m.fork) - off(m.d - .5, m.fork)); for (const [hid, a, b] of o.seats || SEATS) { const h = g.s.heroes[hid]; h.x = p.x + r[0] * a + f[0] * b; h.z = p.z + r[1] * a + f[1] * b; h.y = y + (o.sit || .1); if (o.tilt) tilted(h, m, o.tilt, a, b, f); h.vx = f[0] * m.sp + r[0] * m.v; h.vz = f[1] * m.sp + r[1] * m.v; h.vy = 0; h.glide = !!o.air && (!o.glider || o.glider === hid); h.on = m.h < .05 && !o.air; h.face = p.yaw; h.act = null; h.ride = 2; h.safe = { x: h.x, y: h.y, z: h.z }; } g.s.prog = o.from + m.d; g.s.trail = [[p.x, y, p.z]]; };
   // on the back of something that leans into its turns: everybody leans along, round the middle of its body, `high` metres below their seats
   const tilted = (h, m, { high, roll, nose }, a, b, f) => { const B = -roll * (m.lean || 0), N = Math.max(-.2, Math.min(.2, -(m.vh || 0) * nose)), s = -Math.sin(B) * high, u = Math.sin(N) * high; h.x += s * f[1] + u * f[0]; h.z += -s * f[0] + u * f[1]; h.y += -a * Math.sin(B) - b * Math.sin(N) - (2 - Math.cos(B) - Math.cos(N)) * high; h.roll = -B; h.pitch = N; };

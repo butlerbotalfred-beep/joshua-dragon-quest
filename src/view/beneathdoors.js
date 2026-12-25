@@ -12,6 +12,8 @@ import { thread, NOISE } from './glass.js';
 import { rockShape } from './scatter.js';
 import { UNDER } from './beneathgate.js';
 import { motes } from './sky.js';
+import { Colossus } from './golem.js';
+import { hollow } from './glass.js';
 import { maker } from '../core/rng.js';
 const PI = Math.PI, flat = (l) => join(l.map((g) => (g.index ? g.toNonIndexed() : g))), DARK = { ...UNDER, sun: '#8f9cf0', fill: '#5a4aa8', ground: '#1c1830', fogColor: '#07060f', fogTowardSun: '#171034', tintShadows: '#e6e2ff', bloom: .5, dust: .3 };
 addLook('doors-dark', { ...DARK, sunPower: 2.6, sunHeight: 58, sunSide: 150, hemi: 1.25, fogDensity: .0125, exposure: 1.32, lantern: 11 });
@@ -58,7 +60,17 @@ PART.doorwheel = (k, p, g) => { const w = new THREE.Group(); g.add(mesh(k.own('d
 
 // ---- the last run: what has already come down, what is coming down, and what is no longer there
 THING.fallenrib = (k, q, p) => { const v = q.i % 2, x = p.x; k.put('ribstone', 'brokenrib' + v, () => { const r = maker(v + 5), l = []; for (let i = 0; i < 4; i++) l.push(at(block(.9 + .5 * r(), .9 + .5 * r(), 1.1 + .5 * r(), { cut: .2, wob: .1, seed: i + v * 4, n: 3 }), (r() - .5) * .9, i * .42 - .2, (r() - .5) * .8, r() * 3, (r() - .5) * .5, (r() - .5) * .5)); l.push(at(tube(.36, .22, 3.6, 9, 6), -.6, .2, .3, 0, .4, -.95)); return flat(l); }, x, p.y, p.z, [q.r * 1.05, 1.1, q.r], q.i * 1.3); for (let i = 0; i < 5; i++) k.put('ribstone', 'ribscrap' + i % 3, () => rockShape(i % 3 + 5, 4, 1), x + Math.sin(i * 2.4 + q.i) * (q.r + .5), p.y + .1, p.z + Math.cos(i * 2.4 + q.i) * (q.r + .5), .14 + .06 * i, i); };
-THING.dropdoor = (k, q, p, R) => { frame(k, p.z0); const g = new THREE.Group(); g.position.set(0, p.y, p.z0); k.root.add(g); const l = leafOf(k); g.add(l); let y = 5.4, v = 0, hit = 0; l.position.y = y; k.ticks.push((G, dt) => { const m = G.s.mount, d = m && m.id === 'lastrun' ? q.d - m.d : 99; const go = d < 30 && d > -40; if (go) { v = Math.min(9, v + 9 * dt); y = Math.max(1.32, y - v * dt); if (y === 1.32 && !hit) { hit = 1; if (k.view.cam) k.view.cam.bump(.5); } if (d < -1.6) { y = Math.max(0, y - 14 * dt); if (y === 0 && hit < 2) { hit = 2; thud(k, p.z0, 1.4); } } } else if (d > 60) { y = 5.4; v = hit = 0; } l.position.y = y - (d < -1.6 ? 1.32 * 0 : 0); g.visible = true; }); };
+// on Hard only: somebody very large in the way. It leans down after him, and its hand sweeps the hall at the height of his head
+THING.hallgiant = (k, q, p) => {
+  const M = k.models && k.models.golem; if (!M) return; const G = new Colossus(M, 6.6, 0, 'Idle', hollow()); G.root.position.set(p.x, p.y, p.z); G.root.rotation.y = Math.PI; G.root.visible = false; k.root.add(G.root); let low = 0, step = 0;
+  k.ticks.push((g, dt) => {
+    const m = g.s.mount, d = m && m.id === 'lastrun' && m.diff === 'hard' ? q.d - m.d : 999, on = d < 120 && d > -46; G.root.visible = on; if (!on) { low = step = 0; return; }
+    low = near(low, d < 26 && d > -16 ? 1 : 0, Math.min(1, dt * 4)); if (low > .5 && !step) { step = 1; if (k.view.cam) k.view.cam.bump(.7); k.fx.dust(p.x, p.y + .1, p.z, 16, 2.4, [.3, .26, .4]); }
+    G.wBow = .5 * low; G.hand.forEach((h, i) => { h.want = low; h.stiff = 7; G.local(i ? -2.6 + 1.2 * low : 2.8, 4.6 - 2.6 * low, 1.4 + (i ? 0 : 5.4 * low), h.to); }); G.update(dt);
+  });
+};
+THING.hallgianthand = null;
+THING.dropdoor = (k, q, p, R) => { frame(k, p.z0); const g = new THREE.Group(); g.position.set(0, p.y, p.z0); k.root.add(g); const l = leafOf(k); g.add(l); let y = 5.4, v = 0, hit = 0; l.position.y = y; k.ticks.push((G, dt) => { const m = G.s.mount, d = m && m.id === 'lastrun' ? q.d - m.d : 99; const go = d < 30 && d > -40; if (go) { v = Math.min(9, v + 9 * dt); y = Math.max(1.32, y - v * dt); if (y === 1.32 && !hit) { hit = 1; if (k.view.cam) k.view.cam.bump(.5); } if (k.eye.z > p.z0 + .6 || d < -20) { y = Math.max(0, y - 14 * dt); if (y === 0 && hit < 2) { hit = 2; thud(k, p.z0, 1.4); } } } else if (d > 60) { y = 5.4; v = hit = 0; } l.position.y = y; g.visible = true; }); };
 THING.hallgap = null; THING['run.ramp'] = (k, q, p) => { k.put('slabstone', 'fallslab65', () => { const g = block(4.4, .42, 4.4, { cut: .12, wob: .07, seed: 6, n: 4 }); return at(g, 0, -.24, 1.9, 0, -.2); }, p.x0, p.y, p.z0, [1.9, 1, 1], 0); };
 
 DRESS.closingdoors = (k, { GAP, HOLD, RUN, LAST, ARENA }) => {
@@ -74,7 +86,7 @@ DRESS.closingdoors = (k, { GAP, HOLD, RUN, LAST, ARENA }) => {
   const pulse = new THREE.MeshBasicMaterial({ color: 0x3a1a80 }); patch(pulse, (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vZ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvZ=position.z;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vZ; uniform float aTime;').replace('#include <opaque_fragment>', 'float p=fract(vZ/34.0-aTime*.42); outgoingLight*=.55+7.0*smoothstep(.16,.0,p)*smoothstep(.0,.02,p)+1.2*smoothstep(.5,.0,p);\n#include <opaque_fragment>'); }, 'hallpulse');
   for (let a = 0; a < L - 8; a += 48) { const l = []; for (const [x, y, r] of [[-3.3, 8.75, .055], [3.2, 8.85, .05], [-4.86, 5.7, .045], [4.9, 6.1, .05], [.5, 9.75, .06], [-5.0, 3.2, .035]]) { const P = []; for (let j = 0; j <= 12; j++) { const zz = a + j * 4, W = wide(k, zz), s = Math.sin(zz * .31 + x * 3); P.push([(x + .22 * s) * W, (y - (j % 2 ? .0 : .16) + .2 * Math.cos(zz * .23 + y)) * (1 + (W - 1) * .35), zz]); } l.push(cord(P, r, 48, 5)); } const o = mesh(join(l), pulse); o.castShadow = o.receiveShadow = false; k.root.add(o); }
   // doors nobody has to open: they only come down, one after another, a step behind whoever is running
-  for (const d of [12, 36, 56, 90, 108, 138, 164, 214, 224, 262, 276]) { const zz = RUN + d; frame(k, zz); const g = new THREE.Group(); g.position.z = zz; k.root.add(g); const l = leafOf(k); g.add(l); let y = HIGH, v = 0; l.position.y = y; k.ticks.push((G, dt) => { const m = G.s.mount, e = m && m.id === 'lastrun' ? m.d - d : G.s.beat.i > 3 ? 99 : -99, low = smooth(-46, -9, k.eye.z - zz); const down = e > -7; if (down && y > 0) { v = Math.min(20, v + (e > 1.5 ? 30 : 5) * dt); y = Math.max(e > 1.2 ? 0 : 2.6, y - v * dt); if (y === 0 && e < 30) thud(k, zz, 1.2); } else if (!down) { y = near(y, HIGH - .4 * (d % 3) - 2.7 * low, Math.min(1, dt * 3)); v = 0; } l.position.y = y; }); }
+  for (const d of [12, 36, 56, 90, 108, 138, 164, 214, 224, 262, 276]) { const zz = RUN + d; frame(k, zz); const g = new THREE.Group(); g.position.z = zz; k.root.add(g); const l = leafOf(k); g.add(l); let y = HIGH, v = 0; l.position.y = y; k.ticks.push((G, dt) => { const m = G.s.mount, e = m && m.id === 'lastrun' ? m.d - d : G.s.beat.i > 3 ? 99 : -99, low = smooth(-46, -9, k.eye.z - zz); const down = e > -7, past = k.eye.z > zz + .8 || e > 40; if (down && y > 0) { v = Math.min(20, v + (past ? 30 : 5) * dt); y = Math.max(past ? 0 : 4.6, y - v * dt); if (y === 0 && e < 30) thud(k, zz, 1.2); } else if (!down) { y = near(y, HIGH - .4 * (d % 3) - 2.7 * low, Math.min(1, dt * 3)); v = 0; } l.position.y = y; }); }
   k.ticks.push(() => { k.lantern = k.view.director && k.view.director.on ? 4.2 : 1; });
   // where the hall ends: a last great leaf, and it is shut
   { const zz = LAST + 86; frame(k, zz); const l = leafOf(k, 'doorwood', 'gatebronze'); l.position.z = zz; k.root.add(l); lamp(k, 0, 5, zz - 3, 0x7a58ff, 14, 12); }
