@@ -1,4 +1,4 @@
-// npm run bots -- 1.1 [1.2 ...] | all | players   [--reload] [--nuisance] [--players 2]
+// npm run bots -- 1.1 [1.2 ...] | all | players   [--reload] [--nuisance] [--players 2] [--seeker]
 // People made of rules play whole chapters without pictures. Their times are "model times": they say nothing about real people.
 import os from 'node:os'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url';
 import { play } from './play.mjs'; import { READY, load } from '../src/chapters/index.js'; import { record } from './record.mjs'; import { chapters } from '../data/all.js';
@@ -12,6 +12,7 @@ export async function players() {
   record('bots/players', { runs: res }, rows); return bad;
 }
 if (!isMainThread) { /* a worker: it has been told what to do above */ } else if (process.argv[1] === file && process.argv[2] === 'players') process.exitCode = await players() ? 1 : 0;
+else if (process.argv[1] === file && process.argv.includes('--seeker')) process.exitCode = await (await import('./seeker.mjs')).seek(process.argv.slice(2).some((x) => /^s?\d/.test(x)) ? process.argv.slice(2).filter((x) => /^s?\d/.test(x)) : undefined) ? 1 : 0;
 else if (process.argv[1] === file) {
   const a = process.argv.slice(2), flag = (f) => a.includes(f), players = a.includes('--players') ? +a[a.indexOf('--players') + 1] : 1; let ids = a.filter((x) => /^(s?\d|all)/.test(x) && x !== String(players)); if (!ids.length || ids[0] === 'all') ids = [...READY];
   const kinds = [['child', 'easy'], ['family', 'medium'], ['teen', 'hard']], jobs = []; for (const id of ids) if (flag('--nuisance')) jobs.push([id, { bot: 'nuisance', diff: 'medium', nonsense: true, seed: 1 }], [id, { bot: 'nuisance', diff: 'medium', nonsense: true, seed: 2 }], [id, { bot: 'nuisance', diff: 'medium', nonsense: true, seed: 3 }], [id, { bot: 'nuisance', diff: 'medium', nonsense: true, seed: 4 }]); else for (const [bot, diff] of kinds) jobs.push([id, { bot, diff, players, reload: flag('--reload') }]);

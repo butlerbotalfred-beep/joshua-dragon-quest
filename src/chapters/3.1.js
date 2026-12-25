@@ -26,7 +26,7 @@ export default chapter('3.1', (c) => {
     if (S(g, 'panel' + mine) === 'lit') return; const p = spot(mine), at = { x: PANEL[mine][1], z: 23.4 }; if (dist(h, p) > .5) return bot.go(g, h, p.x, p.z, inp, .3); if (g.heroes.some((o) => !g.isPlayer(o.id) && o.ai.asked && dist(o, o.ai.asked) > .8)) return; if (turnTo(h, at, inp) && !h.act) bot.hit('y', .07); };
   c.beat({ k: 'puzzle', d: 15, goal: 0, say: c.lines('3.1p', 1, 5), solved: (g) => !shut(g), steps: PANEL.map(([who, , act], i) => ({ who, act, at: c.parts['panel' + i], done: (g) => S(g, 'panel' + i) === 'lit' || !shut(g), skip: (g) => { g.s.parts['panel' + i].st = 'lit'; g.s.parts.door.st = 'open'; }, bot: ask(i) })) });
   // hidden: a small fifth picture, a hearth, at the height of a small boy; and behind it a coal
-  c.part('hearthdoor', 'prop', { x: -11, z: 21.6, yaw: PI, fy: 0 }, { st: 'shut', on: { shut: { spark: 'open', littleSun: 'open' } }, r: 1.3, see: 'smalldoor' }); c.part('coal', 'treasure', { x: -10.6, z: 21, yaw: 0, fy: 0 }, { keepsake: 'coal', off: (g) => S(g, 'hearthdoor') !== 'open' });
+  c.part('hearthdoor', 'prop', { x: -8.75, z: 22.4, yaw: PI, fy: 0 }, { st: 'shut', on: { shut: { spark: 'open', littleSun: 'open' } }, r: 1.3, see: 'smalldoor' }); c.part('coal', 'treasure', { x: -8.7, z: 21.6, yaw: 0, fy: 0 }, { keepsake: 'coal', off: (g) => S(g, 'hearthdoor') !== 'open' });
   c.say(Z(42), '3.1p', 6, 7);
   c.beat({ k: 'walk', d: Z(27), goal: 1, to: Z(110) });
   // of all the great pistons one still works. It has nobody to work for, and it does not look where it puts its foot

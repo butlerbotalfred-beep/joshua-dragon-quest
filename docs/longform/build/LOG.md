@@ -19,7 +19,7 @@ Around the chapters: the map with side adventures and fifteen Guardian Trials, 4
 
 ## Checked
 
-- Rule tests: 201 of 201 at `7dcbbb3`. At `2c47c22` 200 of 201: one test struck a hero so hard, under the new numbers, that its own measurement no longer worked. The test uses a lighter blow now.
+- Rule tests: 210 of 210 at `8c77952`.
 - Two bots together: every chapter on all three settings; 156 of 159 runs finished at the first try, the other three after repairs (`7dcbbb3`).
 - Balance: `evidence/balance/<chapter>.json`, made by `npm run balance`. Trials: 15 of 15.
 - Mac Studio (M4 Max) at `2135379`: Chrome 52.9, 59.2, 59.3 and 53.2 frames a second in the four test scenes; Safari 51.4, 59.2, 59.2 and 58.4 the second time round. Freezes up to 1.0 s in Chrome and 19.5 s in Safari's first fight. A warm-up has been added since and has not been measured there.
@@ -41,7 +41,7 @@ Around the chapters: the map with side adventures and fifteen Guardian Trials, 4
 
 ### Made simpler than the plan says
 
-(Places 1 to 3. Places 4 to 7 have not been compared with the plan line by line yet.)
+(All seven places and the side adventures have been compared with the plan. What was missing and mattered was built on December 25: in 6.5 a Giant stands in the last run on Hard, in 5.3 the clock runs backward on Hard, in 5.7 the walls get up again on Hard, in 5.1 a ledgeling takes the sandwich, in s1 he can be a tree, and the journal shows a moving chalk picture of every move.)
 
 - 1.2 Hard: a log has to be hung again; no tickler webs anything a second time.
 - 1.3: the wrong way in the fog on Hard is only an event. 1.5 Hard: the shadow bridge does not drift with the moon.
@@ -56,6 +56,11 @@ Around the chapters: the map with side adventures and fifteen Guardian Trials, 4
 - 3.5: the Giant does not grab. The Bellman comes back on Hard only.
 - 3.6: ice slides in a groove; the last stretch is Joshua's dash to a lever; two bands on each wrist; Joshua breaks the third knot alone.
 - 3.7: on Hard the thread hears the lantern's chime; nothing else is harder about the tunnels.
+- 4.4: the thumb harp lies on the balcony, not on the chandelier; the dance does not open a door. 4.5: no brake among the parts of the sledge; the Riders do not learn on Hard. 4.7: on Hard ice walls last four seconds, not three.
+- 5.1: lamps bring back water and wind, but no street opens. 5.2: on Hard the mirrors turn when nobody looks, but nobody is seen turning them; the great beam is not seen stopping the ranks on the road. 5.3: the order of the three voices goes by place, not by high and low; the four guardians who hear the bells are heard, not seen.
+- 5.35: the story stone lies inside the memory, not on the pendulum. 5.4: three prompts, not four. 5.55: Old Vine lifts all four, not two; no Giant among the foes. 5.7: the walls are held for 40 to 55 seconds, not 60.
+- 6.5: Wind Run is not asked for in the last run. 6.8: Easy and Hard differ only as on every ride. 7.1: no deer in the crowd.
+- s3: the three rooms come in a fixed order. s5: most steps need one hatchling, the saucepan needs all four.
 - Hatchlings have no moving jaw and do not blink. The Keeper has no cape.
 - Of the plan's sound list, the forty breaths for each hero are not made.
 
