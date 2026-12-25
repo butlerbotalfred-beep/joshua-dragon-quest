@@ -23,8 +23,10 @@ const keepsakes = (app) => { const h = have(app), n = slotsFor(h.done); return O
 const album = (app, S) => { const A = app.album; if (!A || !A.list.length) return [{ t: 'No pictures yet. The game keeps one now and then, and you can take one yourself from the pause menu.', off: true, cls: 'plain' }]; return [...A.list].reverse().map((p) => ({ im: S.pics[p.n] || '', t: name(p.ch), sub: p.own ? 'Taken by one of you' : '', do: () => look(app, p, S) })); };
 const look = (app, p, S) => { app.menus.push({ cls: 'photo', html: `<img alt="" src="${S.pics[p.n]}">`, title: name(p.ch), items: [{ t: 'Back', do: () => app.menus.pop() }, { t: 'Take it out of the album', do: async () => { if (!await app.menus.ask('Take this picture out?', 'It will be gone.', 'Yes', 'No')) return; await app.album.drop(p.n); app.menus.pop(); } }] }); };
 const TABS = [['Stories', stories, 'cards small'], ['What the Keeper taught', lessons, 'cards pairs'], ['Keepsakes', keepsakes, 'cards keeps'], ['Album', album, 'cards small']];
+let opening = 0;   // the pictures take a moment to come: a second press meanwhile must not open it twice
 export async function camp(app, tab = 0) {
-  const pics = {}; if (app.album) for (const p of app.album.list) pics[p.n] = await app.album.get(p.n); const S = { cls: app.playing ? 'over camp' : 'mid camp', bg: app.playing ? '' : 'assets/ui/title.webp', title: 'By the lantern', tab, tabs: TABS.map((t) => t[0]), pics, get list() { return TABS[this.tab || 0][2]; }, items() { return TABS[this.tab || 0][1](app, this); } }; return app.menus.push(S);
+  if (opening) return null; opening = 1; const pics = {}; try { if (app.album) for (const p of app.album.list) pics[p.n] = await app.album.get(p.n); } finally { opening = 0; }
+  const S = { cls: app.playing ? 'over camp' : 'mid camp', bg: app.playing ? '' : 'assets/ui/title.webp', title: 'By the lantern', tab, tabs: TABS.map((t) => t[0]), pics, get list() { return TABS[this.tab || 0][2]; }, items() { return TABS[this.tab || 0][1](app, this); } }; return app.menus.push(S);
 }
 // after a guardian: every one of the four chooses one of two
 export async function teach(app, after, before = () => {}) {
