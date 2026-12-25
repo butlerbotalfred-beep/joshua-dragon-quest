@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T18:49:44.021Z",
- "commit": "9bb582b+",
+ "at": "2026-12-25T02:21:53.693Z",
+ "commit": "02186e9+",
  "runs": [
   {
    "id": "7.1",
@@ -8,9 +8,9 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 6.29,
-   "wall": 0.7,
-   "speed": 535,
+   "minutes": 6.18,
+   "wall": 4.69,
+   "speed": 79,
    "beats": 7,
    "of": 7,
    "times": {
@@ -20,7 +20,7 @@
     "3": 37.5,
     "4": 59.7,
     "5": 54.4,
-    "6": 95
+    "6": 88.6
    },
    "count": {
     "foes": 0,
@@ -35,7 +35,7 @@
    },
    "stats": {},
    "gap": 60,
-   "hash": 2003246024,
+   "hash": 2913724024,
    "cps": [
     [
      1,
@@ -77,7 +77,7 @@
     "beatdone": 7,
     "checkpoint": 6,
     "goal": 3,
-    "placed": 16,
+    "placed": 20,
     "scene": 5,
     "sceneEnd": 5,
     "letterask": 1,
@@ -106,9 +106,9 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 6.95,
-   "wall": 0.82,
-   "speed": 509,
+   "minutes": 6.85,
+   "wall": 4.95,
+   "speed": 83,
    "beats": 7,
    "of": 7,
    "times": {
@@ -118,7 +118,7 @@
     "3": 37.1,
     "4": 59.7,
     "5": 94.9,
-    "6": 95
+    "6": 88.6
    },
    "count": {
     "foes": 0,
@@ -133,7 +133,7 @@
    },
    "stats": {},
    "gap": 95,
-   "hash": 116091519,
+   "hash": 3333854637,
    "cps": [
     [
      1,
@@ -175,7 +175,7 @@
     "beatdone": 7,
     "checkpoint": 6,
     "goal": 3,
-    "placed": 16,
+    "placed": 20,
     "scene": 5,
     "sceneEnd": 5,
     "letterask": 1,
@@ -216,9 +216,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 6.11,
-   "wall": 0.83,
-   "speed": 440,
+   "minutes": 6.01,
+   "wall": 4.53,
+   "speed": 80,
    "beats": 7,
    "of": 7,
    "times": {
@@ -228,7 +228,7 @@
     "3": 37.1,
     "4": 59.7,
     "5": 44.5,
-    "6": 95
+    "6": 88.6
    },
    "count": {
     "foes": 0,
@@ -243,7 +243,7 @@
    },
    "stats": {},
    "gap": 60,
-   "hash": 1050689970,
+   "hash": 3053690081,
    "cps": [
     [
      1,
@@ -285,7 +285,7 @@
     "beatdone": 7,
     "checkpoint": 6,
     "goal": 3,
-    "placed": 16,
+    "placed": 20,
     "scene": 5,
     "sceneEnd": 5,
     "letterask": 1,

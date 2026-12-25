@@ -27,7 +27,7 @@ export default chapter('2.1', (c) => {
   const fins = [[12, 74, 12], [17, 83, 17.4], [17, 93, 22]]; fins.forEach(([x, z, y], i) => { c.cyl({ x, z, yaw: 0 }, 2.1, 16, { y: y - 16, see: 'fin', surf: 'wood', seed: i }); const p = i ? fins[i - 1] : [7, 71.4, 6.6]; const at = { x: p[0] + (x - p[0]) * .1, z: p[1] + (z - p[1]) * .1, yaw: 0, fy: p[2] }; c.part('fin' + i, 'ledge', at, { tx: x, ty: y, tz: z, r: 3 }); const a = Math.atan2(x - p[0], z - p[1]); c.climb({ x: x - Math.sin(a) * 2.6, z: z - Math.cos(a) * 2.6, yaw: a }, p[2], y, { r: 1.1, when: ['fin' + i, 'roped'], see: 'rope' }); });
   c.box({ x: 15.6, z: 102, yaw: Math.atan2(-2.8, 14) }, 1.1, 14, 8.2, { y: 8, see: 'finridge', surf: 'wood' }); c.box({ x: 9.4, z: 71.6, yaw: 1.4 }, 1.6, 5, 3.4, { y: 1.5, see: 'finridge', surf: 'wood' });
   c.part('ropeknot', 'treasure', { x: 17, z: 92.4, yaw: 0 }, { y: 22, keepsake: 'ropeknot' });
-  c.cyl({ x: -15, z: 107, yaw: 0 }, 2.4, 18, { y: -6, see: 'fin', surf: 'wood', seed: 7 }); c.climb({ x: -12.6, z: 109.4, yaw: .8 }, 12, 24, { r: 1.2, see: 'vines' }); c.box({ x: -6, z: 115.4, yaw: .98 }, 1.3, 6, 7.4, { y: 18, see: 'finridge', surf: 'wood' });
+  c.cyl({ x: -15, z: 107, yaw: 0 }, 2.4, 18, { y: -6, see: 'fin', surf: 'wood', seed: 7 }); c.climb({ x: -12.6, z: 109.4, yaw: .8 }, 12, 24, { r: 1.2, free: 1, see: 'vines' }); c.box({ x: -6, z: 115.4, yaw: .98 }, 1.3, 6, 7.4, { y: 18, see: 'finridge', surf: 'wood' });
   c.beat({ k: 'climb', d: Z(70), goal: 1, to: Z(124) });
   // a wall of shields that walks. Nobody goes through it and nobody goes round it
   const tunnel = c.at(Z(148)); shieldWall(c, { from: Z(150), stop: Z(133), row: { easy: 3, medium: 3, hard: 3 }, wide: 3.1 });

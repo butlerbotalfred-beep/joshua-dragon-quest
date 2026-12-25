@@ -1,0 +1,376 @@
+{
+ "at": "2026-12-25T02:22:02.795Z",
+ "commit": "02186e9+",
+ "runs": [
+  {
+   "id": "4.4",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.41,
+   "wall": 1.56,
+   "speed": 131,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 9,
+    "1": 43,
+    "2": 43.5,
+    "3": 45.8,
+    "4": 44.5,
+    "5": 0,
+    "6": 9.9
+   },
+   "count": {
+    "foes": 7,
+    "reactions": 25,
+    "together": 4,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 3.4650000000000003,
+     "vanessa": 6.3,
+     "michael": 3.4650000000000003
+    }
+   },
+   "stats": {
+    "4.4F1": {
+     "tries": 0,
+     "t": 44.5,
+     "dp": 390,
+     "dc": 299,
+     "combos": 25,
+     "caught": 0
+    }
+   },
+   "gap": 52,
+   "hash": 2093811835,
+   "cps": [
+    [
+     2,
+     52.4
+    ],
+    [
+     3,
+     95.9
+    ],
+    [
+     4,
+     141.7
+    ],
+    [
+     5,
+     186.2
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "part": 9,
+    "found": 2,
+    "climbup": 10,
+    "jump": 57,
+    "beatdone": 7,
+    "placed": 4,
+    "scene": 1,
+    "line": 15,
+    "sceneEnd": 1,
+    "checkpoint": 4,
+    "beamhome": 5,
+    "swap": 1,
+    "together": 4,
+    "melted": 4,
+    "step": 8,
+    "gift": 71,
+    "solved": 2,
+    "goal": 2,
+    "bar": 24,
+    "stepright": 22,
+    "stepmissed": 2,
+    "phrase": 3,
+    "fight": 1,
+    "foe": 7,
+    "shot": 34,
+    "waltz": 24,
+    "blocked": 42,
+    "hit": 181,
+    "shotend": 34,
+    "swing": 93,
+    "mark": 35,
+    "slam": 14,
+    "warn": 11,
+    "reaction": 25,
+    "boon": 8,
+    "onthree": 16,
+    "crack": 7,
+    "strike": 4,
+    "linked": 1,
+    "shatter": 7,
+    "land": 1,
+    "dodge": 1,
+    "hurt": 3,
+    "magicFull": 1,
+    "fightWon": 1,
+    "caughtup": 2,
+    "use": 1,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "4.4",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.39,
+   "wall": 1.4,
+   "speed": 146,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 9,
+    "1": 43,
+    "2": 28.5,
+    "3": 39.8,
+    "4": 63.8,
+    "5": 0,
+    "6": 6.6
+   },
+   "count": {
+    "foes": 9,
+    "reactions": 47,
+    "together": 4,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 175.392,
+     "michael": 171.072,
+     "vanessa": 108
+    }
+   },
+   "stats": {
+    "4.4F1": {
+     "tries": 0,
+     "t": 63.8,
+     "dp": 956,
+     "dc": 466,
+     "combos": 47,
+     "caught": 0
+    }
+   },
+   "gap": 64,
+   "hash": 3041359098,
+   "cps": [
+    [
+     2,
+     52.6
+    ],
+    [
+     3,
+     81.1
+    ],
+    [
+     4,
+     120.9
+    ],
+    [
+     5,
+     184.7
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "part": 19,
+    "found": 5,
+    "climbup": 17,
+    "jump": 64,
+    "beatdone": 7,
+    "placed": 4,
+    "scene": 1,
+    "line": 15,
+    "sceneEnd": 1,
+    "checkpoint": 4,
+    "beamhome": 5,
+    "swap": 7,
+    "together": 4,
+    "melted": 4,
+    "step": 8,
+    "gift": 123,
+    "solved": 2,
+    "goal": 2,
+    "bar": 24,
+    "stepright": 23,
+    "phrase": 3,
+    "stepmissed": 1,
+    "fight": 1,
+    "foe": 9,
+    "shot": 57,
+    "waltz": 42,
+    "blocked": 54,
+    "hit": 305,
+    "shotend": 57,
+    "swing": 137,
+    "mark": 75,
+    "slam": 23,
+    "warn": 34,
+    "reaction": 47,
+    "dodge": 10,
+    "boon": 49,
+    "strike": 20,
+    "hurt": 8,
+    "linked": 9,
+    "onthree": 36,
+    "perfect": 3,
+    "crack": 10,
+    "mended": 1,
+    "shatter": 9,
+    "land": 3,
+    "jumpfire": 5,
+    "magicFull": 1,
+    "brace": 1,
+    "fightWon": 1,
+    "caughtup": 1,
+    "use": 2,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "4.4",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.83,
+   "wall": 1.1,
+   "speed": 155,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 6.3,
+    "1": 43,
+    "2": 19.6,
+    "3": 35,
+    "4": 55.2,
+    "5": 0,
+    "6": 5.8
+   },
+   "count": {
+    "foes": 10,
+    "reactions": 52,
+    "together": 25,
+    "rescues": 1,
+    "caught": 1,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "michael": 43.56,
+     "vanessa": 51.48000000000001,
+     "daniel": 91.08000000000001,
+     "joshua": 39.6
+    }
+   },
+   "stats": {
+    "4.4F1": {
+     "tries": 0,
+     "t": 55.2,
+     "dp": 1509,
+     "dc": 425,
+     "combos": 73,
+     "caught": 1
+    }
+   },
+   "gap": 55,
+   "hash": 3765246794,
+   "cps": [
+    [
+     2,
+     49.6
+    ],
+    [
+     3,
+     69.2
+    ],
+    [
+     4,
+     104.2
+    ],
+    [
+     5,
+     159.4
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "part": 6,
+    "found": 1,
+    "climbup": 16,
+    "jump": 78,
+    "beatdone": 7,
+    "placed": 4,
+    "scene": 1,
+    "line": 15,
+    "sceneEnd": 1,
+    "checkpoint": 4,
+    "beamhome": 5,
+    "swap": 10,
+    "together": 25,
+    "melted": 8,
+    "step": 8,
+    "gift": 100,
+    "solved": 2,
+    "goal": 2,
+    "bar": 24,
+    "stepright": 24,
+    "phrase": 3,
+    "fight": 1,
+    "foe": 10,
+    "shot": 44,
+    "boon": 31,
+    "mark": 77,
+    "hit": 351,
+    "shotend": 44,
+    "waltz": 41,
+    "land": 13,
+    "reaction": 52,
+    "slam": 19,
+    "swing": 88,
+    "blocked": 138,
+    "warn": 33,
+    "dodge": 11,
+    "strike": 18,
+    "hurt": 5,
+    "linked": 7,
+    "onthree": 45,
+    "crack": 15,
+    "shatter": 10,
+    "magicFull": 1,
+    "mended": 5,
+    "caught": 1,
+    "freed": 1,
+    "cometend": 3,
+    "jumpfire": 6,
+    "brace": 2,
+    "perfect": 1,
+    "fightWon": 1,
+    "caughtup": 3,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

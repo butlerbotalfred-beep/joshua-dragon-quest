@@ -1,0 +1,290 @@
+{
+ "at": "2026-12-25T02:22:02.707Z",
+ "commit": "02186e9+",
+ "runs": [
+  {
+   "id": "4.35",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.06,
+   "wall": 1.52,
+   "speed": 200,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 9.6,
+    "1": 26,
+    "2": 74.8,
+    "3": 34.1,
+    "4": 74.5,
+    "5": 28.6,
+    "6": 45
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 77,
+   "hash": 3604467767,
+   "cps": [
+    [
+     2,
+     35.6
+    ],
+    [
+     3,
+     113
+    ],
+    [
+     4,
+     148.7
+    ],
+    [
+     5,
+     225.5
+    ],
+    [
+     6,
+     254.1
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "line": 21,
+    "jump": 9,
+    "beatdone": 7,
+    "wink": 5,
+    "lands": 1,
+    "coverlight": 1,
+    "checkpoint": 5,
+    "goal": 3,
+    "eyeat": 21,
+    "eyegone": 6,
+    "step": 8,
+    "spotted": 1,
+    "hint": 1,
+    "hiccup": 2,
+    "solved": 2,
+    "placed": 7,
+    "scene": 2,
+    "sceneEnd": 2,
+    "paneburst": 77,
+    "ridehit": 4,
+    "ridejump": 5,
+    "rideland": 6,
+    "rideduck": 3,
+    "rideask": 1,
+    "rideramp": 1,
+    "rideanswer": 1,
+    "downthehole": 1,
+    "clawtap": 11,
+    "clawmove": 6,
+    "clawstill": 5,
+    "clawout": 1,
+    "climbup": 2,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "4.35",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.1,
+   "wall": 1.2,
+   "speed": 205,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 7.3,
+    "1": 26,
+    "2": 49.4,
+    "3": 34.1,
+    "4": 64.4,
+    "5": 14.3,
+    "6": 45
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 65,
+   "hash": 1514675016,
+   "cps": [
+    [
+     2,
+     33.3
+    ],
+    [
+     3,
+     84.3
+    ],
+    [
+     4,
+     119.1
+    ],
+    [
+     5,
+     184.4
+    ],
+    [
+     6,
+     198.7
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "line": 21,
+    "jump": 10,
+    "beatdone": 7,
+    "wink": 5,
+    "lands": 1,
+    "coverlight": 1,
+    "checkpoint": 5,
+    "goal": 3,
+    "eyeat": 19,
+    "eyegone": 6,
+    "step": 8,
+    "hiccup": 2,
+    "spotted": 1,
+    "solved": 2,
+    "placed": 7,
+    "scene": 2,
+    "sceneEnd": 2,
+    "paneburst": 77,
+    "ridehit": 4,
+    "ridejump": 5,
+    "rideland": 6,
+    "rideduck": 3,
+    "rideask": 1,
+    "rideramp": 1,
+    "rideanswer": 1,
+    "downthehole": 1,
+    "clawtap": 5,
+    "clawmove": 3,
+    "clawstill": 2,
+    "clawout": 1,
+    "climbup": 3,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "4.35",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.72,
+   "wall": 1.09,
+   "speed": 205,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 6.7,
+    "1": 26,
+    "2": 35,
+    "3": 34.1,
+    "4": 57.7,
+    "5": 14,
+    "6": 45
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 58,
+   "hash": 2221955049,
+   "cps": [
+    [
+     2,
+     32.8
+    ],
+    [
+     3,
+     69.2
+    ],
+    [
+     4,
+     104
+    ],
+    [
+     5,
+     162.5
+    ],
+    [
+     6,
+     176.5
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "line": 21,
+    "jump": 7,
+    "beatdone": 7,
+    "wink": 5,
+    "lands": 1,
+    "coverlight": 1,
+    "checkpoint": 5,
+    "goal": 3,
+    "eyeat": 19,
+    "eyegone": 5,
+    "step": 8,
+    "hiccup": 2,
+    "solved": 2,
+    "placed": 7,
+    "scene": 2,
+    "sceneEnd": 2,
+    "paneburst": 77,
+    "ridehit": 4,
+    "ridejump": 5,
+    "rideland": 6,
+    "rideduck": 3,
+    "rideask": 1,
+    "rideramp": 1,
+    "rideanswer": 1,
+    "downthehole": 1,
+    "clawmove": 3,
+    "clawstill": 2,
+    "clawout": 1,
+    "climbup": 3,
+    "chapterEnd": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

@@ -1,0 +1,463 @@
+[
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "whole/easy",
+  "status": "pass",
+  "by": "bot",
+  "value": 243.4
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "whole/medium",
+  "status": "pass",
+  "by": "bot",
+  "value": 218.3
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "whole/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 207.6
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "whole/switching",
+  "status": "pass",
+  "by": "bot",
+  "value": 214.2
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "whole/hours",
+  "status": "fail",
+  "by": "bot",
+  "value": 218.3,
+  "note": "3.6 hours of model time; bots do not look around, and no person has played it"
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/crawl",
+  "status": "pass",
+  "by": "bot",
+  "value": 6
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/dash",
+  "status": "pass",
+  "by": "bot",
+  "value": 626
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/spark",
+  "status": "pass",
+  "by": "bot",
+  "value": 2198
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/frost",
+  "status": "pass",
+  "by": "bot",
+  "value": 994
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/slam",
+  "status": "pass",
+  "by": "bot",
+  "value": 810
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/lift",
+  "status": "pass",
+  "by": "bot",
+  "value": 60
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/icePath",
+  "status": "pass",
+  "by": "bot",
+  "value": 10
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/iceBlock",
+  "status": "pass",
+  "by": "bot",
+  "value": 174
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/littleSun",
+  "status": "pass",
+  "by": "bot",
+  "value": 5
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/windRun",
+  "status": "pass",
+  "by": "bot",
+  "value": 7
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/upYouGo",
+  "status": "pass",
+  "by": "bot",
+  "value": 161
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/stay",
+  "status": "pass",
+  "by": "bot",
+  "value": 6
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/comet",
+  "status": "pass",
+  "by": "bot",
+  "value": 114
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/gale",
+  "status": "pass",
+  "by": "bot",
+  "value": 15
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/cloud",
+  "status": "pass",
+  "by": "bot",
+  "value": 64
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/forge",
+  "status": "pass",
+  "by": "bot",
+  "value": 91
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/holdHands",
+  "status": "pass",
+  "by": "bot",
+  "value": 123
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/greatFlame",
+  "status": "pass",
+  "by": "bot",
+  "value": 12
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/skate",
+  "status": "pass",
+  "by": "bot",
+  "value": 86
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/greatFreeze",
+  "status": "pass",
+  "by": "bot",
+  "value": 10
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/mightyPush",
+  "status": "pass",
+  "by": "bot",
+  "value": 6
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "ability/allTogether",
+  "status": "pass",
+  "by": "bot",
+  "value": 120
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.crack",
+  "status": "pass",
+  "by": "bot",
+  "value": 89
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.mark",
+  "status": "pass",
+  "by": "bot",
+  "value": 356
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.reaction",
+  "status": "pass",
+  "by": "bot",
+  "value": 324
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.together",
+  "status": "pass",
+  "by": "bot",
+  "value": 297
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.caught",
+  "status": "pass",
+  "by": "bot",
+  "value": 100
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.coming",
+  "status": "pass",
+  "by": "bot",
+  "value": 11
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.thanks",
+  "status": "pass",
+  "by": "bot",
+  "value": 36
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.danger",
+  "status": "pass",
+  "by": "bot",
+  "value": 223
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.low",
+  "status": "pass",
+  "by": "bot",
+  "value": 74
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.perfect",
+  "status": "pass",
+  "by": "bot",
+  "value": 25
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.royal",
+  "status": "pass",
+  "by": "bot",
+  "value": 45
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.won",
+  "status": "pass",
+  "by": "bot",
+  "value": 53
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.follow",
+  "status": "pass",
+  "by": "bot",
+  "value": 1
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.stay",
+  "status": "pass",
+  "by": "bot",
+  "value": 5
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.found",
+  "status": "pass",
+  "by": "bot",
+  "value": 61
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.berry",
+  "status": "pass",
+  "by": "bot",
+  "value": 72
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.idle",
+  "status": "pass",
+  "by": "bot",
+  "value": 11
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.hint1",
+  "status": "pass",
+  "by": "bot",
+  "value": 52
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.fall",
+  "status": "pass",
+  "by": "bot",
+  "value": 74
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.speedy",
+  "status": "pass",
+  "by": "bot",
+  "value": 20
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.ember",
+  "status": "pass",
+  "by": "bot",
+  "value": 13
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.frosty",
+  "status": "pass",
+  "by": "bot",
+  "value": 12
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.samson",
+  "status": "pass",
+  "by": "bot",
+  "value": 10
+ },
+ {
+  "evidence": "evidence/bots/story.json",
+  "commit": "02186e9",
+  "at": "2026-12-25T02:19:25.711Z",
+  "row": "bark/b.hidden",
+  "status": "pass",
+  "by": "bot",
+  "value": 0,
+  "note": "nobody ever says it"
+ }
+]

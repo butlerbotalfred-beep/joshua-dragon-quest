@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T23:43:33.678Z",
- "commit": "ee6d6e6+",
+ "at": "2026-12-25T02:16:30.122Z",
+ "commit": "02186e9+",
  "runs": [
   {
    "id": "3.7",
@@ -8,9 +8,9 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 7.36,
-   "wall": 0.68,
-   "speed": 652,
+   "minutes": 7.37,
+   "wall": 5.29,
+   "speed": 84,
    "beats": 9,
    "of": 9,
    "times": {
@@ -37,7 +37,7 @@
    },
    "stats": {},
    "gap": 155,
-   "hash": 3254074261,
+   "hash": 77936721,
    "cps": [
     [
      3,
@@ -57,7 +57,7 @@
     ],
     [
      8,
-     376.9
+     377.5
     ]
    ],
    "ev": {
@@ -93,7 +93,7 @@
     "sings": 1,
     "learned": 1,
     "dragon": 2,
-    "jump": 8,
+    "jump": 7,
     "joined": 1,
     "painted": 1,
     "watch": 1,
@@ -113,8 +113,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.99,
-   "wall": 0.44,
-   "speed": 817,
+   "wall": 4.78,
+   "speed": 75,
    "beats": 9,
    "of": 9,
    "times": {
@@ -141,7 +141,7 @@
    },
    "stats": {},
    "gap": 93,
-   "hash": 3872672012,
+   "hash": 1471750370,
    "cps": [
     [
      3,
@@ -161,7 +161,7 @@
     ],
     [
      8,
-     294.6
+     294.5
     ]
    ],
    "ev": {
@@ -184,7 +184,7 @@
     "tunnelright": 3,
     "echo": 1,
     "climbup": 6,
-    "land": 4,
+    "land": 3,
     "solved": 3,
     "checkpoint": 5,
     "stirwarn": 3,
@@ -200,7 +200,7 @@
     "painted": 1,
     "watch": 1,
     "watched": 1,
-    "jump": 7,
+    "jump": 5,
     "handon": 1,
     "handdone": 1,
     "chapterEnd": 1
@@ -215,9 +215,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 5.64,
-   "wall": 0.65,
-   "speed": 519,
+   "minutes": 5.66,
+   "wall": 2.39,
+   "speed": 142,
    "beats": 9,
    "of": 9,
    "times": {
@@ -243,8 +243,8 @@
     "hurt": {}
    },
    "stats": {},
-   "gap": 89,
-   "hash": 4032919674,
+   "gap": 90,
+   "hash": 1100083843,
    "cps": [
     [
      3,
@@ -264,7 +264,7 @@
     ],
     [
      8,
-     273.7
+     274.6
     ]
    ],
    "ev": {
@@ -280,7 +280,7 @@
     "chime": 3,
     "tunnelhum": 9,
     "step": 9,
-    "caughtup": 4,
+    "caughtup": 5,
     "slip": 3,
     "tunnelright": 3,
     "echo": 1,

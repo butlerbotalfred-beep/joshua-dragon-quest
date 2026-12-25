@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T23:43:33.063Z",
- "commit": "ee6d6e6+",
+ "at": "2026-12-25T02:16:30.293Z",
+ "commit": "02186e9+",
  "runs": [
   {
    "id": "2.3",
@@ -8,36 +8,36 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 2.92,
-   "wall": 0.69,
-   "speed": 255,
+   "minutes": 2.91,
+   "wall": 3.11,
+   "speed": 56,
    "beats": 9,
    "of": 9,
    "times": {
     "0": 18.2,
     "1": 13.7,
     "2": 18,
-    "3": 25.8,
-    "4": 24.8,
+    "3": 29.8,
+    "4": 22,
     "5": 34,
-    "6": 13.1,
-    "7": 10.5,
+    "6": 12.4,
+    "7": 10,
     "8": 11.8
    },
    "count": {
     "foes": 0,
     "reactions": 0,
-    "together": 3,
+    "together": 1,
     "rescues": 0,
     "caught": 0,
-    "falls": 1,
+    "falls": 2,
     "restarts": 0,
     "hints": 0,
     "hurt": {}
    },
    "stats": {},
-   "gap": 44,
-   "hash": 2069180405,
+   "gap": 48,
+   "hash": 3007446885,
    "cps": [
     [
      2,
@@ -45,19 +45,19 @@
     ],
     [
      4,
-     75.8
+     79.8
     ],
     [
      5,
-     105.5
+     106.4
     ],
     [
      6,
-     139.5
+     140.4
     ],
     [
      7,
-     152.6
+     152.8
     ]
    ],
    "ev": {
@@ -67,13 +67,13 @@
     "found": 1,
     "beatdone": 9,
     "learned": 1,
-    "caughtup": 6,
-    "together": 3,
+    "caughtup": 4,
+    "together": 1,
     "step": 10,
     "lampnote": 4,
-    "fell": 1,
-    "jump": 5,
-    "land": 3,
+    "fell": 2,
+    "jump": 3,
+    "land": 2,
     "solved": 3,
     "checkpoint": 5,
     "village": 1,
@@ -88,7 +88,6 @@
     "shotend": 1,
     "use": 6,
     "eldermove": 2,
-    "bump": 1,
     "chime": 3,
     "chord": 1,
     "placed": 4,
@@ -97,7 +96,6 @@
     "letterturn": 4,
     "letterpick": 4,
     "sceneEnd": 1,
-    "melted": 1,
     "chapterEnd": 1
    },
    "errors": [],
@@ -110,19 +108,19 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 2.41,
-   "wall": 0.48,
-   "speed": 301,
+   "minutes": 2.45,
+   "wall": 1.86,
+   "speed": 79,
    "beats": 9,
    "of": 9,
    "times": {
     "0": 14.4,
     "1": 11.8,
     "2": 18,
-    "3": 15.5,
-    "4": 14.7,
+    "3": 18.1,
+    "4": 15.1,
     "5": 31.3,
-    "6": 16.5,
+    "6": 15.5,
     "7": 7.6,
     "8": 11.8
    },
@@ -132,14 +130,14 @@
     "together": 2,
     "rescues": 0,
     "caught": 0,
-    "falls": 0,
+    "falls": 1,
     "restarts": 0,
     "hints": 0,
     "hurt": {}
    },
    "stats": {},
-   "gap": 34,
-   "hash": 3435415142,
+   "gap": 36,
+   "hash": 658735207,
    "cps": [
     [
      2,
@@ -147,19 +145,19 @@
     ],
     [
      4,
-     59.7
+     62.3
     ],
     [
      5,
-     77.2
+     80.6
     ],
     [
      6,
-     108.5
+     111.9
     ],
     [
      7,
-     125
+     127.4
     ]
    ],
    "ev": {
@@ -172,13 +170,14 @@
     "together": 2,
     "step": 10,
     "lampnote": 8,
-    "caughtup": 8,
+    "caughtup": 10,
     "solved": 3,
     "checkpoint": 5,
     "village": 1,
     "watch": 2,
     "cometend": 1,
     "watched": 2,
+    "fell": 1,
     "jump": 7,
     "land": 1,
     "goal": 3,
@@ -211,26 +210,26 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 2.07,
-   "wall": 0.46,
-   "speed": 272,
+   "minutes": 2.1,
+   "wall": 2.16,
+   "speed": 58,
    "beats": 9,
    "of": 9,
    "times": {
     "0": 13.2,
     "1": 10.7,
     "2": 18,
-    "3": 11.8,
-    "4": 9.4,
+    "3": 14.6,
+    "4": 9.2,
     "5": 31.3,
-    "6": 8.3,
+    "6": 7.5,
     "7": 6.9,
     "8": 11.8
    },
    "count": {
     "foes": 0,
     "reactions": 0,
-    "together": 1,
+    "together": 2,
     "rescues": 0,
     "caught": 0,
     "falls": 1,
@@ -239,8 +238,8 @@
     "hurt": {}
    },
    "stats": {},
-   "gap": 31,
-   "hash": 1609378316,
+   "gap": 33,
+   "hash": 2637140109,
    "cps": [
     [
      2,
@@ -248,30 +247,30 @@
     ],
     [
      4,
-     53.7
+     56.6
     ],
     [
      5,
-     65.6
+     68.3
     ],
     [
      6,
-     96.9
+     99.6
     ],
     [
      7,
-     105.2
+     107.1
     ]
    ],
    "ev": {
     "beat": 9,
     "line": 18,
-    "part": 31,
+    "part": 33,
     "found": 1,
-    "caughtup": 9,
+    "caughtup": 11,
     "beatdone": 9,
     "learned": 1,
-    "together": 1,
+    "together": 2,
     "step": 10,
     "lampnote": 8,
     "solved": 3,
@@ -281,15 +280,15 @@
     "fell": 1,
     "cometend": 1,
     "watched": 2,
-    "jump": 12,
-    "land": 4,
+    "jump": 8,
+    "land": 3,
     "goal": 3,
-    "elders": 5,
+    "elders": 7,
     "swap": 1,
     "gift": 1,
     "shot": 1,
     "shotend": 1,
-    "use": 6,
+    "use": 7,
     "eldermove": 2,
     "chime": 3,
     "chord": 1,

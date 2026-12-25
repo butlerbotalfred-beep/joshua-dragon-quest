@@ -136,7 +136,7 @@ export class App {
   // a stone tells its story, a keepsake is put on if there is room for it
   found(e) {
     const g = this.game, id = g.def.id; if (e.k === 'stone') { const q = taleOf(id, e.id); if (q) { this.sound.duck(true); tell(this, q, () => { if (!this.menus.open) this.resume(); }); } return; }
-    const k = e.k === 'treasure' && KEEPSAKES.find((q) => q.id === e.id); if (!k) return; const n = slotsFor(this.me.done), free = (g.s.worn[k.hero] || []).length < n; if (free) g.refit(null, wear({ ...g.s.worn }, k.id, n)); this.hud.toast(`${keepPic(k.id)}<div><small>${free ? `${HERO[k.hero]} carries it now` : `For ${HERO[k.hero]}, by the lantern`}</small><b>${k.name}</b><small>${k.does}</small></div>`, 8);
+    const k = e.k === 'treasure' && KEEPSAKES.find((q) => q.id === e.id); if (!k) return; const n = slotsFor(this.me.done), free = (g.s.worn[k.hero] || []).length < n; if (free) g.refit(null, wear({ ...g.s.worn }, k.id, n)); if (this.sound.barks) this.sound.barks.soon('hidden', k.hero); this.hud.toast(`${keepPic(k.id)}<div><small>${free ? `${HERO[k.hero]} carries it now` : `For ${HERO[k.hero]}, by the lantern`}</small><b>${k.name}</b><small>${k.does}</small></div>`, 8);
   }
   journal() { this.menus.push(journal(this)); }
   async ended() {

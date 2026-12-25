@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T17:48:45.072Z",
- "commit": "39d7efa+",
+ "at": "2026-12-25T02:21:52.631Z",
+ "commit": "02186e9+",
  "runs": [
   {
    "id": "6.7",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.72,
-   "wall": 2.57,
-   "speed": 157,
+   "wall": 4.12,
+   "speed": 98,
    "beats": 6,
    "of": 6,
    "times": {
@@ -47,7 +47,7 @@
     }
    },
    "gap": 167,
-   "hash": 4277837765,
+   "hash": 1818446248,
    "cps": [
     [
      1,
@@ -88,6 +88,7 @@
     "hands": 938,
     "part": 4,
     "melts": 3,
+    "caughtup": 2,
     "thornmoves": 3,
     "thornout": 1,
     "swap": 1,
@@ -115,8 +116,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.59,
-   "wall": 2.42,
-   "speed": 163,
+   "wall": 4.18,
+   "speed": 94,
    "beats": 6,
    "of": 6,
    "times": {
@@ -153,7 +154,7 @@
     }
    },
    "gap": 167,
-   "hash": 1431358230,
+   "hash": 335780365,
    "cps": [
     [
      1,
@@ -220,8 +221,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.58,
-   "wall": 2.55,
-   "speed": 155,
+   "wall": 3.83,
+   "speed": 103,
    "beats": 6,
    "of": 6,
    "times": {
@@ -258,7 +259,7 @@
     }
    },
    "gap": 167,
-   "hash": 874771976,
+   "hash": 2002710244,
    "cps": [
     [
      1,

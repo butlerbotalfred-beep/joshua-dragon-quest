@@ -61,7 +61,7 @@ export default chapter('s5', (c) => {
 
   // ---- the pantry. The jug stands four times as high as Samson, and wax holds it to the shelf
   const RACK = { x: 5.1, z: 132, hx: 1.9, hz: 6 }, SACK = { x: 1.9, z: 126.4, yaw: PI / 2, fy: 0 }, CUP = { x: 4.5, z: 135.6, yaw: 0, fy: SHELF }, JUG = { x: 5.3, z: 130.4, yaw: 0, fy: SHELF }, LIP = { x: 3.2, z: 133.6 }, TRAY = { x: -3.6, z: 133.6 }; c.pantry = { RACK, SACK, CUP, JUG, LIP, TRAY };
-  c.box({ x: RACK.x, z: RACK.z, fy: SHELF - .4 }, RACK.hx, .4, RACK.hz, { see: false, surf: 'wood' }); c.part('up2', 'ledge', SACK, { tx: 4.4, ty: SHELF, tz: 127.4, text: 'Up you go' }); c.climb({ x: 2.9, z: 127.6, yaw: PI / 2 }, 0, SHELF, { r: 1.2, when: ['up2', 'roped'], see: 'onionrope' });
+  c.box({ x: RACK.x, z: RACK.z, fy: SHELF - .4 }, RACK.hx, .4, RACK.hz, { see: false, surf: 'wood' }); c.part('up2', 'ledge', SACK, { tx: 4.4, ty: SHELF, tz: 127.4, text: 'Up you go' }); c.climb({ x: 2.9, z: 127.6, yaw: PI / 2 }, 0, SHELF, { r: 1.2, free: 1, when: ['up2', 'roped'], see: 'onionrope' });
   c.part('cup', 'prop', CUP, { st: 'full', on: { full: { slam: 'over', dash: 'over', mightyPush: 'over', throw: 'over', strike: 'over' } }, r: 1.2, tall: 1.6, see: 'watercup', did: (g) => { setPart(g, 'spill', 'wet'); } });
   c.part('spill', 'pool', { ...LIP, yaw: 0, fy: SHELF }, { st: 'dry', r: 2.2, tall: 5, see: 'spill' }); c.ramp({ x: (LIP.x + TRAY.x + 1.2) / 2, z: LIP.z, yaw: PI / 2, fy: 0 }, 1.1, SHELF, (LIP.x - TRAY.x - 1.2) / 2, { when: ['spill', 'frozen'], see: false, surf: 'ice' });
   c.part('wax', 'prop', { ...JUG, fy: SHELF + .2 }, { st: 'hard', on: { hard: { spark: 'burning', littleSun: 'burning', comet: 'burning', greatFlame: 'burning' } }, after: { burning: [1.4, 'soft'] }, r: 1.5, tall: 2, see: 'jugwax' });
