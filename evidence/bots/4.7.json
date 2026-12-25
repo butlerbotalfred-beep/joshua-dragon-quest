@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:03:46.116Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T03:17:58.077Z",
+ "commit": "0b264e9+",
  "runs": [
   {
    "id": "4.7",
@@ -8,14 +8,14 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 7.85,
-   "wall": 0.69,
-   "speed": 679,
+   "minutes": 7.64,
+   "wall": 0.65,
+   "speed": 703,
    "beats": 8,
    "of": 8,
    "times": {
     "0": 19.2,
-    "1": 71.4,
+    "1": 59,
     "2": 25,
     "3": 47,
     "4": 85,
@@ -29,53 +29,53 @@
     "together": 0,
     "rescues": 0,
     "caught": 0,
-    "falls": 3,
+    "falls": 2,
     "restarts": 0,
     "hints": 1,
     "hurt": {}
    },
    "stats": {},
    "gap": 103,
-   "hash": 3671912238,
+   "hash": 4117499205,
    "cps": [
     [
      2,
-     91.1
+     78.6
     ],
     [
      3,
-     116.1
+     103.7
     ],
     [
      4,
-     163.1
+     150.7
     ],
     [
      5,
-     248.1
+     235.7
     ],
     [
      6,
-     280.4
+     268
     ],
     [
      7,
-     383.4
+     371
     ]
    ],
    "ev": {
     "beat": 8,
-    "jump": 7,
+    "jump": 8,
     "beatdone": 8,
     "swap": 1,
     "line": 29,
     "gift": 2,
     "part": 10,
-    "galewarn": 6,
+    "galewarn": 4,
     "step": 6,
-    "gale": 5,
-    "fell": 3,
-    "needs": 1,
+    "gale": 4,
+    "fell": 2,
+    "land": 1,
     "hint": 1,
     "solved": 2,
     "checkpoint": 6,
@@ -111,8 +111,8 @@
    "seed": 1,
    "done": true,
    "minutes": 7.26,
-   "wall": 0.59,
-   "speed": 737,
+   "wall": 0.67,
+   "speed": 649,
    "beats": 8,
    "of": 8,
    "times": {
@@ -212,14 +212,14 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 7.27,
-   "wall": 0.58,
-   "speed": 752,
+   "minutes": 7.41,
+   "wall": 0.63,
+   "speed": 707,
    "beats": 8,
    "of": 8,
    "times": {
     "0": 14,
-    "1": 71.5,
+    "1": 79.8,
     "2": 31,
     "3": 47,
     "4": 85,
@@ -233,38 +233,38 @@
     "together": 0,
     "rescues": 0,
     "caught": 0,
-    "falls": 3,
+    "falls": 5,
     "restarts": 0,
     "hints": 0,
     "hurt": {}
    },
    "stats": {},
-   "gap": 86,
-   "hash": 76169655,
+   "gap": 94,
+   "hash": 227611479,
    "cps": [
     [
      2,
-     85.9
+     94.2
     ],
     [
      3,
-     116.9
+     125.2
     ],
     [
      4,
-     163.9
+     172.2
     ],
     [
      5,
-     248.9
+     257.2
     ],
     [
      6,
-     271.3
+     279.7
     ],
     [
      7,
-     348.8
+     357.2
     ]
    ],
    "ev": {
@@ -274,12 +274,11 @@
     "beatdone": 8,
     "swap": 1,
     "line": 29,
-    "galewarn": 7,
-    "gale": 6,
-    "fell": 3,
-    "gift": 7,
-    "part": 19,
-    "needs": 1,
+    "galewarn": 9,
+    "gale": 8,
+    "fell": 5,
+    "gift": 13,
+    "part": 31,
     "step": 6,
     "solved": 2,
     "checkpoint": 6,

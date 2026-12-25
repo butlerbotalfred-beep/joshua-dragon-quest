@@ -8,7 +8,7 @@ import { hurtFoe } from '../sim/combat.js';
 import { wrap } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st, PI = Math.PI;
 export default chapter('5.2', (c) => {
-  c.look('crag-lamp'); c.skyline = false; c.world.fall = 12; c.world.voidY = -20; c.ground = 'cragfloor'; c.world.hide = () => true; c.cast = ['keeper', 'gargoyle'];
+  c.look('crag-lamp'); c.skyline = false; c.world.fall = 12; c.world.voidY = -20; c.world.foot = 1; c.ground = 'cragfloor'; c.world.hide = () => true; c.cast = ['keeper', 'gargoyle'];
   const M = { x: 0, z: 42, yaw: 0, fy: 0, y: 0 }, R = 13.4, HALF = 1.9, A0 = PI + .5, TOP = 18, PER = TOP / (2.5 * PI), A1 = A0 + 2.5 * PI, on = (a, r = R, y = 0) => ({ x: M.x + Math.sin(a) * r, z: M.z + Math.cos(a) * r, yaw: a, fy: y, y }), TOPM = { x: 0, z: 42, yaw: 0, fy: TOP, y: TOP };
   const pts = [[0, 0, 0, 3], [0, 12, 0, 3], [0, 23, 0, 3], [-2.4, 28.4, 0, 3]]; for (let a = A0; a <= A1 + .01; a += PI / 10) { const p = on(a); pts.push([p.x, p.z, (a - A0) * PER, HALF]); } { const p = on(A1 + .3, 9); pts.push([p.x, p.z, TOP, 3], [0, 42, TOP, 9], [0, 50, TOP, 4]); }
   c.route(pts, { kind: 'wall', rise: 9, from: 1, to: 3 }); c.shape((x, z) => { const e = Math.hypot(x - M.x, z - M.z); if (e < 16.6 || Math.abs(x) < 3.2 && z < 30) return 0; const k = Math.min(1, Math.min(e - 16.6, z < 27 ? Math.abs(x) - 3.2 : 99) / 1); return 30 * k; });

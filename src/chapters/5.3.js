@@ -5,7 +5,7 @@ import { onStair, gather, by, look, off, pressed, setPart, dist, yawTo } from '.
 import { wrap } from '../core/math.js';
 const S = (g, id) => g.s.parts[id].st, PI = Math.PI;
 export default chapter('5.3', (c) => {
-  c.look('crag-clock'); c.skyline = false; c.world.fall = 7; c.world.voidY = -20; c.ground = 'cragfloor'; c.world.hide = () => true; c.cast = ['guard'];
+  c.look('crag-clock'); c.skyline = false; c.world.fall = 7; c.world.voidY = -20; c.step((g) => { c.world.foot = g.s.beat.i > 0 ? 10.4 : 0; }); c.ground = 'cragfloor'; c.world.hide = () => true; c.cast = ['guard'];
   const L1 = 9.6, M = { x: 0, z: 128, yaw: 0, fy: L1, y: L1 }, R = 13.4, HALF = 1.9, A0 = PI + .5, A1 = A0 + PI * 1.8, TOP = L1 + 15, PER = 15 / (A1 - A0), on = (a, r = R, y = L1) => ({ x: M.x + Math.sin(a) * r, z: M.z + Math.cos(a) * r, yaw: a, fy: y, y }), STAGE = { ...M, fy: TOP, y: TOP };
   const pts = [[0, 0, 0, 4], [0, 14, 0, 7], [0, 26, 0, 7], [0, 31, 5, 3], [0, 38, L1, 6], [0, 48, L1, 6], [0, 56, L1, 6], [0, 64, L1, 6], [0, 75, L1, 6], [0, 85, L1, 3], [0, 95, L1, 5], [0, 109, L1, 3], [-2.4, 114.4, L1, 3]]; for (let a = A0; a <= A1 + .01; a += PI / 10) { const p = on(a); pts.push([p.x, p.z, L1 + (a - A0) * PER, HALF]); } { const p = on(A1 + .3, 9); pts.push([p.x, p.z, TOP, 3], [0, 128, TOP, 9], [0, 136, TOP, 4]); }
   const G2 = [50, 62], PEND = 56, G3 = [76, 94], PLATE = 103; c.route(pts, { kind: 'wall', rise: 9, from: 1, to: 3 });
