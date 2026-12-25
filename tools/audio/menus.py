@@ -2,6 +2,7 @@
 """Cut the menus' spoken words out of a few long recordings.
 
   python3 tools/audio/menus.py <recording> [<recording> ...]      in the order of docs/longform/data/spoken.json
+  python3 tools/audio/menus.py --last 9 <recording>               only the last nine lines, recorded later
 
 Every line ends in a pause. The cuts are the pauses for which the pieces come out as long as their words want them to be, so a
 pause inside a line is not taken for its end. Writes assets/audio/voice/menu-*.mp3 and their entries in lines.json."""
@@ -37,7 +38,7 @@ def cut(x, lines):
 
 def main():
     import subprocess
-    lines = json.load(open(ROOT + '/docs/longform/data/spoken.json'))['lines']; files = [f for f in sys.argv[1:] if f != '--list']; jobs = []; total = sum(len(l[2]) + 1 for l in lines); part = [[] for _ in files]; n = 0
+    a = sys.argv[1:]; last = int(a[a.index('--last') + 1]) if '--last' in a else 0; lines = json.load(open(ROOT + '/docs/longform/data/spoken.json'))['lines'][-last:]; files = [f for i, f in enumerate(a) if f not in ('--list', '--last') and (not i or a[i - 1] != '--last')]; jobs = []; total = sum(len(l[2]) + 1 for l in lines); part = [[] for _ in files]; n = 0
     for l in lines: part[min(len(files) - 1, int(n / total * len(files)))].append(l); n += len(l[2]) + 1
     for f, ls in zip(files, part):
         x = read(open(f, 'rb').read()); e, cuts, cost = cut(x, [l[2] for l in ls]); print(f, len(ls), 'lines, misfit', round(cost, 3))

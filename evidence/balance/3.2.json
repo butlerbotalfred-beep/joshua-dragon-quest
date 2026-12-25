@@ -1,81 +1,81 @@
 {
- "at": "2026-12-25T00:42:04.113Z",
- "commit": "2c47c22",
+ "at": "2026-12-25T04:00:25.048Z",
+ "commit": "e1a5681+",
  "id": "3.2",
- "runs": 6,
+ "runs": 8,
  "fights": {
   "3.2F1": {
    "easy": {
-    "t": 37.3,
-    "share": 43.2,
-    "combos": 33,
+    "t": 35.7,
+    "share": 43,
+    "combos": 32,
     "again": 0,
-    "masher": "3/3",
-    "single": "3/3"
+    "masher": "0/3",
+    "single": "0/3"
    },
    "medium": {
-    "t": 34.4,
-    "share": 32.2,
+    "t": 34,
+    "share": 32,
     "combos": 30,
     "again": 0,
-    "masher": "3/3",
-    "single": "3/3"
+    "masher": "0/3",
+    "single": "0/3"
    },
    "hard": {
-    "t": 80.4,
-    "share": 24.6,
-    "combos": 73,
-    "again": 0.33,
-    "masher": "1/3",
-    "single": "3/3"
+    "t": 57.2,
+    "share": 25.2,
+    "combos": 49,
+    "again": 0.13,
+    "masher": "0/3",
+    "single": "0/3"
    }
   },
   "3.2F2": {
    "easy": {
     "t": 41.3,
-    "share": 42.4,
-    "combos": 34,
+    "share": 42.6,
+    "combos": 35,
     "again": 0,
-    "masher": "3/3",
-    "single": "3/3"
+    "masher": "0/3",
+    "single": "0/3"
    },
    "medium": {
-    "t": 55.1,
-    "share": 35.1,
-    "combos": 38,
+    "t": 45.5,
+    "share": 33.1,
+    "combos": 32,
     "again": 0,
-    "masher": "2/3",
-    "single": "3/3"
+    "masher": "0/3",
+    "single": "0/3"
    },
    "hard": {
-    "t": 82.6,
-    "share": 26.2,
-    "combos": 85,
-    "again": 0.17,
-    "masher": "1/3",
-    "single": "2/3"
+    "t": 50.3,
+    "share": 26.5,
+    "combos": 39,
+    "again": 0.63,
+    "masher": "0/3",
+    "single": "0/3"
    }
   }
  },
  "acts": {},
  "chapter": {
   "easy": {
-   "finished": 6,
-   "minutes": 4.17,
+   "finished": 8,
+   "minutes": 4.28,
    "caught": 0,
    "again": 0
   },
   "medium": {
-   "finished": 6,
-   "minutes": 3.83,
-   "caught": 1,
+   "finished": 8,
+   "minutes": 3.73,
+   "caught": 0.88,
    "again": 0
   },
   "hard": {
-   "finished": 6,
-   "minutes": 4.96,
-   "caught": 8.5,
-   "again": 0.5
+   "finished": 8,
+   "minutes": 4.39,
+   "caught": 8,
+   "again": 0.75
   }
  }
 }

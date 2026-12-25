@@ -1,8 +1,8 @@
 [
  {
   "evidence": "evidence/balance/5.55.json",
-  "commit": "2c47c22",
-  "at": "2026-12-25T01:00:15.421Z",
+  "commit": "e1a5681",
+  "at": "2026-12-25T04:01:11.257Z",
   "row": "fight/5.55F1/easy",
   "status": "pass",
   "by": "bot",
@@ -10,26 +10,26 @@
  },
  {
   "evidence": "evidence/balance/5.55.json",
-  "commit": "2c47c22",
-  "at": "2026-12-25T01:00:15.421Z",
+  "commit": "e1a5681",
+  "at": "2026-12-25T04:01:11.257Z",
   "row": "fight/5.55F2/easy",
   "status": "pass",
   "by": "bot",
-  "value": 57.9
+  "value": 58.3
  },
  {
   "evidence": "evidence/balance/5.55.json",
-  "commit": "2c47c22",
-  "at": "2026-12-25T01:00:15.421Z",
+  "commit": "e1a5681",
+  "at": "2026-12-25T04:01:11.257Z",
   "row": "fight/5.55F3/easy",
   "status": "pass",
   "by": "bot",
-  "value": 67.6
+  "value": 67.9
  },
  {
   "evidence": "evidence/balance/5.55.json",
-  "commit": "2c47c22",
-  "at": "2026-12-25T01:00:15.421Z",
+  "commit": "e1a5681",
+  "at": "2026-12-25T04:01:11.257Z",
   "row": "fight/5.55F1/medium",
   "status": "pass",
   "by": "bot",
@@ -37,47 +37,47 @@
  },
  {
   "evidence": "evidence/balance/5.55.json",
-  "commit": "2c47c22",
-  "at": "2026-12-25T01:00:15.421Z",
+  "commit": "e1a5681",
+  "at": "2026-12-25T04:01:11.257Z",
   "row": "fight/5.55F2/medium",
   "status": "pass",
   "by": "bot",
-  "value": 49
+  "value": 37.6
  },
  {
   "evidence": "evidence/balance/5.55.json",
-  "commit": "2c47c22",
-  "at": "2026-12-25T01:00:15.421Z",
+  "commit": "e1a5681",
+  "at": "2026-12-25T04:01:11.257Z",
   "row": "fight/5.55F3/medium",
   "status": "pass",
   "by": "bot",
-  "value": 100.9
+  "value": 49.4
  },
  {
   "evidence": "evidence/balance/5.55.json",
-  "commit": "2c47c22",
-  "at": "2026-12-25T01:00:15.421Z",
+  "commit": "e1a5681",
+  "at": "2026-12-25T04:01:11.257Z",
   "row": "fight/5.55F1/hard",
   "status": "pass",
   "by": "bot",
-  "value": 67.7
+  "value": 72.8
  },
  {
   "evidence": "evidence/balance/5.55.json",
-  "commit": "2c47c22",
-  "at": "2026-12-25T01:00:15.421Z",
+  "commit": "e1a5681",
+  "at": "2026-12-25T04:01:11.257Z",
   "row": "fight/5.55F2/hard",
-  "status": "pass",
+  "status": "fail",
   "by": "bot",
-  "value": 46.8
+  "value": 38.2
  },
  {
   "evidence": "evidence/balance/5.55.json",
-  "commit": "2c47c22",
-  "at": "2026-12-25T01:00:15.421Z",
+  "commit": "e1a5681",
+  "at": "2026-12-25T04:01:11.257Z",
   "row": "fight/5.55F3/hard",
   "status": "pass",
   "by": "bot",
-  "value": 58.9
+  "value": 41
  }
 ]

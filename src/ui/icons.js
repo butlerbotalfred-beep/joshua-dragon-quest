@@ -25,3 +25,5 @@ export function button(input, act) {
   if (dev === 'keys') { if (act === 'move') return '<b class="btn k">W A S D</b>'; if (act === 'pick') return '<b class="btn k">1 – 4</b>'; if (act === 'look') return '<b class="btn k">Q R</b>'; const c = (input.bind('keys', act) || [])[0] || '?'; return `<b class="btn k">${KEY[c] || c.replace(/^(Key|Digit|Arrow)/, '')}</b>`; }
   const [t, c] = PADS[act] || ['?', '']; return `<b class="btn p ${c}">${t}</b>`;
 }
+// the line at the foot of a menu that leads back. Under a finger it is a button of its own, for there is nothing else to press
+export const backButton = (input, word = 'Back') => (input && input.last === 'touch' ? `<span class="bk byhand">‹ ${word}</span>` : `<span class="bk">${button(input, 'b')} ${word}</span>`);

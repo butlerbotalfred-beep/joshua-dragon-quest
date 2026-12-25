@@ -382,11 +382,11 @@
  },
  "trial": {
   "note": "The fifteen Guardian Trials are short and have a rule of their own, so their foes keep lighter numbers than the story.",
-  "medium": { "foeShell": 1.0, "damageTaken": 1.0, "attackGap": 1.6, "vigorBack": 8, "handTime": 0.8, "familyFinish": 1.5, "familyHurt": 0.55, "sameOld": 0 },
-  "hard": { "foeShell": 1.15, "damageTaken": 1.7, "attackGap": 1.0, "vigorBack": 0, "handTime": 1.2, "familyFinish": 1.5, "familyHurt": 0.55, "sameOld": 0 }
+  "medium": { "ring": 1, "foeShell": 1.0, "damageTaken": 1.0, "attackGap": 1.6, "vigorBack": 8, "handTime": 0.8, "familyFinish": 1.5, "familyHurt": 0.55, "sameOld": 0 },
+  "hard": { "ring": 1, "foeShell": 1.15, "damageTaken": 1.7, "attackGap": 1.0, "vigorBack": 0, "handTime": 1.2, "familyFinish": 1.5, "familyHurt": 0.55, "sameOld": 0 }
  },
  "difficulty": {
-  "easy": { "familyFinish": 1.0, "sameOld": 0, "stoneChip": 0.4, "familyHurt": 0.55,
+  "easy": { "ring": 1, "familyFinish": 1.0, "sameOld": 0, "stoneChip": 0.4, "familyHurt": 0.55,
    "damageTaken": 0.35,
    "foeShell": 1.15,
    "windUp": 1.45,
@@ -419,7 +419,7 @@
    "simpleControls": true,
    "foeCount": 1.35
   },
-  "medium": { "familyFinish": 3, "sameOld": 6, "stoneChip": 0, "familyHurt": 1.2,
+  "medium": { "ring": 0.8, "familyFinish": 3, "sameOld": 6, "stoneChip": 0, "familyHurt": 1.2,
    "damageTaken": 2.4,
    "foeShell": 1.55,
    "windUp": 1.0,
@@ -452,8 +452,8 @@
    "simpleControls": false,
    "foeCount": 1.7
   },
-  "hard": { "familyFinish": 4.5, "sameOld": 4, "stoneChip": 0, "familyHurt": 1.1,
-   "damageTaken": 2.2,
+  "hard": { "ring": 0.5, "familyFinish": 4.5, "sameOld": 4, "stoneChip": 0, "familyHurt": 1.1,
+   "damageTaken": 2.35,
    "foeShell": 1.78,
    "windUp": 0.76,
    "tokens": 3,

@@ -13,6 +13,7 @@
     "bots": "node tools/bots.mjs",
     "novice": "node tools/novice.mjs",
     "balance": "node tools/balance.mjs",
+    "soak": "node tools/soak.mjs",
     "browser": "node tools/browser.mjs",
     "audio:check": "node tools/audio.mjs",
     "film": "node tools/film.mjs",

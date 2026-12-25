@@ -15,7 +15,7 @@ export const empty = () => ({ mx: 0, my: 0, lx: 0, ly: 0, ...Object.fromEntries(
 
 export class Input {
   constructor({ win = globalThis.window, pads = () => (globalThis.navigator && navigator.getGamepads ? [...navigator.getGamepads()] : []), settings = {} } = {}) {
-    this.keys = new Set(); this.pads = pads; this.touchable = !!(globalThis.navigator && navigator.maxTouchPoints > 0); this.set = settings; this.last = 'keys'; this.touch = empty(); this.touching = false; this.mouse = { x: 0, y: 0 }; this.join = []; this.lost = ''; this.players = [{ dev: 'any' }]; this.was = []; this.rep = []; this.toggled = {}; this.fresh = {};
+    this.keys = new Set(); this.pads = pads; this.touchable = !!(globalThis.navigator && navigator.maxTouchPoints > 0); this.set = settings; this.last = 'keys'; this.touch = empty(); this.touching = false; this.mouse = { x: 0, y: 0 }; this.join = []; this.lost = ''; this.players = [{ dev: 'any' }]; this.was = []; this.rep = []; this.toggled = {}; this.fresh = {}; this.taps = [];
     if (win) this.listen(win);
   }
   listen(win) {
@@ -41,12 +41,16 @@ export class Input {
     const r = empty(), k = this.keys, on = (l) => l.some((c) => k.has(c)), D = this.set.hand === 'right' ? IJKL : DIR; r.mx = (on(D.right) ? 1 : 0) - (on(D.left) ? 1 : 0); r.my = (on(D.up) ? 1 : 0) - (on(D.down) ? 1 : 0); if (r.mx && r.my) { r.mx *= .7071; r.my *= .7071; }
     for (const a of ACTIONS) if (on(this.bind('keys', a))) r[a] = 1; if (on(this.bind('keys', 'all'))) r.rt = r.lt = 1; r.lx = this.mouse.x * .06; r.ly = this.mouse.y * .06; this.mouse.x = this.mouse.y = 0; if (!HANDS[this.set.hand]) { if (k.has('KeyR')) r.lx += 1; if (k.has('KeyQ')) r.lx -= 1; } r.enter = k.has('Enter') ? 1 : 0; return r;
   }
+  // a short touch on something: it counts as held for a moment, so that no frame, fast or slow, can miss it.
+  // It belongs to whoever plays on the screen, and a click of the mouse to the first player
+  tap(acts, mouse = false, secs = .1) { this.taps.push({ acts: [].concat(acts), t: secs, dev: mouse ? '' : 'touch' }); }
+  tapped(r, n, dt) { const seat = Math.max(0, this.players.findIndex((p) => p.dev === 'touch')); for (const q of this.taps) if (n === (q.dev ? seat : 0)) { for (const a of q.acts) r[a] = 1; q.t -= dt; } this.taps = this.taps.filter((q) => q.t > 0); }
   // once for each frame drawn; returns one entry for each player who has joined
   poll(dt) {
     const pads = this.pads().filter((p) => p && p.connected !== false), out = []; this.join = []; this.padCount = pads.length;
     const busy = (r) => r.mx || r.my || r.lx || r.ly || ACTIONS.some((a) => r[a]); const read = pads.map((p) => ({ i: p.index, r: this.readPad(p) })); const claimed = this.players.slice(1).map((p) => p.dev); for (const q of read) if (busy(q.r) && !claimed.includes('pad' + q.i)) this.last = 'pad';
     const add = (a, b) => { if (Math.hypot(b.mx, b.my) > Math.hypot(a.mx, a.my)) { a.mx = b.mx; a.my = b.my; } a.lx += b.lx; a.ly += b.ly; for (const k of ACTIONS) a[k] = a[k] || b[k]; a.enter = a.enter || b.enter; };
-    this.players.forEach((pl, n) => { const r = empty(); if (n === 0) { if (!claimed.includes('keys')) add(r, this.readKeys()); if (this.touching && !claimed.includes('touch')) { add(r, this.touch); this.touch.lx = this.touch.ly = 0; this.last = 'touch'; } const mine = read.filter((q) => !claimed.includes('pad' + q.i)); if (mine.length) { if (pl.pad === undefined || !mine.some((q) => q.i === pl.pad)) { const b = mine.find((q) => busy(q.r)); if (b) pl.pad = b.i; } const q = mine.find((q) => q.i === pl.pad); if (q) add(r, q.r); } } else if (pl.dev === 'keys') add(r, this.readKeys()); else if (pl.dev === 'touch') { add(r, this.touch); this.touch.lx = this.touch.ly = 0; } else { const q = read.find((q) => 'pad' + q.i === pl.dev); if (q) add(r, q.r); } out.push(this.finish(r, n, dt)); });
+    this.players.forEach((pl, n) => { const r = empty(); if (n === 0) { if (!claimed.includes('keys')) add(r, this.readKeys()); if (this.touching && !claimed.includes('touch')) { add(r, this.touch); this.touch.lx = this.touch.ly = 0; this.last = 'touch'; } const mine = read.filter((q) => !claimed.includes('pad' + q.i)); if (mine.length) { if (pl.pad === undefined || !mine.some((q) => q.i === pl.pad)) { const b = mine.find((q) => busy(q.r)); if (b) pl.pad = b.i; } const q = mine.find((q) => q.i === pl.pad); if (q) add(r, q.r); } } else if (pl.dev === 'keys') add(r, this.readKeys()); else if (pl.dev === 'touch') { add(r, this.touch); this.touch.lx = this.touch.ly = 0; } else { const q = read.find((q) => 'pad' + q.i === pl.dev); if (q) add(r, q.r); } this.tapped(r, n, dt); out.push(this.finish(r, n, dt)); });
     // somebody else presses A: they would like to play. X or Y: they would like to be the firefly
     for (const q of read) if ((q.r.a || q.r.x || q.r.y) && this.players[0].pad !== undefined && q.i !== this.players[0].pad && !claimed.includes('pad' + q.i)) this.join.push({ dev: 'pad' + q.i, as: q.r.a ? 'hero' : 'fly' });
     const gone = this.players.filter((p) => p.pad !== undefined && !read.some((q) => q.i === p.pad) || /^pad/.test(p.dev) && !read.some((q) => 'pad' + q.i === p.dev)); if (gone.length && this.last === 'pad') this.lost = 'pad'; else if (!gone.length) this.lost = ''; if (gone.length) for (const p of gone) if (p.dev === 'any') p.pad = undefined;

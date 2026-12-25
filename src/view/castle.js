@@ -208,5 +208,5 @@ export class Castle {
     if (d) { d.jaw = a.jaw; const h = this.hand; if (!(h && h.k === 'turn')) d.look = this.gaze || a.look; d.heat = this.heat || 0; d.lids = this.lids || 0; d.update(dt, this.move || {}); } for (const p of this.all) if (p.update) p.update(v.g, dt); if (o.tick) o.tick(this, dt, this.hand); for (const f of this.k.ticks) f(v.g, dt, v.cam3.position);
     v.light.mist(0, dt); const c = v.cam3.position, q = v.cam3.getWorldDirection(V); q.y = 0; q.normalize(); v.light.follow(o.places ? { x: c.x + q.x * 6, y: 0, z: c.z + q.z * 6 } : { x: c.x * .3, y: 0, z: c.z * .3 }, q, dt);
   }
-  dispose() { if (this.k) this.k.dispose(); }
+  dispose(later) { if (this.k) this.k.dispose(later); }
 }

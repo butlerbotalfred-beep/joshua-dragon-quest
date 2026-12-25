@@ -3,10 +3,12 @@ import * as THREE from 'three';
 import { patch, AIR } from './air.js';
 const L = new THREE.TextureLoader(), have = new Map();
 const url = (f) => new URL('../../assets/textures/' + f, import.meta.url).href;
-function get(f, srgb) { if (have.has(f)) return have.get(f); const t = L.load(url(f), () => { const w = waiting.get(f); if (w) w(); }, undefined, () => { console.error('missing picture ' + f); const w = waiting.get(f); if (w) w(); }); waits.push(new Promise((ok) => waiting.set(f, ok))); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; have.set(f, t); return t; }
+// pictures nobody has asked for since `fresh` are forgotten by `sweep`
+const asked = new Set(); export const fresh = () => asked.clear();
+export function sweep() { for (const [f, t] of have) if (!asked.has(f)) { t.dispose(); have.delete(f); } }
+function get(f, srgb) { asked.add(f); if (have.has(f)) return have.get(f); const t = L.load(url(f), () => { const w = waiting.get(f); if (w) w(); }, undefined, () => { console.error('missing picture ' + f); const w = waiting.get(f); if (w) w(); }); waits.push(new Promise((ok) => waiting.set(f, ok))); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; have.set(f, t); return t; }
 const waiting = new Map(), waits = []; export const texturesReady = () => Promise.all(waits);
 export const color = (n) => get(n + '_c.webp', true), bumps = (n) => get(n + '_n.webp', false), leafTex = (n) => get(n + '.webp', true);
-export function dropTextures() { for (const t of have.values()) t.dispose(); have.clear(); waits.length = 0; waiting.clear(); }
 const WORLD_V = `\nvarying vec3 vWN; varying vec3 vWP;`;
 const WORLD_N = `\n{ vec3 wn=objectNormal;\n#ifdef USE_BATCHING\nwn=mat3(batchingMatrix)*wn;\n#endif\n#ifdef USE_INSTANCING\nwn=mat3(instanceMatrix)*wn;\n#endif\nvWN=normalize(mat3(modelMatrix)*wn); }`;
 const WORLD_P = `\n{ vec4 wp=vec4(transformed,1.0);\n#ifdef USE_BATCHING\nwp=batchingMatrix*wp;\n#endif\n#ifdef USE_INSTANCING\nwp=instanceMatrix*wp;\n#endif\nvWP=(modelMatrix*wp).xyz; }`;

@@ -78,6 +78,8 @@ export class Light {
         c=mix(c,z,up); c=mix(c,vec3(dot(c,vec3(.3))),0.0); gl_FragColor=vec4(c,1.0); }` }));
     this.sky.frustumCulled = false; this.sky.renderOrder = -10; scene.add(this.sky);
   }
+  // the light of skies this chapter does not have
+  sweep(names) { for (const n in this.envs) if (n !== 'night' && !names.includes(n)) { const t = this.envs[n]; if (t.renderTarget) t.renderTarget.dispose(); else t.dispose(); delete this.envs[n]; } }
   async env(name) {
     if (this.envs[name]) return this.envs[name]; if (name === 'none') return null; const file = name === 'sky' ? 'park' : name;
     const [{ EXRLoader }, m] = await Promise.all([import('three/addons/loaders/EXRLoader.js'), import(`../../vendor/sky/${file}.exr.js`)]); const e = await new EXRLoader().loadAsync(m.default); e.mapping = THREE.EquirectangularReflectionMapping; const pm = new THREE.PMREMGenerator(this.renderer); const t = pm.fromEquirectangular(e).texture; pm.dispose(); e.dispose(); this.envs[name] = t; return t;

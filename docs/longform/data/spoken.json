@@ -253,5 +253,14 @@
 ["menu-a-cold-shoulder", "A cold shoulder", "A cold shoulder."],
 ["menu-a-blanket-for-everybody", "A blanket for everybody", "A blanket for everybody."],
 ["menu-like-a-wall", "Like a wall", "Like a wall."],
-["menu-like-an-avalanche", "Like an avalanche", "Like an avalanche."]
+["menu-like-an-avalanche", "Like an avalanche", "Like an avalanche."],
+["menu-empty", "Empty", "Empty."],
+["menu-stories", "Stories", "Stories."],
+["menu-what-the-keeper-taught", "What the Keeper taught", "What the Keeper taught."],
+["menu-keepsakes", "Keepsakes", "Keepsakes."],
+["menu-album", "Album", "Album."],
+["menu-somebody-else-joins", "Somebody else joins", "Somebody else joins."],
+["menu-still-middle-of-the-stick", "Still middle of the stick", "Still middle of the stick."],
+["menu-tell-me-before-a-dark-place", "Tell me before a dark place", "Tell me before a dark place."],
+["menu-never", "never", "Never."]
 ] }

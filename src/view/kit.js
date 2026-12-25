@@ -53,7 +53,7 @@ export class Kit {
     for (const id in this.parts) { const v = this.parts[id], s = g.s.parts[id]; if (!s) continue; const d = (v.p.x - cam.x) ** 2 + (v.p.z - cam.z) ** 2, near = d < 8100 || v.always; v.g.visible = near && !v.gone; if (!near) { if (v.st !== s.st) { v.st = s.st; if (v.set) v.set(s.st, true); } continue; } if (v.st !== s.st) { const first = v.st === ''; v.st = s.st; if (v.set) v.set(s.st, first); } if (v.tick) v.tick(s, dt, g); }
     for (const f of this.ticks) f(g, dt, cam); const L = this.level || {}; for (const n in this.batches) this.batches[n].thin(cam, L.small || 190, L.small < 190 ? 1.7 : 1); cull(this.plants, cam, L.far || 130, L.grass ?? 1); for (const m of this.groundG.children) { const s = m.geometry.boundingSphere; m.visible = Math.hypot(s.center.x - cam.x, s.center.z - cam.z) - s.radius < (L.far || 130) + 40; }
   }
-  dispose() { this.root.removeFromParent(); this.root.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh) { o.geometry.dispose(); if (o.dispose) o.dispose(); } }); for (const m of Object.values(this.mats)) m.dispose(); }
+  dispose(later = null) { this.root.removeFromParent(); this.root.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh) { o.geometry.dispose(); if (o.dispose) o.dispose(); } }); for (const m of Object.values(this.mats)) if (later) later.add(m); else m.dispose(); }
 }
 const BY = { stone: 'stone', wood: 'wood', earth: 'rock', metal: 'bronze', ice: 'ice', snow: 'snow', cloth: 'cloth', ash: 'basalt', leaves: 'wood' };
 // anything without a look of its own: a worn block of its material, or stairs when it slopes

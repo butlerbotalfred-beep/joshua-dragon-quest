@@ -1,5 +1,5 @@
 // The end: names going by, beside the photographs of this family's own adventure, and then two candles in a window.
-import { button } from './icons.js'; import { el } from './hud.js';
+import { button, backButton } from './icons.js'; import { el } from './hud.js';
 const NAMES = [
   ['', 'The Royal Dragon Rescue'], ['A story by', 'Michael and Vanessa', 'and their boys'],
   ['The family', 'Joshua, who is quick', 'Daniel, who is warm', 'Vanessa, who is winter', 'Michael, who does not move'],
@@ -20,7 +20,7 @@ export async function roll(app, done = () => {}) {
     if (m.back || m.pause) return end(); if (closing) { closing += dt; if (closing > LAST || closing > 3 && (m.ok || s.touched)) end(); return; }
     t += dt; y += dt * SPEED * (m.okHeld || s.held ? FAST : 1) * u(); moving.style.transform = `translateY(${-y}px)`; if (pics.length && Math.floor(t / EACH) !== n) { n = Math.floor(t / EACH); snap(pics[n % pics.length], n); } if (y > moving.scrollHeight) { closing = .01; s.e.classList.add('closing'); }
   } });
-  const u = () => parseFloat(getComputedStyle(s.e).getPropertyValue('--px')) || innerHeight / 56, moving = s.e.querySelector('.names > div'), snaps = s.e.querySelector('.snaps'); s.e.append(el('foot', `<span>${button(app.input, 'a')} Hold: faster</span><span>${button(app.input, 'b')} Enough</span>`));
+  const u = () => parseFloat(getComputedStyle(s.e).getPropertyValue('--px')) || innerHeight / 56, moving = s.e.querySelector('.names > div'), snaps = s.e.querySelector('.snaps'); s.e.append(el('foot', `<span>${button(app.input, 'a')} Hold: faster</span>${backButton(app.input, 'Enough')}`));
   s.e.addEventListener('pointerdown', () => { s.held = 1; s.touched = 1; }); s.e.addEventListener('pointerup', () => { s.held = 0; });
   const snap = (src, i) => { const old = [...snaps.children], e = el('snap', `<img alt="" src="${src}">`); e.style.setProperty('--r', ((i * 37) % 7 - 3) * .7 + 'deg'); snaps.append(e); requestAnimationFrame(() => e.classList.add('on')); for (const o of old) { o.classList.remove('on'); setTimeout(() => o.remove(), 1600); } };
   const end = () => { if (over) return; over = true; menus.pop(); done(); }; return s;
