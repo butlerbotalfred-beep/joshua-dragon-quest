@@ -90,6 +90,8 @@ Around the chapters: the map with side adventures and fifteen Guardian Trials, 4
 - In 5.7 the fight round the last egg could go round in circles on Hard: the walls took back more warmth than four people could give. In 2.5 and 5.7 the weavers mended without end; their thread wears thin now. In 2.5 the moving hedges stopped wherever they were and could stand in the way.
 - In 4.6 the game stopped when Joshua was still on the Yeti's back as the bell fell.
 - In 5.1 the family could be knocked into a ditch and stay there; in 5.2 and 6.5 a small child on Easy could not break a ledgeling that has turned to stone; in 4.1 the buried door opened too early; in 2.5 the moving hedges could close on somebody; in 2.6 companions stayed below while the leader was up on the coils.
+- Found by playing whole in the real page and from many starts (`npm run whole`, `npm run starts`): in 2.2 the picture was lost for good when Michael's grip slipped, nobody turned the crank when the leader hung in the basket, and somebody sent across the gorge never arrived; in 5.6 one could slide down the outside of the tower; in 1.2 the bundle needed against the Old Lady could fall two floors down and stay there; in 2.6 somebody caught below a ledge was never freed on Hard, the coils could be climbed too early, and with two players the second one stayed behind at a gap only Joshua can cross. A tap on "Done" while moving touch buttons also pressed the menu underneath. Everybody who stood still bowed every four seconds.
+- What a chapter needs and what has gone over an edge comes back to its place when nobody is on the floor where it lies.
 - The letter A in button hints was drawn too large and on a line of its own.
 
 ## Credits

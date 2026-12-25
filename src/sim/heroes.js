@@ -101,7 +101,8 @@ function endGrow(g, h) {
   const three = g.has('sunsplit') && k > .6, far = g.has('sunthrow') && k > .5; if (three) for (const a of [-2.1, 0, 2.1]) put(a, k * B.split); else put(0, k, far ? B.throwSun : 0); while (s.suns.length > (three ? 4 : 2)) s.suns.shift();
   if (!far) areaHit(g, { x, y: h.y, z }, G.radius * k * (three ? 1.25 : 1), G.damage * k, 'littleSun', h.id, 'burning'); touch(g, 'littleSun', { x, y: h.y, z }, 1.5 + 2 * k, h.id); g.ev('sun', { id: h.id, x, y: h.y + 1.1, z, k });
 }
-function use(g, h, u) { const t = onTable(u, g.s.parts[u.id].st); setPart(g, u.id, t.use, h.id); h.face = yawTo(h.x, h.z, u.x, u.z); g.ev('use', { id: h.id, part: u.id }); if (u.did) u.did(g, h.id, 'use'); }
+// two people who reach for the same thing at the same moment do it once, and do not undo each other's work
+function use(g, h, u) { const q = g.s.parts[u.id]; if (q.by && q.by !== h.id && g.s.t - (q.usedAt ?? -9) < .9 && g.isPlayer(q.by) && g.isPlayer(h.id)) return; q.usedAt = g.s.t; q.by = h.id; const t = onTable(u, q.st); setPart(g, u.id, t.use, h.id); h.face = yawTo(h.x, h.z, u.x, u.z); g.ev('use', { id: h.id, part: u.id }); if (u.did) u.did(g, h.id, 'use'); }
 export function free(g, c, h) { c.caught = 0; c.vigor = T.heroes[c.id].vigor * .6; c.invuln = 1.5; own.freed(g, c, h); g.ev('freed', { id: c.id, by: h.id }); if (g.isPlayer(h.id)) g.magic(T.royalMagic.rescue); g.s.count.rescues++; }
 
 function act(g, h, a, dt) {
