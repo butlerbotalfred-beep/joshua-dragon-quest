@@ -1,0 +1,47 @@
+[
+ {
+  "evidence": "evidence/soak.json",
+  "commit": "02b8601",
+  "at": "2026-12-25T08:10:24.989Z",
+  "row": "speed/leaks",
+  "status": "pass",
+  "by": "browser",
+  "value": "106 chapters opened one after another; memory of the page after the first and second round: 81 to 88 MB, 66 to 70 MB, 105 to 111 MB, 133 to 143 MB"
+ },
+ {
+  "evidence": "evidence/soak.json",
+  "commit": "02b8601",
+  "at": "2026-12-25T08:10:24.989Z",
+  "row": "speed/soak",
+  "status": "fail",
+  "by": "browser",
+  "value": "0.8 h of the game in one page, 8 chapters (0 to 1.7), memory at first up to 86 MB, at the end up to 94 MB; whether the sound stays in time was not measured: stopped at <small>The Keeper has something for Joshua</small>Which of these two?"
+ },
+ {
+  "evidence": "evidence/soak.json",
+  "commit": "02b8601",
+  "at": "2026-12-25T08:10:24.989Z",
+  "row": "speed/first",
+  "status": "pass",
+  "by": "browser",
+  "value": "to the title 2.2 MB in 192 files, to the first step in the prologue 29.7 MB in 636 files; most: assets/models 11.1, assets/audio 10.1, assets/textures 5.9, src/view 0.8, vendor/three 0.5, assets/ui 0.4"
+ },
+ {
+  "evidence": "evidence/soak.json",
+  "commit": "02b8601",
+  "at": "2026-12-25T08:10:24.989Z",
+  "row": "speed/stalls",
+  "status": "pass",
+  "by": "browser",
+  "value": "made or fetched during 72 s from the first fight on, looked at every 3 s: 3.6: 0 programs, 0 files; 2.7: 0 programs, 0 files; 1.2: 0 programs, 0 files; 4.6: 0 programs, 0 files; 6.5: 0 programs, 0 files; 5.7: 0 programs, 0 files. How long a pause lasts can only be measured on a real machine"
+ },
+ {
+  "evidence": "evidence/soak.json",
+  "commit": "02b8601",
+  "at": "2026-12-25T08:10:24.989Z",
+  "row": "speed/offline",
+  "status": "pass",
+  "by": "browser",
+  "value": "plays on for a minute: true; at the next chapter it says \"The game cannot be reached\"; with the network back, \"Try again\" opens it: true"
+ }
+]

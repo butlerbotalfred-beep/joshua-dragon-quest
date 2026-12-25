@@ -1,7 +1,13 @@
 {
- "at": "2026-12-25T06:46:19.419Z",
- "commit": "0072108+",
+ "at": "2026-12-25T08:05:56.501Z",
+ "commit": "02b8601",
  "rows": [
+  {
+   "row": "controls/touch/every-action",
+   "status": "pass",
+   "by": "browser",
+   "value": ""
+  },
   {
    "row": "controls/controller/every-action",
    "status": "pass",
@@ -15,52 +21,46 @@
    "value": ""
   },
   {
-   "row": "controls/touch/every-action",
-   "status": "pass",
-   "by": "browser",
-   "value": ""
-  },
-  {
    "row": "controls/controller/unplugged-and",
    "status": "pass",
    "by": "browser",
-   "value": "in a fight: true, {\"t\":\"The controller is asleep\",\"time\":2.7500055,\"keys\":0}, goes on true, strikes true"
+   "value": "in a fight: true, {\"t\":\"The controller is asleep\",\"time\":3.5333403999999997,\"keys\":0}, goes on true, strikes true"
   },
   {
    "row": "controls/keyboard/unplugged-and",
    "status": "pass",
    "by": "browser",
-   "value": "in a fight: true, {\"t\":\"\",\"time\":3.3833401,\"keys\":0}, goes on true, strikes true"
+   "value": "in a fight: true, {\"t\":\"\",\"time\":3.9333412,\"keys\":0}, goes on true, strikes true"
+  },
+  {
+   "row": "controls/touch/changed-buttons",
+   "status": "pass",
+   "by": "browser",
+   "value": "strike dragged by 270 and 210 points: there true, at the old place false, kept true"
   },
   {
    "row": "controls/controller/changed-buttons",
    "status": "pass",
    "by": "browser",
-   "value": "{\"x\":[10]}, new true, old false"
+   "value": "null, new true, old false"
   },
   {
    "row": "controls/keyboard/changed-buttons",
-   "status": "pass",
+   "status": "fail",
    "by": "browser",
-   "value": "{\"x\":[\"KeyB\"]}, new true, old false"
-  },
-  {
-   "row": "controls/touch/changed-buttons",
-   "status": "open",
-   "by": "browser",
-   "value": "the buttons on the screen cannot be moved yet"
-  },
-  {
-   "row": "controls/controller/every-menu",
-   "status": "pass",
-   "by": "browser",
-   "value": "21 screens, 238 lines"
+   "value": "null, new false, old true"
   },
   {
    "row": "controls/touch/every-menu",
-   "status": "pass",
+   "status": "fail",
    "by": "browser",
-   "value": "21 screens, 238 lines"
+   "value": "18 screens, 234 lines: Settings > Put everything back as it was: not under the finger | Settings > Camera shake100%: not under the finger | Settings > BlurOn: not under the finger | Settings > Film grainOn: not under the finger | Settings > Being chasedSeen from the front: not under the finger | Settings > Leaning cameraOn: not under the finger | Settings > A steady pointOff: not under the finger | Settings > Calmer backgroundOff: not under the finger | Settings > Gentler shadowsOff: not under the finger | Settings > Round spidersOff: not under the finger | Settings > Controls: not under the finger | Settings > Voices: not under the finger | Settings > Music: not under the finger | Settings > The world: not under the finger"
+  },
+  {
+   "row": "controls/controller/every-menu",
+   "status": "fail",
+   "by": "browser",
+   "value": "17 screens, 201 lines: Settings > Size of words and signs100%: nothing changed | Settings > CaptionsOn: nothing changed | Settings > Always show the goalOff: nothing changed"
   },
   {
    "row": "controls/keyboard/every-menu",
@@ -72,19 +72,19 @@
    "row": "controls/controller/simple-controls",
    "status": "fail",
    "by": "browser",
-   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 120 m, lantern 4; buttons used {\"y\":1184,\"b\":30,\"a\":57}"
+   "value": "page.waitForFunction: Target page, context or browser has been closed"
   },
   {
    "row": "controls/keyboard/simple-controls",
    "status": "fail",
    "by": "browser",
-   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 124 m, lantern 4; buttons used {\"y\":1080,\"b\":24,\"a\":19}"
+   "value": "page.waitForFunction: Target page, context or browser has been closed"
   },
   {
    "row": "controls/touch/simple-controls",
    "status": "fail",
    "by": "browser",
-   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 100 m, lantern 4; buttons used {\"y\":1180,\"b\":30,\"a\":19}"
+   "value": "page.waitForFunction: Target page, context or browser has been closed"
   }
  ]
 }
