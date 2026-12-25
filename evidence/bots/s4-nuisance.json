@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T11:40:22.021Z",
- "commit": "f851b83",
+ "at": "2026-12-25T13:51:24.381Z",
+ "commit": "c1e2db9",
  "runs": [
   {
    "id": "s4",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 15.31,
-   "wall": 1.88,
-   "speed": 489,
+   "wall": 1.99,
+   "speed": 462,
    "beats": 6,
    "of": 6,
    "times": {
@@ -88,8 +88,8 @@
    "seed": 2,
    "done": true,
    "minutes": 15.31,
-   "wall": 2.16,
-   "speed": 425,
+   "wall": 2.33,
+   "speed": 394,
    "beats": 6,
    "of": 6,
    "times": {
@@ -168,8 +168,8 @@
    "seed": 3,
    "done": true,
    "minutes": 15.29,
-   "wall": 2.04,
-   "speed": 449,
+   "wall": 2.15,
+   "speed": 427,
    "beats": 6,
    "of": 6,
    "times": {
@@ -248,8 +248,8 @@
    "seed": 4,
    "done": true,
    "minutes": 15.32,
-   "wall": 1.92,
-   "speed": 479,
+   "wall": 2.09,
+   "speed": 440,
    "beats": 6,
    "of": 6,
    "times": {

@@ -1,8 +1,8 @@
 [
  {
   "evidence": "evidence/bots/s2-two.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:36:00.989Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:46:56.772Z",
   "row": "two/s2",
   "status": "pass",
   "by": "bot",

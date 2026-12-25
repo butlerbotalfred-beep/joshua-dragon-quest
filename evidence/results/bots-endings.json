@@ -1,88 +1,88 @@
 [
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "ending/main",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "ending/lanterns",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "ending/tale",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "ending/home",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "ending/all",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "ending/none-but-friends",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "ending/after",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "name/Stormheart",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "name/Candle",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "name/Vesper",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/endings.json",
-  "commit": "f851b83",
-  "at": "2026-12-25T11:42:22.474Z",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:53:26.227Z",
   "row": "name/Marigold",
   "status": "pass",
   "by": "bot"

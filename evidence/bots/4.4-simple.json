@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T11:40:11.391Z",
- "commit": "f851b83",
+ "at": "2026-12-25T13:51:05.250Z",
+ "commit": "c1e2db9",
  "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
  "runs": [
   {
@@ -10,8 +10,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.18,
-   "wall": 1.2,
-   "speed": 159,
+   "wall": 1.52,
+   "speed": 125,
    "beats": 7,
    "of": 7,
    "times": {

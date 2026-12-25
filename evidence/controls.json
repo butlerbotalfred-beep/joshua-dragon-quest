@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T13:21:14.186Z",
- "commit": "818bc48",
+ "at": "2026-12-25T14:32:49.494Z",
+ "commit": "c1e2db9",
  "rows": [
   {
    "row": "controls/controller/every-action",
@@ -24,13 +24,13 @@
    "row": "controls/controller/unplugged-and",
    "status": "pass",
    "by": "browser",
-   "value": "in a fight: true, {\"t\":\"The controller is asleep\",\"time\":2.8166723,\"keys\":0}, goes on true, strikes true"
+   "value": "in a fight: true, {\"t\":\"The controller is asleep\",\"time\":2.8500057,\"keys\":0}, goes on true, strikes true"
   },
   {
    "row": "controls/keyboard/unplugged-and",
    "status": "pass",
    "by": "browser",
-   "value": "in a fight: true, {\"t\":\"\",\"time\":3.6000072,\"keys\":0}, goes on true, strikes true"
+   "value": "in a fight: true, {\"t\":\"\",\"time\":3.2666732,\"keys\":0}, goes on true, strikes true"
   },
   {
    "row": "controls/controller/changed-buttons",
@@ -72,19 +72,19 @@
    "row": "controls/controller/simple-controls",
    "status": "pass",
    "by": "browser",
-   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 156 m, lantern 6; buttons used {\"x\":2624,\"a\":95}"
+   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 149 m, lantern 6; buttons used {\"x\":2900,\"a\":38}"
   },
   {
    "row": "controls/keyboard/simple-controls",
    "status": "pass",
    "by": "browser",
-   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 155 m, lantern 6; buttons used {\"x\":2771,\"a\":38}"
+   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 153 m, lantern 6; buttons used {\"x\":3226,\"a\":19}"
   },
   {
    "row": "controls/touch/simple-controls",
    "status": "pass",
    "by": "browser",
-   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 169 m, lantern 6; buttons used {\"x\":2176}"
+   "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 150 m, lantern 6; buttons used {\"x\":2722,\"a\":51}"
   }
  ]
 }

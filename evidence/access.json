@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T13:32:17.687Z",
- "commit": "818bc48+",
+ "at": "2026-12-25T14:43:21.854Z",
+ "commit": "c1e2db9",
  "rows": [
   {
    "row": "access/captions",
@@ -15,34 +15,34 @@
    "value": "24 screens at 150%"
   },
   {
-   "row": "access/silent",
-   "status": "fail",
-   "by": "browser",
-   "value": "page.waitForFunction: Target page, context or browser has been closed"
-  },
-  {
    "row": "access/slow",
-   "status": "fail",
+   "status": "pass",
    "by": "browser",
-   "value": "page.waitForFunction: Target page, context or browser has been closed"
-  },
-  {
-   "row": "access/flashes",
-   "status": "fail",
-   "by": "browser",
-   "value": "page.waitForFunction: Target page, context or browser has been closed"
+   "value": "at 70% a second lasts 0.70 s of the game"
   },
   {
    "row": "access/shake",
    "status": "pass",
    "by": "browser",
-   "value": "on a ride: {\"grain\":0,\"blur\":false,\"roll\":0,\"moved\":1.1102230246251565e-16}; with shake on the same blow moves the camera 0.06 m"
+   "value": "on a ride: {\"grain\":0,\"blur\":false,\"roll\":0,\"moved\":1.1102230246251565e-16}; with shake on the same blow moves the camera 0.17 m"
+  },
+  {
+   "row": "access/silent",
+   "status": "pass",
+   "by": "browser",
+   "value": "seven chapters, 90 s each: 43 lines spoken, 43 of them written (the tales have their own page of words), 19 sounds written"
   },
   {
    "row": "access/spiders",
    "status": "open",
    "by": "browser",
    "value": "to be looked at: tickler / tickler"
+  },
+  {
+   "row": "access/flashes",
+   "status": "pass",
+   "by": "browser",
+   "value": "most flashes in one second, 12 s of the wildest part each, 12 pictures a second: 5.55 2, 2.7 1, 4.35 0, 6.6 0.5"
   },
   {
    "row": "access/pass",
@@ -57,22 +57,22 @@
    "value": "page.waitForFunction: Timeout 90000ms exceeded."
   },
   {
+   "row": "access/gentle",
+   "status": "fail",
+   "by": "browser",
+   "value": "page.waitForFunction: Timeout 90000ms exceeded."
+  },
+  {
    "row": "access/spoken",
    "status": "fail",
    "by": "browser",
    "value": "122 of 132 titles, lines and notes have a voice; silent: Everything up to the last lantern is kept. | Menus read aloud | Today: less than a minute. In all: less than a minute. A sit | The dragon's visit in Frostpeak and the dark in the Caverns  | Before two chapters the game says to a grown-up what is comi | One to four, on one screen. Another controller presses A, or | Everything stays on this machine. Nothing is sent anywhere. | The voices of the four heroes are stand-ins until the family | Joshua and The Royal Dragon Rescue | 5.1. The Broken Road; 2 goals"
   },
   {
-   "row": "access/gentle",
-   "status": "fail",
-   "by": "browser",
-   "value": "4.35 192 s, gentler 181 s; 3.7 brightness 44 to 20; 4.35 brightness 49 to 66; before it: \"A word to the grown-ups first\""
-  },
-  {
    "row": "access/onehand",
    "status": "pass",
    "by": "browser",
-   "value": "left: 152 m into 1.2 on Medium, 100 s from its first fight on, lantern 6, used y x lb a b; right: 153 m into 1.2 on Medium, 100 s from its first fight on, lantern 6, used y x lb b a"
+   "value": "left: 152 m into 1.2 on Medium, 100 s from its first fight on, lantern 6, used y x b a lb; right: 155 m into 1.2 on Medium, 100 s from its first fight on, lantern 6, used y b x a lb"
   }
  ]
 }
