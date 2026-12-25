@@ -40,13 +40,15 @@ export function setPart(g, id, st, by = '') { const p = g.s.parts[id]; if (!p ||
 // things that stay found, and the state they are in when one comes back
 export const FOUND = { berry: 'taken', stone: 'open', treasure: 'taken', friend: 'found' };
 // something touched the world: kind is a gift, 'strike', 'use', 'reach'... Returns the parts that answered.
-export function touch(g, kind, at, radius, by) {
+// volley: several sparks thrown at once count as one, or a bell that wants one step would always get three
+export function touch(g, kind, at, radius, by, volley = 0) {
   let hits = 0; const parts = g.s.parts;
   for (const def of g.near.parts) { const p = parts[def.id]; if (!p || def.off && def.off(g)) continue; const t = onTable(def, p.st); if (!t) continue; const to = t[kind] || (t.any && kind !== 'use' && kind !== 'reach' ? t.any : null); if (!to) continue;
     const r = (def.r ?? KINDS[def.k].r) + radius, dy = def.y + (p.oy || 0) - at.y; if ((def.x + p.ox - at.x) ** 2 + (def.z + p.oz - at.z) ** 2 > r * r || Math.abs(dy) > (def.tall || 4)) continue;
+    if (volley && p.volley === volley) { hits++; continue; }
     if (def.who && !def.who.includes(by)) { g.ev('notyou', { id: def.id, by }); continue; }
     if (KINDS[def.k].two && p.st === 'loose' && p.by2 === by) continue; if (KINDS[def.k].knot && kind !== 'spanned') p.by2 = by;
-    setPart(g, def.id, to, by); hits++; if (def.did) def.did(g, by, kind); }
+    setPart(g, def.id, to, by); if (volley) p.volley = volley; hits++; if (def.did) def.did(g, by, kind); }
   return hits;
 }
 export function stepParts(g, dt) {

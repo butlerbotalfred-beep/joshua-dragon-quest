@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T07:32:34.062Z",
- "commit": "413dbff+",
+ "at": "2026-12-25T12:54:04.011Z",
+ "commit": "818bc48",
  "chapters": {
   "0": {
    "id": "0",
@@ -56,6 +56,12 @@
    "failed": [],
    "note": ""
   },
+  "2.2": {
+   "id": "2.2",
+   "ok": true,
+   "failed": [],
+   "note": ""
+  },
   "2.3": {
    "id": "2.3",
    "ok": true,
@@ -68,14 +74,11 @@
    "failed": [],
    "note": ""
   },
-  "2.2": {
-   "id": "2.2",
+  "2.5": {
+   "id": "2.5",
    "ok": true,
    "failed": [],
-   "note": "",
-   "first": [
-    "finished  page.waitForFunction: Timeout 60000ms exceeded. {\"menu\":\"<small>Joshua and</small>The Royal<br>Dr\",\"playing\":false}"
-   ]
+   "note": ""
   },
   "2.6": {
    "id": "2.6",
@@ -83,20 +86,14 @@
    "failed": [],
    "note": ""
   },
-  "2.5": {
-   "id": "2.5",
+  "2.7": {
+   "id": "2.7",
    "ok": true,
    "failed": [],
    "note": ""
   },
   "3.2": {
    "id": "3.2",
-   "ok": true,
-   "failed": [],
-   "note": ""
-  },
-  "2.7": {
-   "id": "2.7",
    "ok": true,
    "failed": [],
    "note": ""
@@ -137,6 +134,12 @@
    "failed": [],
    "note": ""
   },
+  "3.7": {
+   "id": "3.7",
+   "ok": true,
+   "failed": [],
+   "note": ""
+  },
   "4.2": {
    "id": "4.2",
    "ok": true,
@@ -149,16 +152,11 @@
    "failed": [],
    "note": ""
   },
-  "3.7": {
-   "id": "3.7",
-   "ok": false,
-   "failed": [
-    "finished  page.waitForFunction: Timeout 120000ms exceeded. {\"menu\":\"A word to the grown-ups first\",\"playing\":false}"
-   ],
-   "note": "",
-   "first": [
-    "finished  page.waitForFunction: Timeout 120000ms exceeded. {\"menu\":\"A word to the grown-ups first\",\"playing\":false}"
-   ]
+  "4.35": {
+   "id": "4.35",
+   "ok": true,
+   "failed": [],
+   "note": ""
   },
   "4.4": {
    "id": "4.4",
@@ -178,19 +176,14 @@
    "failed": [],
    "note": ""
   },
-  "4.35": {
-   "id": "4.35",
-   "ok": false,
-   "failed": [
-    "finished  page.waitForFunction: Timeout 120000ms exceeded. {\"menu\":\"A word to the grown-ups first\",\"playing\":false}"
-   ],
-   "note": "",
-   "first": [
-    "finished  page.waitForFunction: Timeout 120000ms exceeded. {\"menu\":\"A word to the grown-ups first\",\"playing\":false}"
-   ]
-  },
   "4.7": {
    "id": "4.7",
+   "ok": true,
+   "failed": [],
+   "note": ""
+  },
+  "5.2": {
+   "id": "5.2",
    "ok": true,
    "failed": [],
    "note": ""
@@ -207,20 +200,14 @@
    "failed": [],
    "note": ""
   },
-  "5.2": {
-   "id": "5.2",
+  "5.35": {
+   "id": "5.35",
    "ok": true,
    "failed": [],
    "note": ""
   },
   "5.4": {
    "id": "5.4",
-   "ok": true,
-   "failed": [],
-   "note": ""
-  },
-  "5.35": {
-   "id": "5.35",
    "ok": true,
    "failed": [],
    "note": ""
@@ -291,36 +278,20 @@
    "failed": [],
    "note": ""
   },
+  "7.1": {
+   "id": "7.1",
+   "ok": true,
+   "failed": [],
+   "note": ""
+  },
   "6.8": {
    "id": "6.8",
    "ok": true,
    "failed": [],
    "note": ""
   },
-  "7.1": {
-   "id": "7.1",
-   "ok": false,
-   "failed": [
-    "the keys move a hero  0.0 m"
-   ],
-   "note": "",
-   "first": [
-    "the keys move a hero  0.0 m"
-   ]
-  },
   "s1": {
    "id": "s1",
-   "ok": false,
-   "failed": [
-    "no errors in the browser  Failed to set the 'value' property on 'AudioParam': The provided float value is non-finite.     at Score.note (http://127.0.0.1:39031/src/audio/score.js:16:217)"
-   ],
-   "note": "",
-   "first": [
-    "no errors in the browser  Failed to set the 'value' property on 'AudioParam': The provided float value is non-finite.     at Score.note (http://127.0.0.1:40897/src/audio/score.js:16:217)"
-   ]
-  },
-  "s2": {
-   "id": "s2",
    "ok": true,
    "failed": [],
    "note": ""
@@ -333,6 +304,12 @@
   },
   "s4": {
    "id": "s4",
+   "ok": true,
+   "failed": [],
+   "note": ""
+  },
+  "s2": {
+   "id": "s2",
    "ok": true,
    "failed": [],
    "note": ""

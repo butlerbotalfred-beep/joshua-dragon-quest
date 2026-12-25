@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:31:44.166Z",
- "commit": "0083bb3",
+ "at": "2026-12-25T11:43:30.365Z",
+ "commit": "f851b83",
  "limit": 900,
  "rides": [
   {
@@ -50,29 +50,6 @@
    }
   },
   {
-   "id": "3.2#4",
-   "nobody": {
-    "ok": true,
-    "secs": 58,
-    "caught": 0
-   },
-   "child": {
-    "ok": true,
-    "secs": 58,
-    "caught": 0
-   },
-   "family": {
-    "ok": true,
-    "secs": 50,
-    "caught": 0
-   },
-   "teen": {
-    "ok": true,
-    "secs": 45,
-    "caught": 0
-   }
-  },
-  {
    "id": "1.6#1",
    "nobody": {
     "ok": true,
@@ -115,6 +92,29 @@
    "teen": {
     "ok": true,
     "secs": 42,
+    "caught": 0
+   }
+  },
+  {
+   "id": "3.2#4",
+   "nobody": {
+    "ok": true,
+    "secs": 58,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 58,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 50,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 45,
     "caught": 0
    }
   },
@@ -280,29 +280,6 @@
    }
   },
   {
-   "id": "5.55#2",
-   "nobody": {
-    "ok": true,
-    "secs": 85,
-    "caught": 0
-   },
-   "child": {
-    "ok": true,
-    "secs": 84,
-    "caught": 0
-   },
-   "family": {
-    "ok": true,
-    "secs": 72,
-    "caught": 0
-   },
-   "teen": {
-    "ok": true,
-    "secs": 65,
-    "caught": 0
-   }
-  },
-  {
    "id": "6.5#3",
    "nobody": {
     "ok": true,
@@ -322,6 +299,29 @@
    "teen": {
     "ok": true,
     "secs": 30,
+    "caught": 0
+   }
+  },
+  {
+   "id": "5.55#2",
+   "nobody": {
+    "ok": true,
+    "secs": 85,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 84,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 72,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 65,
     "caught": 0
    }
   },

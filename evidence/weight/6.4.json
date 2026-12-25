@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:44:19.504Z",
- "commit": "8a061be",
+ "at": "2026-12-25T12:56:38.802Z",
+ "commit": "818bc48",
  "id": "6.4",
  "limits": {
   "high": {
@@ -33,21 +33,21 @@
  "medium": {
   "wide": {
    "calls": 138,
-   "tris": 540078,
+   "tris": 521948,
    "most": {
     "calls": 167,
-    "tris": 649213
+    "tris": 630859
    },
    "programs": 86,
    "mb": 198,
    "ok": true
   },
   "play": {
-   "calls": 130,
-   "tris": 460925,
+   "calls": 127,
+   "tris": 459705,
    "most": {
-    "calls": 157,
-    "tris": 547199
+    "calls": 154,
+    "tris": 545979
    },
    "programs": 86,
    "mb": 198,

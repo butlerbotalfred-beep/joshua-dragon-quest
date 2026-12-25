@@ -1,8 +1,8 @@
 [
  {
   "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
   "row": "access/captions",
   "status": "pass",
   "by": "browser",
@@ -10,8 +10,8 @@
  },
  {
   "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
   "row": "access/text",
   "status": "pass",
   "by": "browser",
@@ -19,35 +19,44 @@
  },
  {
   "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
-  "row": "access/slow",
-  "status": "pass",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
+  "row": "access/silent",
+  "status": "fail",
   "by": "browser",
-  "value": "at 70% a second lasts 0.70 s of the game"
+  "value": "page.waitForFunction: Target page, context or browser has been closed"
  },
  {
   "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
+  "row": "access/slow",
+  "status": "fail",
+  "by": "browser",
+  "value": "page.waitForFunction: Target page, context or browser has been closed"
+ },
+ {
+  "evidence": "evidence/access.json",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
+  "row": "access/flashes",
+  "status": "fail",
+  "by": "browser",
+  "value": "page.waitForFunction: Target page, context or browser has been closed"
+ },
+ {
+  "evidence": "evidence/access.json",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
   "row": "access/shake",
   "status": "pass",
   "by": "browser",
-  "value": "on a ride: {\"grain\":0,\"blur\":false,\"roll\":0,\"moved\":0}; with shake on the same blow moves the camera 0.23 m"
+  "value": "on a ride: {\"grain\":0,\"blur\":false,\"roll\":0,\"moved\":1.1102230246251565e-16}; with shake on the same blow moves the camera 0.06 m"
  },
  {
   "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
-  "row": "access/silent",
-  "status": "pass",
-  "by": "browser",
-  "value": "seven chapters, 90 s each: 36 lines spoken, 36 of them written (the tales have their own page of words), 10 sounds written"
- },
- {
-  "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
   "row": "access/spiders",
   "status": "open",
   "by": "browser",
@@ -55,17 +64,8 @@
  },
  {
   "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
-  "row": "access/flashes",
-  "status": "pass",
-  "by": "browser",
-  "value": "most flashes in one second, 12 s of the wildest part each, 12 pictures a second: 5.55 0.5, 2.7 1, 4.35 0, 6.6 0.5"
- },
- {
-  "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
   "row": "access/pass",
   "status": "pass",
   "by": "browser",
@@ -73,17 +73,17 @@
  },
  {
   "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
-  "row": "access/gentle",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
+  "row": "access/contrast",
   "status": "fail",
   "by": "browser",
   "value": "page.waitForFunction: Timeout 90000ms exceeded."
  },
  {
   "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
   "row": "access/spoken",
   "status": "fail",
   "by": "browser",
@@ -91,20 +91,20 @@
  },
  {
   "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
-  "row": "access/contrast",
-  "status": "open",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
+  "row": "access/gentle",
+  "status": "fail",
   "by": "browser",
-  "value": "on: true,true; to be looked at"
+  "value": "4.35 192 s, gentler 181 s; 3.7 brightness 44 to 20; 4.35 brightness 49 to 66; before it: \"A word to the grown-ups first\""
  },
  {
   "evidence": "evidence/access.json",
-  "commit": "0072108",
-  "at": "2026-12-25T06:57:02.417Z",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:32:17.687Z",
   "row": "access/onehand",
   "status": "pass",
   "by": "browser",
-  "value": "left: 152 m into 1.2 on Medium, 100 s from its first fight on, lantern 6, used y x a b lb rb; right: 154 m into 1.2 on Medium, 100 s from its first fight on, lantern 6, used y x b lb a"
+  "value": "left: 152 m into 1.2 on Medium, 100 s from its first fight on, lantern 6, used y x lb a b; right: 153 m into 1.2 on Medium, 100 s from its first fight on, lantern 6, used y x lb b a"
  }
 ]

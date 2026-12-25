@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:16:01.656Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:33:53.105Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "s1",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.53,
-   "wall": 0.21,
-   "speed": 1031,
+   "wall": 0.55,
+   "speed": 384,
    "beats": 7,
    "of": 7,
    "times": {
@@ -78,6 +78,7 @@
     "weirstone": 7,
     "goal": 2,
     "potthrown": 6,
+    "lent": 1,
     "rowquiet": 1,
     "king": 12,
     "placed": 5,
@@ -95,8 +96,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.29,
-   "wall": 0.21,
-   "speed": 962,
+   "wall": 0.41,
+   "speed": 476,
    "beats": 7,
    "of": 7,
    "times": {
@@ -180,8 +181,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.26,
-   "wall": 0.2,
-   "speed": 956,
+   "wall": 0.43,
+   "speed": 456,
    "beats": 7,
    "of": 7,
    "times": {

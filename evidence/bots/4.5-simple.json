@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T07:08:33.316Z",
- "commit": "0072108+",
+ "at": "2026-12-25T11:40:11.511Z",
+ "commit": "f851b83",
  "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
  "runs": [
   {
@@ -9,21 +9,21 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 5.05,
-   "wall": 1.93,
-   "speed": 157,
+   "minutes": 4.96,
+   "wall": 1.5,
+   "speed": 199,
    "beats": 5,
    "of": 5,
    "times": {
-    "0": 25.4,
+    "0": 25.3,
     "1": 192.7,
-    "2": 49,
+    "2": 38.2,
     "3": 0,
     "4": 22.8
    },
    "count": {
     "foes": 8,
-    "reactions": 24,
+    "reactions": 19,
     "together": 2,
     "rescues": 0,
     "caught": 0,
@@ -31,46 +31,46 @@
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "michael": 25.199999999999996,
+     "michael": 12.599999999999998,
      "vanessa": 4.619999999999999,
-     "joshua": 2.3099999999999996
+     "joshua": 13.859999999999996
     }
    },
    "stats": {
     "4.5F1": {
      "tries": 0,
-     "t": 49,
-     "dp": 296,
-     "dc": 224,
-     "combos": 24,
+     "t": 38.2,
+     "dp": 247,
+     "dc": 273,
+     "combos": 19,
      "caught": 0
     }
    },
    "gap": 193,
-   "hash": 3145058211,
+   "hash": 4057939865,
    "cps": [
     [
      1,
-     26.1
+     25.9
     ],
     [
      2,
-     219.4
+     219.3
     ],
     [
      3,
-     277.7
+     266.7
     ]
    ],
    "ev": {
     "beat": 5,
     "line": 13,
-    "swing": 83,
-    "windup": 24,
-    "heavy": 23,
+    "swing": 58,
+    "windup": 23,
+    "heavy": 22,
     "lent": 3,
     "swap": 5,
-    "gift": 68,
+    "gift": 49,
     "lift": 2,
     "putdown": 2,
     "part": 10,
@@ -103,20 +103,20 @@
     "capsize": 1,
     "fight": 1,
     "foe": 8,
-    "warn": 16,
-    "shot": 66,
-    "mark": 41,
-    "hit": 144,
-    "shotend": 66,
-    "boon": 13,
-    "reaction": 24,
-    "jumpfire": 2,
-    "strike": 12,
-    "hurt": 6,
-    "riderstone": 1,
+    "warn": 12,
+    "shot": 53,
+    "mark": 32,
+    "hit": 111,
+    "shotend": 53,
+    "boon": 6,
+    "reaction": 19,
+    "jumpfire": 1,
+    "strike": 8,
+    "hurt": 7,
+    "riderstone": 2,
     "crack": 8,
     "shatter": 2,
-    "dodge": 6,
+    "dodge": 1,
     "unbound": 6,
     "fightWon": 1,
     "chapterEnd": 1
@@ -126,9 +126,9 @@
     "forge": 1,
     "iceBlock": 1,
     "slam": 2,
-    "spark": 38,
-    "dash": 5,
-    "frost": 22
+    "spark": 29,
+    "dash": 1,
+    "frost": 16
    },
    "errors": [],
    "heard": 0,

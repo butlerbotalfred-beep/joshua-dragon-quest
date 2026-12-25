@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:17:53.256Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:36:26.872Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "s4",
@@ -8,16 +8,16 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 4.82,
-   "wall": 1.68,
-   "speed": 172,
+   "minutes": 4.38,
+   "wall": 5.07,
+   "speed": 52,
    "beats": 6,
    "of": 6,
    "times": {
     "0": 20,
     "1": 42.6,
     "2": 67.5,
-    "3": 84.4,
+    "3": 58.5,
     "4": 46.3,
     "5": 28
    },
@@ -29,12 +29,12 @@
     "caught": 0,
     "falls": 0,
     "restarts": 0,
-    "hints": 3,
+    "hints": 2,
     "hurt": {}
    },
    "stats": {},
-   "gap": 84,
-   "hash": 2937169831,
+   "gap": 68,
+   "hash": 1486123815,
    "cps": [
     [
      2,
@@ -46,11 +46,11 @@
     ],
     [
      4,
-     214.5
+     188.6
     ],
     [
      5,
-     260.9
+     235
     ]
    ],
    "ev": {
@@ -58,22 +58,22 @@
     "scene": 2,
     "sceneEnd": 2,
     "beatdone": 6,
-    "rakedown": 26,
-    "raked": 495,
-    "ringdone": 18,
+    "rakedown": 20,
+    "raked": 479,
+    "lent": 19,
+    "ringdone": 15,
     "step": 11,
-    "rakeup": 26,
+    "rakeup": 20,
     "gardendone": 6,
     "nextgarden": 6,
-    "scuffed": 26,
+    "scuffed": 20,
     "solved": 3,
     "checkpoint": 4,
-    "hint": 3,
-    "napstir": 5,
-    "napup": 4,
-    "napdown": 4,
-    "crossed": 1,
-    "drawn": 164,
+    "hint": 2,
+    "napstir": 2,
+    "napup": 1,
+    "napdown": 1,
+    "drawn": 163,
     "placed": 4,
     "chapterEnd": 1
    },
@@ -89,8 +89,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.82,
-   "wall": 1.63,
-   "speed": 214,
+   "wall": 4.87,
+   "speed": 72,
    "beats": 6,
    "of": 6,
    "times": {
@@ -114,7 +114,7 @@
    },
    "stats": {},
    "gap": 105,
-   "hash": 669494953,
+   "hash": 2034635017,
    "cps": [
     [
      2,
@@ -166,8 +166,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.29,
-   "wall": 1.91,
-   "speed": 198,
+   "wall": 6.53,
+   "speed": 58,
    "beats": 6,
    "of": 6,
    "times": {
@@ -191,7 +191,7 @@
    },
    "stats": {},
    "gap": 120,
-   "hash": 801566002,
+   "hash": 1870825472,
    "cps": [
     [
      2,

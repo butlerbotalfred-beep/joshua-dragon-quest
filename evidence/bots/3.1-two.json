@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:18:43.988Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:35:54.501Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "3.1",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.06,
-   "wall": 0.83,
-   "speed": 221,
+   "wall": 1.87,
+   "speed": 98,
    "beats": 6,
    "of": 6,
    "times": {
@@ -45,7 +45,7 @@
     }
    },
    "gap": 61,
-   "hash": 1194378466,
+   "hash": 3030543758,
    "cps": [
     [
      1,
@@ -131,8 +131,8 @@
    "seed": 1,
    "done": true,
    "minutes": 2.74,
-   "wall": 0.61,
-   "speed": 269,
+   "wall": 1.83,
+   "speed": 90,
    "beats": 6,
    "of": 6,
    "times": {
@@ -140,7 +140,7 @@
     "1": 16,
     "2": 19.3,
     "3": 14.9,
-    "4": 65.8,
+    "4": 65.6,
     "5": 25
    },
    "count": {
@@ -149,28 +149,28 @@
     "together": 0,
     "rescues": 4,
     "caught": 3,
-    "falls": 3,
+    "falls": 2,
     "restarts": 0,
     "hints": 0,
     "hurt": {
      "michael": 157.92,
      "daniel": 192.19199999999998,
      "vanessa": 198.72,
-     "joshua": 51.839999999999996
+     "joshua": 97.91999999999999
     }
    },
    "stats": {
     "3.1F1": {
      "tries": 0,
-     "t": 65.8,
-     "dp": 809,
-     "dc": 405,
+     "t": 65.6,
+     "dp": 838,
+     "dc": 385,
      "combos": 35,
      "caught": 3
     }
    },
    "gap": 68,
-   "hash": 3071610967,
+   "hash": 3492650984,
    "cps": [
     [
      1,
@@ -186,7 +186,7 @@
     ],
     [
      5,
-     134.5
+     134.4
     ]
    ],
    "ev": {
@@ -194,57 +194,57 @@
     "line": 13,
     "piston": 32,
     "asked": 2,
-    "gift": 133,
+    "gift": 132,
     "part": 21,
     "slam": 20,
     "step": 10,
-    "shot": 71,
-    "shotend": 71,
+    "shot": 69,
+    "shotend": 69,
     "dooropen": 1,
     "beatdone": 6,
     "solved": 3,
     "checkpoint": 4,
     "goal": 2,
-    "land": 19,
+    "land": 20,
     "climbup": 3,
     "caughtup": 10,
     "found": 3,
     "use": 1,
     "shaken": 2,
-    "jump": 5,
-    "swap": 17,
+    "jump": 10,
+    "swap": 14,
     "dragon": 3,
     "wheelon": 3,
     "fight": 1,
     "liftgo": 1,
     "foe": 18,
-    "boon": 32,
-    "mark": 59,
-    "hit": 189,
+    "boon": 33,
+    "mark": 64,
+    "hit": 197,
     "reaction": 35,
     "swing": 90,
     "crack": 16,
     "shatter": 18,
     "fell": 4,
-    "overboard": 3,
-    "blocked": 52,
-    "warn": 19,
+    "overboard": 2,
+    "blocked": 49,
+    "warn": 17,
     "strike": 12,
-    "hurt": 13,
+    "hurt": 14,
     "caught": 4,
     "freed": 4,
     "magicFull": 2,
     "allTogether": 1,
+    "dodge": 2,
     "fightWon": 1,
     "liftstop": 1,
-    "placed": 2,
     "scene": 1,
     "sceneEnd": 1,
     "chapterEnd": 1
    },
    "uses": {
     "slam": 40,
-    "spark": 67,
+    "spark": 66,
     "frost": 27,
     "dash": 19,
     "gale": 3,
@@ -261,8 +261,8 @@
    "seed": 1,
    "done": true,
    "minutes": 1.96,
-   "wall": 0.63,
-   "speed": 186,
+   "wall": 1.4,
+   "speed": 84,
    "beats": 6,
    "of": 6,
    "times": {
@@ -298,7 +298,7 @@
     }
    },
    "gap": 35,
-   "hash": 2085350618,
+   "hash": 140342640,
    "cps": [
     [
      1,

@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:18:45.427Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:35:59.140Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "6.1",
@@ -8,9 +8,9 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 4.55,
-   "wall": 0.55,
-   "speed": 500,
+   "minutes": 4.57,
+   "wall": 1.52,
+   "speed": 180,
    "beats": 8,
    "of": 8,
    "times": {
@@ -18,10 +18,10 @@
     "1": 8.7,
     "2": 71.5,
     "3": 10.8,
-    "4": 17,
+    "4": 17.2,
     "5": 28.5,
     "6": 23.2,
-    "7": 27.9
+    "7": 29
    },
    "count": {
     "foes": 0,
@@ -36,7 +36,7 @@
    },
    "stats": {},
    "gap": 82,
-   "hash": 2322109425,
+   "hash": 3715717170,
    "cps": [
     [
      1,
@@ -52,7 +52,7 @@
     ],
     [
      6,
-     222
+     222.3
     ]
    ],
    "ev": {
@@ -72,7 +72,7 @@
     "step": 5,
     "folklook": 7,
     "caughtup": 3,
-    "climbup": 4,
+    "climbup": 3,
     "bows": 2,
     "bowwait": 1,
     "tablesit": 2,
@@ -80,9 +80,9 @@
     "tablegood": 4,
     "tablerise": 2,
     "hint": 1,
-    "land": 2,
+    "land": 1,
     "traydown": 1,
-    "jump": 13,
+    "jump": 14,
     "found": 1,
     "righttune": 1,
     "sitsby": 3,
@@ -100,8 +100,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.37,
-   "wall": 0.49,
-   "speed": 536,
+   "wall": 1.36,
+   "speed": 192,
    "beats": 8,
    "of": 8,
    "times": {
@@ -127,7 +127,7 @@
    },
    "stats": {},
    "gap": 79,
-   "hash": 148656088,
+   "hash": 3776149376,
    "cps": [
     [
      1,
@@ -189,8 +189,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.82,
-   "wall": 0.36,
-   "speed": 640,
+   "wall": 1.09,
+   "speed": 210,
    "beats": 8,
    "of": 8,
    "times": {
@@ -216,7 +216,7 @@
    },
    "stats": {},
    "gap": 79,
-   "hash": 3627346481,
+   "hash": 1303699848,
    "cps": [
     [
      1,

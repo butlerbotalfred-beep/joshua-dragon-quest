@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:17:53.192Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:36:26.652Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "s3",
@@ -8,16 +8,16 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 6.32,
-   "wall": 0.65,
-   "speed": 585,
+   "minutes": 6.23,
+   "wall": 1.73,
+   "speed": 216,
    "beats": 7,
    "of": 7,
    "times": {
     "0": 17.5,
     "1": 61.7,
     "2": 77.3,
-    "3": 56.9,
+    "3": 51.4,
     "4": 86.8,
     "5": 60.3,
     "6": 18.8
@@ -30,12 +30,12 @@
     "caught": 0,
     "falls": 0,
     "restarts": 0,
-    "hints": 4,
+    "hints": 3,
     "hurt": {}
    },
    "stats": {},
    "gap": 87,
-   "hash": 1018419758,
+   "hash": 1489658001,
    "cps": [
     [
      2,
@@ -47,15 +47,15 @@
     ],
     [
      4,
-     213.4
+     207.9
     ],
     [
      5,
-     300.2
+     294.7
     ],
     [
      6,
-     360.4
+     354.9
     ]
    ],
    "ev": {
@@ -72,7 +72,7 @@
     "bridgedown": 1,
     "ballland": 12,
     "sawtip": 1,
-    "hint": 4,
+    "hint": 3,
     "solved": 3,
     "checkpoint": 5,
     "runin": 2,
@@ -81,12 +81,11 @@
     "balllip": 5,
     "runout": 2,
     "jetthrow": 3,
-    "wallno": 1,
-    "ballknock": 2,
     "wallburst": 2,
     "outside": 1,
     "inside": 1,
     "wallcrack": 1,
+    "ballknock": 1,
     "chapterEnd": 1
    },
    "uses": {},
@@ -100,18 +99,18 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 5.52,
-   "wall": 0.53,
-   "speed": 620,
+   "minutes": 5.34,
+   "wall": 1.61,
+   "speed": 199,
    "beats": 7,
    "of": 7,
    "times": {
     "0": 17.5,
     "1": 42.2,
     "2": 70.3,
-    "3": 56.1,
+    "3": 45.2,
     "4": 78.3,
-    "5": 48.2,
+    "5": 48.3,
     "6": 18.8
    },
    "count": {
@@ -127,7 +126,7 @@
    },
    "stats": {},
    "gap": 78,
-   "hash": 927715453,
+   "hash": 3722922250,
    "cps": [
     [
      2,
@@ -139,15 +138,15 @@
     ],
     [
      4,
-     186
+     175.2
     ],
     [
      5,
-     264.3
+     253.5
     ],
     [
      6,
-     312.5
+     301.8
     ]
    ],
    "ev": {
@@ -172,11 +171,11 @@
     "balllip": 5,
     "runout": 2,
     "jetthrow": 3,
-    "ballknock": 2,
     "wallburst": 2,
     "outside": 1,
     "inside": 1,
     "wallcrack": 1,
+    "ballknock": 1,
     "chapterEnd": 1
    },
    "uses": {},
@@ -191,17 +190,17 @@
    "seed": 1,
    "done": true,
    "minutes": 5.01,
-   "wall": 0.57,
-   "speed": 528,
+   "wall": 1.59,
+   "speed": 189,
    "beats": 7,
    "of": 7,
    "times": {
     "0": 17.5,
     "1": 36.6,
     "2": 64.4,
-    "3": 47.9,
+    "3": 47.8,
     "4": 71.4,
-    "5": 43.9,
+    "5": 44.1,
     "6": 18.8
    },
    "count": {
@@ -217,7 +216,7 @@
    },
    "stats": {},
    "gap": 71,
-   "hash": 644237768,
+   "hash": 607355210,
    "cps": [
     [
      2,
@@ -229,11 +228,11 @@
     ],
     [
      4,
-     166.4
+     166.3
     ],
     [
      5,
-     237.8
+     237.7
     ],
     [
      6,
@@ -262,11 +261,11 @@
     "balllip": 5,
     "runout": 2,
     "jetthrow": 3,
-    "ballknock": 2,
     "wallburst": 2,
     "outside": 1,
     "inside": 1,
     "wallcrack": 1,
+    "ballknock": 1,
     "chapterEnd": 1
    },
    "uses": {},

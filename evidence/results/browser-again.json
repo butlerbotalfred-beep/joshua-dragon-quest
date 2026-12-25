@@ -1,8 +1,8 @@
 [
  {
   "evidence": "evidence/browser-again.json",
-  "commit": "d419510",
-  "at": "2026-12-25T06:12:38.552Z",
+  "commit": "818bc48",
+  "at": "2026-12-25T12:19:39.531Z",
   "row": "old/select",
   "status": "pass",
   "by": "browser",

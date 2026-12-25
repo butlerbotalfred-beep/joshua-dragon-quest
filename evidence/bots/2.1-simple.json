@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T07:08:30.641Z",
- "commit": "0072108+",
+ "at": "2026-12-25T11:40:08.660Z",
+ "commit": "f851b83",
  "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
  "runs": [
   {
@@ -10,8 +10,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.03,
-   "wall": 5.22,
-   "speed": 58,
+   "wall": 4.99,
+   "speed": 60,
    "beats": 9,
    "of": 9,
    "times": {
@@ -19,26 +19,26 @@
     "1": 5,
     "2": 14.1,
     "3": 163.2,
-    "4": 34.8,
+    "4": 34.7,
     "5": 0,
     "6": 9.8,
-    "7": 32.2,
+    "7": 33.7,
     "8": 7.9
    },
    "count": {
     "foes": 19,
-    "reactions": 40,
+    "reactions": 38,
     "together": 1,
     "rescues": 0,
     "caught": 0,
-    "falls": 1,
+    "falls": 2,
     "restarts": 0,
     "hints": 1,
     "hurt": {
-     "michael": 76.99999999999991,
-     "vanessa": 52.93749999999995,
-     "joshua": 8.662500000000001,
-     "daniel": 6.3
+     "michael": 71.80249999999991,
+     "vanessa": 51.20499999999995,
+     "joshua": 3.4650000000000003,
+     "daniel": 3.15
     }
    },
    "stats": {
@@ -52,15 +52,15 @@
     },
     "2.1F2": {
      "tries": 0,
-     "t": 32.2,
-     "dp": 222,
-     "dc": 202,
-     "combos": 18,
+     "t": 33.7,
+     "dp": 227,
+     "dc": 188,
+     "combos": 16,
      "caught": 0
     }
    },
    "gap": 165,
-   "hash": 3540599844,
+   "hash": 1742611029,
    "cps": [
     [
      2,
@@ -76,11 +76,11 @@
     ],
     [
      5,
-     232.8
+     232.7
     ],
     [
      7,
-     244.5
+     244.4
     ]
    ],
    "ev": {
@@ -88,9 +88,9 @@
     "line": 16,
     "beatdone": 9,
     "learned": 1,
-    "swing": 224,
-    "windup": 27,
-    "heavy": 27,
+    "swing": 234,
+    "windup": 25,
+    "heavy": 24,
     "lent": 3,
     "together": 1,
     "part": 9,
@@ -100,27 +100,27 @@
     "solved": 3,
     "checkpoint": 5,
     "goal": 3,
-    "jump": 150,
+    "jump": 148,
     "fight": 2,
     "foe": 19,
-    "gift": 313,
-    "shot": 132,
-    "blocked": 406,
-    "hit": 831,
-    "shotend": 132,
-    "mark": 280,
-    "slam": 64,
-    "hurt": 100,
+    "gift": 312,
+    "shot": 129,
+    "blocked": 409,
+    "hit": 828,
+    "shotend": 129,
+    "mark": 279,
+    "slam": 65,
+    "hurt": 94,
     "shieldpush": 90,
     "crack": 16,
     "wallbreak": 1,
-    "boon": 8,
-    "reaction": 40,
+    "boon": 9,
+    "reaction": 38,
     "jumpfire": 4,
     "shatter": 19,
     "warn": 16,
-    "land": 12,
-    "strike": 9,
+    "land": 18,
+    "strike": 8,
     "fightWon": 2,
     "swap": 3,
     "lift": 39,
@@ -129,19 +129,19 @@
     "hint": 1,
     "use": 1,
     "split": 1,
-    "dodge": 2,
-    "fell": 2,
+    "dodge": 1,
+    "fell": 5,
     "brace": 1,
     "magicFull": 1,
-    "overboard": 3,
+    "overboard": 4,
     "chapterEnd": 1
    },
    "uses": {
     "upYouGo": 1,
-    "spark": 132,
+    "spark": 129,
     "frost": 70,
-    "slam": 129,
-    "dash": 5,
+    "slam": 131,
+    "dash": 6,
     "lift": 80
    },
    "errors": [],

@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T07:08:33.471Z",
- "commit": "0072108+",
+ "at": "2026-12-25T11:40:11.661Z",
+ "commit": "f851b83",
  "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
  "runs": [
   {
@@ -9,23 +9,23 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 3.46,
-   "wall": 1.62,
-   "speed": 128,
+   "minutes": 3.36,
+   "wall": 1.6,
+   "speed": 126,
    "beats": 7,
    "of": 7,
    "times": {
     "0": 6.7,
-    "1": 29.2,
+    "1": 29,
     "2": 17.2,
-    "3": 32.4,
-    "4": 38.5,
+    "3": 32.3,
+    "4": 32.6,
     "5": 20,
     "6": 60
    },
    "count": {
     "foes": 6,
-    "reactions": 10,
+    "reactions": 12,
     "together": 3,
     "rescues": 0,
     "caught": 0,
@@ -40,43 +40,43 @@
    },
    "stats": {
     "boss3": {
-     "t": 32.4
+     "t": 32.3
     },
     "boss4": {
-     "t": 38.5
+     "t": 32.6
     },
     "boss5": {
      "t": 20
     }
    },
-   "gap": 38,
-   "hash": 3861809078,
+   "gap": 36,
+   "hash": 1735289392,
    "cps": [
     [
      2,
-     36.4
+     36.2
     ],
     [
      3,
-     55.7
+     55.5
     ],
     [
      4,
-     89.1
+     88.9
     ],
     [
      5,
-     127.6
+     121.5
     ],
     [
      6,
-     147.6
+     141.5
     ]
    ],
    "ev": {
     "beat": 7,
     "beatdone": 7,
-    "lent": 10,
+    "lent": 11,
     "hands": 6,
     "line": 17,
     "step": 3,
@@ -93,46 +93,48 @@
     "hears": 2,
     "greatbell": 5,
     "bosswarn": 10,
-    "windup": 6,
-    "heavy": 6,
-    "bossstrike": 5,
-    "caughtup": 8,
-    "swing": 24,
+    "windup": 8,
+    "heavy": 8,
+    "bossstrike": 4,
+    "caughtup": 5,
+    "swing": 27,
     "hint": 1,
     "bossDone": 3,
     "bellloose": 1,
     "foe": 6,
     "helpcomes": 3,
-    "gift": 25,
-    "shot": 16,
+    "gift": 32,
+    "shot": 17,
     "swap": 10,
-    "boon": 8,
-    "mark": 14,
-    "hit": 29,
-    "shotend": 16,
-    "reaction": 10,
-    "warn": 4,
-    "dodge": 5,
+    "boon": 11,
+    "mark": 16,
+    "hit": 33,
+    "shotend": 17,
+    "reaction": 12,
+    "warn": 6,
+    "dodge": 3,
     "hurt": 7,
-    "strike": 3,
+    "strike": 2,
+    "jumpfire": 1,
     "crack": 6,
-    "slam": 4,
+    "slam": 6,
     "unbound": 6,
-    "perfect": 4,
     "together": 3,
     "thrown": 3,
     "strapcut": 3,
     "setdown": 3,
-    "jump": 2,
+    "perfect": 2,
+    "land": 2,
+    "jump": 1,
     "dragon": 1,
     "bellfalls": 1,
     "winddrops": 1,
     "chapterEnd": 1
    },
    "uses": {
-    "spark": 13,
-    "dash": 1,
-    "slam": 8,
+    "spark": 15,
+    "dash": 4,
+    "slam": 12,
     "frost": 7,
     "upYouGo": 3,
     "greatFlame": 1

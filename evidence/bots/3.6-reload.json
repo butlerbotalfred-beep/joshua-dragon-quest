@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:17:51.264Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:36:21.243Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "3.6",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.77,
-   "wall": 2.13,
-   "speed": 163,
+   "wall": 4.88,
+   "speed": 71,
    "beats": 7,
    "of": 7,
    "times": {
@@ -50,7 +50,7 @@
     }
    },
    "gap": 93,
-   "hash": 912756856,
+   "hash": 3398213946,
    "cps": [
     [
      2,
@@ -155,9 +155,9 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 5.75,
-   "wall": 2.2,
-   "speed": 157,
+   "minutes": 5.87,
+   "wall": 5.18,
+   "speed": 68,
    "beats": 7,
    "of": 7,
    "times": {
@@ -165,24 +165,24 @@
     "1": 38.4,
     "2": 20,
     "3": 53.6,
-    "4": 72.9,
+    "4": 79.7,
     "5": 92.5,
     "6": 60
    },
    "count": {
     "foes": 2,
     "reactions": 9,
-    "together": 11,
-    "rescues": 16,
+    "together": 12,
+    "rescues": 18,
     "caught": 1,
     "falls": 0,
     "restarts": 0,
-    "hints": 0,
+    "hints": 1,
     "hurt": {
-     "joshua": 570.2399999999998,
-     "daniel": 483.8399999999999,
+     "joshua": 645.1199999999998,
+     "daniel": 512.6399999999999,
      "vanessa": 232.32,
-     "michael": 652.7999999999998
+     "michael": 727.6799999999998
     }
    },
    "stats": {
@@ -190,14 +190,14 @@
      "t": 53.6
     },
     "boss4": {
-     "t": 72.9
+     "t": 79.7
     },
     "boss5": {
      "t": 92.5
     }
    },
    "gap": 93,
-   "hash": 2340798485,
+   "hash": 3165285951,
    "cps": [
     [
      2,
@@ -213,11 +213,11 @@
     ],
     [
      5,
-     192.7
+     199.5
     ],
     [
      6,
-     285.2
+     292
     ]
    ],
    "ev": {
@@ -225,11 +225,11 @@
     "beatdone": 7,
     "line": 22,
     "swap": 11,
-    "together": 11,
+    "together": 12,
     "laneblock": 4,
-    "jump": 34,
+    "jump": 36,
     "icepush": 16,
-    "land": 30,
+    "land": 32,
     "fin": 3,
     "step": 3,
     "bump": 3,
@@ -258,22 +258,23 @@
     "boon": 7,
     "shotend": 16,
     "swing": 32,
-    "bosswarn": 19,
+    "bosswarn": 21,
     "crack": 2,
-    "bossstrike": 19,
+    "bossstrike": 21,
     "unbound": 2,
     "knot": 13,
     "handup": 3,
-    "hurt": 49,
+    "hurt": 54,
     "fell": 5,
-    "caught": 16,
-    "freed": 16,
+    "caught": 18,
+    "freed": 18,
     "brace": 1,
     "bossDone": 3,
     "raft": 1,
     "sink": 3,
     "climbup": 16,
     "magicFull": 1,
+    "hint": 1,
     "sit": 4,
     "inhale": 11,
     "exhale": 11,
@@ -288,7 +289,7 @@
     "slam": 9,
     "spark": 11,
     "forge": 4,
-    "cloud": 3
+    "cloud": 4
    },
    "errors": [],
    "heard": 0,
@@ -300,9 +301,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 5.45,
-   "wall": 2.25,
-   "speed": 146,
+   "minutes": 5.57,
+   "wall": 6.23,
+   "speed": 54,
    "beats": 7,
    "of": 7,
    "times": {
@@ -311,7 +312,7 @@
     "2": 20,
     "3": 60.7,
     "4": 85.4,
-    "5": 60.8,
+    "5": 68,
     "6": 60
    },
    "count": {
@@ -324,10 +325,10 @@
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "vanessa": 437.57,
+     "vanessa": 442.74,
      "joshua": 567.76,
-     "michael": 553.19,
-     "daniel": 629.3299999999999
+     "michael": 548.02,
+     "daniel": 613.82
     }
    },
    "stats": {
@@ -338,11 +339,11 @@
      "t": 85.4
     },
     "boss5": {
-     "t": 60.8
+     "t": 68
     }
    },
    "gap": 85,
-   "hash": 3892276167,
+   "hash": 4286100320,
    "cps": [
     [
      2,
@@ -358,24 +359,24 @@
     ],
     [
      5,
-     206.3
+     206.2
     ],
     [
      6,
-     267.1
+     274.2
     ]
    ],
    "ev": {
     "beat": 7,
     "beatdone": 7,
     "line": 22,
-    "swap": 20,
+    "swap": 21,
     "caughtup": 1,
     "together": 19,
     "laneblock": 4,
-    "jump": 32,
+    "jump": 33,
     "icepush": 15,
-    "land": 34,
+    "land": 35,
     "fin": 3,
     "step": 3,
     "bump": 5,
@@ -422,13 +423,13 @@
     "raft": 1,
     "sink": 3,
     "brace": 4,
-    "fell": 7,
+    "fell": 8,
     "climbup": 16,
     "sit": 4,
-    "inhale": 7,
-    "exhale": 7,
+    "inhale": 8,
+    "exhale": 8,
     "breath": 6,
-    "breathmiss": 1,
+    "breathmiss": 2,
     "chapterEnd": 1
    },
    "uses": {

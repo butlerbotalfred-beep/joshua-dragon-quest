@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:18:43.219Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:35:51.960Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "1.2",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4,
-   "wall": 2.36,
-   "speed": 102,
+   "wall": 5.27,
+   "speed": 46,
    "beats": 11,
    "of": 11,
    "times": {
@@ -63,7 +63,7 @@
     }
    },
    "gap": 43,
-   "hash": 1397447104,
+   "hash": 1899294173,
    "cps": [
     [
      2,
@@ -145,7 +145,7 @@
     "hurt": 4,
     "perfect": 2,
     "knot": 3,
-    "bossact": 2,
+    "bossact": 1,
     "thud": 2,
     "throw": 1,
     "bossDone": 1,
@@ -169,8 +169,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.61,
-   "wall": 2.29,
-   "speed": 95,
+   "wall": 5.31,
+   "speed": 41,
    "beats": 11,
    "of": 11,
    "times": {
@@ -222,7 +222,7 @@
     }
    },
    "gap": 40,
-   "hash": 1881659806,
+   "hash": 86813174,
    "cps": [
     [
      2,
@@ -298,12 +298,12 @@
     "fell": 6,
     "use": 2,
     "boss": 1,
-    "bosswarn": 8,
+    "bosswarn": 9,
     "helpcomes": 3,
     "bossstrike": 7,
     "brace": 4,
     "knot": 3,
-    "bossact": 2,
+    "bossact": 1,
     "thud": 2,
     "throw": 1,
     "bossDone": 1,
@@ -327,8 +327,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.6,
-   "wall": 2.27,
-   "speed": 95,
+   "wall": 5.6,
+   "speed": 39,
    "beats": 11,
    "of": 11,
    "times": {
@@ -382,7 +382,7 @@
     }
    },
    "gap": 44,
-   "hash": 2715657107,
+   "hash": 1256072963,
    "cps": [
     [
      2,
@@ -466,7 +466,7 @@
     "helpcomes": 3,
     "bossstrike": 10,
     "knot": 3,
-    "bossact": 2,
+    "bossact": 1,
     "thud": 2,
     "throw": 1,
     "bossDone": 1,

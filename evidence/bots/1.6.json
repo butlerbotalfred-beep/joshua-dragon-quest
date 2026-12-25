@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:15:58.561Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:33:45.656Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "1.6",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.19,
-   "wall": 1.09,
-   "speed": 340,
+   "wall": 2.14,
+   "speed": 173,
    "beats": 10,
    "of": 10,
    "times": {
@@ -51,7 +51,7 @@
     }
    },
    "gap": 113,
-   "hash": 1843055727,
+   "hash": 1560691689,
    "cps": [
     [
      2,
@@ -85,12 +85,12 @@
     "sceneEnd": 2,
     "beatdone": 10,
     "climbup": 14,
-    "land": 16,
+    "land": 18,
+    "caughtup": 24,
     "checkpoint": 6,
     "learned": 1,
     "gift": 67,
     "notyet": 2,
-    "caughtup": 14,
     "step": 6,
     "solved": 3,
     "goal": 4,
@@ -142,8 +142,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.22,
-   "wall": 0.96,
-   "speed": 327,
+   "wall": 2.47,
+   "speed": 127,
    "beats": 10,
    "of": 10,
    "times": {
@@ -185,7 +185,7 @@
     }
    },
    "gap": 90,
-   "hash": 2166926876,
+   "hash": 2476980944,
    "cps": [
     [
      2,
@@ -219,14 +219,14 @@
     "sceneEnd": 2,
     "beatdone": 10,
     "climbup": 14,
-    "land": 17,
+    "land": 18,
+    "caughtup": 30,
     "part": 12,
     "found": 2,
     "checkpoint": 6,
     "learned": 1,
     "gift": 77,
     "notyet": 2,
-    "caughtup": 14,
     "step": 6,
     "solved": 3,
     "goal": 4,
@@ -280,8 +280,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.17,
-   "wall": 1.07,
-   "speed": 289,
+   "wall": 1.93,
+   "speed": 160,
    "beats": 10,
    "of": 10,
    "times": {
@@ -323,7 +323,7 @@
     }
    },
    "gap": 84,
-   "hash": 1071495481,
+   "hash": 630857356,
    "cps": [
     [
      2,
@@ -357,12 +357,12 @@
     "sceneEnd": 2,
     "beatdone": 10,
     "climbup": 14,
-    "land": 22,
+    "land": 21,
+    "caughtup": 28,
     "checkpoint": 6,
     "learned": 1,
     "gift": 131,
     "notyet": 2,
-    "caughtup": 13,
     "step": 6,
     "solved": 3,
     "goal": 4,

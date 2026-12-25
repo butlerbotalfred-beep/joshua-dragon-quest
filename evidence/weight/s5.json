@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:44:20.513Z",
- "commit": "8a061be",
+ "at": "2026-12-25T12:56:39.741Z",
+ "commit": "818bc48",
  "id": "s5",
  "limits": {
   "high": {
@@ -32,11 +32,11 @@
  },
  "medium": {
   "wide": {
-   "calls": 130,
-   "tris": 331118,
+   "calls": 129,
+   "tris": 329934,
    "most": {
-    "calls": 149,
-    "tris": 395114
+    "calls": 148,
+    "tris": 393930
    },
    "programs": 96,
    "mb": 86,

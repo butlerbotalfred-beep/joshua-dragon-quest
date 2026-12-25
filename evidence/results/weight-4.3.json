@@ -1,8 +1,8 @@
 [
  {
   "evidence": "evidence/weight/4.3.json",
-  "commit": "92fe2f8",
-  "at": "2026-12-25T05:55:04.099Z",
+  "commit": "818bc48",
+  "at": "2026-12-25T12:56:37.001Z",
   "row": "weight/4.3",
   "status": "fail",
   "by": "measure",

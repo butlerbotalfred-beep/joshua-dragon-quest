@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T07:08:29.933Z",
- "commit": "0072108+",
+ "at": "2026-12-25T11:40:07.409Z",
+ "commit": "f851b83",
  "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
  "runs": [
   {
@@ -9,9 +9,9 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 4.45,
-   "wall": 5.29,
-   "speed": 50,
+   "minutes": 4.37,
+   "wall": 2.99,
+   "speed": 88,
    "beats": 14,
    "of": 14,
    "times": {
@@ -22,17 +22,17 @@
     "4": 38.3,
     "5": 6.3,
     "6": 6.1,
-    "7": 23.1,
-    "8": 11.9,
+    "7": 23,
+    "8": 12.1,
     "9": 19.8,
     "10": 10.2,
-    "11": 39.4,
-    "12": 9.9,
+    "11": 34.2,
+    "12": 10.4,
     "13": 40
    },
    "count": {
     "foes": 15,
-    "reactions": 35,
+    "reactions": 34,
     "together": 0,
     "rescues": 0,
     "caught": 0,
@@ -40,9 +40,9 @@
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "vanessa": 8.0325,
-     "michael": 8.662500000000001,
-     "joshua": 11.4975
+     "vanessa": 6.3,
+     "michael": 6.930000000000001,
+     "joshua": 14.6475
     }
    },
    "stats": {
@@ -56,15 +56,15 @@
     },
     "1.1F2": {
      "tries": 0,
-     "t": 39.4,
-     "dp": 247,
-     "dc": 167,
-     "combos": 21,
+     "t": 34.2,
+     "dp": 239,
+     "dc": 175,
+     "combos": 20,
      "caught": 0
     }
    },
    "gap": 64,
-   "hash": 677838350,
+   "hash": 2316592611,
    "cps": [
     [
      4,
@@ -76,53 +76,53 @@
     ],
     [
      8,
-     127.6
+     127.5
     ],
     [
      10,
-     166.2
+     166.3
     ],
     [
      12,
-     216.5
+     211.3
     ]
    ],
    "ev": {
     "beat": 14,
-    "part": 23,
+    "part": 25,
     "found": 1,
     "beatdone": 14,
     "line": 26,
-    "caughtup": 26,
-    "swing": 161,
-    "windup": 46,
-    "heavy": 46,
+    "caughtup": 24,
+    "swing": 157,
+    "windup": 41,
+    "heavy": 41,
     "lent": 8,
     "swap": 7,
-    "gift": 115,
-    "shot": 64,
+    "gift": 112,
+    "shot": 60,
     "notyet": 16,
-    "shotend": 64,
+    "shotend": 60,
     "solved": 5,
     "goal": 3,
     "step": 6,
     "checkpoint": 5,
-    "climbup": 15,
-    "jump": 51,
-    "land": 21,
+    "climbup": 11,
+    "jump": 46,
+    "land": 15,
     "fight": 2,
     "foe": 15,
-    "warn": 24,
-    "mark": 52,
-    "hit": 209,
-    "reaction": 35,
-    "strike": 13,
-    "hurt": 13,
+    "warn": 22,
+    "mark": 49,
+    "hit": 198,
+    "reaction": 34,
+    "strike": 12,
+    "hurt": 12,
     "crack": 15,
     "shatter": 15,
     "slam": 23,
     "fightWon": 2,
-    "fell": 1,
+    "fell": 4,
     "use": 1,
     "beast": 1,
     "dodge": 2,
@@ -132,8 +132,8 @@
     "chapterEnd": 1
    },
    "uses": {
-    "spark": 63,
-    "frost": 19,
+    "spark": 59,
+    "frost": 20,
     "dash": 9,
     "slam": 47
    },

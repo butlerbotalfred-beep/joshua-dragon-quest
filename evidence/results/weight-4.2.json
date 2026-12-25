@@ -1,10 +1,11 @@
 [
  {
   "evidence": "evidence/weight/4.2.json",
-  "commit": "8a061be",
-  "at": "2026-12-25T02:44:17.831Z",
-  "id": "weight/4.2",
-  "ok": true,
-  "note": "97/0.58M 122/0.72M 83/0.33M 99/0.50M"
+  "commit": "818bc48",
+  "at": "2026-12-25T12:56:36.859Z",
+  "row": "weight/4.2",
+  "status": "pass",
+  "by": "measure",
+  "note": "97/0.58M 122/0.72M 82/0.31M 95/0.45M"
  }
 ]

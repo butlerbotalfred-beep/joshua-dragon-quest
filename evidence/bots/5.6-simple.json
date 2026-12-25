@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T07:08:34.662Z",
- "commit": "0072108+",
+ "at": "2026-12-25T11:40:13.329Z",
+ "commit": "f851b83",
  "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
  "runs": [
   {
@@ -10,12 +10,12 @@
    "seed": 1,
    "done": true,
    "minutes": 2.66,
-   "wall": 1.63,
-   "speed": 98,
+   "wall": 1.33,
+   "speed": 120,
    "beats": 5,
    "of": 5,
    "times": {
-    "0": 26,
+    "0": 25.9,
     "1": 15,
     "2": 48.7,
     "3": 23.8,
@@ -38,7 +38,7 @@
    },
    "stats": {
     "boss0": {
-     "t": 26
+     "t": 25.9
     },
     "boss2": {
      "t": 48.7
@@ -48,23 +48,23 @@
     }
    },
    "gap": 49,
-   "hash": 2308614207,
+   "hash": 2120324060,
    "cps": [
     [
      1,
-     29.7
+     29.6
     ],
     [
      2,
-     49.1
+     49
     ],
     [
      3,
-     97.8
+     97.7
     ],
     [
      4,
-     121.6
+     121.5
     ]
    ],
    "ev": {
@@ -114,13 +114,14 @@
     "unbound": 1,
     "parries": 9,
     "hint": 1,
-    "cometend": 1,
+    "cometend": 2,
     "dodge": 1,
     "perfect": 1,
     "platecracks": 1,
     "launched": 1,
     "threadshines": 3,
     "threadpulled": 3,
+    "fell": 1,
     "threadgone": 1,
     "found": 1,
     "lightningwalks": 3,
@@ -133,8 +134,7 @@
     "frost": 3,
     "slam": 2,
     "gale": 2,
-    "comet": 1,
-    "skate": 1
+    "comet": 2
    },
    "errors": [],
    "heard": 0,

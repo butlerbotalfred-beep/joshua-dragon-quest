@@ -67,7 +67,7 @@ Around the chapters: the map with side adventures and fifteen Guardian Trials, 4
 ## Known faults
 
 - **Model time is far under the plan's minutes.** The plan counts a person who looks around, listens and thinks; the bots hardly do. Neither is a real person's time.
-- **Over the limits on Medium** (150 draw calls, 700,000 triangles) in about 25 of 106 views. Heaviest: s2 (1.46 million), s2-wide 1.19, 5.1-wide 1.1, 4.3-wide 0.99, 6.1-wide 0.93; most draw calls 2.5 (212), 6.1-wide (193), 2.4-play (187), 2.6-play (186). On High every view is inside its limit.
+- **Over the limits on Medium** (150 draw calls, 700,000 triangles) in about 30 of 106 views. Heaviest: s2 (1.46 million), s2-wide 1.19, 5.1-wide 1.1, 4.3-wide 0.99, 6.1-wide 0.93; most draw calls 2.5 (212), 6.1-wide (193), 2.4-play (187), 2.6-play (186). On High one view of 106 is over (7.1-wide, 259 draw calls where 250 are allowed).
 - First load in the prologue: about 31 to 33 MB where 30 was the goal, and some 700 small files where the plan hoped for 40 (nothing is bundled; each line of speech is a file).
 - The plan wanted the next chapter fetched quietly during the one before. That was not built; each chapter loads behind its picture.
 - Michael's cape lets his armor through in some poses (5.1, 7.1).
@@ -91,6 +91,8 @@ Around the chapters: the map with side adventures and fifteen Guardian Trials, 4
 - In 4.6 the game stopped when Joshua was still on the Yeti's back as the bell fell.
 - In 5.1 the family could be knocked into a ditch and stay there; in 5.2 and 6.5 a small child on Easy could not break a ledgeling that has turned to stone; in 4.1 the buried door opened too early; in 2.5 the moving hedges could close on somebody; in 2.6 companions stayed below while the leader was up on the coils.
 - Found by playing whole in the real page and from many starts (`npm run whole`, `npm run starts`): in 2.2 the picture was lost for good when Michael's grip slipped, nobody turned the crank when the leader hung in the basket, and somebody sent across the gorge never arrived; in 5.6 one could slide down the outside of the tower; in 1.2 the bundle needed against the Old Lady could fall two floors down and stay there; in 2.6 somebody caught below a ledge was never freed on Hard, the coils could be climbed too early, and with two players the second one stayed behind at a gap only Joshua can cross. A tap on "Done" while moving touch buttons also pressed the menu underneath. Everybody who stood still bowed every four seconds.
+- Found by playing every chapter with every other lesson and keepsake (`npm run choices`), which no check had done before the two-hour sitting stuck in 3.5: whoever had chosen "Three at once" for Daniel moved a bell three steps with one shot, so the listening door could not be opened; in 6.6 somebody caught could lie under the great dragon where nobody reached them; in 5.6 whoever fell from the tower in the middle of the fight could be cut off behind the gaps in the stair, and is now pulled up again.
+- A slow menu could open twice on top of itself, and one press of "back" then seemed to do nothing.
 - What a chapter needs and what has gone over an edge comes back to its place when nobody is on the floor where it lies.
 - The letter A in button hints was drawn too large and on a line of its own.
 

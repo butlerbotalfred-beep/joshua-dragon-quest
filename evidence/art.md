@@ -71,3 +71,5 @@ Sheets made with `npm run people`: `evidence/frames/people-*.jpg`, plain light, 
 | Pair moves | **fails** | the flash hides the first moment; hands do not visibly meet; one sees two people side by side rather than one act |
 
 Found while the sheets were made, and repaired: everybody bowed deeply every four seconds while standing. Small turns for breathing were added to bones the movement did not write again, so they piled up. The pictures read in the first two readings were taken with that fault.
+
+Repaired since this reading, looked at by the builder and not read again by a fresh judge: a wide open mouth keeps its lips, and in the reunion in 7.1 the Keeper sits on the doorstep and no longer half inside it.

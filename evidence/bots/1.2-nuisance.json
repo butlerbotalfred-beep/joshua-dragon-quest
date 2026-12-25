@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:20:54.245Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:40:18.987Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "1.2",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 13.44,
-   "wall": 4.47,
-   "speed": 181,
+   "wall": 7.78,
+   "speed": 104,
    "beats": 11,
    "of": 11,
    "times": {
@@ -64,7 +64,7 @@
     }
    },
    "gap": 550,
-   "hash": 966513502,
+   "hash": 946689376,
    "cps": [
     [
      2,
@@ -153,7 +153,7 @@
     "helpcomes": 3,
     "bossstrike": 11,
     "knot": 3,
-    "bossact": 2,
+    "bossact": 1,
     "bossDone": 1,
     "sceneEnd": 1,
     "chapterEnd": 1
@@ -177,8 +177,8 @@
    "seed": 2,
    "done": true,
    "minutes": 13.27,
-   "wall": 4.21,
-   "speed": 189,
+   "wall": 7.29,
+   "speed": 109,
    "beats": 11,
    "of": 11,
    "times": {
@@ -231,7 +231,7 @@
     }
    },
    "gap": 505,
-   "hash": 1838639962,
+   "hash": 3701206825,
    "cps": [
     [
      2,
@@ -272,7 +272,7 @@
     "caughtup": 62,
     "shot": 197,
     "shotend": 197,
-    "brace": 53,
+    "brace": 55,
     "slam": 67,
     "beatdone": 11,
     "placed": 8,
@@ -315,7 +315,7 @@
     "helpcomes": 3,
     "bossstrike": 9,
     "knot": 3,
-    "bossact": 2,
+    "bossact": 1,
     "thud": 2,
     "lift": 1,
     "throw": 1,
@@ -341,8 +341,8 @@
    "seed": 3,
    "done": true,
    "minutes": 13.07,
-   "wall": 4.31,
-   "speed": 182,
+   "wall": 6.76,
+   "speed": 116,
    "beats": 11,
    "of": 11,
    "times": {
@@ -396,7 +396,7 @@
     }
    },
    "gap": 496,
-   "hash": 3234711666,
+   "hash": 3443262116,
    "cps": [
     [
      2,
@@ -481,7 +481,7 @@
     "bossstrike": 8,
     "perfect": 1,
     "knot": 3,
-    "bossact": 2,
+    "bossact": 1,
     "thud": 2,
     "lift": 1,
     "throw": 1,
@@ -508,8 +508,8 @@
    "seed": 4,
    "done": true,
    "minutes": 13.51,
-   "wall": 4.37,
-   "speed": 185,
+   "wall": 7.47,
+   "speed": 108,
    "beats": 11,
    "of": 11,
    "times": {
@@ -563,7 +563,7 @@
     }
    },
    "gap": 353,
-   "hash": 2216836320,
+   "hash": 2417505738,
    "cps": [
     [
      2,
@@ -647,7 +647,7 @@
     "helpcomes": 3,
     "bossstrike": 10,
     "knot": 3,
-    "bossact": 2,
+    "bossact": 1,
     "thud": 2,
     "lift": 1,
     "throw": 1,

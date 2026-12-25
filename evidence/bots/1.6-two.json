@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:18:43.460Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:35:52.714Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "1.6",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.86,
-   "wall": 0.92,
-   "speed": 381,
+   "wall": 2.67,
+   "speed": 131,
    "beats": 10,
    "of": 10,
    "times": {
@@ -51,7 +51,7 @@
     }
    },
    "gap": 112,
-   "hash": 2160615544,
+   "hash": 1717610047,
    "cps": [
     [
      2,
@@ -86,7 +86,7 @@
     "beatdone": 10,
     "climbup": 28,
     "land": 34,
-    "caughtup": 12,
+    "caughtup": 19,
     "checkpoint": 6,
     "learned": 1,
     "gift": 52,
@@ -140,8 +140,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.02,
-   "wall": 1.04,
-   "speed": 290,
+   "wall": 1.96,
+   "speed": 154,
    "beats": 10,
    "of": 10,
    "times": {
@@ -183,7 +183,7 @@
     }
    },
    "gap": 90,
-   "hash": 3400284588,
+   "hash": 3781166683,
    "cps": [
     [
      2,
@@ -218,7 +218,7 @@
     "beatdone": 10,
     "climbup": 27,
     "land": 28,
-    "caughtup": 13,
+    "caughtup": 24,
     "part": 12,
     "found": 2,
     "checkpoint": 6,
@@ -278,9 +278,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 4.5,
-   "wall": 0.89,
-   "speed": 305,
+   "minutes": 4.46,
+   "wall": 1.9,
+   "speed": 141,
    "beats": 10,
    "of": 10,
    "times": {
@@ -288,41 +288,41 @@
     "1": 62.8,
     "2": 11.2,
     "3": 25.7,
-    "4": 28.3,
-    "5": 8.9,
-    "6": 53.1,
-    "7": 12.1,
+    "4": 19.9,
+    "5": 15.7,
+    "6": 52.3,
+    "7": 11.9,
     "8": 17,
     "9": 25
    },
    "count": {
     "foes": 9,
     "reactions": 20,
-    "together": 4,
+    "together": 3,
     "rescues": 1,
     "caught": 1,
     "falls": 0,
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "joshua": 133.24500000000003,
-     "michael": 177.8245,
-     "vanessa": 75.2,
-     "daniel": 43.757
+     "michael": 236.645,
+     "joshua": 100.58000000000001,
+     "daniel": 54.05,
+     "vanessa": 77.315
     }
    },
    "stats": {
     "1.6F1": {
      "tries": 0,
-     "t": 28.3,
-     "dp": 658,
-     "dc": 179,
-     "combos": 24,
-     "caught": 1
+     "t": 19.9,
+     "dp": 691,
+     "dc": 181,
+     "combos": 23,
+     "caught": 0
     }
    },
    "gap": 84,
-   "hash": 1499386186,
+   "hash": 2679453360,
    "cps": [
     [
      2,
@@ -338,15 +338,15 @@
     ],
     [
      6,
-     159.8
+     158.7
     ],
     [
      7,
-     214.1
+     212.2
     ],
     [
      9,
-     244.9
+     242.7
     ]
    ],
    "ev": {
@@ -356,61 +356,60 @@
     "sceneEnd": 2,
     "beatdone": 10,
     "climbup": 27,
-    "land": 33,
-    "caughtup": 13,
+    "land": 32,
+    "caughtup": 24,
     "checkpoint": 6,
     "learned": 1,
-    "gift": 50,
+    "gift": 41,
     "notyet": 2,
     "step": 6,
     "solved": 3,
     "goal": 4,
-    "beastwarn": 8,
-    "charge": 8,
+    "beastwarn": 7,
+    "charge": 7,
+    "hurt": 19,
     "crash": 3,
     "part": 10,
     "gatebroken": 3,
-    "swap": 10,
+    "swap": 9,
     "tootight": 1,
     "fight": 1,
     "foe": 9,
-    "together": 4,
-    "jump": 5,
-    "warn": 28,
-    "swing": 29,
-    "hit": 98,
-    "dodge": 14,
-    "strike": 26,
-    "hurt": 20,
-    "shot": 21,
-    "shotend": 21,
-    "mark": 39,
+    "together": 3,
+    "jump": 4,
+    "warn": 17,
+    "swing": 17,
+    "hit": 58,
+    "dodge": 7,
+    "strike": 16,
+    "mark": 33,
+    "slam": 6,
+    "shot": 18,
+    "shotend": 18,
     "reaction": 20,
-    "slam": 8,
-    "crack": 11,
+    "crack": 12,
     "shatter": 9,
-    "jumpfire": 4,
-    "brace": 4,
-    "melted": 4,
-    "braced": 1,
-    "caught": 1,
-    "freed": 1,
-    "mended": 2,
-    "perfect": 1,
+    "jumpfire": 6,
+    "brace": 5,
+    "melted": 3,
+    "mended": 3,
     "fightWon": 1,
+    "caught": 1,
+    "hands": 2,
+    "freed": 1,
     "use": 2,
-    "tumble": 4,
+    "tumble": 3,
     "limp": 1,
     "placed": 4,
     "chapterEnd": 1
    },
    "uses": {
     "windRun": 2,
-    "frost": 11,
-    "iceBlock": 4,
-    "slam": 17,
-    "spark": 21,
-    "dash": 7
+    "frost": 9,
+    "iceBlock": 3,
+    "slam": 12,
+    "spark": 18,
+    "dash": 6
    },
    "errors": [],
    "heard": 0,

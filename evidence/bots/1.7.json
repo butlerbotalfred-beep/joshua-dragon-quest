@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T06:15:58.633Z",
- "commit": "059fe0d",
+ "at": "2026-12-25T11:33:45.830Z",
+ "commit": "f851b83",
  "runs": [
   {
    "id": "1.7",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.76,
-   "wall": 1.4,
-   "speed": 290,
+   "wall": 3.17,
+   "speed": 128,
    "beats": 8,
    "of": 8,
    "times": {
@@ -50,7 +50,7 @@
     }
    },
    "gap": 81,
-   "hash": 702787957,
+   "hash": 2972347885,
    "cps": [
     [
      2,
@@ -153,8 +153,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.05,
-   "wall": 1.23,
-   "speed": 294,
+   "wall": 2.88,
+   "speed": 126,
    "beats": 8,
    "of": 8,
    "times": {
@@ -195,7 +195,7 @@
     }
    },
    "gap": 70,
-   "hash": 1413261215,
+   "hash": 1039235980,
    "cps": [
     [
      2,
@@ -300,35 +300,35 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 12.18,
-   "wall": 2.61,
-   "speed": 279,
+   "minutes": 12.35,
+   "wall": 7.25,
+   "speed": 102,
    "beats": 8,
    "of": 8,
    "times": {
     "0": 6.4,
     "1": 19.5,
     "2": 346.7,
-    "3": 128,
-    "4": 31.3,
+    "3": 17.1,
+    "4": 32,
     "5": 70,
     "6": 45.7,
     "7": 82.4
    },
    "count": {
-    "foes": 12,
+    "foes": 11,
     "reactions": 95,
-    "together": 5,
-    "rescues": 17,
-    "caught": 5,
+    "together": 7,
+    "rescues": 14,
+    "caught": 8,
     "falls": 91,
-    "restarts": 0,
+    "restarts": 1,
     "hints": 3,
     "hurt": {
-     "joshua": 548.255,
+     "joshua": 603.0099999999998,
      "michael": 634.98175,
-     "daniel": 236.64500000000007,
-     "vanessa": 380.4650000000001
+     "daniel": 306.9100000000001,
+     "vanessa": 406.3150000000001
     }
    },
    "stats": {
@@ -336,14 +336,14 @@
      "t": 346.7
     },
     "boss3": {
-     "t": 128
+     "t": 17.1
     },
     "boss4": {
-     "t": 31.3
+     "t": 32
     }
    },
    "gap": 347,
-   "hash": 3711014691,
+   "hash": 4212574666,
    "cps": [
     [
      2,
@@ -355,19 +355,19 @@
     ],
     [
      4,
-     501.3
+     511.1
     ],
     [
      5,
-     532.6
+     543.2
     ],
     [
      6,
-     602.6
+     613.2
     ],
     [
      7,
-     648.3
+     658.9
     ]
    ],
    "ev": {
@@ -375,54 +375,57 @@
     "beatdone": 8,
     "placed": 8,
     "scene": 3,
-    "line": 30,
+    "line": 31,
     "sceneEnd": 3,
     "checkpoint": 6,
-    "boss": 3,
+    "boss": 4,
     "beastwarn": 65,
     "charge": 65,
-    "dodge": 175,
-    "hurt": 79,
-    "caughtup": 45,
+    "dodge": 163,
+    "hurt": 85,
+    "caughtup": 46,
     "crash": 4,
-    "part": 32,
+    "part": 24,
     "plate": 4,
-    "foe": 22,
-    "helpcomes": 5,
-    "knot": 14,
-    "swing": 199,
-    "hit": 401,
-    "gift": 343,
+    "foe": 25,
+    "helpcomes": 6,
+    "knot": 15,
+    "swing": 185,
+    "hit": 384,
+    "gift": 339,
     "shot": 172,
-    "warn": 188,
-    "mark": 302,
+    "warn": 186,
+    "mark": 293,
     "shotend": 172,
-    "strike": 179,
-    "caught": 17,
-    "swap": 28,
+    "strike": 178,
+    "caught": 18,
+    "swap": 30,
     "reaction": 95,
-    "freed": 17,
-    "together": 5,
+    "freed": 14,
+    "together": 7,
     "brace": 23,
-    "crack": 111,
-    "jumpfire": 9,
+    "crack": 103,
+    "jumpfire": 6,
     "slam": 46,
-    "mended": 98,
-    "melted": 5,
-    "shatter": 11,
-    "land": 79,
+    "mended": 92,
+    "melted": 7,
+    "shatter": 9,
+    "land": 81,
     "notyet": 3,
-    "fell": 102,
-    "jump": 91,
+    "fell": 103,
+    "jump": 83,
     "braced": 4,
-    "climbup": 6,
+    "climbup": 7,
     "hint": 3,
     "perfect": 3,
     "bossDone": 3,
     "goal": 2,
-    "unbound": 1,
-    "heave": 4,
-    "heaved": 4,
+    "unbound": 2,
+    "heave": 3,
+    "heaved": 1,
+    "again": 1,
+    "bump": 1,
+    "thud": 1,
     "use": 4,
     "breath": 11,
     "thorn": 1,
@@ -433,11 +436,11 @@
     "chapterEnd": 1
    },
    "uses": {
-    "dash": 35,
-    "spark": 181,
+    "dash": 34,
+    "spark": 178,
     "slam": 96,
     "frost": 77,
-    "iceBlock": 5
+    "iceBlock": 7
    },
    "errors": [],
    "heard": 0,

@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T07:08:31.220Z",
- "commit": "0072108+",
+ "at": "2026-12-25T11:40:09.448Z",
+ "commit": "f851b83",
  "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
  "runs": [
   {
@@ -10,17 +10,17 @@
    "seed": 1,
    "done": true,
    "minutes": 3.18,
-   "wall": 3.37,
-   "speed": 57,
+   "wall": 3.07,
+   "speed": 62,
    "beats": 7,
    "of": 7,
    "times": {
     "0": 4.8,
-    "1": 25.6,
+    "1": 25.5,
     "2": 20,
     "3": 16.1,
-    "4": 36.7,
-    "5": 30.3,
+    "4": 37.2,
+    "5": 30.2,
     "6": 55
    },
    "count": {
@@ -43,52 +43,52 @@
      "t": 16.1
     },
     "boss4": {
-     "t": 36.7
+     "t": 37.2
     },
     "boss5": {
-     "t": 30.3
+     "t": 30.2
     }
    },
    "gap": 37,
-   "hash": 1517905507,
+   "hash": 2090241916,
    "cps": [
     [
      2,
-     30.4
+     30.3
     ],
     [
      3,
-     52.4
+     52.3
     ],
     [
      4,
-     68.5
+     68.4
     ],
     [
      5,
-     105.3
+     105.6
     ],
     [
      6,
-     135.6
+     135.7
     ]
    ],
    "ev": {
     "beat": 7,
     "line": 19,
-    "jump": 88,
+    "jump": 87,
     "beatdone": 7,
     "breath": 18,
-    "swing": 42,
+    "swing": 45,
     "windup": 7,
     "heavy": 7,
     "lent": 11,
     "together": 5,
     "part": 36,
     "thrown": 3,
-    "caughtup": 25,
+    "caughtup": 24,
     "step": 4,
-    "land": 27,
+    "land": 28,
     "gift": 26,
     "notyet": 2,
     "solved": 1,
@@ -118,7 +118,7 @@
     "shatter": 5,
     "bossDone": 3,
     "blocked": 5,
-    "fell": 5,
+    "fell": 6,
     "heave": 3,
     "cometend": 2,
     "crackle": 2,

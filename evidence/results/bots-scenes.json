@@ -1,217 +1,154 @@
 [
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
-  "row": "scene/0b",
-  "status": "fail",
-  "by": "bot",
-  "note": "skipped is not the same: beat 4 / 5"
- },
- {
-  "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/1.1a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/1.3a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/1.4a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/2.1a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
-  "row": "scene/1.7b",
-  "status": "fail",
-  "by": "bot",
-  "note": "skipped is not the same: beat 6 / 7"
- },
- {
-  "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/2.3b",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/2.2a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
-  "row": "scene/2.6a",
-  "status": "fail",
-  "by": "bot",
-  "note": "skipped is not the same: parts arm2; skipped is not the same: foes 0 / 4"
- },
- {
-  "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/2.7a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/3.2a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/3.3a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
-  "row": "scene/3.6a",
-  "status": "fail",
-  "by": "bot",
-  "note": "skipped is not the same: parts stone0 stone1"
- },
- {
-  "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/3.4b",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/4.1b",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/4.4b",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/4.2a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/4.5a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/5.2a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/5.5c",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
-  "row": "scene/5.6a",
-  "status": "fail",
-  "by": "bot",
-  "note": "skipped is not the same: foes 0 / 1"
- },
- {
-  "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
-  "row": "scene/5.55a",
-  "status": "fail",
-  "by": "bot",
-  "note": "skipped is not the same: foes 1 / 10"
- },
- {
-  "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "rest/6.1d",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/6.2a",
   "status": "pass",
   "by": "bot"
  },
  {
   "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
+  "commit": "f851b83",
+  "at": "2026-12-25T11:42:12.833Z",
   "row": "talk/6.3a",
   "status": "pass",
   "by": "bot"
- },
- {
-  "evidence": "evidence/bots/scenes.json",
-  "commit": "0083bb3",
-  "at": "2026-12-25T06:26:37.173Z",
-  "row": "scene/s5b",
-  "status": "fail",
-  "by": "bot",
-  "note": "skipped is not the same: story \"\" / \"sides\""
  }
 ]
