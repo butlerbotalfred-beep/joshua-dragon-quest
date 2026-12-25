@@ -1,6 +1,7 @@
 // What stands in the prologue's meadow and in the deep woods: baskets, levers, webs, the hollow oak, the mill, the roots, the standing stones.
 import * as THREE from 'three';
 import { names } from './names.js';
+import { patch } from './air.js';
 import { SEE, PART, DRESS, GROUND, addMaterial } from './kit.js';
 import { block, tube, ball, ring, cord, lathe, at, join, plate } from './shapes.js';
 import { trunkShape, rockShape } from './scatter.js';
@@ -15,8 +16,10 @@ GROUND.oak = { path: 'floor', ground: 'floor', steep: 'bark', bare: 46 };
 
 // ---- silk: white, thin, and lovely until one thinks about it
 let webs = null; const webMap = () => { if (webs) return webs; const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), r = maker(41); x.strokeStyle = '#fff'; x.lineCap = 'round'; const N = 19, A = Array.from({ length: N }, (_, i) => i / N * 6.283 + (r() - .5) * .2); for (const a of A) { x.globalAlpha = .9; x.lineWidth = 2; x.beginPath(); x.moveTo(256, 256); x.lineTo(256 + Math.cos(a) * 252, 256 + Math.sin(a) * 252); x.stroke(); } for (let q = 12; q < 250; q += 8 + q * .035) { x.globalAlpha = .45 + .4 * r(); x.lineWidth = .8 + r() * 1.1; x.beginPath(); for (let i = 0; i <= N; i++) { const a = A[i % N], b = A[(i + 1) % N], R = q * (1 + .05 * Math.sin(i * 5)); if (!i) x.moveTo(256 + Math.cos(a) * R, 256 + Math.sin(a) * R); else { const p = A[i - 1], m = p + ((a - p + 9.4248) % 6.2832 - 3.1416) / 2; x.quadraticCurveTo(256 + Math.cos(m) * R * .86, 256 + Math.sin(m) * R * .86, 256 + Math.cos(a) * R, 256 + Math.sin(a) * R); } } x.stroke(); } webs = new THREE.CanvasTexture(c); webs.anisotropy = 8; return webs; };
-addMaterial('web', () => new THREE.MeshStandardMaterial({ color: 0xf4f6ff, alphaMap: webMap(), transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: .5, emissive: 0x8d93a8, emissiveIntensity: .35 }));
-addMaterial('silk', () => { const m = surface('cloth', { scale: .9, side: THREE.DoubleSide, color: 0xf2f3fa }); m.transparent = true; m.opacity = .72; m.depthWrite = false; m.emissive.set(0x5a6078); m.emissiveIntensity = .35; return m; });
+// whatever hangs between the eye and the family thins out, so that nobody is lost behind a sheet
+const thinNear = (m, key) => patch(m, (q) => { q.fragmentShader = q.fragmentShader.replace('#include <opaque_fragment>', 'diffuseColor.a*=mix(.1,1.0,smoothstep(3.0,8.5,length(vViewPosition)));\n#include <opaque_fragment>'); }, key);
+addMaterial('web', () => thinNear(new THREE.MeshStandardMaterial({ color: 0xf4f6ff, alphaMap: webMap(), transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: .5, emissive: 0x8d93a8, emissiveIntensity: .35 }), 'webnear'));
+addMaterial('silk', () => { const m = surface('cloth', { scale: .9, side: THREE.DoubleSide, color: 0xf2f3fa }); m.transparent = true; m.opacity = .72; m.depthWrite = false; m.emissive.set(0x5a6078); m.emissiveIntensity = .35; return thinNear(m, 'silknear'); });
 addMaterial('strand', () => new THREE.MeshStandardMaterial({ color: 0xeef0fa, roughness: .4, emissive: 0x6d7388, emissiveIntensity: .4 }));
 addMaterial('wicker', () => surface('thatch', { scale: 1.6, color: 0xc79a62 }));
 addMaterial('berries', () => new THREE.MeshStandardMaterial({ color: 0xb01030, roughness: .22, emissive: 0x4a0610, envMapIntensity: 1.5 }));

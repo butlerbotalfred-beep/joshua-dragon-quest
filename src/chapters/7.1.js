@@ -105,7 +105,7 @@ export default chapter('7.1', (c) => {
   c.cyl({ ...P.her, fy: 0 }, 5, 5, { see: false, when: ['her', 'lies'] }); c.part('her', 'prop', { ...P.her }, { y: 0, r: 0, st: 'about', off: () => false }); c.box({ x: P.cart.x, z: P.cart.z, yaw: .5, fy: 0 }, .9, 1.1, 1.6, { see: false });
   c.step((g) => { const want = here(g) && !up(g) ? 'lies' : 'about'; if (S(g, 'her') !== want) { if (want === 'lies') for (const h of g.heroes) if (dist(h, P.her) < 6) { h.x = P.her.x + 7; h.z = P.her.z - 7; } setPart(g, 'her', want); } });
   c.dress('festival', { half: HALF, end: END, places: P });
-  const lit = (g) => { g.jump(5); g.s.vars.allOf = 88; };
+  const lit = (g) => { g.jump(g.def.beats.findIndex((b) => b.k === 'explore')); g.s.vars.allOf = 88; };
   c.view('wide', { d: 8, look: [60, 3, 0], fam: [58, 0], eye: [4.6, 2.7, 6.4], aim: [-3.4, 5.4, 46], fov: 58, then: lit, wait: 360, spots: { joshua: [1.5, 13.4, -.1], daniel: [.4, 12.6, .2], vanessa: [-.9, 13.7, .1], michael: [2.9, 13.9, -.3] } });
   c.view('play', { d: 8, look: [60, 2, 0], fam: [70, .5], eye: [3.6, 1.9, 28.4], aim: [-3.6, 3.4, 48], fov: 54, then: lit, wait: 360, spots: { joshua: [2.3, 33.4, -.35], daniel: [1.05, 32.8, -.5], vanessa: [-.7, 34.4, -.2], michael: [3.7, 34.6, -.6] } });
 });

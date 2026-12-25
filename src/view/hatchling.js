@@ -105,6 +105,9 @@ export class Nestlings {
     else { const o = 1.5 * side, b = .35 - Math.min(.5, sp * .06); tx = H.x + c * o + q * b; tz = H.z - q * o + c * b; ty = H.y + 1.55 * Math.min(1.2, h.h / 1.3) + .14 * Math.sin(d.t * 1.7); ty += (d.up = near(d.up || 0, this.clear(d, tx, ty, tz), dt * 3)); }
     // never between the camera and the family: whoever would be goes round to the far side
     if (!d.dash) { const C = this.v.cam3.position, a = H.x - C.x, b = H.z - C.z, L = Math.hypot(a, b); if (L > 1.5) { const T = ((tx - C.x) * a + (tz - C.z) * b) / L, s_ = clamp(L * .92 - T, 0, 6); tx += a / L * s_; tz += b / L * s_; if (s_ > .8) ty = Math.max(ty, H.y + 1.2); } }
+    // nor inside anything big that walks about
+    const big = (f) => { if (!f || !(f.r >= .9) || f.x === undefined || ty > (f.y || 0) + (f.h || 4) + .6) return; const a = tx - f.x, b = tz - f.z, D = Math.hypot(a, b) || .01, R = Math.min(f.r, 4) + .9; if (D < R) { tx = f.x + a / D * R; tz = f.z + b / D * R; } };
+    for (const f of s.foes) big(f); if (s.boss) { big(s.boss); if (Array.isArray(s.boss.g)) for (const f of s.boss.g) big({ r: 1.8, h: 6, y: s.boss.y, ...f }); }
     const rush = clamp((d.dash ? 6 : sp) / 5), dx = tx - d.p.x, dy = ty - d.p.y, dz = tz - d.p.z, far = Math.hypot(dx, dy, dz); if (far > 16) { d.put(tx, ty, tz, h.face); return d.update(dt, { air, rush }); } const e = Math.min(1, dt * 4.5); d.v.x += (dx * k - d.v.x) * e; d.v.y += (dy * k - d.v.y) * e; d.v.z += (dz * k - d.v.z) * e; d.p.addScaledVector(d.v, dt); const vs = Math.hypot(d.v.x, d.v.z), want = vs > .8 ? Math.atan2(d.v.x, d.v.z) : d.idle > 2 ? h.face - side * .5 : h.face, turn = wrap(want - d.yaw); d.yaw += turn * Math.min(1, dt * 6); const G = g.world.height(d.p.x, d.p.z); if (d.p.y < G && G - d.p.y < 1) d.p.y = G; d.update(dt, { air, rush, bank: clamp(-turn, -.7, .7) * d.air });
   }
   // how much higher it has to fly so that it is never between the camera and somebody
