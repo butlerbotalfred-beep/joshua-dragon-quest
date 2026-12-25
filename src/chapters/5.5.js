@@ -44,7 +44,7 @@ export default chapter('5.5', (c) => {
       if (!F.list.length && L.length && L.every((f) => f.noHit)) { v.pair = L.map((f) => [f.who, f.x, f.z, yawTo(f.x, f.z, YARD.x, YARD.z)]); s.foes = s.foes.filter((f) => !f.noHit); } }, end: (g) => { if (!g.s.vars.pair) g.s.vars.pair = LAST.map((w, i) => [w, i * 2 - 1, YARD.z + 3, PI]); } });
   c.beat({ k: 'scene', d: D(150), trig: 200, music: 'none', lead: 8.4, stage: { at: { ...YARD, z: YARD.z - 3 }, marks: { joshua: [-.9, 0], daniel: [-1.9, -.5], vanessa: [.6, -.6], michael: [1.7, -1.1] } }, shots: { open: { eye: [2.4, 1.15, 2.2], look: [0, .95, 6], fov: 40, push: .05 }, 0: 'close:joshua' } });
   c.reach = (g) => (g.s.beat.i === 4 ? { k: g.s.scene ? Math.min(1, g.s.scene.t / 7) : 0, at: { x: 0, z: YARD.z + 3 } } : null);
-  c.beat({ k: 'walk', d: D(156), trig: 60, music: 'none', to: D(232) }); c.beat({ k: 'talk', d: D(236), trig: 6 });
+  c.beat({ k: 'walk', d: D(156), trig: 60, music: 'none', to: D(232) }); c.beat({ k: 'talk', d: D(236), trig: 6, lookout: true });
   c.part('handmirror', 'treasure', { x: 8.6, z: 88, yaw: 0, fy: 0 }, { keepsake: 'handmirror' }); c.part('berry0', 'berry', { x: -10, z: 25, yaw: 0, fy: 0 }, {}); c.part('berry1', 'berry', { x: -9.6, z: 113.6, yaw: 0, fy: 0 }, {});
   c.dress('mirrorcourt', { YARD, X1, PANE }); c.lights = [[0, 'crag-mirror']];
   c.view('wide', { d: 2.4, back: 0, up: 1.9, side: 1.5, look: [D(30), 3.6], fam: [11.5, 0], cast: {}, fov: 56 }); c.view('play', { d: D(140), back: 0, up: 2.2, side: 1.6, look: [D(156), 0], fam: [D(147), 0], cast: {} });

@@ -18,6 +18,7 @@
     "film": "node tools/film.mjs",
     "frames": "node tools/frames.mjs",
     "watch": "node tools/watch.mjs",
+    "scenes": "node tools/scenes.mjs",
     "matrix": "node tools/record.mjs"
   }
 }

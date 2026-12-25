@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T16:33:49.907Z",
- "commit": "c2f19fa+",
+ "at": "2026-12-25T02:00:51.000Z",
+ "commit": "01ffcab+",
  "runs": [
   {
    "id": "6.1",
@@ -8,9 +8,9 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 4.86,
-   "wall": 4.08,
-   "speed": 72,
+   "minutes": 4.93,
+   "wall": 1.12,
+   "speed": 264,
    "beats": 8,
    "of": 8,
    "times": {
@@ -21,7 +21,7 @@
     "4": 19.1,
     "5": 28.5,
     "6": 23.2,
-    "7": 36.2
+    "7": 40.5
    },
    "count": {
     "foes": 0,
@@ -36,7 +36,7 @@
    },
    "stats": {},
    "gap": 87,
-   "hash": 3645692974,
+   "hash": 776613929,
    "cps": [
     [
      1,
@@ -59,7 +59,7 @@
     "beat": 8,
     "placed": 7,
     "scene": 3,
-    "line": 59,
+    "line": 60,
     "sceneEnd": 3,
     "beatdone": 8,
     "checkpoint": 4,
@@ -97,9 +97,9 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 4.47,
-   "wall": 3.97,
-   "speed": 68,
+   "minutes": 4.54,
+   "wall": 1.1,
+   "speed": 247,
    "beats": 8,
    "of": 8,
    "times": {
@@ -110,7 +110,7 @@
     "4": 15.9,
     "5": 28.5,
     "6": 23.2,
-    "7": 34.3
+    "7": 38.6
    },
    "count": {
     "foes": 0,
@@ -125,7 +125,7 @@
    },
    "stats": {},
    "gap": 79,
-   "hash": 1000262929,
+   "hash": 222746075,
    "cps": [
     [
      1,
@@ -148,7 +148,7 @@
     "beat": 8,
     "placed": 7,
     "scene": 3,
-    "line": 59,
+    "line": 60,
     "sceneEnd": 3,
     "beatdone": 8,
     "checkpoint": 4,
@@ -186,8 +186,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.77,
-   "wall": 3.64,
-   "speed": 62,
+   "wall": 1.11,
+   "speed": 204,
    "beats": 8,
    "of": 8,
    "times": {
@@ -213,7 +213,7 @@
    },
    "stats": {},
    "gap": 79,
-   "hash": 1291701475,
+   "hash": 2368908380,
    "cps": [
     [
      1,
@@ -247,9 +247,9 @@
     "goal": 3,
     "traytaken": 1,
     "step": 5,
-    "climbup": 6,
+    "climbup": 7,
     "folklook": 1,
-    "jump": 43,
+    "jump": 41,
     "caughtup": 2,
     "bows": 6,
     "bowwait": 1,
