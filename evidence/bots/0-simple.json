@@ -1,0 +1,145 @@
+{
+ "at": "2026-12-25T13:51:00.631Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "0",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.86,
+   "wall": 2.71,
+   "speed": 130,
+   "beats": 10,
+   "of": 10,
+   "times": {
+    "0": 47.9,
+    "1": 31.6,
+    "2": 6,
+    "3": 45,
+    "4": 29.3,
+    "5": 18,
+    "6": 103,
+    "7": 22.8,
+    "8": 10.2,
+    "9": 25
+   },
+   "count": {
+    "foes": 1,
+    "reactions": 5,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 1.7325000000000002,
+     "michael": 1.7325000000000002
+    }
+   },
+   "stats": {
+    "0F1": {
+     "tries": 0,
+     "t": 10.2,
+     "dp": 15,
+     "dc": 49,
+     "combos": 5,
+     "caught": 0
+    }
+   },
+   "gap": 103,
+   "hash": 1688878631,
+   "cps": [
+    [
+     1,
+     47.9
+    ],
+    [
+     4,
+     138.5
+    ],
+    [
+     5,
+     167.8
+    ],
+    [
+     6,
+     185.8
+    ],
+    [
+     7,
+     288.8
+    ],
+    [
+     8,
+     311.7
+    ]
+   ],
+   "ev": {
+    "beat": 10,
+    "scene": 4,
+    "line": 70,
+    "sceneEnd": 4,
+    "beatdone": 10,
+    "checkpoint": 6,
+    "climbup": 3,
+    "land": 34,
+    "jump": 34,
+    "caughtup": 9,
+    "splash": 1,
+    "fell": 1,
+    "swing": 18,
+    "windup": 15,
+    "heavy": 15,
+    "lent": 5,
+    "swap": 6,
+    "part": 12,
+    "use": 2,
+    "shot": 3,
+    "shotend": 3,
+    "solved": 2,
+    "goal": 4,
+    "placed": 11,
+    "hush": 1,
+    "dragonpass": 1,
+    "dragonland": 1,
+    "roar": 1,
+    "streaks": 1,
+    "binding": 1,
+    "holdon": 1,
+    "wave": 1,
+    "learned": 4,
+    "gift": 13,
+    "step": 4,
+    "leftbehind": 1,
+    "slam": 3,
+    "notyet": 2,
+    "fight": 1,
+    "foe": 1,
+    "mark": 5,
+    "hit": 20,
+    "reaction": 5,
+    "warn": 1,
+    "strike": 1,
+    "hurt": 2,
+    "crack": 2,
+    "mended": 1,
+    "shatter": 1,
+    "fightWon": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 4,
+    "slam": 6,
+    "frost": 5,
+    "spark": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "at": "2026-12-25T13:51:04.317Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "3.7",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.8,
+   "wall": 1.9,
+   "speed": 183,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 35,
+    "1": 13.6,
+    "2": 42.7,
+    "3": 28.5,
+    "4": 16.1,
+    "5": 36.4,
+    "6": 14.9,
+    "7": 69.6,
+    "8": 64.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 93,
+   "hash": 1048542455,
+   "cps": [
+    [
+     3,
+     92.7
+    ],
+    [
+     4,
+     123.6
+    ],
+    [
+     6,
+     178.6
+    ],
+    [
+     7,
+     193.5
+    ],
+    [
+     8,
+     283.1
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "placed": 9,
+    "scene": 4,
+    "line": 28,
+    "sceneEnd": 4,
+    "swap": 1,
+    "beatdone": 9,
+    "hands": 5318,
+    "goal": 3,
+    "lent": 8,
+    "chime": 3,
+    "tunnelhum": 9,
+    "step": 9,
+    "slip": 3,
+    "tunnelright": 3,
+    "echo": 1,
+    "climbup": 2,
+    "land": 2,
+    "solved": 3,
+    "checkpoint": 5,
+    "stirwarn": 3,
+    "stir": 3,
+    "lantern": 6,
+    "stirgone": 3,
+    "letgo": 1,
+    "sings": 1,
+    "learned": 1,
+    "swing": 2,
+    "windup": 2,
+    "heavy": 2,
+    "dragon": 2,
+    "part": 3,
+    "joined": 1,
+    "painted": 1,
+    "watch": 1,
+    "watched": 1,
+    "jump": 10,
+    "handon": 1,
+    "handdone": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "greatFlame": 2
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "name": "rdr recaps",
+ "cast": [
+  {
+   "role": "KEEPER",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "recaps one to three",
+   "scene_note": "The Keeper, close by, telling two children where the story had got to. Each line is a separate evening, with a long silence after it. Warm, unhurried, dry, pleased they came back.",
+   "roles": [
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "We had the last of the berries, and then we had no kingdom. Four gifts, four eggs, and one road into the woods."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The big trees had begun, and Joshua, I am sorry to say, was a good way in front."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They had met the Old Lady and learned to lift. From the top of the oak they heard a wolf."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The Gray Mother had her pup again, and that will matter later. Down the creek there was a mill."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The mill was turning and the lift was going up. The sun, unhelpfully, was going down."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They had slept, in a manner of speaking, beside a Bear. One of them was awake before the others."
+    },
+    {
+     "role": "KEEPER",
+     "text": "He had chased them through three gates and broken two. He was limping when he left."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The Bear was himself again, with a sore paw. He carried them west, to a tree that did not appear to have a top."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Joshua had discovered being thrown. After that it was hard to interest him in stairs."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They were over the bridges. Ahead there was a village with every lamp out and a great many eyes."
+    },
+    {
+     "role": "KEEPER",
+     "text": "A letter was on its way to Renee, and the owls had stopped arguing, or at any rate had sat down to do it."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They came down the outside of the tree on a leaf. They landed in a garden that did not like people to leave."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Joshua had gone back three times, and made a promise. Above them something enormous was holding very tight."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Old Vine had let go, and the tree was still there. That left one branch, and a small green light at the end of it."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Now there were five of them, and one could fly. Below was a warm wind, and a door in the mountain."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They had come down into the hearth of the world, and somebody had turned it up too high."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The slope had tried to swallow them. The works that should have cooled the mountain were standing still."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The great fan was turning. Beyond it there were rails, and a cart, and what turned out to be the remains of a brake."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They had survived the railway. Everyone but Vanessa wished to do it again."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They had found a nest with five hollows, and had been too polite to ask. Beyond the forge it was as bright as noon."
+    },
+    {
+     "role": "KEEPER",
+     "text": "He was only warm now, and he slept. When he slept, every light in the mountain slept too. All but one."
+    }
+   ],
+   "ids": [
+    "recap-1.1",
+    "recap-1.2",
+    "recap-1.3",
+    "recap-1.4",
+    "recap-1.5",
+    "recap-1.6",
+    "recap-1.7",
+    "recap-2.1",
+    "recap-2.2",
+    "recap-2.3",
+    "recap-2.4",
+    "recap-2.5",
+    "recap-2.6",
+    "recap-2.7",
+    "recap-3.1",
+    "recap-3.2",
+    "recap-3.3",
+    "recap-3.4",
+    "recap-3.5",
+    "recap-3.6",
+    "recap-3.7"
+   ]
+  },
+  {
+   "title": "recaps four to seven",
+   "scene_note": "The Keeper, close by, telling two children where the story had got to. Each line is a separate evening, with a long silence after it. Warm, unhurried, dry, pleased they came back.",
+   "roles": [
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "There were six of them, and two could breathe trouble. One star was left overhead, and they climbed toward it."
+    },
+    {
+     "role": "KEEPER",
+     "text": "A wolf had led them home through the white, and that is why one returns a pup."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They skated until there was no river left. Then the storm came down, and I could not reach them any more."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Every beacon on the mountain was lit, and Michael's arms were empty. You could see those fires from anywhere. That was the trouble."
+    },
+    {
+     "role": "KEEPER",
+     "text": "She had put the mitten back. Nobody could think why, except Vanessa, who had begun to."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They had danced, and one of them had seen a painting of a gate and stopped talking."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The avalanche was behind them, and it was as quiet as anywhere has ever been. Then a bell rang."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The Yeti had his silence. He had pointed up, at a ring of wind, and put a finger to his lips."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Seven of them now. I had told a boy something I had told nobody, and he had said something back. East was the city."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They were inside the walls, and one sandwich short."
+    },
+    {
+     "role": "KEEPER",
+     "text": "One lamp was lit and I could hear them again. The bells were next."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The bells had rung, and somebody a long way down had hummed along. It came from behind the clock."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Two lamps. They had seen the drawings, and Michael had hardly said a word since."
+    },
+    {
+     "role": "KEEPER",
+     "text": "He had said, Help me. The third lamp was lit, and the great door was open."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They had met themselves, and had not enjoyed it. They came out into the square, and it was full."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Four old friends stood in the square, looking up. At the top of the last tower somebody was still on duty."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The old sentinel was asleep at last. Below him, behind three doors, was the last egg."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Four eggs, four dragons, and no candle in the window. They came home at a run."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The way down was under the bed. Daniel would like it remembered that he had said so."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Behind the stone gate they had found a great many scratches, none of them high."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They had come down the black river beneath everybody's dreams. There was a landing, and a low door."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They had sat at her table. Now all the doors were coming down."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They were through, all four. And then the humming, quite close."
+    },
+    {
+     "role": "KEEPER",
+     "text": "One boy was left. He had put down his sword."
+    },
+    {
+     "role": "KEEPER",
+     "text": "The roof was coming in, and she had two beats to the open sky."
+    },
+    {
+     "role": "KEEPER",
+     "text": "She had landed outside the gate, and said that she would wait there, as she generally did."
+    }
+   ],
+   "ids": [
+    "recap-4.1",
+    "recap-4.2",
+    "recap-4.3",
+    "recap-4.35",
+    "recap-4.4",
+    "recap-4.5",
+    "recap-4.6",
+    "recap-4.7",
+    "recap-5.1",
+    "recap-5.2",
+    "recap-5.3",
+    "recap-5.35",
+    "recap-5.4",
+    "recap-5.5",
+    "recap-5.55",
+    "recap-5.6",
+    "recap-5.7",
+    "recap-6.1",
+    "recap-6.2",
+    "recap-6.3",
+    "recap-6.4",
+    "recap-6.5",
+    "recap-6.6",
+    "recap-6.7",
+    "recap-6.8",
+    "recap-7.1"
+   ]
+  }
+ ]
+}

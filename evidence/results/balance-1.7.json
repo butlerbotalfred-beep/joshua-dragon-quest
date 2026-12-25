@@ -1,0 +1,83 @@
+[
+ {
+  "evidence": "evidence/balance/1.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:28.180Z",
+  "row": "guardian/1.7#2/easy",
+  "status": "pass",
+  "by": "bot",
+  "value": 63.5
+ },
+ {
+  "evidence": "evidence/balance/1.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:28.180Z",
+  "row": "guardian/1.7#3/easy",
+  "status": "fail",
+  "by": "bot",
+  "value": 43.1
+ },
+ {
+  "evidence": "evidence/balance/1.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:28.180Z",
+  "row": "guardian/1.7#4/easy",
+  "status": "pass",
+  "by": "bot",
+  "value": 48.1
+ },
+ {
+  "evidence": "evidence/balance/1.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:28.180Z",
+  "row": "guardian/1.7#2/medium",
+  "status": "fail",
+  "by": "bot",
+  "value": 49.5
+ },
+ {
+  "evidence": "evidence/balance/1.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:28.180Z",
+  "row": "guardian/1.7#3/medium",
+  "status": "fail",
+  "by": "bot",
+  "value": 54.7
+ },
+ {
+  "evidence": "evidence/balance/1.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:28.180Z",
+  "row": "guardian/1.7#4/medium",
+  "status": "pass",
+  "by": "bot",
+  "value": 36
+ },
+ {
+  "evidence": "evidence/balance/1.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:28.180Z",
+  "row": "guardian/1.7#2/hard",
+  "status": "fail",
+  "by": "bot",
+  "value": 64.9
+ },
+ {
+  "evidence": "evidence/balance/1.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:28.180Z",
+  "row": "guardian/1.7#3/hard",
+  "status": "fail",
+  "by": "bot",
+  "value": 88.3
+ },
+ {
+  "evidence": "evidence/balance/1.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:28.180Z",
+  "row": "guardian/1.7#4/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 31.3
+ }
+]

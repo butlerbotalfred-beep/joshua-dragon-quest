@@ -1,0 +1,263 @@
+{
+ "at": "2026-12-25T13:47:10.593Z",
+ "commit": "c1e2db9",
+ "runs": [
+  {
+   "id": "s1",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.53,
+   "wall": 1.95,
+   "speed": 108,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 18.7,
+    "1": 31.7,
+    "2": 44.3,
+    "3": 20.7,
+    "4": 25.5,
+    "5": 40.6,
+    "6": 30.5
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 2,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 50,
+   "hash": 3772329192,
+   "cps": [
+    [
+     2,
+     50.4
+    ],
+    [
+     3,
+     94.7
+    ],
+    [
+     4,
+     115.4
+    ],
+    [
+     5,
+     140.9
+    ],
+    [
+     6,
+     181.5
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "scene": 2,
+    "line": 9,
+    "sceneEnd": 2,
+    "beatdone": 7,
+    "potdown": 3,
+    "door": 10,
+    "step": 17,
+    "bell": 8,
+    "beas": 11,
+    "solved": 5,
+    "checkpoint": 5,
+    "part": 1,
+    "fencedown": 1,
+    "hint": 2,
+    "bun": 1,
+    "weirstone": 7,
+    "goal": 2,
+    "potthrown": 6,
+    "lent": 1,
+    "rowquiet": 1,
+    "king": 12,
+    "placed": 5,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 5
+  },
+  {
+   "id": "s1",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.29,
+   "wall": 1.63,
+   "speed": 121,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 18.7,
+    "1": 28.5,
+    "2": 40.9,
+    "3": 18.9,
+    "4": 22.6,
+    "5": 37.2,
+    "6": 30.5
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 47,
+   "hash": 8930860,
+   "cps": [
+    [
+     2,
+     47.2
+    ],
+    [
+     3,
+     88
+    ],
+    [
+     4,
+     107
+    ],
+    [
+     5,
+     129.6
+    ],
+    [
+     6,
+     166.8
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "scene": 2,
+    "line": 9,
+    "sceneEnd": 2,
+    "beatdone": 7,
+    "potdown": 3,
+    "door": 10,
+    "step": 17,
+    "bell": 8,
+    "beas": 11,
+    "solved": 5,
+    "checkpoint": 5,
+    "part": 1,
+    "fencedown": 1,
+    "bun": 1,
+    "weirstone": 7,
+    "goal": 2,
+    "potthrown": 6,
+    "rowquiet": 1,
+    "king": 12,
+    "placed": 5,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 5
+  },
+  {
+   "id": "s1",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.26,
+   "wall": 1.55,
+   "speed": 126,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 18.7,
+    "1": 26.9,
+    "2": 39.1,
+    "3": 19.4,
+    "4": 21.3,
+    "5": 39.6,
+    "6": 30.5
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 46,
+   "hash": 2788813429,
+   "cps": [
+    [
+     2,
+     45.6
+    ],
+    [
+     3,
+     84.7
+    ],
+    [
+     4,
+     104.1
+    ],
+    [
+     5,
+     125.4
+    ],
+    [
+     6,
+     165
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "scene": 2,
+    "line": 9,
+    "sceneEnd": 2,
+    "beatdone": 7,
+    "potdown": 3,
+    "door": 10,
+    "step": 17,
+    "bell": 8,
+    "beas": 13,
+    "solved": 5,
+    "checkpoint": 5,
+    "part": 1,
+    "fencedown": 1,
+    "bun": 1,
+    "weirstone": 7,
+    "goal": 2,
+    "potthrown": 6,
+    "rowquiet": 1,
+    "king": 15,
+    "placed": 5,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 5
+  }
+ ]
+}

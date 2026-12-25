@@ -1,0 +1,115 @@
+{
+ "at": "2026-12-25T13:51:02.435Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "2.3",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.28,
+   "wall": 1.42,
+   "speed": 96,
+   "beats": 9,
+   "of": 9,
+   "times": {
+    "0": 14.3,
+    "1": 12.6,
+    "2": 18,
+    "3": 15.1,
+    "4": 10.4,
+    "5": 34,
+    "6": 9.8,
+    "7": 7.8,
+    "8": 11.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 1,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 1,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 34,
+   "hash": 3064500649,
+   "cps": [
+    [
+     2,
+     26.9
+    ],
+    [
+     4,
+     60
+    ],
+    [
+     5,
+     73.4
+    ],
+    [
+     6,
+     107.4
+    ],
+    [
+     7,
+     117.2
+    ]
+   ],
+   "ev": {
+    "beat": 9,
+    "line": 18,
+    "part": 23,
+    "found": 1,
+    "caughtup": 9,
+    "beatdone": 9,
+    "learned": 1,
+    "swing": 3,
+    "windup": 5,
+    "heavy": 5,
+    "lent": 5,
+    "together": 1,
+    "step": 10,
+    "lampnote": 4,
+    "solved": 3,
+    "checkpoint": 5,
+    "village": 1,
+    "watch": 2,
+    "cometend": 1,
+    "watched": 2,
+    "fell": 1,
+    "jump": 10,
+    "land": 2,
+    "goal": 3,
+    "elders": 5,
+    "swap": 2,
+    "gift": 1,
+    "shot": 3,
+    "shotend": 3,
+    "use": 6,
+    "eldermove": 2,
+    "chime": 3,
+    "chord": 1,
+    "placed": 4,
+    "scene": 1,
+    "letterask": 4,
+    "letterturn": 4,
+    "letterpick": 4,
+    "sceneEnd": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "comet": 1,
+    "spark": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

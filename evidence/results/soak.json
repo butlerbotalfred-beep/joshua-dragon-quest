@@ -1,0 +1,47 @@
+[
+ {
+  "evidence": "evidence/results/soak.json",
+  "commit": "639e36a",
+  "at": "2026-12-25T16:15:21.365Z",
+  "row": "speed/offline",
+  "status": "pass",
+  "by": "browser",
+  "value": "plays on for a minute: true; at the next chapter it says \"The game cannot be reached\"; with the network back, \"Try again\" opens it: true"
+ },
+ {
+  "evidence": "evidence/results/soak.json",
+  "commit": "639e36a",
+  "at": "2026-12-25T16:15:21.365Z",
+  "row": "speed/first",
+  "status": "fail",
+  "by": "browser",
+  "value": "to the title 2.3 MB in 192 files, to the first step in the prologue 31.6 MB in 626 files; most: assets/audio 12.0, assets/models 11.1, assets/textures 5.9, src/view 0.8, vendor/three 0.5, assets/ui 0.4"
+ },
+ {
+  "evidence": "evidence/results/soak.json",
+  "commit": "639e36a",
+  "at": "2026-12-25T16:15:21.365Z",
+  "row": "speed/stalls",
+  "status": "pass",
+  "by": "browser",
+  "value": "made or fetched during 72 s from the first fight on, looked at every 3 s: 2.7: 0 programs, 0 files; 3.6: 0 programs, 0 files; 1.2: 0 programs, 0 files; 4.6: 0 programs, 0 files; 6.5: 0 programs, 0 files; 5.7: 0 programs, 0 files. How long a pause lasts can only be measured on a real machine"
+ },
+ {
+  "evidence": "evidence/results/soak.json",
+  "commit": "639e36a",
+  "at": "2026-12-25T16:15:21.365Z",
+  "row": "speed/leaks",
+  "status": "pass",
+  "by": "browser",
+  "value": "106 chapters opened one after another; memory of the page after the first and second round: 81 to 88 MB, 66 to 70 MB, 105 to 111 MB, 133 to 143 MB"
+ },
+ {
+  "evidence": "evidence/results/soak.json",
+  "commit": "639e36a",
+  "at": "2026-12-25T16:19:16.901Z",
+  "row": "speed/soak",
+  "status": "pass",
+  "by": "browser",
+  "value": "2.0 h of the game in one page, 27 chapters (0 to 4.4), memory at first up to 86 MB, at the end up to 103 MB; whether the sound stays in time was not measured"
+ }
+]

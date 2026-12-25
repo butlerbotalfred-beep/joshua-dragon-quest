@@ -1,0 +1,110 @@
+[
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#0/easy",
+  "status": "pass",
+  "by": "bot",
+  "value": 31.5
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#1/easy",
+  "status": "pass",
+  "by": "bot",
+  "value": 44.1
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#2/easy",
+  "status": "pass",
+  "by": "bot",
+  "value": 36.1
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#5/easy",
+  "status": "pass",
+  "by": "bot",
+  "value": 24.7
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#0/medium",
+  "status": "pass",
+  "by": "bot",
+  "value": 24.4
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#1/medium",
+  "status": "pass",
+  "by": "bot",
+  "value": 42.8
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#2/medium",
+  "status": "pass",
+  "by": "bot",
+  "value": 36.3
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#5/medium",
+  "status": "pass",
+  "by": "bot",
+  "value": 24.7
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#0/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 24.4
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#1/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 42.2
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#2/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 36.3
+ },
+ {
+  "evidence": "evidence/balance/6.7.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:47:53.763Z",
+  "row": "guardian/6.7#5/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 24.7
+ }
+]

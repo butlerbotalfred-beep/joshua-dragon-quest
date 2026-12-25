@@ -1,0 +1,274 @@
+{
+ "at": "2026-12-25T13:44:44.041Z",
+ "commit": "c1e2db9",
+ "runs": [
+  {
+   "id": "6.1",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.93,
+   "wall": 1.58,
+   "speed": 187,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 78.1,
+    "1": 10.2,
+    "2": 74.9,
+    "3": 15.2,
+    "4": 19.1,
+    "5": 28.5,
+    "6": 23.2,
+    "7": 39.4
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 87,
+   "hash": 2476499072,
+   "cps": [
+    [
+     1,
+     79.1
+    ],
+    [
+     3,
+     165.7
+    ],
+    [
+     4,
+     184.6
+    ],
+    [
+     6,
+     233.1
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "placed": 5,
+    "scene": 3,
+    "line": 60,
+    "sceneEnd": 3,
+    "beatdone": 8,
+    "checkpoint": 4,
+    "swap": 1,
+    "part": 28,
+    "use": 9,
+    "solved": 2,
+    "goal": 3,
+    "traytaken": 1,
+    "step": 5,
+    "climbup": 5,
+    "jump": 14,
+    "land": 3,
+    "caughtup": 2,
+    "bows": 2,
+    "bowwait": 1,
+    "tablesit": 2,
+    "chair": 4,
+    "tablegood": 4,
+    "tablerise": 2,
+    "hint": 1,
+    "traydown": 1,
+    "found": 1,
+    "righttune": 1,
+    "sitsby": 4,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "6.1",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.59,
+   "wall": 1.35,
+   "speed": 204,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 78.1,
+    "1": 5.1,
+    "2": 67.6,
+    "3": 11.8,
+    "4": 15.9,
+    "5": 28.5,
+    "6": 23.2,
+    "7": 38.6
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 79,
+   "hash": 2617486851,
+   "cps": [
+    [
+     1,
+     79
+    ],
+    [
+     3,
+     153
+    ],
+    [
+     4,
+     166.5
+    ],
+    [
+     6,
+     213.3
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "placed": 7,
+    "scene": 3,
+    "line": 60,
+    "sceneEnd": 3,
+    "beatdone": 8,
+    "checkpoint": 4,
+    "swap": 1,
+    "part": 29,
+    "use": 9,
+    "solved": 2,
+    "goal": 3,
+    "traytaken": 1,
+    "step": 5,
+    "climbup": 9,
+    "jump": 31,
+    "caughtup": 2,
+    "bows": 4,
+    "bowwait": 1,
+    "tablesit": 2,
+    "chair": 4,
+    "tablegood": 4,
+    "tablerise": 2,
+    "land": 3,
+    "traydown": 1,
+    "found": 2,
+    "righttune": 1,
+    "sitsby": 4,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "6.1",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.82,
+   "wall": 0.95,
+   "speed": 241,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 78.1,
+    "1": 3.1,
+    "2": 62.7,
+    "3": 9.7,
+    "4": 14.5,
+    "5": 28.5,
+    "6": 23.2,
+    "7": 2.7
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 79,
+   "hash": 2110649161,
+   "cps": [
+    [
+     1,
+     78.9
+    ],
+    [
+     3,
+     145.9
+    ],
+    [
+     4,
+     157.2
+    ],
+    [
+     6,
+     203.2
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "placed": 7,
+    "scene": 3,
+    "line": 51,
+    "sceneEnd": 3,
+    "beatdone": 8,
+    "checkpoint": 4,
+    "swap": 1,
+    "part": 30,
+    "use": 10,
+    "solved": 2,
+    "goal": 3,
+    "traytaken": 1,
+    "step": 5,
+    "climbup": 8,
+    "folklook": 1,
+    "jump": 41,
+    "caughtup": 2,
+    "bows": 6,
+    "bowwait": 1,
+    "tablesit": 3,
+    "chair": 6,
+    "tablegood": 6,
+    "tablerise": 3,
+    "land": 3,
+    "traydown": 1,
+    "found": 1,
+    "righttune": 1,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

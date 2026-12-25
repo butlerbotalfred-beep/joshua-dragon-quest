@@ -1,0 +1,322 @@
+{
+ "at": "2026-12-25T13:46:56.320Z",
+ "commit": "c1e2db9",
+ "runs": [
+  {
+   "id": "7.1",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 6.28,
+   "wall": 1.28,
+   "speed": 295,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 29.7,
+    "1": 50,
+    "2": 50.8,
+    "3": 37.5,
+    "4": 59.7,
+    "5": 60.6,
+    "6": 88.6
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 1,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 61,
+   "hash": 3774182795,
+   "cps": [
+    [
+     1,
+     29.7
+    ],
+    [
+     2,
+     79.7
+    ],
+    [
+     3,
+     130.5
+    ],
+    [
+     4,
+     168
+    ],
+    [
+     5,
+     227.7
+    ],
+    [
+     6,
+     288.3
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "swap": 1,
+    "hands": 2,
+    "gatestrain": 1,
+    "line": 48,
+    "gatestuck": 1,
+    "askhand": 1,
+    "claw": 1,
+    "part": 19,
+    "gateup": 1,
+    "arm": 1,
+    "beatdone": 7,
+    "checkpoint": 6,
+    "goal": 3,
+    "placed": 20,
+    "scene": 5,
+    "sceneEnd": 5,
+    "letterask": 1,
+    "letterturn": 3,
+    "letterpick": 1,
+    "party": 1,
+    "climbup": 6,
+    "use": 8,
+    "spoketo": 4,
+    "land": 6,
+    "dancemark": 13,
+    "dancestep": 10,
+    "alldance": 1,
+    "toss": 2,
+    "tosshit": 2,
+    "together": 1,
+    "caughtup": 3,
+    "melted": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "iceBlock": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "7.1",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 6.81,
+   "wall": 1.8,
+   "speed": 227,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 29.7,
+    "1": 50,
+    "2": 50.8,
+    "3": 37.1,
+    "4": 59.7,
+    "5": 92.6,
+    "6": 88.6
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 2,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 93,
+   "hash": 4006502795,
+   "cps": [
+    [
+     1,
+     29.7
+    ],
+    [
+     2,
+     79.7
+    ],
+    [
+     3,
+     130.5
+    ],
+    [
+     4,
+     167.6
+    ],
+    [
+     5,
+     227.3
+    ],
+    [
+     6,
+     319.9
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "swap": 2,
+    "hands": 2,
+    "gatestrain": 1,
+    "line": 56,
+    "gatestuck": 1,
+    "askhand": 1,
+    "claw": 1,
+    "part": 36,
+    "gateup": 1,
+    "arm": 1,
+    "beatdone": 7,
+    "checkpoint": 6,
+    "goal": 3,
+    "placed": 20,
+    "scene": 5,
+    "sceneEnd": 5,
+    "letterask": 1,
+    "letterturn": 2,
+    "letterpick": 1,
+    "party": 1,
+    "climbup": 3,
+    "use": 17,
+    "spoketo": 10,
+    "land": 3,
+    "dancemark": 13,
+    "dancestep": 10,
+    "alldance": 1,
+    "toss": 2,
+    "tosshit": 2,
+    "together": 2,
+    "sandwich": 1,
+    "caughtup": 2,
+    "curl": 1,
+    "stoneknock": 3,
+    "curlwon": 1,
+    "rinkreset": 1,
+    "matchon": 1,
+    "swing": 11,
+    "snowthrow": 15,
+    "snowsplat": 4,
+    "snowhit": 9,
+    "matchwon": 1,
+    "melted": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "iceBlock": 2
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "7.1",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 6.11,
+   "wall": 1.41,
+   "speed": 260,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 29.7,
+    "1": 50,
+    "2": 50.8,
+    "3": 37.1,
+    "4": 59.7,
+    "5": 50.7,
+    "6": 88.6
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 60,
+   "hash": 3533203107,
+   "cps": [
+    [
+     1,
+     29.7
+    ],
+    [
+     2,
+     79.7
+    ],
+    [
+     3,
+     130.5
+    ],
+    [
+     4,
+     167.6
+    ],
+    [
+     5,
+     227.3
+    ],
+    [
+     6,
+     278
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "swap": 1,
+    "hands": 2,
+    "gatestrain": 1,
+    "line": 48,
+    "gatestuck": 1,
+    "askhand": 1,
+    "claw": 1,
+    "part": 19,
+    "gateup": 1,
+    "arm": 1,
+    "beatdone": 7,
+    "checkpoint": 6,
+    "goal": 3,
+    "placed": 20,
+    "scene": 5,
+    "sceneEnd": 5,
+    "letterask": 1,
+    "letterturn": 2,
+    "letterpick": 1,
+    "party": 1,
+    "climbup": 6,
+    "use": 8,
+    "spoketo": 4,
+    "land": 6,
+    "dancestep": 10,
+    "dancemark": 11,
+    "alldance": 1,
+    "toss": 2,
+    "tosshit": 2,
+    "caughtup": 3,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

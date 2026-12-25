@@ -1,0 +1,75 @@
+SCENE: i1 Tea
+(The throne room at dusk. People in crystal, mid-step, mid-word. The dragon has arranged some of them in a circle around herself. It is extremely quiet. Nobody says anything.)
+
+DRAGON: Well. Here we all are.
+DRAGON: You may speak.
+RENEE: I think they'd need to be awake for that, dear.
+DRAGON: [very large] WHO SAID YOU MIGHT MOVE?
+RENEE: Nobody. Do you take milk?
+DRAGON: Why has the spell not taken you?
+RENEE: I should think because I'm not alone. I'm with you.
+DRAGON: That is a very small cup.
+RENEE: I'll find a bucket.
+
+
+SCENE: i2 The Green One
+(The castle roof. Wind. The dragon has her eyes shut. The player turns her head slowly until, very far away and very small, there is a chirp.)
+
+DRAGON: There. That. What is that noise?
+RENEE: That's a baby dragon, dear.
+DRAGON: I KNOW what it is. What is it doing?
+RENEE: I should say it was happy.
+DRAGON: How does one... tell?
+RENEE: How do you mean?
+DRAGON: For reasons of strategy.
+RENEE: It goes up at the end.
+DRAGON: The wind is cold. I am going in.
+
+
+SCENE: i3 Practice
+(The throne room. A cushion has been placed on a small table. The dragon walks round it. The cushion rocks backward in the wind of it.)
+
+DRAGON: Good evening.
+DRAGON: [smaller] Good... evening. I am very... I find that I am... Hello.
+DRAGON: Oh, for
+RENEE: [from the doorway] Shall I hold the cushion?
+DRAGON: I was INSPECTING it.
+RENEE: Of course you were. Try it with your chin lower.
+
+
+SCENE: i4 Again
+(The schoolroom. The dragon does not fit in it. Her head does. A dozen Hollows have been sat on the rug in a half circle. Renee is reading, and the player turns the pages.)
+
+RENEE: "...and the bear said, That is not my house. And the fox said, It is now."
+DRAGON: Why does he say that?
+RENEE: Because the bear's been standing outside for six pages, dear, and the fox has noticed.
+DRAGON: [before Renee can read it] "And they left the lamp on, just in case."
+RENEE: You know this one?
+DRAGON: No.
+DRAGON: Again.
+
+
+SCENE: i5 The Door
+(The throne room. Four chirps, a long way off, all at once. The dragon has been counting. She puts down the last claw.)
+
+DRAGON: That is all of them, then.
+RENEE: Yes, dear.
+DRAGON: They have all got somebody.
+RENEE: Yes.
+DRAGON: Stop that. I said STOP. That one is... I did not TELL it to...
+RENEE: You're frightened. That's all it is.
+DRAGON: You must go. You must go NOW. It will have you if you stay, I cannot make it... GO HOME!
+RENEE: You'll be on your own.
+DRAGON: I generally am.
+RENEE: For the dark. I'll want the saucer back.
+
+
+SCENE: i6 The Candle
+(A cavern as high as the castle. One candle on a saucer, burned nearly down. She is curled around it, the way you hold a thing you have been trusted with. She is humming in her sleep. Slow stick. No prompts. You could turn back here.)
+
+VANESSA: [stopping] That's my mother's song.
+DANIEL: I TOLD you it hums.
+MICHAEL: [a breath] Sh.
+JOSHUA: [whispering] She looks smaller.
+MICHAEL: [whispering] She's the size of a church, Josh.
+JOSHUA: [whispering] I know.

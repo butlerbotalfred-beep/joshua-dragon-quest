@@ -1,0 +1,138 @@
+{
+ "at": "2026-12-25T13:51:04.711Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "4.2",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.81,
+   "wall": 2.36,
+   "speed": 123,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 50.3,
+    "1": 14,
+    "2": 0,
+    "3": 30.8,
+    "4": 34.6,
+    "5": 21.7,
+    "6": 113.1
+   },
+   "count": {
+    "foes": 15,
+    "reactions": 18,
+    "together": 6,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {
+    "4.2F1": {
+     "tries": 0,
+     "t": 34.6,
+     "dp": 413,
+     "dc": 305,
+     "combos": 18,
+     "caught": 0
+    }
+   },
+   "gap": 51,
+   "hash": 2666325676,
+   "cps": [
+    [
+     1,
+     50.9
+    ],
+    [
+     2,
+     71.4
+    ],
+    [
+     4,
+     107.6
+    ],
+    [
+     5,
+     150.8
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "learned": 1,
+    "line": 12,
+    "swing": 106,
+    "windup": 12,
+    "heavy": 12,
+    "lent": 15,
+    "together": 6,
+    "part": 9,
+    "ribbon": 3,
+    "ridefast": 6,
+    "ridejump": 12,
+    "rideland": 14,
+    "ribbonend": 3,
+    "step": 9,
+    "upsidedown": 1,
+    "beatdone": 7,
+    "solved": 4,
+    "checkpoint": 4,
+    "goal": 3,
+    "halfway": 1,
+    "speedylands": 1,
+    "gift": 48,
+    "keyhome": 1,
+    "swap": 2,
+    "curl": 3,
+    "stoneknock": 10,
+    "curlwon": 3,
+    "jump": 2,
+    "land": 3,
+    "caughtup": 1,
+    "fight": 1,
+    "foe": 15,
+    "shot": 26,
+    "warn": 3,
+    "boon": 23,
+    "mark": 29,
+    "hit": 115,
+    "shotend": 26,
+    "reaction": 18,
+    "crack": 15,
+    "shatter": 15,
+    "slam": 11,
+    "jumpfire": 1,
+    "strike": 1,
+    "fightWon": 1,
+    "dragon": 1,
+    "hint": 1,
+    "rideduck": 4,
+    "ridefork": 2,
+    "rideramp": 2,
+    "found": 1,
+    "aboard": 1,
+    "rideknock": 4,
+    "ridehit": 2,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "skate": 3,
+    "dash": 11,
+    "iceBlock": 3,
+    "spark": 26,
+    "slam": 22,
+    "greatFlame": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

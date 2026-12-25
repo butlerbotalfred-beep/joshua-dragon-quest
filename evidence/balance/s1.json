@@ -1,0 +1,28 @@
+{
+ "at": "2026-12-25T00:48:19.773Z",
+ "commit": "2c47c22",
+ "id": "s1",
+ "runs": 6,
+ "fights": {},
+ "acts": {},
+ "chapter": {
+  "easy": {
+   "finished": 6,
+   "minutes": 3.52,
+   "caught": 0,
+   "again": 0
+  },
+  "medium": {
+   "finished": 6,
+   "minutes": 3.29,
+   "caught": 0,
+   "again": 0
+  },
+  "hard": {
+   "finished": 6,
+   "minutes": 3.26,
+   "caught": 0,
+   "again": 0
+  }
+ }
+}

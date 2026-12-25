@@ -1,0 +1,65 @@
+[
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T07:20:00Z",
+  "row": "art/six-people-and",
+  "status": "pass",
+  "by": "agent",
+  "commit": "413dbff",
+  "note": "one strict fresh reader looked at the sheets evidence/frames/people-*.jpg"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T07:20:00Z",
+  "row": "art/six-dragons-and",
+  "status": "pass",
+  "by": "agent",
+  "commit": "413dbff",
+  "note": "one strict fresh reader looked at the sheets evidence/frames/people-*.jpg"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T07:20:00Z",
+  "row": "art/guardians",
+  "status": "fail",
+  "by": "agent",
+  "commit": "413dbff",
+  "note": "one strict fresh reader looked at the sheets evidence/frames/people-*.jpg"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T07:20:00Z",
+  "row": "art/faces-of-all",
+  "status": "fail",
+  "by": "agent",
+  "commit": "413dbff",
+  "note": "one strict fresh reader looked at the sheets evidence/frames/people-*.jpg"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T07:20:00Z",
+  "row": "art/capes-hair-and",
+  "status": "fail",
+  "by": "agent",
+  "commit": "413dbff",
+  "note": "one strict fresh reader looked at the sheets evidence/frames/people-*.jpg"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T07:20:00Z",
+  "row": "art/every-movement-of",
+  "status": "pass",
+  "by": "agent",
+  "commit": "413dbff",
+  "note": "one strict fresh reader looked at the sheets evidence/frames/people-*.jpg"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T07:20:00Z",
+  "row": "art/hands-that-meet",
+  "status": "fail",
+  "by": "agent",
+  "commit": "413dbff",
+  "note": "one strict fresh reader looked at the sheets evidence/frames/people-*.jpg"
+ }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/controller/every-action",
+  "status": "pass",
+  "by": "browser",
+  "value": ""
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/keyboard/every-action",
+  "status": "pass",
+  "by": "browser",
+  "value": ""
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/touch/every-action",
+  "status": "pass",
+  "by": "browser",
+  "value": ""
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/controller/unplugged-and",
+  "status": "pass",
+  "by": "browser",
+  "value": "in a fight: true, {\"t\":\"The controller is asleep\",\"time\":2.8500057,\"keys\":0}, goes on true, strikes true"
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/keyboard/unplugged-and",
+  "status": "pass",
+  "by": "browser",
+  "value": "in a fight: true, {\"t\":\"\",\"time\":3.2666732,\"keys\":0}, goes on true, strikes true"
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/controller/changed-buttons",
+  "status": "pass",
+  "by": "browser",
+  "value": "{\"x\":[10]}, new true, old false"
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/keyboard/changed-buttons",
+  "status": "pass",
+  "by": "browser",
+  "value": "{\"x\":[\"KeyB\"]}, new true, old false"
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/touch/changed-buttons",
+  "status": "pass",
+  "by": "browser",
+  "value": "strike dragged by 270 and 210 points: there true, at the old place false, kept true"
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/controller/every-menu",
+  "status": "pass",
+  "by": "browser",
+  "value": "21 screens, 238 lines"
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/keyboard/every-menu",
+  "status": "pass",
+  "by": "browser",
+  "value": "21 screens, 238 lines"
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/touch/every-menu",
+  "status": "pass",
+  "by": "browser",
+  "value": "21 screens, 239 lines"
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/controller/simple-controls",
+  "status": "pass",
+  "by": "browser",
+  "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 149 m, lantern 6; buttons used {\"x\":2900,\"a\":38}"
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/keyboard/simple-controls",
+  "status": "pass",
+  "by": "browser",
+  "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 153 m, lantern 6; buttons used {\"x\":3226,\"a\":19}"
+ },
+ {
+  "evidence": "evidence/controls.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:32:49.494Z",
+  "row": "controls/touch/simple-controls",
+  "status": "pass",
+  "by": "browser",
+  "value": "1.2 on Easy with the stick and two buttons, 100 s from its first fight on: 150 m, lantern 6; buttons used {\"x\":2722,\"a\":51}"
+ }
+]

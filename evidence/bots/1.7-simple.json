@@ -1,0 +1,150 @@
+{
+ "at": "2026-12-25T13:51:01.850Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "1.7",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.48,
+   "wall": 3.66,
+   "speed": 90,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 7,
+    "1": 19.5,
+    "2": 32.2,
+    "3": 39.5,
+    "4": 25.8,
+    "5": 70,
+    "6": 51.6,
+    "7": 82.4
+   },
+   "count": {
+    "foes": 10,
+    "reactions": 16,
+    "together": 1,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {
+     "joshua": 4.8825
+    }
+   },
+   "stats": {
+    "boss2": {
+     "t": 32.2
+    },
+    "boss3": {
+     "t": 39.5
+    },
+    "boss4": {
+     "t": 25.8
+    }
+   },
+   "gap": 70,
+   "hash": 3230855836,
+   "cps": [
+    [
+     2,
+     27
+    ],
+    [
+     3,
+     59.3
+    ],
+    [
+     4,
+     98.9
+    ],
+    [
+     5,
+     124.7
+    ],
+    [
+     6,
+     194.7
+    ],
+    [
+     7,
+     246.4
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "beatdone": 8,
+    "placed": 8,
+    "scene": 3,
+    "line": 30,
+    "sceneEnd": 3,
+    "checkpoint": 6,
+    "boss": 3,
+    "beastwarn": 4,
+    "charge": 4,
+    "crash": 4,
+    "part": 16,
+    "plate": 4,
+    "foe": 10,
+    "helpcomes": 4,
+    "knot": 14,
+    "swing": 48,
+    "gift": 44,
+    "shot": 24,
+    "hit": 48,
+    "mark": 22,
+    "shotend": 24,
+    "reaction": 16,
+    "warn": 7,
+    "slam": 8,
+    "crack": 10,
+    "strike": 3,
+    "hurt": 2,
+    "shatter": 9,
+    "windup": 5,
+    "lent": 9,
+    "heavy": 5,
+    "caughtup": 11,
+    "climbup": 2,
+    "land": 4,
+    "notyet": 1,
+    "dodge": 1,
+    "perfect": 1,
+    "bossDone": 3,
+    "goal": 2,
+    "swap": 6,
+    "jump": 18,
+    "hint": 1,
+    "together": 1,
+    "melted": 1,
+    "unbound": 1,
+    "heave": 1,
+    "heaved": 1,
+    "breath": 9,
+    "use": 4,
+    "thorn": 1,
+    "learned": 1,
+    "birds": 1,
+    "handon": 1,
+    "handdone": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "spark": 24,
+    "frost": 5,
+    "slam": 16,
+    "windRun": 1,
+    "dash": 6,
+    "iceBlock": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

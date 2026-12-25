@@ -1,0 +1,605 @@
+{
+ "at": "2026-12-25T13:54:32.696Z",
+ "commit": "c1e2db9",
+ "limit": 900,
+ "rides": [
+  {
+   "id": "1.7#6",
+   "nobody": {
+    "ok": true,
+    "secs": 52,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 52,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 48,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 46,
+    "caught": 0
+   }
+  },
+  {
+   "id": "2.4#7",
+   "nobody": {
+    "ok": true,
+    "secs": 126,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 124,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 107,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 95,
+    "caught": 0
+   }
+  },
+  {
+   "id": "3.2#4",
+   "nobody": {
+    "ok": true,
+    "secs": 58,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 58,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 50,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 45,
+    "caught": 0
+   }
+  },
+  {
+   "id": "1.6#1",
+   "nobody": {
+    "ok": true,
+    "secs": 88,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 86,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 69,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 63,
+    "caught": 0
+   }
+  },
+  {
+   "id": "1.6#6",
+   "nobody": {
+    "ok": true,
+    "secs": 60,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 57,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 46,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 42,
+    "caught": 0
+   }
+  },
+  {
+   "id": "4.35#4",
+   "nobody": {
+    "ok": true,
+    "secs": 75,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 75,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 64,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 58,
+    "caught": 0
+   }
+  },
+  {
+   "id": "3.4#2",
+   "nobody": {
+    "ok": true,
+    "secs": 195,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 193,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 166,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 147,
+    "caught": 0
+   }
+  },
+  {
+   "id": "4.2#6",
+   "nobody": {
+    "ok": true,
+    "secs": 114,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 112,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 97,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 86,
+    "caught": 0
+   }
+  },
+  {
+   "id": "2.7#2",
+   "nobody": {
+    "ok": true,
+    "secs": 68,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 65,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 56,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 51,
+    "caught": 0
+   }
+  },
+  {
+   "id": "2.7#6",
+   "nobody": {
+    "ok": true,
+    "secs": 96,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 96,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 82,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 72,
+    "caught": 0
+   }
+  },
+  {
+   "id": "4.5#1",
+   "nobody": {
+    "ok": true,
+    "secs": 192,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 193,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 167,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 178,
+    "caught": 0
+   }
+  },
+  {
+   "id": "4.7#6",
+   "nobody": {
+    "ok": true,
+    "secs": 97,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 97,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 84,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 75,
+    "caught": 0
+   }
+  },
+  {
+   "id": "6.5#3",
+   "nobody": {
+    "ok": true,
+    "secs": 40,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 39,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 34,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 30,
+    "caught": 0
+   }
+  },
+  {
+   "id": "5.55#2",
+   "nobody": {
+    "ok": true,
+    "secs": 85,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 84,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 72,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 65,
+    "caught": 0
+   }
+  },
+  {
+   "id": "s2#1",
+   "nobody": {
+    "ok": true,
+    "secs": 94,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 94,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 94,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 93,
+    "caught": 0
+   }
+  },
+  {
+   "id": "s2#3",
+   "nobody": {
+    "ok": true,
+    "secs": 125,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 125,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 117,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 110,
+    "caught": 0
+   }
+  },
+  {
+   "id": "s2#5",
+   "nobody": {
+    "ok": true,
+    "secs": 83,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 83,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 77,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 109,
+    "caught": 0
+   }
+  },
+  {
+   "id": "s3#2",
+   "nobody": {
+    "ok": true,
+    "secs": 77,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 77,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 70,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 64,
+    "caught": 0
+   }
+  },
+  {
+   "id": "s3#4",
+   "nobody": {
+    "ok": true,
+    "secs": 87,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 87,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 79,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 72,
+    "caught": 0
+   }
+  },
+  {
+   "id": "6.3#1",
+   "nobody": {
+    "ok": true,
+    "secs": 108,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 107,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 92,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 82,
+    "caught": 0
+   }
+  },
+  {
+   "id": "6.3#5",
+   "nobody": {
+    "ok": true,
+    "secs": 67,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 67,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 58,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 51,
+    "caught": 0
+   }
+  },
+  {
+   "id": "s5#4",
+   "nobody": {
+    "ok": true,
+    "secs": 65,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 64,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 56,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 50,
+    "caught": 0
+   }
+  },
+  {
+   "id": "6.8#1",
+   "nobody": {
+    "ok": true,
+    "secs": 108,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 106,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 90,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 81,
+    "caught": 0
+   }
+  },
+  {
+   "id": "6.8#2",
+   "nobody": {
+    "ok": true,
+    "secs": 68,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 68,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 58,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 52,
+    "caught": 0
+   }
+  },
+  {
+   "id": "6.8#3",
+   "nobody": {
+    "ok": true,
+    "secs": 137,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 137,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 117,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 103,
+    "caught": 0
+   }
+  },
+  {
+   "id": "5.7#6",
+   "nobody": {
+    "ok": true,
+    "secs": 75,
+    "caught": 0
+   },
+   "child": {
+    "ok": true,
+    "secs": 74,
+    "caught": 0
+   },
+   "family": {
+    "ok": true,
+    "secs": 64,
+    "caught": 0
+   },
+   "teen": {
+    "ok": true,
+    "secs": 57,
+    "caught": 0
+   }
+  }
+ ]
+}

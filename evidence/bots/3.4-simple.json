@@ -1,0 +1,137 @@
+{
+ "at": "2026-12-25T13:51:03.884Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "3.4",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.65,
+   "wall": 2.62,
+   "speed": 129,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 15.6,
+    "1": 18,
+    "2": 191.9,
+    "3": 77.4,
+    "4": 12.9,
+    "5": 0,
+    "6": 13.3
+   },
+   "count": {
+    "foes": 10,
+    "reactions": 56,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "vanessa": 7.1225,
+     "michael": 7.1225000000000005
+    }
+   },
+   "stats": {
+    "3.4F1": {
+     "tries": 0,
+     "t": 77.4,
+     "dp": 300,
+     "dc": 304,
+     "combos": 56,
+     "caught": 0
+    }
+   },
+   "gap": 214,
+   "hash": 614043323,
+   "cps": [
+    [
+     1,
+     16.3
+    ],
+    [
+     3,
+     230
+    ],
+    [
+     4,
+     308.6
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "swing": 115,
+    "windup": 53,
+    "heavy": 53,
+    "lent": 13,
+    "swap": 2,
+    "gift": 122,
+    "lift": 1,
+    "putdown": 1,
+    "part": 28,
+    "step": 2,
+    "dragon": 2,
+    "tableturn": 2,
+    "beatdone": 7,
+    "solved": 1,
+    "checkpoint": 3,
+    "placed": 3,
+    "scene": 1,
+    "line": 14,
+    "sceneEnd": 1,
+    "goal": 2,
+    "rideduck": 19,
+    "ridejump": 8,
+    "rideland": 8,
+    "aboard": 4,
+    "rideknock": 14,
+    "rideask": 7,
+    "rideanswer": 7,
+    "ridefast": 1,
+    "ridefork": 1,
+    "found": 2,
+    "ridehit": 1,
+    "wreck": 1,
+    "fight": 1,
+    "foe": 10,
+    "warn": 20,
+    "shot": 65,
+    "boon": 33,
+    "mark": 79,
+    "hit": 239,
+    "shotend": 65,
+    "reaction": 56,
+    "slam": 25,
+    "crack": 10,
+    "unbound": 5,
+    "dodge": 2,
+    "strike": 11,
+    "hurt": 6,
+    "shatter": 5,
+    "land": 6,
+    "brace": 1,
+    "perfect": 1,
+    "climbup": 2,
+    "jump": 62,
+    "fightWon": 1,
+    "caughtup": 15,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "lift": 2,
+    "gale": 2,
+    "spark": 61,
+    "frost": 35,
+    "slam": 50
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

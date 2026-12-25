@@ -1,0 +1,102 @@
+{
+ "at": "2026-12-25T13:51:03.075Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "2.7",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.35,
+   "wall": 2.25,
+   "speed": 142,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 5,
+    "1": 0,
+    "2": 55.4,
+    "3": 13.8,
+    "4": 52.9,
+    "5": 10.9,
+    "6": 95.7,
+    "7": 83.4
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 97,
+   "hash": 2218752927,
+   "cps": [
+    [
+     3,
+     62.6
+    ],
+    [
+     5,
+     129.3
+    ],
+    [
+     6,
+     140.9
+    ],
+    [
+     7,
+     237.5
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "jump": 75,
+    "beatdone": 8,
+    "line": 24,
+    "threadrace": 1,
+    "land": 7,
+    "part": 10,
+    "helped": 5,
+    "climbup": 2,
+    "twiglight": 2,
+    "checkpoint": 4,
+    "goal": 3,
+    "allready": 1,
+    "longleap": 1,
+    "leaphelp": 3,
+    "nestland": 1,
+    "caughtup": 1,
+    "scene": 2,
+    "sceneEnd": 2,
+    "learned": 1,
+    "swing": 1,
+    "windup": 1,
+    "heavy": 1,
+    "lent": 1,
+    "dragon": 1,
+    "step": 3,
+    "fell": 2,
+    "solved": 1,
+    "ridefast": 9,
+    "found": 3,
+    "handon": 2,
+    "handdone": 2,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

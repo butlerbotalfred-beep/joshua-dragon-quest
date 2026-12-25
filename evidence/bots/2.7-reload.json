@@ -1,0 +1,281 @@
+{
+ "at": "2026-12-25T13:47:04.074Z",
+ "commit": "c1e2db9",
+ "runs": [
+  {
+   "id": "2.7",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.64,
+   "wall": 14.75,
+   "speed": 23,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 6.8,
+    "1": 0,
+    "2": 65.1,
+    "3": 13.8,
+    "4": 52.9,
+    "5": 14.7,
+    "6": 95.7,
+    "7": 83.4
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 97,
+   "hash": 1384113667,
+   "cps": [
+    [
+     3,
+     74.6
+    ],
+    [
+     5,
+     141.3
+    ],
+    [
+     6,
+     157.8
+    ],
+    [
+     7,
+     255
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "jump": 66,
+    "beatdone": 8,
+    "line": 24,
+    "threadrace": 1,
+    "land": 8,
+    "part": 10,
+    "helped": 5,
+    "climbup": 2,
+    "twiglight": 2,
+    "checkpoint": 4,
+    "goal": 3,
+    "allready": 1,
+    "longleap": 1,
+    "leaphelp": 3,
+    "nestland": 1,
+    "caughtup": 2,
+    "scene": 2,
+    "sceneEnd": 2,
+    "learned": 1,
+    "dragon": 1,
+    "step": 3,
+    "fell": 2,
+    "solved": 1,
+    "ridefast": 9,
+    "found": 3,
+    "handon": 2,
+    "handdone": 2,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 4
+  },
+  {
+   "id": "2.7",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.12,
+   "wall": 13.5,
+   "speed": 23,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 5,
+    "1": 0,
+    "2": 55.7,
+    "3": 13.8,
+    "4": 52.9,
+    "5": 11,
+    "6": 81.6,
+    "7": 83.4
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 83,
+   "hash": 1939722541,
+   "cps": [
+    [
+     3,
+     62.9
+    ],
+    [
+     5,
+     129.6
+    ],
+    [
+     6,
+     141.3
+    ],
+    [
+     7,
+     223.8
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "jump": 75,
+    "beatdone": 8,
+    "line": 24,
+    "threadrace": 1,
+    "land": 8,
+    "part": 10,
+    "use": 5,
+    "helped": 5,
+    "climbup": 2,
+    "twiglight": 2,
+    "checkpoint": 4,
+    "goal": 3,
+    "allready": 1,
+    "longleap": 1,
+    "leaphelp": 3,
+    "nestland": 1,
+    "caughtup": 1,
+    "scene": 2,
+    "sceneEnd": 2,
+    "learned": 1,
+    "dragon": 1,
+    "step": 3,
+    "fell": 2,
+    "solved": 1,
+    "ridefast": 9,
+    "found": 3,
+    "handon": 2,
+    "handdone": 2,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 4
+  },
+  {
+   "id": "2.7",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.85,
+   "wall": 13.66,
+   "speed": 21,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 4.6,
+    "1": 0,
+    "2": 51.3,
+    "3": 13.8,
+    "4": 52.9,
+    "5": 9,
+    "6": 72.4,
+    "7": 83.4
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 73,
+   "hash": 1565221345,
+   "cps": [
+    [
+     3,
+     57.9
+    ],
+    [
+     5,
+     124.6
+    ],
+    [
+     6,
+     134.3
+    ],
+    [
+     7,
+     207.4
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "jump": 76,
+    "beatdone": 8,
+    "line": 24,
+    "threadrace": 1,
+    "land": 10,
+    "part": 10,
+    "use": 5,
+    "helped": 5,
+    "climbup": 2,
+    "twiglight": 2,
+    "checkpoint": 4,
+    "goal": 3,
+    "allready": 1,
+    "longleap": 1,
+    "leaphelp": 3,
+    "nestland": 1,
+    "caughtup": 1,
+    "scene": 2,
+    "sceneEnd": 2,
+    "learned": 1,
+    "dragon": 1,
+    "step": 3,
+    "solved": 1,
+    "fell": 1,
+    "ridefast": 9,
+    "found": 3,
+    "handon": 2,
+    "handdone": 2,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 1
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 4
+  }
+ ]
+}

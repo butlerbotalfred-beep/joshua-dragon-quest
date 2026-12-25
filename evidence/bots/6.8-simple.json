@@ -1,0 +1,90 @@
+{
+ "at": "2026-12-25T13:51:08.934Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "6.8",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 6.36,
+   "wall": 2.64,
+   "speed": 145,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 45,
+    "1": 107.3,
+    "2": 67.2,
+    "3": 136.7,
+    "4": 25.6
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 137,
+   "hash": 736340780,
+   "cps": [
+    [
+     1,
+     45
+    ],
+    [
+     2,
+     152.3
+    ],
+    [
+     3,
+     219.5
+    ],
+    [
+     4,
+     356.1
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "placed": 8,
+    "scene": 2,
+    "darkfalls": 1,
+    "looksup": 1,
+    "wingsclose": 1,
+    "hail": 1,
+    "line": 18,
+    "handonwing": 1,
+    "sceneEnd": 2,
+    "shestands": 1,
+    "beatdone": 5,
+    "checkpoint": 4,
+    "ridefast": 23,
+    "ridehit": 5,
+    "lent": 12,
+    "rideedge": 1,
+    "rideask": 6,
+    "rideanswer": 6,
+    "rideduck": 3,
+    "goal": 2,
+    "stonehands": 1,
+    "dawn": 1,
+    "wakes": 9,
+    "part": 1,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

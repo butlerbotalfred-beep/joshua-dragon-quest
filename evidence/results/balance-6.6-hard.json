@@ -1,0 +1,29 @@
+[
+ {
+  "evidence": "evidence/balance/6.6-hard.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:39:10.928Z",
+  "row": "guardian/6.6#2/hard",
+  "status": "fail",
+  "by": "bot",
+  "value": 55.4
+ },
+ {
+  "evidence": "evidence/balance/6.6-hard.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:39:10.928Z",
+  "row": "guardian/6.6#3/hard",
+  "status": "fail",
+  "by": "bot",
+  "value": 82.1
+ },
+ {
+  "evidence": "evidence/balance/6.6-hard.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:39:10.928Z",
+  "row": "guardian/6.6#4/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 67
+ }
+]

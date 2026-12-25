@@ -1,0 +1,631 @@
+{
+ "name": "rdr place7",
+ "cast": [
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  },
+  {
+   "role": "DRAGON",
+   "voice_id": "6e294c216f1e4b4c94449341a5db5da9"
+  },
+  {
+   "role": "GIRL",
+   "voice_id": null
+  },
+  {
+   "role": "BAKER",
+   "voice_id": null
+  },
+  {
+   "role": "KEEPER",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  },
+  {
+   "role": "RENEE",
+   "voice_id": "fb4f0464f53e4f939d00a7c20d17d143"
+  },
+  {
+   "role": "JOSHUA",
+   "voice_id": "4fcb3a423c61415fb35604eba567d95f"
+  },
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  },
+  {
+   "role": "VANESSA",
+   "voice_id": "e3cd384158934cc9a01029cd7d278634"
+  },
+  {
+   "role": "FIDDLER",
+   "voice_id": null
+  },
+  {
+   "role": "GIRLS FATHER",
+   "voice_id": null
+  },
+  {
+   "role": "NARRATOR",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  },
+  {
+   "role": "PAINTER",
+   "voice_id": null
+  }
+ ],
+ "scenes": [
+  {
+   "title": "7.1p The gate goes up",
+   "scene_note": "He goes in by the cat door. It is not dignified. Then the king of all this is on the inside of his own gate with both hands under the bar. Hold to lift. A foot. Two feet. It sticks.",
+   "roles": [
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "I've got it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I've got it. I've... [pause] ...no."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Could you give me a hand with this?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[holding out his arm to her, as he would to a queen] There. I don't believe we've ever been introduced."
+    }
+   ],
+   "ids": [
+    "7.1p-01",
+    "7.1p-02",
+    "7.1p-03",
+    "7.1p-04"
+   ]
+  },
+  {
+   "title": "7.1a Hearts on",
+   "scene_note": "The courtyard at dusk. Everyone who has ever been in a crystal is standing in it. Nobody breathes. The dragon comes in. She has practiced this. A little too large. Several hats go. She tries again, with her chin lower.",
+   "roles": [
+    "DRAGON",
+    "GIRL",
+    "BAKER"
+   ],
+   "lines": [
+    {
+     "role": "DRAGON",
+     "text": "Good evening."
+    },
+    {
+     "role": "DRAGON",
+     "text": "I took your castle, and I frightened you, and I kept you when you wanted to go home. It was wrong of me. I am sorry."
+    },
+    {
+     "role": "GIRL",
+     "text": "She's got hearts on."
+    },
+    {
+     "role": "BAKER",
+     "text": "Would she like a bun?"
+    },
+    {
+     "role": "DRAGON",
+     "text": "What is a bun?"
+    },
+    {
+     "role": "BAKER",
+     "text": "[to Michael] You still owe me for yours."
+    }
+   ],
+   "ids": [
+    "7.1a-01",
+    "7.1a-02",
+    "7.1a-03",
+    "7.1a-04",
+    "7.1a-05",
+    "7.1a-06"
+   ]
+  },
+  {
+   "title": "7.1b Two cups",
+   "scene_note": "Around the side, by the kitchen step, not in the middle of anything. A kettle. Two cups.",
+   "roles": [
+    "KEEPER",
+    "RENEE",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "Renee. There is something that I ought to have told you. There were five."
+    },
+    {
+     "role": "RENEE",
+     "text": "I have known since the first winter. I was waiting for you to tell me."
+    },
+    {
+     "role": "RENEE",
+     "text": "The eggs and the family are safe, my dear. It's time for me to come home."
+    },
+    {
+     "role": "KEEPER",
+     "text": "I have missed you, my love."
+    },
+    {
+     "role": "KEEPER",
+     "text": "[without turning around] You may come out."
+    },
+    {
+     "role": "KEEPER",
+     "text": "You have proved yourselves worthy. The gifts are yours to keep. But your best gift was always each other."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Can the dragons stay?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "Ask them."
+    }
+   ],
+   "ids": [
+    "7.1b-01",
+    "7.1b-02",
+    "7.1b-03",
+    "7.1b-04",
+    "7.1b-05",
+    "7.1b-06",
+    "7.1b-07",
+    "7.1b-08"
+   ]
+  },
+  {
+   "title": "7.1c A name",
+   "scene_note": "",
+   "roles": [
+    "DANIEL",
+    "DRAGON",
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "What's your name?"
+    },
+    {
+     "role": "DRAGON",
+     "text": "I am the Great Black Dragon."
+    },
+    {
+     "role": "DANIEL",
+     "text": "That's not your name. That's just what you look like."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Nobody ever asked."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Stormheart. Because of the storm, and because of the hearts."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Candle."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Vesper. It's what you call the first star."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Marigold."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "What? She looks like a Marigold."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Stormheart. Stormheart."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Candle. Candle."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Vesper. Vesper."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Marigold. MARIGOLD."
+    }
+   ],
+   "ids": [
+    "7.1c-01",
+    "7.1c-02",
+    "7.1c-03",
+    "7.1c-04",
+    "7.1c-05",
+    "7.1c-06",
+    "7.1c-07",
+    "7.1c-08",
+    "7.1c-09",
+    "7.1c-10",
+    "7.1c-11",
+    "7.1c-12",
+    "7.1c-13"
+   ]
+  },
+  {
+   "title": "7.1d Her first pair",
+   "scene_note": "Renee gives her two lanterns. In that claw they are the size of two berries. She hangs the first. She holds on to the second. She looks at the boys. At Renee. At an old man with a cup of tea. At four small dragons, one of whom is on her head. At a man with his crown off.",
+   "roles": [
+    "RENEE",
+    "DRAGON",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "RENEE",
+     "text": "One for you, dear. And one for somebody you love."
+    },
+    {
+     "role": "DRAGON",
+     "text": "I have more people than lanterns."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Yes. It does that."
+    },
+    {
+     "role": "DRAGON",
+     "text": "For whoever is still out here."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[sung, not half sung] Two lights in the window, two lights on the stair, and you are the someone who ought to be there."
+    }
+   ],
+   "ids": [
+    "7.1d-01",
+    "7.1d-02",
+    "7.1d-03",
+    "7.1d-04",
+    "7.1d-05"
+   ]
+  },
+  {
+   "title": "7.1f The rest of the evening",
+   "scene_note": "Free roam. Stay as long as you like. One line each, and one more if you come back.",
+   "roles": [
+    "BAKER",
+    "DANIEL",
+    "FIDDLER",
+    "GIRL",
+    "GIRLS FATHER",
+    "RENEE",
+    "KEEPER",
+    "DRAGON",
+    "JOSHUA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "BAKER",
+     "text": "It's not the money. It's the principle. It's a little bit the money."
+    },
+    {
+     "role": "BAKER",
+     "text": "I had the loveliest dream. You were all there. You were there, and you'd brought the good chairs."
+    },
+    {
+     "role": "BAKER",
+     "text": "Running in my square, young man? Run that to your brother."
+    },
+    {
+     "role": "BAKER",
+     "text": "I hear you didn't take the berry off my tray."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I looked at it."
+    },
+    {
+     "role": "FIDDLER",
+     "text": "That tune. My grandmother played it. I thought we were the only ones who had it."
+    },
+    {
+     "role": "FIDDLER",
+     "text": "Best nap of my life. Don't tell the dragon, she's apologizing."
+    },
+    {
+     "role": "FIDDLER",
+     "text": "I know what you did about that gate, sir. I was in the band that night. We played right through it. I've thought about that."
+    },
+    {
+     "role": "GIRL",
+     "text": "Is it hot on her?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "It's warm. You have to go on at the elbow."
+    },
+    {
+     "role": "GIRL",
+     "text": "She says I'm next. I'm NEXT."
+    },
+    {
+     "role": "GIRLS FATHER",
+     "text": "I've had her on my shoulders for five days, and I can't feel my neck, and I wouldn't move for the world."
+    },
+    {
+     "role": "RENEE",
+     "text": "Tuesday, Joshua. Spelling. I haven't forgotten."
+    },
+    {
+     "role": "RENEE",
+     "text": "You were quite right about what was under the bed, dear. I've written it in the book. \"Daniel was right.\" With the date."
+    },
+    {
+     "role": "RENEE",
+     "text": "Four sentences. I heard. They were very good ones."
+    },
+    {
+     "role": "RENEE",
+     "text": "You asked if I was all right. I'm all right."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Someone told me I was allowed to be late. I have been thinking about it a good deal."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Is it still warm? Good. It never liked anyone so well."
+    },
+    {
+     "role": "KEEPER",
+     "text": "You counted three, that first day, and you left yourself out. I notice you do not do that now."
+    },
+    {
+     "role": "KEEPER",
+     "text": "It is a strange thing, to put something down. One's arms go up by themselves."
+    },
+    {
+     "role": "DRAGON",
+     "text": "You did not run."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "You didn't either."
+    },
+    {
+     "role": "DRAGON",
+     "text": "I should like to return your blanket. I have washed it."
+    },
+    {
+     "role": "DANIEL",
+     "text": "You can keep it. I've got a bigger one."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Would you do it again? The one that goes up at the end?"
+    },
+    {
+     "role": "DRAGON",
+     "text": "I have looked at the gate. It is still open."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It's going to be."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Hmph. It is a rather nice festival."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It has the good cheese!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Don't start."
+    }
+   ],
+   "ids": [
+    "7.1f-01",
+    "7.1f-02",
+    "7.1f-03",
+    "7.1f-04",
+    "7.1f-05",
+    "7.1f-06",
+    "7.1f-07",
+    "7.1f-08",
+    "7.1f-09",
+    "7.1f-10",
+    "7.1f-11",
+    "7.1f-12",
+    "7.1f-13",
+    "7.1f-14",
+    "7.1f-15",
+    "7.1f-16",
+    "7.1f-17",
+    "7.1f-18",
+    "7.1f-19",
+    "7.1f-20",
+    "7.1f-21",
+    "7.1f-22",
+    "7.1f-23",
+    "7.1f-24",
+    "7.1f-25",
+    "7.1f-26",
+    "7.1f-27",
+    "7.1f-28",
+    "7.1f-29",
+    "7.1f-30"
+   ]
+  },
+  {
+   "title": "7.1g Things you might notice",
+   "scene_note": "Only if you played the other stories, and nobody points them out. The Bear is wearing a scarf as long as a road, and forty people are looking the other way. Twelve small stones are asleep in the forge fire. The Yeti has hung a bell with no sound over the kitchen door. On a string around the dragon's neck, a coil of post-office string.",
+   "roles": [
+    "BAKER"
+   ],
+   "lines": [
+    {
+     "role": "BAKER",
+     "text": "[to the Bear, who is a hill] Evening, hill."
+    }
+   ],
+   "ids": [
+    "7.1g-01"
+   ]
+  },
+  {
+   "title": "7.1e The last page",
+   "scene_note": "Bedtime. The boys' room. A pair of large feet is sticking out from under a bed.",
+   "roles": [
+    "MICHAEL",
+    "DANIEL",
+    "VANESSA",
+    "JOSHUA",
+    "NARRATOR",
+    "DRAGON"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "[from under it] I'm checking. I am really, actually checking."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Is it still there?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "No. She's got the good room now."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[at the door, one hand on the lamp] On or off?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "You can turn it off."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[almost gone] Hey, Dan? You forgot to say you don't want to knock."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "And so the Dragon did just that. She stayed for the festival, she laughed for the first time in her life and realized how beautiful life can be when we look for the good in the world instead of the darkness."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "And in the end, she found the family she had been looking for and became the Protector of the Kingdom, loved by everyone, and they all lived happily ever after."
+    },
+    {
+     "role": "DRAGON",
+     "text": "Again."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "Once, on a night of terrible storms..."
+    }
+   ],
+   "ids": [
+    "7.1e-01",
+    "7.1e-02",
+    "7.1e-03",
+    "7.1e-04",
+    "7.1e-05",
+    "7.1e-06",
+    "7.1e-07",
+    "7.1e-08",
+    "7.1e-09",
+    "7.1e-10"
+   ]
+  },
+  {
+   "title": "7.1L Every lantern",
+   "scene_note": "Added to the ending when all one hundred berries have been found. The lanterns go up, all of them, in pairs. She looks at them. She looks at her wings, as if she has just remembered them.",
+   "roles": [
+    "DANIEL",
+    "DRAGON"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "You can go. You just have to come back."
+    },
+    {
+     "role": "DRAGON",
+     "text": "I know how it works."
+    }
+   ],
+   "ids": [
+    "7.1L-01",
+    "7.1L-02"
+   ]
+  },
+  {
+   "title": "7.1T The last tale",
+   "scene_note": "Added when all eighteen stones have been read. Early the next morning. Three people on a mountain path, one of them enormous. A hollow in the rock, with five round places in it, and one of them scratched.",
+   "roles": [
+    "NARRATOR"
+   ],
+   "lines": [
+    {
+     "role": "NARRATOR",
+     "text": "There is one more, and it is not carved on anything."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "The next morning we went up to the nest, the three of us. I had thought there would be something to say. Renee had brought a trowel."
+    },
+    {
+     "role": "NARRATOR",
+     "text": "You planted it yourself. It is a berry bush. It has done rather well."
+    }
+   ],
+   "ids": [
+    "7.1T-01",
+    "7.1T-02",
+    "7.1T-03"
+   ]
+  },
+  {
+   "title": "7.1H Everyone home",
+   "scene_note": "Added when every friend has been found. The hall, where the frieze stops. Somebody with a brush. Everyone who was helped is in the picture, or as much of them as will fit.",
+   "roles": [
+    "PAINTER",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "PAINTER",
+     "text": "Hold still. Hold still, please. The bear is blinking."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "He's smiling."
+    },
+    {
+     "role": "PAINTER",
+     "text": "Then tell the bear to hold his smile. And... there. You may breathe."
+    }
+   ],
+   "ids": [
+    "7.1H-01",
+    "7.1H-02",
+    "7.1H-03"
+   ]
+  }
+ ]
+}

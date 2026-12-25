@@ -1,0 +1,29 @@
+[
+ {
+  "evidence": "evidence/balance/1.5.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:07.988Z",
+  "row": "fight/1.5F1/easy",
+  "status": "fail",
+  "by": "bot",
+  "value": 34
+ },
+ {
+  "evidence": "evidence/balance/1.5.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:07.988Z",
+  "row": "fight/1.5F1/medium",
+  "status": "pass",
+  "by": "bot",
+  "value": 46.1
+ },
+ {
+  "evidence": "evidence/balance/1.5.json",
+  "commit": "2c47c22",
+  "at": "2026-12-25T00:40:07.988Z",
+  "row": "fight/1.5F1/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 66.8
+ }
+]

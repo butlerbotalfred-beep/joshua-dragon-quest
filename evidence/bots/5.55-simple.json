@@ -1,0 +1,162 @@
+{
+ "at": "2026-12-25T13:51:06.987Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "5.55",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 7.04,
+   "wall": 3.71,
+   "speed": 114,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 25,
+    "1": 44.8,
+    "2": 84.6,
+    "3": 119.2,
+    "4": 83.6,
+    "5": 29,
+    "6": 35
+   },
+   "count": {
+    "foes": 36,
+    "reactions": 129,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "michael": 36.8445,
+     "vanessa": 17.902499999999996,
+     "joshua": 81.2
+    }
+   },
+   "stats": {
+    "5.55F1": {
+     "tries": 0,
+     "t": 44.8,
+     "dp": 465,
+     "dc": 389,
+     "combos": 34,
+     "caught": 0
+    },
+    "5.55F2": {
+     "tries": 0,
+     "t": 119.2,
+     "dp": 402,
+     "dc": 313,
+     "combos": 40,
+     "caught": 0
+    },
+    "5.55F3": {
+     "tries": 0,
+     "t": 83.6,
+     "dp": 498,
+     "dc": 363,
+     "combos": 55,
+     "caught": 0
+    }
+   },
+   "gap": 119,
+   "hash": 1359401359,
+   "cps": [
+    [
+     2,
+     70.8
+    ],
+    [
+     3,
+     155.4
+    ],
+    [
+     4,
+     274.7
+    ],
+    [
+     5,
+     358.3
+    ],
+    [
+     6,
+     387.3
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "placed": 4,
+    "scene": 2,
+    "line": 18,
+    "sceneEnd": 2,
+    "beatdone": 7,
+    "fight": 3,
+    "foe": 36,
+    "gift": 365,
+    "shot": 212,
+    "swing": 340,
+    "blocked": 113,
+    "hit": 890,
+    "boon": 298,
+    "shotend": 212,
+    "warn": 78,
+    "mark": 317,
+    "reaction": 129,
+    "strike": 58,
+    "slam": 69,
+    "crack": 29,
+    "shatter": 33,
+    "getsup": 9,
+    "dodge": 6,
+    "linked": 1,
+    "land": 11,
+    "windup": 124,
+    "heavy": 123,
+    "jump": 83,
+    "hurt": 27,
+    "stonesjump": 2,
+    "wallfalls": 1,
+    "fightWon": 3,
+    "checkpoint": 5,
+    "goal": 3,
+    "ridejump": 4,
+    "rideland": 4,
+    "ridehit": 4,
+    "lent": 3,
+    "ridefast": 1,
+    "rideask": 1,
+    "rideanswer": 1,
+    "bearroars": 1,
+    "vinelifts": 1,
+    "caughtup": 6,
+    "setdown": 2,
+    "brace": 5,
+    "clink": 26,
+    "unbound": 3,
+    "vinecatches": 1,
+    "vinelowers": 1,
+    "perfect": 3,
+    "jumpfire": 5,
+    "magicFull": 1,
+    "snowbegins": 1,
+    "hushed": 6,
+    "lastfold": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "spark": 179,
+    "dash": 32,
+    "frost": 85,
+    "slam": 138
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

@@ -1,0 +1,987 @@
+{
+ "name": "rdr barks",
+ "cast": [
+  {
+   "role": "JOSHUA",
+   "voice_id": "4fcb3a423c61415fb35604eba567d95f"
+  },
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  },
+  {
+   "role": "VANESSA",
+   "voice_id": "e3cd384158934cc9a01029cd7d278634"
+  },
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "b.crack When a companion cracks something and wants it finis",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Cracked it! Somebody!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That one's open! That one!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "It's got a line in it. Hit the line."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I did half."
+    },
+    {
+     "role": "VANESSA",
+     "text": "That one's ready for somebody."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Yours, I think."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Loosened it for you!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "One more and it's done. Not from me."
+    }
+   ],
+   "ids": [
+    "b.crack-01",
+    "b.crack-02",
+    "b.crack-03",
+    "b.crack-04",
+    "b.crack-05",
+    "b.crack-06",
+    "b.crack-07",
+    "b.crack-08"
+   ]
+  },
+  {
+   "title": "b.mark When a companion leaves a mark",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "He's dizzy! Get him while he's dizzy!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Spinning! Who wants him?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "That one's hot now."
+    },
+    {
+     "role": "DANIEL",
+     "text": "He's on fire. A little bit."
+    },
+    {
+     "role": "VANESSA",
+     "text": "He's frozen, Michael."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Cold and slow. Go."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "He's wobbling!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Off his feet! Quick, now!"
+    }
+   ],
+   "ids": [
+    "b.mark-01",
+    "b.mark-02",
+    "b.mark-03",
+    "b.mark-04",
+    "b.mark-05",
+    "b.mark-06",
+    "b.mark-07",
+    "b.mark-08"
+   ]
+  },
+  {
+   "title": "b.reaction When two gifts meet",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "DID YOU SEE THAT?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That was us! That was both of us!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "It went everywhere."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Do it again."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Oh, nicely done."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Well. That's one way to do the dishes."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Ha! Now THAT is a kitchen fire."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Who taught you that? Was it me? Say it was me."
+    }
+   ],
+   "ids": [
+    "b.reaction-01",
+    "b.reaction-02",
+    "b.reaction-03",
+    "b.reaction-04",
+    "b.reaction-05",
+    "b.reaction-06",
+    "b.reaction-07",
+    "b.reaction-08"
+   ]
+  },
+  {
+   "title": "b.together Being called for a Together Move",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Yes! Yes yes yes!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "I'm ready. I was already ready."
+    },
+    {
+     "role": "VANESSA",
+     "text": "On your count."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Up you come."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[Up You Go, winding up] Knees bent! Elbows in! Love you!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "[Ice Block] Square, please, Michael. We're not animals."
+    },
+    {
+     "role": "DANIEL",
+     "text": "[Comet, on Joshua's back] Faster. That's not faster."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[Cloud] Mind your eyebrows."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "[Forge] Hot. Hotter. There. Stand back."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[Skate] Best. Mommy. Ever."
+    }
+   ],
+   "ids": [
+    "b.together-01",
+    "b.together-02",
+    "b.together-03",
+    "b.together-04",
+    "b.together-05",
+    "b.together-06",
+    "b.together-07",
+    "b.together-08",
+    "b.together-09",
+    "b.together-10"
+   ]
+  },
+  {
+   "title": "b.caught Caught by the Binding",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "It got my FEET!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I'm fine! I'm not fine! Help!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Excuse me. I'm stuck."
+    },
+    {
+     "role": "DANIEL",
+     "text": "It's got me again. The same one."
+    },
+    {
+     "role": "VANESSA",
+     "text": "When somebody has a moment."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Michael? Hand, please."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Don't mind me. I live here now."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Boys? A little help for your old man?"
+    }
+   ],
+   "ids": [
+    "b.caught-01",
+    "b.caught-02",
+    "b.caught-03",
+    "b.caught-04",
+    "b.caught-05",
+    "b.caught-06",
+    "b.caught-07",
+    "b.caught-08"
+   ]
+  },
+  {
+   "title": "b.coming On the way to free somebody",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Coming! I'm coming! Don't go anywhere!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I see you! I got you!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "I'm small but I'm coming."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Hold on, sweetheart. I'm right here."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I've got you. Up. There."
+    }
+   ],
+   "ids": [
+    "b.coming-01",
+    "b.coming-02",
+    "b.coming-03",
+    "b.coming-04",
+    "b.coming-05"
+   ]
+  },
+  {
+   "title": "b.thanks Freed",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Thanks! Okay! Where was I?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "That was cold."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Thank you. Is my crown on straight?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Took your time. [pause] Thank you."
+    }
+   ],
+   "ids": [
+    "b.thanks-01",
+    "b.thanks-02",
+    "b.thanks-03",
+    "b.thanks-04"
+   ]
+  },
+  {
+   "title": "b.danger Something is about to happen",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Dad, behind you!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Big one! BIG one!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Up high. With the string."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Look out. No, the other look out."
+    },
+    {
+     "role": "VANESSA",
+     "text": "On your left."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Boys, move your feet."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Get behind me!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Here he comes. Wait for it."
+    }
+   ],
+   "ids": [
+    "b.danger-01",
+    "b.danger-02",
+    "b.danger-03",
+    "b.danger-04",
+    "b.danger-05",
+    "b.danger-06",
+    "b.danger-07",
+    "b.danger-08"
+   ]
+  },
+  {
+   "title": "b.low Close to being caught",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "I'm okay. I'm okay. I'm kind of okay."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I would like a turn at sitting down."
+    },
+    {
+     "role": "VANESSA",
+     "text": "I could use some company over here."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Still got it. Mostly got it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Bit much, this. Somebody come and stand by me."
+    }
+   ],
+   "ids": [
+    "b.low-01",
+    "b.low-02",
+    "b.low-03",
+    "b.low-04",
+    "b.low-05"
+   ]
+  },
+  {
+   "title": "b.perfect A perfect dodge or block",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Missed me!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "I moved."
+    },
+    {
+     "role": "VANESSA",
+     "text": "No, thank you."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Is that it?"
+    }
+   ],
+   "ids": [
+    "b.perfect-01",
+    "b.perfect-02",
+    "b.perfect-03",
+    "b.perfect-04"
+   ]
+  },
+  {
+   "title": "b.royal All Together is ready",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Everybody in! It's ready!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "I can feel it in my teeth."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Backs in, everyone."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "All of us. Now."
+    }
+   ],
+   "ids": [
+    "b.royal-01",
+    "b.royal-02",
+    "b.royal-03",
+    "b.royal-04"
+   ]
+  },
+  {
+   "title": "b.won After a fight, one of these, never all",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Is that all of them? That's all of them."
+    },
+    {
+     "role": "DANIEL",
+     "text": "They weren't very happy."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Everybody got everything they came with?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Count off. One."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[after MICHAEL counts off] Two."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[after VANESSA] Three!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "[after JOSHUA] I'm four but I'm also last."
+    }
+   ],
+   "ids": [
+    "b.won-01",
+    "b.won-02",
+    "b.won-03",
+    "b.won-04",
+    "b.won-05",
+    "b.won-06",
+    "b.won-07"
+   ]
+  },
+  {
+   "title": "b.follow \"With me!\"",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Right behind you!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Where are we going?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Lead on."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "After you."
+    }
+   ],
+   "ids": [
+    "b.follow-01",
+    "b.follow-02",
+    "b.follow-03",
+    "b.follow-04"
+   ]
+  },
+  {
+   "title": "b.stay Asked to stay",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "How long? Like how long, though?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Okay. I'll be here."
+    },
+    {
+     "role": "VANESSA",
+     "text": "I'll mind it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I've got it."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I've got it for now. Don't forget about me."
+    }
+   ],
+   "ids": [
+    "b.stay-01",
+    "b.stay-02",
+    "b.stay-03",
+    "b.stay-04",
+    "b.stay-05"
+   ]
+  },
+  {
+   "title": "b.found Near something hidden",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Did you see something shiny? I saw something shiny."
+    },
+    {
+     "role": "DANIEL",
+     "text": "There's a thing in there."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Hm. That's a funny place for a wall."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I'd look behind that, if it were me."
+    }
+   ],
+   "ids": [
+    "b.found-01",
+    "b.found-02",
+    "b.found-03",
+    "b.found-04"
+   ]
+  },
+  {
+   "title": "b.berry Finding gold berries, rarely",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Got one! Put it with the others!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "This one's fat."
+    },
+    {
+     "role": "VANESSA",
+     "text": "That's another light on the wall."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "One for the lantern. None for Daniel. I'm watching you."
+    }
+   ],
+   "ids": [
+    "b.berry-01",
+    "b.berry-02",
+    "b.berry-03",
+    "b.berry-04"
+   ]
+  },
+  {
+   "title": "b.idle Standing about for 25 seconds",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Are we going? We could go. I could go."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I bet I can balance on this. [pause] I bet I can't."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I'm looking at an ant."
+    },
+    {
+     "role": "DANIEL",
+     "text": "If you hold still they come back."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[humming; it is always the same tune] ..."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Take your time. It's a lovely spot."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I'm not resting. I'm checking the ground."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "When we get back I am going to sleep for one entire week."
+    }
+   ],
+   "ids": [
+    "b.idle-01",
+    "b.idle-02",
+    "b.idle-03",
+    "b.idle-04",
+    "b.idle-05",
+    "b.idle-06",
+    "b.idle-07",
+    "b.idle-08"
+   ]
+  },
+  {
+   "title": "b.hint1 First hint in any puzzle, if the chapter has none fo",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "There's got to be something over there we didn't try."
+    },
+    {
+     "role": "DANIEL",
+     "text": "That thing's different from the other things."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Let's stop and look at it. What do we have?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Whatever it is, I don't think it's a one-man job."
+    }
+   ],
+   "ids": [
+    "b.hint1-01",
+    "b.hint1-02",
+    "b.hint1-03",
+    "b.hint1-04"
+   ]
+  },
+  {
+   "title": "b.fall Coming back after a fall",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "I meant to do that."
+    },
+    {
+     "role": "DANIEL",
+     "text": "It was very far."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Let's not do that again."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Nobody saw that. Did anybody see that?"
+    }
+   ],
+   "ids": [
+    "b.fall-01",
+    "b.fall-02",
+    "b.fall-03",
+    "b.fall-04"
+   ]
+  },
+  {
+   "title": "b.speedy Joshua to his dragon",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Go, Speedy!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "That's my hat. That's MY hat. Speedy."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Good boy. You're so good."
+    }
+   ],
+   "ids": [
+    "b.speedy-01",
+    "b.speedy-02",
+    "b.speedy-03"
+   ]
+  },
+  {
+   "title": "b.ember Daniel to his",
+   "scene_note": "",
+   "roles": [
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "Big breath, Ember."
+    },
+    {
+     "role": "DANIEL",
+     "text": "She's thinking about it."
+    },
+    {
+     "role": "DANIEL",
+     "text": "You have a hiccup. It's okay. Everybody does."
+    }
+   ],
+   "ids": [
+    "b.ember-01",
+    "b.ember-02",
+    "b.ember-03"
+   ]
+  },
+  {
+   "title": "b.frosty Vanessa to hers",
+   "scene_note": "",
+   "roles": [
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "Whenever you're ready, my darling."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Yes, very tidy. Now the other one."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[quietly, because of the voice] Well done."
+    }
+   ],
+   "ids": [
+    "b.frosty-01",
+    "b.frosty-02",
+    "b.frosty-03"
+   ]
+  },
+  {
+   "title": "b.samson Michael to his",
+   "scene_note": "",
+   "roles": [
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Up you get, big man."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Lean on it. That's all. Just lean."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It's a butterfly, son. It's only a butterfly."
+    }
+   ],
+   "ids": [
+    "b.samson-01",
+    "b.samson-02",
+    "b.samson-03"
+   ]
+  },
+  {
+   "title": "b.hidden The keepsake prompt at camp",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Can I wear this one?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "This one's mine because I found it."
+    },
+    {
+     "role": "VANESSA",
+     "text": "I remember this."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Would you look at that."
+    }
+   ],
+   "ids": [
+    "b.hidden-01",
+    "b.hidden-02",
+    "b.hidden-03",
+    "b.hidden-04"
+   ]
+  }
+ ]
+}

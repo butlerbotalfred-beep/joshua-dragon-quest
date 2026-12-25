@@ -1,0 +1,150 @@
+{
+ "at": "2026-12-25T13:51:04.154Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "3.6",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.12,
+   "wall": 4.91,
+   "speed": 63,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 7,
+    "1": 47.6,
+    "2": 20,
+    "3": 29.4,
+    "4": 72.5,
+    "5": 69.7,
+    "6": 60
+   },
+   "count": {
+    "foes": 1,
+    "reactions": 1,
+    "together": 9,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 2,
+    "hurt": {
+     "joshua": 10.395000000000001,
+     "daniel": 21.175000000000004,
+     "vanessa": 15.4,
+     "michael": 13.090000000000002
+    }
+   },
+   "stats": {
+    "boss3": {
+     "t": 29.4
+    },
+    "boss4": {
+     "t": 72.5
+    },
+    "boss5": {
+     "t": 69.7
+    }
+   },
+   "gap": 72,
+   "hash": 2936718288,
+   "cps": [
+    [
+     2,
+     54.7
+    ],
+    [
+     3,
+     75.4
+    ],
+    [
+     4,
+     104.9
+    ],
+    [
+     5,
+     177.3
+    ],
+    [
+     6,
+     247.1
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "beatdone": 7,
+    "line": 22,
+    "swing": 33,
+    "windup": 12,
+    "heavy": 12,
+    "lent": 12,
+    "swap": 9,
+    "together": 9,
+    "laneblock": 4,
+    "jump": 44,
+    "icepush": 20,
+    "land": 22,
+    "fin": 3,
+    "step": 3,
+    "shot": 8,
+    "bump": 3,
+    "shotend": 8,
+    "melted": 4,
+    "gift": 8,
+    "solved": 1,
+    "checkpoint": 5,
+    "placed": 4,
+    "scene": 2,
+    "sceneEnd": 2,
+    "goal": 3,
+    "boss": 3,
+    "knot": 12,
+    "heatwarn": 2,
+    "foe": 2,
+    "helpcomes": 1,
+    "warn": 3,
+    "strike": 2,
+    "hit": 8,
+    "heatwave": 2,
+    "hurt": 18,
+    "bosswarn": 12,
+    "mark": 1,
+    "crack": 1,
+    "slam": 3,
+    "reaction": 1,
+    "unbound": 1,
+    "bossstrike": 12,
+    "part": 15,
+    "handup": 1,
+    "bossDone": 3,
+    "raft": 1,
+    "sink": 3,
+    "climbup": 16,
+    "hint": 2,
+    "fell": 2,
+    "sit": 4,
+    "inhale": 8,
+    "exhale": 8,
+    "breath": 6,
+    "breathmiss": 2,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "iceBlock": 4,
+    "dash": 2,
+    "spark": 2,
+    "slam": 6,
+    "forge": 2,
+    "frost": 1,
+    "cloud": 3
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

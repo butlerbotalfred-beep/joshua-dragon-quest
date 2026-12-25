@@ -1,0 +1,149 @@
+{
+ "at": "2026-12-25T13:51:08.399Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "6.5",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 5.22,
+   "wall": 2.16,
+   "speed": 145,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 77.4,
+    "1": 130.4,
+    "2": 35,
+    "3": 39.6,
+    "4": 5.3,
+    "5": 12.5
+   },
+   "count": {
+    "foes": 22,
+    "reactions": 57,
+    "together": 5,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "daniel": 2.799999999999997
+    }
+   },
+   "stats": {
+    "6.5F1": {
+     "tries": 0,
+     "t": 130.4,
+     "dp": 854,
+     "dc": 641,
+     "combos": 57,
+     "caught": 0
+    }
+   },
+   "gap": 132,
+   "hash": 2063704860,
+   "cps": [
+    [
+     1,
+     77.7
+    ],
+    [
+     2,
+     209.8
+    ],
+    [
+     4,
+     295.6
+    ],
+    [
+     5,
+     300.9
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "line": 19,
+    "swing": 395,
+    "windup": 63,
+    "heavy": 63,
+    "lent": 13,
+    "swap": 5,
+    "jump": 21,
+    "caughtup": 69,
+    "dragon": 2,
+    "part": 23,
+    "step": 7,
+    "together": 5,
+    "land": 8,
+    "shot": 21,
+    "shotend": 21,
+    "thrown": 1,
+    "winch": 1,
+    "bump": 1,
+    "beatdone": 6,
+    "solved": 2,
+    "checkpoint": 4,
+    "goal": 4,
+    "fight": 1,
+    "foe": 22,
+    "blocked": 46,
+    "hit": 542,
+    "warn": 48,
+    "strike": 31,
+    "cometend": 1,
+    "gift": 113,
+    "boon": 53,
+    "mark": 105,
+    "reaction": 57,
+    "slam": 41,
+    "brace": 4,
+    "crack": 22,
+    "shatter": 19,
+    "linked": 7,
+    "perfect": 1,
+    "hurt": 1,
+    "melted": 1,
+    "clink": 24,
+    "dodge": 1,
+    "unbound": 3,
+    "fightWon": 1,
+    "placed": 4,
+    "scene": 1,
+    "doorheld": 3,
+    "sceneEnd": 1,
+    "rideduck": 3,
+    "rideask": 2,
+    "ridejump": 2,
+    "rideland": 3,
+    "rideanswer": 2,
+    "rideramp": 1,
+    "ridehit": 1,
+    "lastdoorshuts": 1,
+    "use": 1,
+    "wheelturns": 1,
+    "fetched": 3,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "greatFlame": 1,
+    "skate": 2,
+    "mightyPush": 1,
+    "upYouGo": 1,
+    "iceBlock": 1,
+    "comet": 1,
+    "frost": 56,
+    "dash": 3,
+    "slam": 82,
+    "spark": 13
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

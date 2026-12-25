@@ -1,0 +1,133 @@
+{
+ "at": "2026-12-25T13:51:06.204Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "5.3",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.36,
+   "wall": 2.58,
+   "speed": 55,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 40.4,
+    "1": 17.1,
+    "2": 32.8,
+    "3": 23.1,
+    "4": 25
+   },
+   "count": {
+    "foes": 6,
+    "reactions": 19,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {
+    "5.3F1": {
+     "tries": 0,
+     "t": 32.8,
+     "dp": 297,
+     "dc": 211,
+     "combos": 19,
+     "caught": 0
+    }
+   },
+   "gap": 43,
+   "hash": 192355288,
+   "cps": [
+    [
+     1,
+     42.6
+    ],
+    [
+     2,
+     60.7
+    ],
+    [
+     3,
+     93.4
+    ],
+    [
+     4,
+     116.6
+    ]
+   ],
+   "ev": {
+    "tick": 33,
+    "line": 6,
+    "beat": 5,
+    "jump": 50,
+    "caughtup": 17,
+    "land": 16,
+    "step": 8,
+    "fell": 9,
+    "swing": 102,
+    "windup": 5,
+    "heavy": 5,
+    "lent": 3,
+    "gift": 45,
+    "notyet": 1,
+    "swap": 1,
+    "dragon": 1,
+    "part": 32,
+    "beatdone": 5,
+    "solved": 2,
+    "checkpoint": 4,
+    "goal": 2,
+    "fight": 1,
+    "choirstops": 375,
+    "climbup": 1,
+    "foe": 6,
+    "shot": 25,
+    "boon": 37,
+    "mark": 70,
+    "voiceshield": 49,
+    "hit": 222,
+    "shotend": 25,
+    "warn": 11,
+    "choirsings": 1,
+    "reaction": 19,
+    "slam": 10,
+    "blocked": 40,
+    "crack": 6,
+    "bell": 16,
+    "hushed": 1,
+    "shatter": 6,
+    "voicebroken": 3,
+    "dodge": 2,
+    "strike": 2,
+    "perfect": 4,
+    "brace": 1,
+    "fightWon": 1,
+    "asked": 3,
+    "allposted": 1,
+    "cue": 12,
+    "phrasedone": 3,
+    "lastnote": 1,
+    "humming": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "windRun": 1,
+    "greatFreeze": 1,
+    "spark": 25,
+    "slam": 20,
+    "frost": 7,
+    "dash": 2
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

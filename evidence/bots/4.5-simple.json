@@ -1,0 +1,138 @@
+{
+ "at": "2026-12-25T13:51:05.463Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "4.5",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.96,
+   "wall": 1.84,
+   "speed": 162,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 25.3,
+    "1": 192.7,
+    "2": 38.2,
+    "3": 0,
+    "4": 22.8
+   },
+   "count": {
+    "foes": 8,
+    "reactions": 19,
+    "together": 2,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "michael": 12.599999999999998,
+     "vanessa": 4.619999999999999,
+     "joshua": 13.859999999999996
+    }
+   },
+   "stats": {
+    "4.5F1": {
+     "tries": 0,
+     "t": 38.2,
+     "dp": 247,
+     "dc": 273,
+     "combos": 19,
+     "caught": 0
+    }
+   },
+   "gap": 193,
+   "hash": 4057939865,
+   "cps": [
+    [
+     1,
+     25.9
+    ],
+    [
+     2,
+     219.3
+    ],
+    [
+     3,
+     266.7
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "line": 13,
+    "swing": 58,
+    "windup": 23,
+    "heavy": 22,
+    "lent": 3,
+    "swap": 5,
+    "gift": 49,
+    "lift": 2,
+    "putdown": 2,
+    "part": 10,
+    "step": 5,
+    "caughtup": 2,
+    "together": 2,
+    "melted": 1,
+    "jump": 3,
+    "land": 1,
+    "climbup": 2,
+    "slam": 1,
+    "notyet": 4,
+    "beatdone": 5,
+    "solved": 1,
+    "checkpoint": 3,
+    "goal": 3,
+    "avalanche": 1,
+    "ridejump": 10,
+    "rideland": 10,
+    "ridefast": 3,
+    "found": 4,
+    "ridercome": 4,
+    "riderdown": 4,
+    "rideraim": 7,
+    "ridercharge": 6,
+    "ridehit": 9,
+    "rideask": 1,
+    "rideanswer": 1,
+    "rampbuilt": 1,
+    "capsize": 1,
+    "fight": 1,
+    "foe": 8,
+    "warn": 12,
+    "shot": 53,
+    "mark": 32,
+    "hit": 111,
+    "shotend": 53,
+    "boon": 6,
+    "reaction": 19,
+    "jumpfire": 1,
+    "strike": 8,
+    "hurt": 7,
+    "riderstone": 2,
+    "crack": 8,
+    "shatter": 2,
+    "dodge": 1,
+    "unbound": 6,
+    "fightWon": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "lift": 4,
+    "forge": 1,
+    "iceBlock": 1,
+    "slam": 2,
+    "spark": 29,
+    "dash": 1,
+    "frost": 16
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

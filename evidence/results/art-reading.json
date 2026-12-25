@@ -1,0 +1,956 @@
+[
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/0/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/0/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.1/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.1/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.2/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.2/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.3/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.3/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.4/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.4/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.5/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.5/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.6/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.6/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.7/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/1.7/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.1/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.1/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.2/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.2/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.3/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.3/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.4/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.4/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.5/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.5/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.6/wide",
+  "status": "pass",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.6/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.7/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/2.7/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.1/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.1/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.2/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.2/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.3/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.3/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.4/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.4/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.5/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.5/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.6/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.6/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.7/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/3.7/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.1/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.1/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.2/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.2/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.3/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.3/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.35/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.35/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.4/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.4/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.5/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.5/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.6/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.6/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.7/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/4.7/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.1/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.1/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.2/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.2/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.3/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.3/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.35/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.35/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.4/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.4/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.5/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.5/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.55/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.55/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.6/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.6/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.7/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/5.7/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.1/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.1/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.2/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.2/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.3/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.3/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.4/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.4/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.5/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.5/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.6/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.6/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.7/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.7/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.8/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/6.8/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/7.1/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/7.1/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/s1/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/s1/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/s2/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/s2/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/s3/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/s3/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/s4/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/s4/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/s5/wide",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ },
+ {
+  "evidence": "evidence/art.md",
+  "at": "2026-12-25T06:00:00Z",
+  "row": "view/s5/play",
+  "status": "fail",
+  "by": "agent",
+  "commit": "09c6cdc",
+  "note": "strict reading of December 25, see evidence/art.md; pictures changed since are not read again"
+ }
+]

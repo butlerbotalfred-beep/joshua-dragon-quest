@@ -1,0 +1,168 @@
+{
+ "at": "2026-12-25T13:51:01.050Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "1.2",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.13,
+   "wall": 6.59,
+   "speed": 38,
+   "beats": 11,
+   "of": 11,
+   "times": {
+    "0": 9,
+    "1": 30,
+    "2": 12.5,
+    "3": 10.3,
+    "4": 58.9,
+    "5": 13.1,
+    "6": 37.2,
+    "7": 3.8,
+    "8": 6.7,
+    "9": 27.3,
+    "10": 35
+   },
+   "count": {
+    "foes": 23,
+    "reactions": 37,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 3,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "joshua": 5.197500000000001,
+     "michael": 6.615,
+     "daniel": 6.3
+    }
+   },
+   "stats": {
+    "1.2F1": {
+     "tries": 0,
+     "t": 58.9,
+     "dp": 68,
+     "dc": 214,
+     "combos": 16,
+     "caught": 0
+    },
+    "1.2F2": {
+     "tries": 0,
+     "t": 37.2,
+     "dp": 145,
+     "dc": 202,
+     "combos": 18,
+     "caught": 0
+    },
+    "boss9": {
+     "t": 27.3
+    }
+   },
+   "gap": 72,
+   "hash": 3308577045,
+   "cps": [
+    [
+     2,
+     39.6
+    ],
+    [
+     3,
+     54.5
+    ],
+    [
+     4,
+     64.8
+    ],
+    [
+     6,
+     136.8
+    ],
+    [
+     9,
+     185.5
+    ],
+    [
+     10,
+     212.9
+    ]
+   ],
+   "ev": {
+    "beat": 11,
+    "beatdone": 11,
+    "placed": 7,
+    "scene": 2,
+    "swap": 4,
+    "hung": 2,
+    "line": 22,
+    "freed": 1,
+    "land": 11,
+    "sceneEnd": 2,
+    "checkpoint": 6,
+    "goal": 3,
+    "learned": 1,
+    "swing": 230,
+    "windup": 84,
+    "heavy": 84,
+    "lent": 6,
+    "gift": 95,
+    "lift": 3,
+    "putdown": 2,
+    "part": 23,
+    "step": 5,
+    "climbup": 22,
+    "jump": 131,
+    "solved": 3,
+    "shot": 33,
+    "notyet": 12,
+    "shotend": 33,
+    "logdown": 2,
+    "caughtup": 9,
+    "fight": 2,
+    "foe": 26,
+    "mark": 67,
+    "hit": 301,
+    "reaction": 37,
+    "slam": 28,
+    "warn": 40,
+    "crack": 19,
+    "unbound": 13,
+    "strike": 20,
+    "webbed": 10,
+    "brace": 3,
+    "found": 2,
+    "dodge": 2,
+    "fightWon": 2,
+    "fell": 9,
+    "shatter": 10,
+    "overboard": 4,
+    "hurt": 8,
+    "use": 1,
+    "boss": 1,
+    "bosswarn": 5,
+    "helpcomes": 3,
+    "bossstrike": 5,
+    "knot": 3,
+    "bossact": 1,
+    "thud": 2,
+    "throw": 1,
+    "bossDone": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "lift": 7,
+    "spark": 19,
+    "frost": 35,
+    "dash": 8,
+    "slam": 57
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

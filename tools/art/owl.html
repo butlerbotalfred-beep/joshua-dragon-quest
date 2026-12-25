@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Button in the air</title>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.js","three/addons/":"../../vendor/three/jsm/"}}</script>
+<body style="margin:0"><script type="module">
+import * as THREE from 'three'; import { model } from '../../src/view/people.js'; import { Owl } from '../../src/view/owl.js';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.toneMapping = THREE.ACESFilmicToneMapping; r.setSize(1500, 1000); r.setClearColor(0x54666a); r.autoClear = false; r.clear(); document.body.append(r.domElement);
+const s = new THREE.Scene(), L = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); s.add(l); }; L(0xffe2b8, 3, 1.4, 1.6, 2.4); L(0x9cc4ff, 1.4, -2.5, 1, -1.5); s.add(new THREE.HemisphereLight(0xdde8ff, 0x5a4838, 1.4));
+try { const o = new Owl(await model('owl')); s.add(o.root); const V = [[1, 0, .4, .9], [1, .5, .5, 1], [1, -1.6, 2.6, .3], [1, 3, 1.5, .2], [0, 0, .5, .1], [.5, .3, .5, .7]];
+  V.forEach(([f, ph, up, side], i) => { o.fly = f; o.beat = 1; o.ph = ph; o.update(1e-5, { fly: f }); o.update(1e-5, { fly: f }); o.nod = [0, f ? -.62 : 0]; o.u.uNod.value.set(...o.nod); const c = new THREE.PerspectiveCamera(30, 1, .05, 30); c.position.set(Math.sin(side) * 2.7, .3 + up, Math.cos(side) * 2.7); c.lookAt(0, .32, 0); r.setViewport(500 * (i % 3), 500 * (1 - (i / 3 | 0)), 500, 500); r.clearDepth(); r.render(s, c); }); window.info = { ok: 1 };
+} catch (e) { console.error(e.stack); } window.done = true;
+</script>

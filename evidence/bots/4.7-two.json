@@ -1,0 +1,324 @@
+{
+ "at": "2026-12-25T13:46:52.733Z",
+ "commit": "c1e2db9",
+ "runs": [
+  {
+   "id": "4.7",
+   "bot": "child",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 7.68,
+   "wall": 1.38,
+   "speed": 334,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 19.2,
+    "1": 60.9,
+    "2": 25,
+    "3": 47,
+    "4": 85,
+    "5": 25.8,
+    "6": 97.5,
+    "7": 87.4
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 5,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 103,
+   "hash": 220742707,
+   "cps": [
+    [
+     2,
+     80.6
+    ],
+    [
+     3,
+     105.6
+    ],
+    [
+     4,
+     152.6
+    ],
+    [
+     5,
+     237.6
+    ],
+    [
+     6,
+     270.6
+    ],
+    [
+     7,
+     373.2
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "caughtup": 10,
+    "beatdone": 8,
+    "swap": 1,
+    "line": 29,
+    "galewarn": 5,
+    "gift": 5,
+    "part": 13,
+    "gale": 4,
+    "hint": 1,
+    "step": 6,
+    "fell": 5,
+    "solved": 2,
+    "checkpoint": 6,
+    "goal": 3,
+    "bindingcomes": 1,
+    "bindingcloses": 1,
+    "threadcrack": 3,
+    "threadbreaks": 1,
+    "joined": 1,
+    "scene": 3,
+    "sceneEnd": 3,
+    "placed": 3,
+    "learned": 1,
+    "dragon": 2,
+    "jump": 3,
+    "ridefast": 3,
+    "found": 3,
+    "ridejump": 4,
+    "rideland": 4,
+    "rideramp": 1,
+    "handon": 3,
+    "handdone": 3,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "frost": 3,
+    "icePath": 2,
+    "greatFreeze": 2
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "4.7",
+   "bot": "family",
+   "diff": "medium",
+   "seed": 1,
+   "done": true,
+   "minutes": 7.08,
+   "wall": 1.09,
+   "speed": 391,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 15.2,
+    "1": 49.2,
+    "2": 28,
+    "3": 47,
+    "4": 85,
+    "5": 22,
+    "6": 83.6,
+    "7": 87.4
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 5,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 88,
+   "hash": 3781418172,
+   "cps": [
+    [
+     2,
+     64.9
+    ],
+    [
+     3,
+     92.9
+    ],
+    [
+     4,
+     139.9
+    ],
+    [
+     5,
+     224.9
+    ],
+    [
+     6,
+     249.9
+    ],
+    [
+     7,
+     337.5
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "caughtup": 10,
+    "beatdone": 8,
+    "swap": 1,
+    "line": 29,
+    "galewarn": 4,
+    "gift": 6,
+    "part": 15,
+    "gale": 4,
+    "step": 6,
+    "solved": 2,
+    "checkpoint": 6,
+    "goal": 3,
+    "bindingcomes": 1,
+    "fell": 5,
+    "bindingcloses": 1,
+    "threadcrack": 3,
+    "threadbreaks": 1,
+    "joined": 1,
+    "scene": 3,
+    "sceneEnd": 3,
+    "placed": 3,
+    "learned": 1,
+    "dragon": 2,
+    "jump": 8,
+    "found": 4,
+    "use": 1,
+    "ridefast": 3,
+    "ridejump": 4,
+    "rideland": 4,
+    "rideramp": 1,
+    "handon": 3,
+    "handdone": 3,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "frost": 4,
+    "icePath": 2,
+    "greatFreeze": 2
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  },
+  {
+   "id": "4.7",
+   "bot": "teen",
+   "diff": "hard",
+   "seed": 1,
+   "done": true,
+   "minutes": 7.08,
+   "wall": 1.66,
+   "speed": 256,
+   "beats": 8,
+   "of": 8,
+   "times": {
+    "0": 14,
+    "1": 59.8,
+    "2": 31,
+    "3": 47,
+    "4": 85,
+    "5": 19.9,
+    "6": 74.5,
+    "7": 87.4
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 7,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 85,
+   "hash": 2570221739,
+   "cps": [
+    [
+     2,
+     74.3
+    ],
+    [
+     3,
+     105.3
+    ],
+    [
+     4,
+     152.3
+    ],
+    [
+     5,
+     237.3
+    ],
+    [
+     6,
+     260
+    ],
+    [
+     7,
+     337.5
+    ]
+   ],
+   "ev": {
+    "beat": 8,
+    "caughtup": 10,
+    "beatdone": 8,
+    "swap": 1,
+    "line": 29,
+    "galewarn": 6,
+    "gift": 8,
+    "part": 23,
+    "gale": 6,
+    "step": 6,
+    "land": 2,
+    "fell": 7,
+    "jump": 9,
+    "solved": 2,
+    "checkpoint": 6,
+    "goal": 3,
+    "bindingcomes": 1,
+    "bindingcloses": 1,
+    "threadcrack": 3,
+    "threadbreaks": 1,
+    "joined": 1,
+    "scene": 3,
+    "sceneEnd": 3,
+    "placed": 3,
+    "learned": 1,
+    "dragon": 2,
+    "ridefast": 3,
+    "found": 3,
+    "ridejump": 4,
+    "rideland": 4,
+    "rideramp": 1,
+    "handon": 3,
+    "handdone": 3,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "frost": 6,
+    "icePath": 2,
+    "greatFreeze": 2
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

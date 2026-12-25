@@ -1,0 +1,65 @@
+[
+ {
+  "evidence": "evidence/bots/2.6-reload.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:47:03.878Z",
+  "row": "lanterns/2.6/easy",
+  "status": "pass",
+  "by": "bot",
+  "value": 5
+ },
+ {
+  "evidence": "evidence/bots/2.6-reload.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:47:03.878Z",
+  "row": "finish/2.6/easy",
+  "status": "pass",
+  "by": "bot",
+  "value": 3.96
+ },
+ {
+  "evidence": "evidence/bots/2.6-reload.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:47:03.878Z",
+  "row": "lanterns/2.6/medium",
+  "status": "pass",
+  "by": "bot",
+  "value": 5
+ },
+ {
+  "evidence": "evidence/bots/2.6-reload.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:47:03.878Z",
+  "row": "finish/2.6/medium",
+  "status": "pass",
+  "by": "bot",
+  "value": 3.58
+ },
+ {
+  "evidence": "evidence/bots/2.6-reload.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:47:03.878Z",
+  "row": "lanterns/2.6/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 5
+ },
+ {
+  "evidence": "evidence/bots/2.6-reload.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:47:03.878Z",
+  "row": "finish/2.6/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 4.07
+ },
+ {
+  "evidence": "evidence/bots/2.6-reload.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:47:03.878Z",
+  "row": "beats/2.6",
+  "status": "pass",
+  "by": "bot",
+  "value": 7
+ }
+]

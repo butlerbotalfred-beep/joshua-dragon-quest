@@ -1,0 +1,38 @@
+[
+ {
+  "evidence": "evidence/balance/6.7-hard.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:39:13.935Z",
+  "row": "guardian/6.7#0/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 24.4
+ },
+ {
+  "evidence": "evidence/balance/6.7-hard.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:39:13.935Z",
+  "row": "guardian/6.7#1/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 42.2
+ },
+ {
+  "evidence": "evidence/balance/6.7-hard.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:39:13.935Z",
+  "row": "guardian/6.7#2/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 36.3
+ },
+ {
+  "evidence": "evidence/balance/6.7-hard.json",
+  "commit": "0083bb3",
+  "at": "2026-12-25T06:39:13.935Z",
+  "row": "guardian/6.7#5/hard",
+  "status": "pass",
+  "by": "bot",
+  "value": 24.7
+ }
+]

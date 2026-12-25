@@ -1,0 +1,132 @@
+{
+ "at": "2026-12-25T13:51:05.250Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "4.4",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 3.18,
+   "wall": 1.52,
+   "speed": 125,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 6.8,
+    "1": 43,
+    "2": 29.2,
+    "3": 45.8,
+    "4": 51.8,
+    "5": 0,
+    "6": 7.7
+   },
+   "count": {
+    "foes": 7,
+    "reactions": 22,
+    "together": 4,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {
+     "vanessa": 6.3
+    }
+   },
+   "stats": {
+    "4.4F1": {
+     "tries": 0,
+     "t": 51.8,
+     "dp": 397,
+     "dc": 292,
+     "combos": 22,
+     "caught": 0
+    }
+   },
+   "gap": 52,
+   "hash": 67087242,
+   "cps": [
+    [
+     2,
+     50.2
+    ],
+    [
+     3,
+     79.3
+    ],
+    [
+     4,
+     125.1
+    ],
+    [
+     5,
+     177
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "part": 7,
+    "found": 1,
+    "climbup": 12,
+    "jump": 70,
+    "beatdone": 7,
+    "placed": 4,
+    "scene": 1,
+    "line": 15,
+    "sceneEnd": 1,
+    "checkpoint": 4,
+    "beamhome": 5,
+    "swing": 130,
+    "windup": 25,
+    "heavy": 25,
+    "lent": 4,
+    "swap": 1,
+    "together": 4,
+    "melted": 4,
+    "step": 8,
+    "gift": 72,
+    "solved": 2,
+    "goal": 2,
+    "bar": 24,
+    "stepright": 22,
+    "stepmissed": 2,
+    "phrase": 3,
+    "fight": 1,
+    "foe": 7,
+    "shot": 40,
+    "blocked": 38,
+    "hit": 185,
+    "shotend": 40,
+    "waltz": 28,
+    "warn": 13,
+    "mark": 36,
+    "slam": 17,
+    "reaction": 22,
+    "onthree": 13,
+    "boon": 15,
+    "crack": 7,
+    "shatter": 7,
+    "dodge": 2,
+    "strike": 6,
+    "linked": 5,
+    "hurt": 1,
+    "fightWon": 1,
+    "caughtup": 1,
+    "chapterEnd": 1
+   },
+   "uses": {
+    "iceBlock": 4,
+    "frost": 11,
+    "spark": 40,
+    "slam": 34,
+    "dash": 4
+   },
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

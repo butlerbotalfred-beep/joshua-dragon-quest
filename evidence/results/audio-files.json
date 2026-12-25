@@ -1,0 +1,131 @@
+[
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "audio/files",
+  "status": "pass",
+  "by": "check",
+  "value": 1597
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/0",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.991,
+  "note": "read back by a machine, not listened to; under 85%: 0d-04 0d-05 0p-06"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/1",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.986,
+  "note": "read back by a machine, not listened to; under 85%: 1.2a-02 1.4b-01 1.4p-04 1.5p-08 1.7p-06"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/2",
+  "status": "fail",
+  "by": "measure",
+  "value": 0.979,
+  "note": "read back by a machine, not listened to; under 85%: 2.1p-05 2.3a-04 2.4a-01 2.6p-01"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/3",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.989,
+  "note": "read back by a machine, not listened to; under 85%: 3.7a-05"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/4",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.982,
+  "note": "read back by a machine, not listened to; under 85%: 4.35p-04 4.4a-02 4.4p-02 4.4p-04 4.6p-01 4.7a-04 4.7b-01"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/5",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.988,
+  "note": "read back by a machine, not listened to; under 85%: 5.2p-02 5.2p-03 5.55p-02"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/6",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.988,
+  "note": "read back by a machine, not listened to; under 85%: 6.1a-15 6.1p-13 6.1p-17 6.2p-01 6.5p-10 6.5p-11"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/7",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.991,
+  "note": "read back by a machine, not listened to; under 85%: 7.1c-13 7.1f-11 7.1g-01"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/b",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.981,
+  "note": "read back by a machine, not listened to; under 85%: b.crack-01 b.crack-07 b.danger-04 b.hint1-01 b.idle-05 b.thanks-04"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/i",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.983,
+  "note": "read back by a machine, not listened to; under 85%: i2-02 i3-03 i6-02 i6-03"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/s",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.99,
+  "note": "read back by a machine, not listened to; under 85%: s5a-01"
+ },
+ {
+  "evidence": "evidence/audio/files.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:05:25.498Z",
+  "row": "lines/t",
+  "status": "pass",
+  "by": "measure",
+  "value": 0.993,
+  "note": "read back by a machine, not listened to"
+ }
+]

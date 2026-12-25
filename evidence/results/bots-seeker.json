@@ -1,0 +1,29 @@
+[
+ {
+  "evidence": "evidence/bots/seeker.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:50:09.200Z",
+  "row": "secrets/berries",
+  "status": "pass",
+  "by": "bot",
+  "value": 100
+ },
+ {
+  "evidence": "evidence/bots/seeker.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:50:09.200Z",
+  "row": "secrets/stones",
+  "status": "pass",
+  "by": "bot",
+  "value": 18
+ },
+ {
+  "evidence": "evidence/bots/seeker.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T13:50:09.200Z",
+  "row": "secrets/friends",
+  "status": "pass",
+  "by": "bot",
+  "value": 9
+ }
+]

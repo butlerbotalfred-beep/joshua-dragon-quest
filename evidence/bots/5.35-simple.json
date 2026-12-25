@@ -1,0 +1,93 @@
+{
+ "at": "2026-12-25T13:51:06.360Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "5.35",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 4.82,
+   "wall": 1,
+   "speed": 290,
+   "beats": 7,
+   "of": 7,
+   "times": {
+    "0": 6.1,
+    "1": 25.2,
+    "2": 53.8,
+    "3": 56,
+    "4": 37,
+    "5": 73,
+    "6": 37.8
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 1,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 73,
+   "hash": 2787159696,
+   "cps": [
+    [
+     2,
+     31.4
+    ],
+    [
+     3,
+     85.2
+    ],
+    [
+     4,
+     141.1
+    ],
+    [
+     5,
+     178.2
+    ],
+    [
+     6,
+     251.2
+    ]
+   ],
+   "ev": {
+    "beat": 7,
+    "beatdone": 7,
+    "placed": 3,
+    "scene": 2,
+    "line": 7,
+    "sceneEnd": 2,
+    "checkpoint": 5,
+    "memory": 2,
+    "jump": 6,
+    "land": 4,
+    "sheslides": 3,
+    "wolflooks": 1,
+    "owlsmove": 1,
+    "shetakes": 1,
+    "step": 3,
+    "shepuffs": 1,
+    "lanternlit": 1,
+    "lent": 2,
+    "hint": 1,
+    "solved": 1,
+    "gate535": 8,
+    "gatefalls": 1,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

@@ -3,3 +3,6 @@ Thumbs.db
 assets/jobs/
 *.log
 node_modules/
+__pycache__/
+*.pyc
+evidence/perf/timed-*.json

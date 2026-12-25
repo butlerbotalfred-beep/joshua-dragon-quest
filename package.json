@@ -1,13 +1,33 @@
 {
-  "name": "royal-dragon-rescue",
-  "version": "1.0.0",
+  "name": "royal-dragon-rescue-longform",
+  "version": "2.0.0",
   "private": true,
-  "description": "The Royal Dragon Rescue. A static three.js game with no build step. The only dependency is the test harness.",
+  "type": "module",
+  "description": "The Royal Dragon Rescue. A static three.js game with no build step.",
   "scripts": {
-    "start": "node tests/harness/serve.js",
-    "test": "node tests/harness/run.js"
-  },
-  "devDependencies": {
-    "playwright": "^1.63.0"
+    "start": "node tools/serve.mjs",
+    "data": "node tools/data.mjs",
+    "secrets": "node tools/secrets.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node --test --test-reporter=spec tests/sim/*.test.js",
+    "bots": "node tools/bots.mjs",
+    "novice": "node tools/novice.mjs",
+    "balance": "node tools/balance.mjs",
+    "soak": "node tools/soak.mjs",
+    "browser": "node tools/browser.mjs",
+    "audio:check": "node tools/audio.mjs",
+    "film": "node tools/film.mjs",
+    "frames": "node tools/frames.mjs",
+    "watch": "node tools/watch.mjs",
+    "puzzles": "node tools/puzzles.mjs",
+    "verdict": "node tools/verdict.mjs",
+    "rides": "node tools/rides.mjs",
+    "whole": "node tools/whole.mjs",
+    "starts": "node tools/starts.mjs",
+    "choices": "node tools/choices.mjs",
+    "sounds": "node tools/sounds.mjs",
+    "people": "node tools/people.mjs",
+    "scenes": "node tools/scenes.mjs",
+    "matrix": "node tools/record.mjs"
   }
 }

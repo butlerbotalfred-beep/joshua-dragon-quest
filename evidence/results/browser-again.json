@@ -1,0 +1,11 @@
+[
+ {
+  "evidence": "evidence/browser-again.json",
+  "commit": "c1e2db9",
+  "at": "2026-12-25T14:44:24.679Z",
+  "row": "old/select",
+  "status": "pass",
+  "by": "browser",
+  "note": ""
+ }
+]

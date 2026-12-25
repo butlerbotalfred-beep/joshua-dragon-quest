@@ -1,0 +1,374 @@
+{
+ "about": "The Lantern Song. Each note is [pitch, beats, syllable]. The first bar of each part is a one-beat pickup, and the last bar has two beats, so that parts join without a gap.",
+ "key": "G major",
+ "meter": "3/4",
+ "tempo": {
+  "lullaby": 84,
+  "humming": 72,
+  "waltz": 126,
+  "festival": 138,
+  "race": 176
+ },
+ "partA": [
+  [
+   [
+    "D4",
+    1.0,
+    "One"
+   ]
+  ],
+  [
+   [
+    "G4",
+    1.0,
+    "light"
+   ],
+   [
+    "A4",
+    1.0,
+    "for"
+   ],
+   [
+    "B4",
+    1.0,
+    "the"
+   ]
+  ],
+  [
+   [
+    "D5",
+    1.0,
+    "win-"
+   ],
+   [
+    "B4",
+    1.0,
+    "dow"
+   ],
+   [
+    "G4",
+    1.0,
+    "one"
+   ]
+  ],
+  [
+   [
+    "A4",
+    1.0,
+    "light"
+   ],
+   [
+    "B4",
+    1.0,
+    "for"
+   ],
+   [
+    "A4",
+    1.0,
+    "the"
+   ]
+  ],
+  [
+   [
+    "E4",
+    2.0,
+    "stair"
+   ],
+   [
+    "D4",
+    1.0,
+    "one"
+   ]
+  ],
+  [
+   [
+    "G4",
+    1.0,
+    "light"
+   ],
+   [
+    "A4",
+    1.0,
+    "for"
+   ],
+   [
+    "B4",
+    1.0,
+    "the"
+   ]
+  ],
+  [
+   [
+    "D5",
+    1.0,
+    "some-"
+   ],
+   [
+    "B4",
+    1.0,
+    "one"
+   ],
+   [
+    "D5",
+    1.0,
+    "who"
+   ]
+  ],
+  [
+   [
+    "E5",
+    1.0,
+    "ought"
+   ],
+   [
+    "D5",
+    1.0,
+    "to"
+   ],
+   [
+    "B4",
+    1.0,
+    "be"
+   ]
+  ],
+  [
+   [
+    "D5",
+    2.0,
+    "there"
+   ]
+  ]
+ ],
+ "partB": [
+  [
+   [
+    "B4",
+    1.0,
+    "Come"
+   ]
+  ],
+  [
+   [
+    "C5",
+    1.0,
+    "in"
+   ],
+   [
+    "B4",
+    1.0,
+    "from"
+   ],
+   [
+    "C5",
+    1.0,
+    "the"
+   ]
+  ],
+  [
+   [
+    "E5",
+    1.0,
+    "dark"
+   ],
+   [
+    "D5",
+    1.0,
+    "love"
+   ],
+   [
+    "B4",
+    1.0,
+    "the"
+   ]
+  ],
+  [
+   [
+    "A4",
+    1.0,
+    "eve-"
+   ],
+   [
+    "B4",
+    1.0,
+    "ning"
+   ],
+   [
+    "C5",
+    1.0,
+    "is"
+   ]
+  ],
+  [
+   [
+    "A4",
+    2.0,
+    "long"
+   ],
+   [
+    "D4",
+    1.0,
+    "I've"
+   ]
+  ],
+  [
+   [
+    "G4",
+    1.0,
+    "left"
+   ],
+   [
+    "A4",
+    1.0,
+    "the"
+   ],
+   [
+    "B4",
+    1.0,
+    "door"
+   ]
+  ],
+  [
+   [
+    "D5",
+    1.0,
+    "o-"
+   ],
+   [
+    "B4",
+    1.0,
+    "pen"
+   ],
+   [
+    "D5",
+    1.0,
+    "I've"
+   ]
+  ],
+  [
+   [
+    "E5",
+    1.0,
+    "left"
+   ],
+   [
+    "D5",
+    1.0,
+    "you"
+   ],
+   [
+    "B4",
+    1.0,
+    "a"
+   ]
+  ],
+  [
+   [
+    "G4",
+    2.0,
+    "song"
+   ]
+  ]
+ ],
+ "chordsA": [
+  "-",
+  "G",
+  "G",
+  "D",
+  "Em",
+  "G",
+  "G",
+  "C",
+  "D"
+ ],
+ "chordsB": [
+  "-",
+  "C",
+  "G",
+  "Am",
+  "D",
+  "G",
+  "G",
+  "C D",
+  "G"
+ ],
+ "endings": {
+  "hers": {
+   "replace": "last bar of part A",
+   "notes": [
+    [
+     "D5",
+     2
+    ]
+   ],
+   "why": "It goes up at the end. Whoever is listening is left waiting for somebody to answer"
+  },
+  "wrong": {
+   "replace": "last bar of part A",
+   "notes": [
+    [
+     "G4",
+     2
+    ]
+   ],
+   "why": "How the Hollow in 6.1 sings it. Closed, finished, nobody expected. Vanessa hears it at once"
+  },
+  "home": {
+   "replace": "last bar of part B in the festival verse",
+   "notes": [
+    [
+     "B4",
+     1
+    ],
+    [
+     "D5",
+     1
+    ],
+    [
+     "G5",
+     4
+    ]
+   ],
+   "why": "The only time in the game that it goes up and arrives"
+  }
+ },
+ "used": {
+  "forgeDoor35": [
+   "D4",
+   "G4",
+   "A4",
+   "B4"
+  ],
+  "bellTower53": [
+   "D4",
+   "G4",
+   "A4",
+   "B4",
+   "D5",
+   "B4"
+  ],
+  "lanternChime37": "part A, one note for each tap of the lantern"
+ },
+ "family": {
+  "what": "The family theme is part A turned round: four notes that start together and come apart, one for each hero, and meet again on the last",
+  "joshua": [
+   "G4",
+   "A4",
+   "B4",
+   "D5"
+  ],
+  "daniel": [
+   "D4",
+   "G4"
+  ],
+  "vanessa": [
+   "E5",
+   "D5",
+   "B4"
+  ],
+  "michael": [
+   "G3",
+   "D3",
+   "G3"
+  ]
+ }
+}

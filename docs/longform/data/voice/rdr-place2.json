@@ -1,0 +1,894 @@
+{
+ "name": "rdr place2",
+ "cast": [
+  {
+   "role": "JOSHUA",
+   "voice_id": "4fcb3a423c61415fb35604eba567d95f"
+  },
+  {
+   "role": "MICHAEL",
+   "voice_id": "f292c81d563f47799b7e411f1c1e68a9"
+  },
+  {
+   "role": "VANESSA",
+   "voice_id": "e3cd384158934cc9a01029cd7d278634"
+  },
+  {
+   "role": "KEEPER",
+   "voice_id": "86d2e997840443a1832c999ee71468b2"
+  },
+  {
+   "role": "DANIEL",
+   "voice_id": "b9011feb3c6f46ddaeb90043fab0eb4a"
+  },
+  {
+   "role": "RENEE",
+   "voice_id": "fb4f0464f53e4f939d00a7c20d17d143"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "2.1p The tree has no top",
+   "scene_note": "The Bear sets them down. The camera goes up the trunk for ten seconds and gives up.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Where's the rest of it?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Up."
+    },
+    {
+     "role": "VANESSA",
+     "text": "No."
+    },
+    {
+     "role": "KEEPER",
+     "text": "It is perfectly safe."
+    },
+    {
+     "role": "VANESSA",
+     "text": "You said that about the bear."
+    },
+    {
+     "role": "KEEPER",
+     "text": "I said he was an old friend. I did not say he was safe."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Please. Please please please."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I throw him off the dock every summer."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Into WATER, Michael."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[from a very long way up] I DID IT! Again!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "We can't go through them. We can't go round them. [pause] Dad?"
+    }
+   ],
+   "ids": [
+    "2.1p-01",
+    "2.1p-02",
+    "2.1p-03",
+    "2.1p-04",
+    "2.1p-05",
+    "2.1p-06",
+    "2.1p-07",
+    "2.1p-08",
+    "2.1p-09",
+    "2.1p-10",
+    "2.1p-11"
+   ]
+  },
+  {
+   "title": "2.1a Daniel goes up alone",
+   "scene_note": "The sap lift. He is higher than anybody.",
+   "roles": [
+    "DANIEL",
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "I can see your hair."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "What does it look like?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Less."
+    },
+    {
+     "role": "VANESSA",
+     "text": "How is it up there?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "I'm the biggest."
+    }
+   ],
+   "ids": [
+    "2.1a-01",
+    "2.1a-02",
+    "2.1a-03",
+    "2.1a-04",
+    "2.1a-05"
+   ]
+  },
+  {
+   "title": "2.2p The bridges",
+   "scene_note": "Behind the wheel, under fire.",
+   "roles": [
+    "MICHAEL",
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Everybody small. Everybody close. This is a very good wheel."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "What if I just ran really fast and"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "No."
+    },
+    {
+     "role": "VANESSA",
+     "text": "No."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I've got it! Go. Go on, I've got it."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[after a while] Michael, your arms are shaking."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "That's the bridge. The bridge is shaking my arms."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Nobody tell the horse about this."
+    }
+   ],
+   "ids": [
+    "2.2p-01",
+    "2.2p-02",
+    "2.2p-03@MICHAEL",
+    "2.2p-03@VANESSA",
+    "2.2p-04",
+    "2.2p-05",
+    "2.2p-06",
+    "2.2p-07"
+   ]
+  },
+  {
+   "title": "2.2a Staying behind",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Why do I have to stay with the crank?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "Because if nobody stays, nobody gets across."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Staying's boring."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "It's the hardest job there is. You just can't tell, because it looks like standing around."
+    }
+   ],
+   "ids": [
+    "2.2a-01",
+    "2.2a-02",
+    "2.2a-03",
+    "2.2a-04"
+   ]
+  },
+  {
+   "title": "2.3p Owl Village",
+   "scene_note": "Eyes in every doorway.",
+   "roles": [
+    "DANIEL",
+    "KEEPER",
+    "JOSHUA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "[whispering] Hello. We're not anything bad."
+    },
+    {
+     "role": "KEEPER",
+     "text": "They have stopped lighting lamps. The thread comes to light, so they have been sitting in the dark, being sensible."
+    },
+    {
+     "role": "DANIEL",
+     "text": "That's not sensible. That's just dark."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Hold on!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Go faster!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "You always say that!"
+    },
+    {
+     "role": "KEEPER",
+     "text": "The one on the left says that the one on the right is a feather duster. I am leaving out some words."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "How long have they been arguing?"
+    },
+    {
+     "role": "KEEPER",
+     "text": "This time? Four days."
+    }
+   ],
+   "ids": [
+    "2.3p-01",
+    "2.3p-02",
+    "2.3p-03",
+    "2.3p-04",
+    "2.3p-05",
+    "2.3p-06",
+    "2.3p-07",
+    "2.3p-08",
+    "2.3p-09"
+   ]
+  },
+  {
+   "title": "2.3a Dear Renee",
+   "scene_note": "The post office. Four chairs, one pen, one patient owl. Everybody says one thing.",
+   "roles": [
+    "JOSHUA",
+    "VANESSA",
+    "MICHAEL",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Tell her I climbed on a bear."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Tell her I woke up a bear. It was an accident. Mostly."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Tell her we're eating properly. That's nearly true."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Ask her if she's all right. Not brave. All right."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Tell her the roof over the schoolroom leaks. She'll want to put a bucket out."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Tell her thank you. Just that."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Please say goodnight to the thing under my bed."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Tell the dragon she can borrow my blanket. If she's cold."
+    },
+    {
+     "role": "DANIEL",
+     "text": "What?"
+    }
+   ],
+   "ids": [
+    "2.3a-01",
+    "2.3a-02",
+    "2.3a-03",
+    "2.3a-04",
+    "2.3a-05",
+    "2.3a-06",
+    "2.3a-07",
+    "2.3a-08",
+    "2.3a-09"
+   ]
+  },
+  {
+   "title": "2.3b The telescope",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "I can see our house! I can see the candle!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Let me look. [pause] There's something on the roof."
+    },
+    {
+     "role": "VANESSA",
+     "text": "What's she doing?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Nothing. She's just looking at the lamps."
+    }
+   ],
+   "ids": [
+    "2.3b-01",
+    "2.3b-02",
+    "2.3b-03",
+    "2.3b-04"
+   ]
+  },
+  {
+   "title": "2.4a One very large leaf",
+   "scene_note": "The top of the falls. A pond in the sky. The road is over the edge.",
+   "roles": [
+    "MICHAEL",
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "All right. If it's four hundred feet, and the water's going at, say, twice a horse"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Mommy's already on it."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Are you coming?"
+    }
+   ],
+   "ids": [
+    "2.4a-01",
+    "2.4a-02",
+    "2.4a-03"
+   ]
+  },
+  {
+   "title": "2.4p The leaf",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "LEFT LEFT LEFT!"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Your left or my left?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "THE LEFT WITH NO TREE IN IT!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Again! Again after this!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "[laughing, in spite of herself] Michael, I think I'm steering!"
+    }
+   ],
+   "ids": [
+    "2.4p-01",
+    "2.4p-02",
+    "2.4p-03",
+    "2.4p-04",
+    "2.4p-05"
+   ]
+  },
+  {
+   "title": "2.5p Out in front",
+   "scene_note": "A garden, too quiet. Joshua is ahead. Behind him, four pairs of feet. Three pairs. He does not notice.",
+   "roles": [
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "So when I'm a grown-up I'm going to have a house with a slide. Not a little one. A real one, and it goes out the window"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "and Biscuit can live downstairs. And Dan can have a room but he has to knock."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Dan? You have to say \"I don't want to knock.\""
+    }
+   ],
+   "ids": [
+    "2.5p-01",
+    "2.5p-02",
+    "2.5p-03"
+   ]
+  },
+  {
+   "title": "2.5a He turns round",
+   "scene_note": "The path behind him is a hedge. It is very quiet.",
+   "roles": [
+    "JOSHUA",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Dad? ... Mommy? This isn't funny."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[to himself] Okay. Okay. What do we do. We hold... [pause] Okay."
+    },
+    {
+     "role": "KEEPER",
+     "text": "[faint, through leaves] You are fast, Joshua. That is for leaving. It is also for something else."
+    }
+   ],
+   "ids": [
+    "2.5a-01",
+    "2.5a-02",
+    "2.5a-03"
+   ]
+  },
+  {
+   "title": "2.5b Finding Daniel",
+   "scene_note": "A rose as big as a cradle. In it, knees up, lantern in his lap.",
+   "roles": [
+    "DANIEL",
+    "JOSHUA"
+   ],
+   "lines": [
+    {
+     "role": "DANIEL",
+     "text": "You took a long time."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I came as fast as I could."
+    },
+    {
+     "role": "DANIEL",
+     "text": "I know. I was counting. I got to forty, and then I did it again."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Were you scared?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "No. [pause] A bit."
+    }
+   ],
+   "ids": [
+    "2.5b-01",
+    "2.5b-02",
+    "2.5b-03",
+    "2.5b-04",
+    "2.5b-05"
+   ]
+  },
+  {
+   "title": "2.5q The other two",
+   "scene_note": "Through the wall, Vanessa's voice, entirely calm.",
+   "roles": [
+    "VANESSA",
+    "DANIEL",
+    "JOSHUA",
+    "MICHAEL"
+   ],
+   "lines": [
+    {
+     "role": "VANESSA",
+     "text": "No, I do see. But if you keep holding everybody, dear, who's holding you?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "Mommy's talking to a plant."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Is it working?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "It's thinking about it."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Dad! Dad, are you okay?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Hello, boys."
+    },
+    {
+     "role": "VANESSA",
+     "text": "[low] How long have you been holding that?"
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I didn't count."
+    }
+   ],
+   "ids": [
+    "2.5q-01",
+    "2.5q-02",
+    "2.5q-03",
+    "2.5q-04",
+    "2.5q-05",
+    "2.5q-06",
+    "2.5q-07",
+    "2.5q-08"
+   ]
+  },
+  {
+   "title": "2.5c The promise",
+   "scene_note": "After. They are sitting in a heap. Nobody has suggested moving.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "I was in front, and I was talking, and I didn't look. I didn't look for ages."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "You came back."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I promise I won't leave you behind."
+    },
+    {
+     "role": "VANESSA",
+     "text": "That's a big one. Are you sure?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "Yes."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Three times, Josh. In the dark, by yourself, you went and got every one of us. That's what fast is for."
+    }
+   ],
+   "ids": [
+    "2.5c-01",
+    "2.5c-02",
+    "2.5c-03",
+    "2.5c-04",
+    "2.5c-05",
+    "2.5c-06"
+   ]
+  },
+  {
+   "title": "2.6a The walls move",
+   "scene_note": "A green room at the top of the tree. The walls are breathing.",
+   "roles": [
+    "JOSHUA",
+    "DANIEL",
+    "KEEPER"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "Where is he?"
+    },
+    {
+     "role": "DANIEL",
+     "text": "We're in him."
+    },
+    {
+     "role": "KEEPER",
+     "text": "Old Vine. He planted this garden when the tree was a hundred years old. He has never once left it."
+    }
+   ],
+   "ids": [
+    "2.6a-01",
+    "2.6a-02",
+    "2.6a-03"
+   ]
+  },
+  {
+   "title": "2.6q The breathing stair",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "The stairs moved."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Stairs don't move, son."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I take it back."
+    },
+    {
+     "role": "VANESSA",
+     "text": "He's breathing. Wait for him. Now. Go on, now."
+    }
+   ],
+   "ids": [
+    "2.6q-01",
+    "2.6q-02",
+    "2.6q-03",
+    "2.6q-04"
+   ]
+  },
+  {
+   "title": "2.6p Old Vine",
+   "scene_note": "Act two. The trunk cracks, a sound like the sky.",
+   "roles": [
+    "MICHAEL",
+    "KEEPER",
+    "JOSHUA",
+    "VANESSA",
+    "DANIEL"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "He's going to break it! He's going to pull it down!"
+    },
+    {
+     "role": "KEEPER",
+     "text": "He thinks he is holding it up!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "We won! Why isn't he letting go?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "[her hand on him] Because he's frightened. Oh, you poor old thing. You think if you stop, it'll fall."
+    },
+    {
+     "role": "DANIEL",
+     "text": "You have to undo him the way he goes. Not the other way."
+    },
+    {
+     "role": "VANESSA",
+     "text": "Slowly. Don't pull. He'll do it himself, if we don't pull."
+    }
+   ],
+   "ids": [
+    "2.6p-01",
+    "2.6p-02",
+    "2.6p-03",
+    "2.6p-04",
+    "2.6p-05",
+    "2.6p-06"
+   ]
+  },
+  {
+   "title": "2.6b It was holding him",
+   "scene_note": "The last coil slides away. Everyone looks up, waiting for the tree to fall. It breathes in. Ten thousand leaves lift, and the sun comes through.",
+   "roles": [
+    "KEEPER",
+    "MICHAEL",
+    "RENEE"
+   ],
+   "lines": [
+    {
+     "role": "KEEPER",
+     "text": "He thought that he was holding it up, all these years."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "And it was holding him."
+    },
+    {
+     "role": "KEEPER",
+     "text": "He wishes me to tell you something. Hold on tight. [pause] He is very particular about the next part. But not too tight."
+    },
+    {
+     "role": "RENEE",
+     "text": "[her letter] My dears. I read your message to everyone concerned."
+    },
+    {
+     "role": "RENEE",
+     "text": "The dragon stood on the roof most of the night, looking at somebody's lamps. I asked what she was looking at, and she said, The enemy."
+    },
+    {
+     "role": "RENEE",
+     "text": "She came down when they went out. I am quite well. The green egg is at the very end of the very last branch. Naturally. Renee."
+    }
+   ],
+   "ids": [
+    "2.6b-01",
+    "2.6b-02",
+    "2.6b-03",
+    "2.6b-04",
+    "2.6b-05",
+    "2.6b-06"
+   ]
+  },
+  {
+   "title": "2.7a Above the clouds",
+   "scene_note": "",
+   "roles": [
+    "JOSHUA",
+    "KEEPER",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "It got brighter. When I looked at it, it got brighter!"
+    },
+    {
+     "role": "KEEPER",
+     "text": "It can hear you coming."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "What do I say to it?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "What would you have wanted somebody to say to you?"
+    }
+   ],
+   "ids": [
+    "2.7a-01",
+    "2.7a-02",
+    "2.7a-03",
+    "2.7a-04"
+   ]
+  },
+  {
+   "title": "2.7p The branch",
+   "scene_note": "The thread is running along the underside.",
+   "roles": [
+    "MICHAEL",
+    "DANIEL",
+    "JOSHUA",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "MICHAEL",
+     "text": "Go, Josh! We're right beside you!"
+    },
+    {
+     "role": "DANIEL",
+     "text": "That one's good! That one's NOT good!"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "It's too far!"
+    },
+    {
+     "role": "VANESSA",
+     "text": "For you, yes."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "Not for us!"
+    }
+   ],
+   "ids": [
+    "2.7p-01",
+    "2.7p-02",
+    "2.7p-03",
+    "2.7p-04",
+    "2.7p-05"
+   ]
+  },
+  {
+   "title": "2.7b Speedy",
+   "scene_note": "A boy, breathing hard. An egg. He kneels down. It cracks. He does not touch it. A green nose.",
+   "roles": [
+    "JOSHUA",
+    "MICHAEL",
+    "DANIEL",
+    "VANESSA"
+   ],
+   "lines": [
+    {
+     "role": "JOSHUA",
+     "text": "[as if to somebody asleep] Hi. I'm Joshua."
+    },
+    {
+     "role": "JOSHUA",
+     "text": "I'll look after you. I promise."
+    },
+    {
+     "role": "MICHAEL",
+     "text": "I think you have a friend for life, son."
+    },
+    {
+     "role": "DANIEL",
+     "text": "Can mine be next?"
+    },
+    {
+     "role": "VANESSA",
+     "text": "What are you going to call him?"
+    },
+    {
+     "role": "JOSHUA",
+     "text": "[watching him go round] Look at him. He's Speedy."
+    }
+   ],
+   "ids": [
+    "2.7b-01",
+    "2.7b-02",
+    "2.7b-03",
+    "2.7b-04",
+    "2.7b-05",
+    "2.7b-06"
+   ]
+  }
+ ]
+}

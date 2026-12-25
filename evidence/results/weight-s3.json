@@ -1,0 +1,11 @@
+[
+ {
+  "evidence": "evidence/weight/s3.json",
+  "commit": "818bc48",
+  "at": "2026-12-25T12:56:39.563Z",
+  "row": "weight/s3",
+  "status": "pass",
+  "by": "measure",
+  "note": "165/0.64M 88/0.76M 130/0.51M 72/0.62M"
+ }
+]

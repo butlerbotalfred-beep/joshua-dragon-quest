@@ -1,0 +1,115 @@
+{
+ "at": "2026-12-25T13:51:08.804Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "6.7",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 6.72,
+   "wall": 1.77,
+   "speed": 228,
+   "beats": 6,
+   "of": 6,
+   "times": {
+    "0": 31.5,
+    "1": 42.9,
+    "2": 36.2,
+    "3": 166.9,
+    "4": 100,
+    "5": 25.5
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 3,
+    "hurt": {}
+   },
+   "stats": {
+    "boss0": {
+     "t": 31.5
+    },
+    "boss1": {
+     "t": 42.9
+    },
+    "boss2": {
+     "t": 36.2
+    },
+    "boss5": {
+     "t": 25.5
+    }
+   },
+   "gap": 167,
+   "hash": 3347695087,
+   "cps": [
+    [
+     1,
+     31.5
+    ],
+    [
+     2,
+     74.4
+    ],
+    [
+     3,
+     110.6
+    ],
+    [
+     4,
+     277.6
+    ],
+    [
+     5,
+     377.6
+    ]
+   ],
+   "ev": {
+    "beat": 6,
+    "goal": 1,
+    "sheroars": 14,
+    "line": 55,
+    "knot": 11,
+    "bossDone": 4,
+    "speedysits": 1,
+    "beatdone": 6,
+    "checkpoint": 5,
+    "shebreathes": 9,
+    "breath": 3,
+    "hint": 3,
+    "shefollows": 1,
+    "handonglass": 3,
+    "lent": 5,
+    "hands": 914,
+    "part": 4,
+    "melts": 3,
+    "thornmoves": 3,
+    "thornout": 1,
+    "swap": 1,
+    "shellfits": 1,
+    "scene": 2,
+    "handon": 4,
+    "handdone": 4,
+    "sceneEnd": 2,
+    "wallsplits": 1,
+    "fourclimb": 1,
+    "heartsgold": 1,
+    "shaking": 1,
+    "watchheld": 1,
+    "letsgo": 1,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}

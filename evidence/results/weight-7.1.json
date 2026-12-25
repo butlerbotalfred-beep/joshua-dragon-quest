@@ -1,0 +1,11 @@
+[
+ {
+  "evidence": "evidence/weight/7.1.json",
+  "commit": "818bc48",
+  "at": "2026-12-25T13:01:13.719Z",
+  "row": "weight/7.1",
+  "status": "fail",
+  "by": "measure",
+  "note": "259/1.29M 218/1.17M 186/0.82M 152/0.75M"
+ }
+]

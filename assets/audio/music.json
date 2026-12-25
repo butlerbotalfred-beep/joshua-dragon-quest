@@ -1,0 +1,112 @@
+{
+ "ending_festival": {
+  "lufs": -15.5,
+  "t": 109.16,
+  "bpm": 141.6,
+  "loop": [
+   7.661,
+   103.597
+  ],
+  "same": 1.041
+ },
+ "guardian_encounter": {
+  "lufs": -17.0,
+  "t": 79.08,
+  "bpm": 97.5,
+  "loop": [
+   6.077,
+   73.213
+  ],
+  "same": 1.038
+ },
+ "hatching": {
+  "lufs": -16.0,
+  "t": 45.6,
+  "bpm": 143.6,
+  "loop": [
+   6.76,
+   40.034
+  ],
+  "same": 1.01
+ },
+ "level1_great_woods": {
+  "lufs": -16.3,
+  "t": 99.12,
+  "bpm": 127.6,
+  "loop": [
+   7.232,
+   93.598
+  ],
+  "same": 1.028
+ },
+ "level2_treetop_canopy": {
+  "lufs": -15.4,
+  "t": 98.64,
+  "bpm": 126.0,
+  "loop": [
+   17.286,
+   90.64
+  ],
+  "same": 1.023
+ },
+ "level3_scorched_caverns": {
+  "lufs": -16.0,
+  "t": 98.88,
+  "bpm": 137.8,
+  "loop": [
+   12.579,
+   93.656
+  ],
+  "same": 1.025
+ },
+ "level4_frostpeak_ridge": {
+  "lufs": -16.2,
+  "t": 99.92,
+  "bpm": 127.6,
+  "loop": [
+   7.232,
+   87.895
+  ],
+  "same": 1.033
+ },
+ "level5_craglands": {
+  "lufs": -16.4,
+  "t": 99.52,
+  "bpm": 136.0,
+  "loop": [
+   13.147,
+   94.727
+  ],
+  "same": 1.037
+ },
+ "level6_beneath_the_castle": {
+  "lufs": -14.4,
+  "t": 100.0,
+  "bpm": 88.0,
+  "loop": [
+   15.273,
+   86.182
+  ],
+  "same": 1.025
+ },
+ "main_theme": {
+  "lufs": -15.9,
+  "t": 89.56,
+  "bpm": 134.2,
+  "loop": [
+   6.13,
+   81.279
+  ],
+  "same": 1.041
+ },
+ "prologue_festival_morning": {
+  "lufs": -14.6,
+  "t": 90.0,
+  "bpm": 121.6,
+  "loop": [
+   13.855,
+   76.806
+  ],
+  "same": 1.02
+ }
+}

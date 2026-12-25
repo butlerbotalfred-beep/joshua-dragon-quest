@@ -1,0 +1,87 @@
+{
+ "at": "2026-12-25T13:51:08.174Z",
+ "commit": "c1e2db9",
+ "what": "the whole chapter on Easy with a stick, X and A and nothing else; X is held wherever more is needed",
+ "runs": [
+  {
+   "id": "6.4",
+   "bot": "simple",
+   "diff": "easy",
+   "seed": 1,
+   "done": true,
+   "minutes": 2.97,
+   "wall": 1.14,
+   "speed": 156,
+   "beats": 5,
+   "of": 5,
+   "times": {
+    "0": 9.1,
+    "1": 54.3,
+    "2": 23.8,
+    "3": 73.1,
+    "4": 17.7
+   },
+   "count": {
+    "foes": 0,
+    "reactions": 0,
+    "together": 0,
+    "rescues": 0,
+    "caught": 0,
+    "falls": 0,
+    "restarts": 0,
+    "hints": 0,
+    "hurt": {}
+   },
+   "stats": {},
+   "gap": 73,
+   "hash": 924392820,
+   "cps": [
+    [
+     2,
+     63.4
+    ],
+    [
+     3,
+     87.2
+    ],
+    [
+     4,
+     160.3
+    ]
+   ],
+   "ev": {
+    "beat": 5,
+    "beatdone": 5,
+    "part": 19,
+    "looksat": 7,
+    "line": 28,
+    "climbup": 13,
+    "land": 3,
+    "jump": 27,
+    "caughtup": 3,
+    "checkpoint": 3,
+    "goal": 2,
+    "found": 1,
+    "offerschair": 1,
+    "sitsdown": 4,
+    "step": 3,
+    "lent": 1,
+    "swap": 1,
+    "getsup": 1,
+    "use": 2,
+    "takesshell": 1,
+    "shesits": 1,
+    "solved": 1,
+    "placed": 1,
+    "scene": 1,
+    "sceneEnd": 1,
+    "fifthlight": 1,
+    "chapterEnd": 1
+   },
+   "uses": {},
+   "errors": [],
+   "heard": 0,
+   "reloads": 0
+  }
+ ]
+}
