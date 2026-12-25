@@ -50,14 +50,14 @@ export class Folk {
   constructor(k, kind, { height = 0, seed = 1, idle = 'Listening_Gesture' } = {}) {
     const [model, dress, loose] = KIND[kind], m = k.models && k.models[model]; this.k = k; this.kind = kind; this.mat = hollow(); this.mat.opacity = .93; this.mat.color.set(0x231736); this.u = this.mat.userData.u; this.ear = 0; this.f = 0; this.bow = 0; this.sit = 0; this.low = 0; this.t = seed;
     if (!m) { this.none = 1; this.root = new THREE.Group(); return; } const h = height || (model === 'townsman' ? 1.86 : 1.74), b = this.b = new Body(m, { height: h, mat: this.mat, idle, run: 'none', seed }); this.root = b.root; k.root.add(b.root); b.root.updateMatrixWorld(true);
-    const skins = []; b.root.traverse((o) => { if (o.isSkinnedMesh) skins.push(o); }); if (dress) for (const o of skins) { const q = new THREE.SkinnedMesh(o.geometry, k.mat('wear' + dress)); q.bind(o.skeleton, o.bindMatrix); q.position.copy(o.position); q.quaternion.copy(o.quaternion); q.scale.copy(o.scale); q.receiveShadow = true; q.frustumCulled = false; o.parent.add(q); }
+    const skins = []; b.root.traverse((o) => { if (o.isSkinnedMesh) skins.push(o); }); if (dress) for (const o of skins) { const q = new THREE.SkinnedMesh(o.geometry, k.mat('wear' + dress)); q.bind(o.skeleton, o.bindMatrix); q.position.copy(o.position); q.quaternion.copy(o.quaternion); q.scale.copy(o.scale); q.receiveShadow = true; q.frustumCulled = false; o.parent.add(q); for (const l of b.lod) if (l.includes(o)) { l.push(q); break; } } b.now = -1; b.detail(0); this.mat.forceSinglePass = true;
     for (const w of loose) { const [mat, bone, make] = LOOSE[w], o = b.bones[bone]; if (!o) continue; const q = new THREE.Mesh(k.own('wear' + w, make), k.mat(mat)); q.castShadow = q.receiveShadow = true; q.frustumCulled = false; M.compose(X.set(0, 0, 0), Q.identity(), new THREE.Vector3(h, h, h)); q.matrixAutoUpdate = false; q.matrix.copy(o.matrixWorld).invert().multiply(b.root.matrixWorld).multiply(M); o.add(q); }
   }
   // something carried: hangs before the chest, and does not swing
   carry(o, y = .62, z = .36) { o.position.set(0, y * this.b.height, z); this.root.add(o); this.has = o; return this; }
   put(x, y, z, yaw) { this.root.position.set(x, y - this.low, z); this.f = yaw; this.root.rotation.y = yaw; }
   update(dt, { speed = 0, look = null, ear = 0 } = {}) {
-    if (this.none) return; const b = this.b; this.t += dt; b.look = look; b.update(dt, { speed }); const B = b.bones, tw = (o, x, y = 0, z = 0) => { if (o) o.quaternion.multiply(Q.setFromEuler(E.set(x, y, z))); };
+    if (this.none) return; const b = this.b; this.t += dt; if (this.k.eye) { const far = b.root.position.distanceTo(this.k.eye); b.detail(far < (b.now === 0 ? 13 : 12) ? 0 : 1); } b.look = look; b.update(dt, { speed }); const B = b.bones, tw = (o, x, y = 0, z = 0) => { if (o) o.quaternion.multiply(Q.setFromEuler(E.set(x, y, z))); };
     if (this.bow > .001) { tw(B.Spine02, .55 * this.bow); tw(B.Spine01, .35 * this.bow); tw(B.neck, .3 * this.bow); }
     if (this.sit > .001) seat(b, this.sit); this.ear = near(this.ear, ear, Math.min(1, dt * 6)); this.u.gWind.value = this.ear * .8;
   }

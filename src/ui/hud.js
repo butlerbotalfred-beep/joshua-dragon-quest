@@ -75,9 +75,13 @@ export class Hud {
     for (const e of list) {
       if (e.e === 'line') this.say(e.id, e.len); else if (e.e === 'goal' || e.e === 'step') this.goalNow(e.e === 'goal' ? 6 : 3); else if (e.e === 'skipped' || e.e === 'sceneEnd') this.hush(); else if (e.e === 'hurt' && g.isPlayer(e.id)) this.sting();
       else if (e.e === 'learned') this.toast(`${icon(e.k)}<div><small>New</small><b>${NAMES[e.k] || e.k}</b></div>`, 5); else if (e.e === 'hint' && e.text) this.words('KEEPER', e.text, 4.5);
+      else if (e.e === 'helpcomes' && this.once(g, 'helpcomes', 3)) this.toast('<b>More of them come to guard the knot.</b>', 4);
+      else if (e.e === 'blocked' && e.old && g.isPlayer(e.by) && this.once(g, 'oldblow', 4)) this.toast('<div><b>It knows that blow by now</b><small>Try another one, or let somebody else have a turn</small></div>', 4);
       else if (e.e === 'part' && e.st === 'taken' && g.def.parts[e.id].k === 'berry') this.toast(`${icon('berry')}<div><b>A gold berry</b></div>`, 2.2);
     }
   }
+  // a thing said a few times in a whole game, and not twice in half a minute
+  once(g, what, times) { const k = this.first && this.first.k; if (!k || (k[what] || 0) >= times || g.s.t - (this['at' + what] ?? -99) < 30) return false; this['at' + what] = g.s.t; k[what] = (k[what] || 0) + 1; return true; }
   way() { this.goalNow(6); }
   dispose() { this.e.remove(); }
 }

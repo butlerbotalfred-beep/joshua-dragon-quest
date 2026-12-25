@@ -23,7 +23,7 @@ export class Party {
   join(dev, as) {
     const n = this.input.addPlayer(dev, as); if (n < 0) return false; const p = this.input.players[n], id = this.sit(p), g = this.game;
     if (!id) { if (as === 'fly') { this.input.dropPlayer(n); return false; } this.app.hud.toast('<b>This part is for one. You are in as soon as it is over.</b>', 5); return true; }
-    this.app.hud.toast(as === 'fly' ? `<div><b>The firefly is yours</b><small>${FLYNOTE}</small></div>` : `<div><b>${HERO[(g.def.little || {})[id] || id]} is yours</b><small>${button(this.input, 'lb')} changes hero. Hold ${button(this.input, 'pause')} to leave</small></div>`, 6); this.app.sound.ui('ok'); return true;
+    this.app.hud.toast(as === 'fly' ? `<div><b>The firefly is yours</b><small>${FLYNOTE}</small></div>` : `<div><b>${HERO[(g.def.little || {})[id] || id]} is yours</b><small>${dev === 'touch' ? 'Tap a portrait to be somebody else' : `${button(this.input, 'lb')} changes hero. Hold ${button(this.input, 'pause')} to leave`}</small></div>`, 6); this.app.sound.ui('ok'); return true;
   }
   leave(p) {
     const g = this.game, i = this.seats.indexOf(p), j = this.lights.indexOf(p); if (i > 0) { const h = g.s.heroes[g.s.players[i].hero]; h.ai = {}; g.s.players.splice(i, 1); this.seats.splice(i, 1); } if (j >= 0) { dropHelper(g, j); this.lights.splice(j, 1); } const n = this.input.players.indexOf(p); if (n > 0) this.input.dropPlayer(n); this.hold.delete(p); this.app.hud.toast('<b>One player has gone. The family goes on.</b>', 3);

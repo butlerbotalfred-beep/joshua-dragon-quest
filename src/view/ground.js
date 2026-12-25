@@ -16,7 +16,7 @@ export function buildGround(world, look) { const CELL = world.cell;
     // skirts hide the seams between fine and coarse squares
     const rim = (list) => { let prev = -1, top = -1; for (const [c, r, i] of list) { if (hid && hid(c, r)) { prev = -1; continue; } const q = put(c, r, .9); if (prev >= 0) ix.push(top, prev, i, i, prev, q, top, i, prev, i, q, prev); prev = q; top = i; } };
     rim(C.map((c, i) => [c, R[0], i])); rim(C.map((c, i) => [c, R[nr - 1], (nr - 1) * nc + i])); rim(R.map((r, j) => [C[0], r, j * nc])); rim(R.map((r, j) => [C[nc - 1], r, j * nc + nc - 1]));
-    const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(pos.slice(0, v * 3), 3)); q.setAttribute('normal', new THREE.BufferAttribute(nor.slice(0, v * 3), 3)); q.setAttribute('gw', new THREE.BufferAttribute(gw.slice(0, v), 1)); q.setAttribute('gz', new THREE.BufferAttribute(gz.slice(0, v), 1)); q.setIndex(ix); q.computeBoundingSphere(); const m = new THREE.Mesh(q, mat); m.receiveShadow = true; m.castShadow = near < 12 && st === 1 && !!look.shade; m.matrixAutoUpdate = false; g.add(m);
+    const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(pos.slice(0, v * 3), 3)); q.setAttribute('normal', new THREE.BufferAttribute(nor.slice(0, v * 3), 3)); q.setAttribute('gw', new THREE.BufferAttribute(gw.slice(0, v), 1)); q.setAttribute('gz', new THREE.BufferAttribute(gz.slice(0, v), 1)); if (!ix.length) continue; q.setIndex(ix); q.computeBoundingSphere(); const m = new THREE.Mesh(q, mat); m.receiveShadow = true; m.castShadow = near < 12 && st === 1 && !!look.shade; m.matrixAutoUpdate = false; g.add(m);
   }
   return g;
 }

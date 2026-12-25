@@ -1,5 +1,6 @@
 // Puts a chapter's solids, gates and dressing on the ground. What stands still is drawn in one piece for each material;
 // what opens, moves or breaks has a group of its own that follows the state of its part.
+import { Gather } from './gather.js';
 import * as THREE from 'three';
 import { surface, leafy, leafTex, water, texturesReady } from './surface.js';
 import { Batch, Garden, cull } from './scatter.js';
@@ -26,8 +27,8 @@ export class Kit {
   // a piece of the scenery that answers when something happens in the rules
   hear(name, f) { (this.hears[name] = this.hears[name] || []).push(f); }
   on(e) { for (const f of this.hears[e.e] || []) f(e); }
-  mat(n) { return this.mats[n] || (this.mats[n] = (MATS[n] || MATS.stone)()); }
-  fresh(n) { return (MATS[n] || MATS.stone)(); }
+  mat(n) { return this.mats[n] || (this.mats[n] = this.fresh(n)); }
+  fresh(n) { const m = (MATS[n] || MATS.stone)(); if (m.transparent && m.side === THREE.DoubleSide) m.forceSinglePass = true; return m; }
   own(key, make) { let g = this.shapes.get(key); if (!g) { g = make(); g.computeBoundingSphere(); this.shapes.set(key, g); } return g; }
   // put(material, name of the shape, how to make it, where, size, turn): into the big piece, or into the group of a part
   put(m, key, make, x, y, z, s = 1, yaw = 0, o = {}) {
@@ -45,12 +46,12 @@ export class Kit {
     for (const p of Object.values(c.parts)) { const f = PART[p.see || p.k]; if (!f || p.see === false) continue; let v = null; const g = this.apart(p.x, p.y, p.z, p.yaw || 0, (q) => { v = f(this, p, q, maker(seedOf(c.id + p.id))) || {}; }); this.parts[p.id] = { p, g, st: '', ...v }; }
     for (const id in c.rides || {}) buildRide(this, id);
     for (const d of c.dressing) { const f = DRESS[d.k]; if (f) f(this, d); else console.error('no dressing called ' + d.k); }
-    this.garden.done(); for (const b of Object.values(this.batches)) { const m = b.build(); if (m) m.renderOrder = b.m.transparent ? 2 : 0; } await texturesReady();
+    this.garden.done(); for (const b of Object.values(this.batches)) { const m = b.build(); if (m) m.renderOrder = b.m.transparent ? 2 : 0; } await texturesReady(); this.gather = new Gather(this.root);
   }
   update(g, dt, cam) {
     for (const m of this.moving) { m.g.visible = live(m.s, g.s); if (m.s.mover) { const p = g.s.parts[m.s.mover]; m.g.position.set(m.s.x + (p.ox || 0), m.s.y + (p.oy || 0), m.s.z + (p.oz || 0)); } }
     for (const id in this.parts) { const v = this.parts[id], s = g.s.parts[id]; if (!s) continue; const d = (v.p.x - cam.x) ** 2 + (v.p.z - cam.z) ** 2, near = d < 8100 || v.always; v.g.visible = near && !v.gone; if (!near) { if (v.st !== s.st) { v.st = s.st; if (v.set) v.set(s.st, true); } continue; } if (v.st !== s.st) { const first = v.st === ''; v.st = s.st; if (v.set) v.set(s.st, first); } if (v.tick) v.tick(s, dt, g); }
-    for (const f of this.ticks) f(g, dt, cam); const L = this.level || {}; for (const n in this.batches) this.batches[n].thin(cam, L.small || 190); cull(this.plants, cam, L.far || 130, L.grass ?? 1); for (const m of this.groundG.children) { const s = m.geometry.boundingSphere; m.visible = Math.hypot(s.center.x - cam.x, s.center.z - cam.z) - s.radius < (L.far || 130) + 40; }
+    for (const f of this.ticks) f(g, dt, cam); const L = this.level || {}; for (const n in this.batches) this.batches[n].thin(cam, L.small || 190, L.small < 190 ? 1.7 : 1); cull(this.plants, cam, L.far || 130, L.grass ?? 1); for (const m of this.groundG.children) { const s = m.geometry.boundingSphere; m.visible = Math.hypot(s.center.x - cam.x, s.center.z - cam.z) - s.radius < (L.far || 130) + 40; }
   }
   dispose() { this.root.removeFromParent(); this.root.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh) { o.geometry.dispose(); if (o.dispose) o.dispose(); } }); for (const m of Object.values(this.mats)) m.dispose(); }
 }

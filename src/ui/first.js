@@ -7,7 +7,7 @@ export const ACT = { spark: ['y'], frost: ['y'], dash: ['y'], slam: ['y'], littl
 const PRESS = { light: 'strike', dodge: 'dodge', brace: 'dodge' };
 
 export class First {
-  constructor(taught, view = null) { this.k = taught; this.view = view; this.was = null; this.yaw = null; this.t = 0; this.step = null; }
+  constructor(taught, view = null, today = new Date().toDateString()) { this.k = taught; if (taught.date !== today) { taught.date = today; taught.day = (taught.day || 0) + 1; } this.view = view; this.was = null; this.yaw = null; this.t = 0; this.step = null; }
   has(what, n = 1) { return (this.k[what] || 0) >= n; }
   did(what, n = 1) { this.k[what] = (this.k[what] || 0) + n; }
   // the part beside us that only somebody else can see to
@@ -21,7 +21,7 @@ export class First {
     if (this.was) { const m = Math.hypot(h.x - this.was.x, h.z - this.was.z); if (me.hero === this.was.hero && m < 1) this.did('move', m); if (me.hero !== this.was.hero && this.need) this.did('other'); } this.was = { x: h.x, z: h.z, hero: me.hero };
     { const y = view && view.cam ? view.cam.fy : 0; if (this.yaw !== null && this.showing === 'look') this.did('look', Math.min(.2, Math.abs(y - this.yaw)) + dt * .16); this.yaw = y; }
     if (h.act && this.actWas !== h.act && PRESS[h.act.k]) this.did(PRESS[h.act.k]); this.actWas = h.act; if (!h.on && h.vy > 1 && !this.up) { this.up = 1; this.did('jump'); } if (h.on) this.up = 0;
-    const q = this.wanted(g), key = q ? s.beat.i + ':' + q.act + ':' + (q.who || '') : ''; if (this.step && this.step.key !== key) this.did('do:' + this.step.act); this.step = q ? { key, act: q.act } : null;
+    const q = this.wanted(g), key = q ? s.beat.i + ':' + q.act + ':' + (q.who || '') : ''; if (this.step && this.step.key !== key) { this.did('do:' + this.step.act); this.k['day:' + this.step.act] = this.k.day; } this.step = q ? { key, act: q.act } : null;
     this.need = null;
     if (!this.has('move', 4)) return { act: 'move', text: 'Walk' };
     if (g.fighting()) {
@@ -44,5 +44,6 @@ export class First {
     if (s.hint.n >= 1 || s.beat.t < 14 && b.stage === 'learn' || s.beat.t > 2 && this.fresh(q.act)) return { hero: q.who, act: ACT[q.act][0], hold: ACT[q.act][1], text: NAMES[q.act] || q.text || '' }; return null;
   }
   // a thing never done before is shown at once; afterwards only when somebody is stuck
-  fresh(act) { return !!act && !this.has('do:' + act); }
+  // or once more when three days of play have gone by without it
+  fresh(act) { return !!act && (!this.has('do:' + act) || this.k.day - (this.k['day:' + act] ?? this.k.day) >= 3); }
 }
