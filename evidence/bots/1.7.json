@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:56.845Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:16.222Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "1.7",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.76,
-   "wall": 1.29,
-   "speed": 316,
+   "wall": 0.93,
+   "speed": 435,
    "beats": 8,
    "of": 8,
    "times": {
@@ -134,6 +134,14 @@
     "handdone": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "spark": 29,
+    "slam": 18,
+    "dash": 8,
+    "frost": 14,
+    "windRun": 3,
+    "iceBlock": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -146,7 +154,7 @@
    "done": true,
    "minutes": 6.05,
    "wall": 1.02,
-   "speed": 355,
+   "speed": 357,
    "beats": 8,
    "of": 8,
    "times": {
@@ -274,6 +282,14 @@
     "handdone": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "spark": 52,
+    "slam": 36,
+    "frost": 24,
+    "dash": 13,
+    "windRun": 1,
+    "iceBlock": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -285,8 +301,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.95,
-   "wall": 1.54,
-   "speed": 270,
+   "wall": 1.2,
+   "speed": 347,
    "beats": 8,
    "of": 8,
    "times": {
@@ -413,6 +429,13 @@
     "handon": 1,
     "handdone": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 36,
+    "spark": 130,
+    "slam": 88,
+    "frost": 35,
+    "iceBlock": 5
    },
    "errors": [],
    "heard": 0,

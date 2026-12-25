@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:57.303Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:16.714Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "3.1",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.33,
-   "wall": 0.8,
-   "speed": 251,
+   "wall": 0.81,
+   "speed": 248,
    "beats": 6,
    "of": 6,
    "times": {
@@ -114,6 +114,13 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 34,
+    "spark": 55,
+    "frost": 38,
+    "slam": 44,
+    "gale": 3
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -124,9 +131,9 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 3.05,
-   "wall": 0.9,
-   "speed": 203,
+   "minutes": 3.07,
+   "wall": 0.71,
+   "speed": 258,
    "beats": 6,
    "of": 6,
    "times": {
@@ -164,7 +171,7 @@
     }
    },
    "gap": 89,
-   "hash": 2581665278,
+   "hash": 2387197935,
    "cps": [
     [
      1,
@@ -234,10 +241,17 @@
     "magicFull": 1,
     "fightWon": 1,
     "liftstop": 1,
-    "placed": 3,
+    "placed": 1,
     "scene": 1,
     "sceneEnd": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 25,
+    "spark": 80,
+    "frost": 39,
+    "slam": 56,
+    "gale": 3
    },
    "errors": [],
    "heard": 0,
@@ -249,9 +263,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 2.69,
-   "wall": 0.88,
-   "speed": 182,
+   "minutes": 2.7,
+   "wall": 0.82,
+   "speed": 197,
    "beats": 6,
    "of": 6,
    "times": {
@@ -289,7 +303,7 @@
     }
    },
    "gap": 79,
-   "hash": 1296957942,
+   "hash": 1749505861,
    "cps": [
     [
      1,
@@ -362,10 +376,20 @@
     "braced": 1,
     "fightWon": 1,
     "liftstop": 1,
-    "placed": 3,
+    "placed": 2,
     "scene": 1,
     "sceneEnd": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 18,
+    "spark": 71,
+    "frost": 34,
+    "slam": 52,
+    "gale": 3,
+    "comet": 3,
+    "upYouGo": 7,
+    "iceBlock": 7
    },
    "errors": [],
    "heard": 0,

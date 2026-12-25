@@ -1,8 +1,8 @@
 [
  {
   "evidence": "evidence/bots/4.7.json",
-  "commit": "0b264e9",
-  "at": "2026-12-25T03:17:58.077Z",
+  "commit": "adc7260",
+  "at": "2026-12-25T03:45:17.570Z",
   "row": "finish/4.7/easy",
   "status": "pass",
   "by": "bot",
@@ -10,8 +10,8 @@
  },
  {
   "evidence": "evidence/bots/4.7.json",
-  "commit": "0b264e9",
-  "at": "2026-12-25T03:17:58.077Z",
+  "commit": "adc7260",
+  "at": "2026-12-25T03:45:17.570Z",
   "row": "finish/4.7/medium",
   "status": "pass",
   "by": "bot",
@@ -19,8 +19,8 @@
  },
  {
   "evidence": "evidence/bots/4.7.json",
-  "commit": "0b264e9",
-  "at": "2026-12-25T03:17:58.077Z",
+  "commit": "adc7260",
+  "at": "2026-12-25T03:45:17.570Z",
   "row": "finish/4.7/hard",
   "status": "pass",
   "by": "bot",
@@ -28,8 +28,8 @@
  },
  {
   "evidence": "evidence/bots/4.7.json",
-  "commit": "0b264e9",
-  "at": "2026-12-25T03:17:58.077Z",
+  "commit": "adc7260",
+  "at": "2026-12-25T03:45:17.570Z",
   "row": "beats/4.7",
   "status": "pass",
   "by": "bot",

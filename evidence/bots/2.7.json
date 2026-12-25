@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:57.247Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:16.653Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "2.7",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.64,
-   "wall": 0.72,
-   "speed": 469,
+   "wall": 0.76,
+   "speed": 447,
    "beats": 8,
    "of": 8,
    "times": {
@@ -86,6 +86,9 @@
     "handdone": 2,
     "chapterEnd": 1
    },
+   "uses": {
+    "gale": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -97,8 +100,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.12,
-   "wall": 0.65,
-   "speed": 474,
+   "wall": 0.79,
+   "speed": 388,
    "beats": 8,
    "of": 8,
    "times": {
@@ -175,6 +178,9 @@
     "handdone": 2,
     "chapterEnd": 1
    },
+   "uses": {
+    "gale": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -186,8 +192,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.85,
-   "wall": 0.82,
-   "speed": 353,
+   "wall": 0.66,
+   "speed": 440,
    "beats": 8,
    "of": 8,
    "times": {
@@ -263,6 +269,9 @@
     "handon": 2,
     "handdone": 2,
     "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 1
    },
    "errors": [],
    "heard": 0,

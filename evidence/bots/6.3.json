@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:58.742Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:18.351Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "6.3",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.64,
-   "wall": 0.73,
-   "speed": 465,
+   "wall": 0.86,
+   "speed": 396,
    "beats": 6,
    "of": 6,
    "times": {
@@ -116,6 +116,14 @@
     "found": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "iceBlock": 7,
+    "frost": 25,
+    "greatFreeze": 2,
+    "spark": 27,
+    "dash": 5,
+    "slam": 12
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -127,8 +135,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.77,
-   "wall": 0.65,
-   "speed": 437,
+   "wall": 0.77,
+   "speed": 372,
    "beats": 6,
    "of": 6,
    "times": {
@@ -241,6 +249,14 @@
     "ridejump": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "iceBlock": 7,
+    "frost": 25,
+    "greatFreeze": 2,
+    "spark": 47,
+    "dash": 11,
+    "slam": 28
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -252,8 +268,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.66,
-   "wall": 0.7,
-   "speed": 397,
+   "wall": 0.76,
+   "speed": 369,
    "beats": 6,
    "of": 6,
    "times": {
@@ -369,6 +385,19 @@
     "ridejump": 2,
     "found": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "iceBlock": 16,
+    "frost": 27,
+    "greatFreeze": 2,
+    "skate": 9,
+    "spark": 53,
+    "dash": 11,
+    "cloud": 5,
+    "slam": 30,
+    "forge": 5,
+    "upYouGo": 7,
+    "comet": 6
    },
    "errors": [],
    "heard": 0,

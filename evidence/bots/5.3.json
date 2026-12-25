@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:58.249Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:17.758Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "5.3",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.15,
-   "wall": 0.92,
-   "speed": 206,
+   "wall": 0.78,
+   "speed": 243,
    "beats": 5,
    "of": 5,
    "times": {
@@ -112,6 +112,14 @@
     "humming": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 1,
+    "greatFreeze": 1,
+    "frost": 18,
+    "spark": 31,
+    "slam": 28,
+    "dash": 2
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -123,8 +131,8 @@
    "seed": 1,
    "done": true,
    "minutes": 2.58,
-   "wall": 0.71,
-   "speed": 219,
+   "wall": 0.76,
+   "speed": 202,
    "beats": 5,
    "of": 5,
    "times": {
@@ -237,6 +245,14 @@
     "humming": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 1,
+    "greatFreeze": 1,
+    "spark": 36,
+    "frost": 19,
+    "slam": 20,
+    "dash": 7
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -248,8 +264,8 @@
    "seed": 1,
    "done": true,
    "minutes": 2.24,
-   "wall": 0.58,
-   "speed": 234,
+   "wall": 0.61,
+   "speed": 219,
    "beats": 5,
    "of": 5,
    "times": {
@@ -368,6 +384,19 @@
     "lastnote": 1,
     "humming": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "windRun": 1,
+    "greatFreeze": 1,
+    "iceBlock": 4,
+    "spark": 42,
+    "forge": 2,
+    "upYouGo": 4,
+    "frost": 18,
+    "dash": 8,
+    "slam": 26,
+    "skate": 3,
+    "comet": 2
    },
    "errors": [],
    "heard": 0,

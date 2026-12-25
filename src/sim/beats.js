@@ -11,11 +11,13 @@ export const secondsOf = (g, id) => { const d = g.durations && g.durations[id]; 
 export function stepBeats(g, dt) {
   const s = g.s, B = g.def.beats; if (s.over) return; const l = g.leader(), pr = g.world.progress(l.x, l.z, s.prog, l.y); s.prog = pr.d; s.off = pr.off; if (pr.d > s.far) s.far = pr.d; if (l.on && notPast(g, pr.d)) return;
   const b = B[s.beat.i], t = s.beat; t.t += dt;
-  if (t.st === 'before') { if (s.prog >= b.d - (b.trig ?? TRIG[b.k] ?? 4) && (!b.ready || b.ready(g))) begin(g, b); }
-  else { const R = RUN[b.k]; if (b.step) b.step(g, t, dt); if (R && R(g, b, t, dt)) finish(g, b); }
+  if (t.st === 'before') { if (s.prog >= b.d - (b.trig ?? TRIG[b.k] ?? 4) && (!b.ready || b.ready(g)) && !(b.k === 'scene' && speaking(s, t, dt, 4.9))) begin(g, b); }
+  else { const R = RUN[b.k]; if (b.step) b.step(g, t, dt); if (R && R(g, b, t, dt) && !(s.beat.i === B.length - 1 && speaking(s, t, dt, 8))) finish(g, b); }
   for (const y of g.def.says) if (!s.said.includes(y.l[0]) && s.prog >= y.d) { s.said.push(y.l[0]); say(g, y.l); }
   talkStep(g, dt);
 }
+// a scene, and the end of a chapter, wait a moment for somebody who is in the middle of a sentence
+function speaking(s, t, dt, most) { if (s.scene || s.fight || !s.saying && !(most > 5 && s.queue.length)) return false; t.polite = (t.polite || 0) + dt; return t.polite < most; }
 // a closed way is closed: whoever finds a way over the hill beside it is brought back, so that nothing can be left undone behind them
 function notPast(g, d) { const s = g.s; for (const q of g.def.shuts) if (d > q.d + 1.6 && q.only !== s.players[0].hero && q.shut.includes(s.parts[q.id].st)) { const p = g.world.at(q.d - 4.5), y = groundAt(g.world, s, p.x, p.z, p.y + 2.5).y; g.place(p.x, y, p.z, p.yaw); g.ev('turned', { id: q.id }); return true; } return false; }
 const TRIG = { walk: 0, climb: 0, talk: 1, scene: 3, gate: 9, puzzle: 9, fight: 2, set: 2, explore: 4, boss: 3, ride: 2, rest: 3 };

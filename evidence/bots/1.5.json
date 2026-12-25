@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:56.733Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:16.092Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "1.5",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 7.33,
-   "wall": 0.98,
-   "speed": 449,
+   "wall": 0.96,
+   "speed": 456,
    "beats": 8,
    "of": 8,
    "times": {
@@ -110,6 +110,13 @@
     "caughtup": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "littleSun": 5,
+    "spark": 41,
+    "dash": 12,
+    "frost": 15,
+    "slam": 17
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -121,8 +128,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.93,
-   "wall": 0.86,
-   "speed": 483,
+   "wall": 0.97,
+   "speed": 430,
    "beats": 8,
    "of": 8,
    "times": {
@@ -227,6 +234,13 @@
     "fightWon": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "littleSun": 5,
+    "spark": 37,
+    "dash": 10,
+    "frost": 17,
+    "slam": 23
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -238,8 +252,8 @@
    "seed": 1,
    "done": true,
    "minutes": 7.06,
-   "wall": 0.93,
-   "speed": 455,
+   "wall": 1.12,
+   "speed": 378,
    "beats": 8,
    "of": 8,
    "times": {
@@ -343,6 +357,13 @@
     "freed": 9,
     "fightWon": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "littleSun": 5,
+    "spark": 62,
+    "dash": 16,
+    "frost": 25,
+    "slam": 42
    },
    "errors": [],
    "heard": 0,

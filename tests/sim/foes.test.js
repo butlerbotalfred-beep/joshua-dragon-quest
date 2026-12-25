@@ -32,3 +32,11 @@ for (const k of KINDS) {
     }
   });
 }
+// The six reactions once more, as they happen in play: set up by the family, finished by a player, and the family by itself fills no ring.
+test('reactions: a player finishes what the family set up, and only then the ring grows', () => {
+  const PAIR = { shatter: ['chilled', 'staggered'], cometTail: ['burning', 'spinning'], launch: ['staggered', 'spinning'], steam: ['burning', 'chilled'], soften: ['burning', 'staggered'], slide: ['chilled', 'spinning'] };
+  for (const [k, [a, b]] of Object.entries(PAIR)) {
+    const set = (first, second) => { const g = newLab(); as(g, 'joshua'); onlyOne(g); const f = foe(g, 'guard', 9, 60), m = g.s.magic; g.hurt(f, 1, 'slam', first, a); g.hurt(f, 1, 'slam', second, b); return { hit: g.take().some((e) => e.e === 'reaction' && e.k === k), more: g.s.magic - m }; };
+    const mine = set('vanessa', 'joshua'), begun = set('joshua', 'vanessa'), theirs = set('vanessa', 'daniel'); assert.ok(mine.hit && begun.hit && theirs.hit, k); assert.ok(mine.more > 0, k + ' fills the ring'); assert.ok(begun.more > 0, k + ' begun by a player'); assert.equal(theirs.more, 0, k + ' by the family alone');
+  }
+});

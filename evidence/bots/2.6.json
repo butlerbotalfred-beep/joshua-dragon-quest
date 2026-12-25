@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:57.189Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:16.593Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "2.6",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.96,
-   "wall": 1.37,
-   "speed": 174,
+   "wall": 1.31,
+   "speed": 181,
    "beats": 7,
    "of": 7,
    "times": {
@@ -127,6 +127,15 @@
     "breathein": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "upYouGo": 3,
+    "windRun": 2,
+    "spark": 18,
+    "frost": 13,
+    "slam": 12,
+    "dash": 1,
+    "comet": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -138,8 +147,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.58,
-   "wall": 1.76,
-   "speed": 122,
+   "wall": 1.41,
+   "speed": 153,
    "beats": 7,
    "of": 7,
    "times": {
@@ -177,7 +186,7 @@
     }
    },
    "gap": 40,
-   "hash": 370584670,
+   "hash": 2635879973,
    "cps": [
     [
      2,
@@ -203,17 +212,17 @@
    "ev": {
     "beat": 7,
     "line": 19,
-    "jump": 91,
+    "jump": 93,
     "breath": 25,
     "beatdone": 7,
     "together": 4,
     "part": 53,
     "thrown": 3,
-    "caughtup": 22,
+    "caughtup": 23,
     "step": 4,
-    "land": 36,
-    "fell": 10,
-    "gift": 64,
+    "land": 35,
+    "fell": 9,
+    "gift": 68,
     "notyet": 2,
     "solved": 1,
     "checkpoint": 5,
@@ -230,18 +239,18 @@
     "armfree": 4,
     "knot": 12,
     "shot": 22,
-    "mark": 46,
-    "hit": 101,
+    "mark": 48,
+    "hit": 103,
     "shotend": 22,
-    "warn": 32,
+    "warn": 33,
     "reaction": 28,
     "slam": 9,
-    "crack": 15,
+    "crack": 16,
     "bossstrike": 3,
-    "strike": 23,
+    "strike": 24,
     "boon": 12,
     "shatter": 14,
-    "dodge": 10,
+    "dodge": 12,
     "jumpfire": 7,
     "hurt": 5,
     "swap": 7,
@@ -250,9 +259,9 @@
     "braced": 2,
     "magicFull": 1,
     "bossDone": 3,
-    "blocked": 15,
+    "blocked": 16,
     "heave": 3,
-    "perfect": 3,
+    "perfect": 4,
     "crackle": 3,
     "shaken": 1,
     "cometend": 1,
@@ -260,6 +269,15 @@
     "coilfree": 4,
     "breathein": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "upYouGo": 3,
+    "windRun": 2,
+    "spark": 22,
+    "frost": 23,
+    "slam": 18,
+    "dash": 12,
+    "comet": 1
    },
    "errors": [],
    "heard": 0,
@@ -271,9 +289,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 3.84,
-   "wall": 1.51,
-   "speed": 153,
+   "minutes": 3.86,
+   "wall": 1.44,
+   "speed": 161,
    "beats": 7,
    "of": 7,
    "times": {
@@ -281,7 +299,7 @@
     "1": 19.9,
     "2": 20,
     "3": 58,
-    "4": 30.7,
+    "4": 31.9,
     "5": 40.3,
     "6": 55
    },
@@ -306,14 +324,14 @@
      "t": 58
     },
     "boss4": {
-     "t": 30.7
+     "t": 31.9
     },
     "boss5": {
      "t": 40.3
     }
    },
    "gap": 58,
-   "hash": 3491082202,
+   "hash": 953415008,
    "cps": [
     [
      2,
@@ -329,11 +347,11 @@
     ],
     [
      5,
-     135
+     136.2
     ],
     [
      6,
-     175.2
+     176.4
     ]
    ],
    "ev": {
@@ -343,13 +361,13 @@
     "breath": 25,
     "beatdone": 7,
     "together": 12,
-    "part": 73,
+    "part": 75,
     "thrown": 3,
     "caughtup": 27,
     "step": 4,
     "climbup": 3,
-    "land": 63,
-    "fell": 19,
+    "land": 64,
+    "fell": 20,
     "gift": 64,
     "notyet": 2,
     "solved": 1,
@@ -363,7 +381,7 @@
     "slab": 9,
     "foe": 25,
     "helpcomes": 5,
-    "swing": 89,
+    "swing": 91,
     "armfree": 4,
     "knot": 12,
     "shot": 27,
@@ -398,6 +416,16 @@
     "coilfree": 4,
     "breathein": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "upYouGo": 6,
+    "windRun": 2,
+    "spark": 27,
+    "frost": 15,
+    "slam": 25,
+    "comet": 3,
+    "iceBlock": 3,
+    "dash": 7
    },
    "errors": [],
    "heard": 0,

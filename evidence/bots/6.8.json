@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:59.013Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:18.684Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "6.8",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.34,
-   "wall": 1.16,
-   "speed": 329,
+   "wall": 1.08,
+   "speed": 352,
    "beats": 5,
    "of": 5,
    "times": {
@@ -33,7 +33,7 @@
    },
    "stats": {},
    "gap": 137,
-   "hash": 2723364608,
+   "hash": 2663040621,
    "cps": [
     [
      1,
@@ -60,7 +60,7 @@
     "looksup": 1,
     "wingsclose": 1,
     "hail": 1,
-    "line": 20,
+    "line": 18,
     "handonwing": 1,
     "sceneEnd": 2,
     "shestands": 1,
@@ -77,6 +77,7 @@
     "part": 1,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -88,8 +89,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.59,
-   "wall": 0.78,
-   "speed": 431,
+   "wall": 0.55,
+   "speed": 607,
    "beats": 5,
    "of": 5,
    "times": {
@@ -112,7 +113,7 @@
    },
    "stats": {},
    "gap": 117,
-   "hash": 480514777,
+   "hash": 582198742,
    "cps": [
     [
      1,
@@ -139,7 +140,7 @@
     "looksup": 1,
     "wingsclose": 1,
     "hail": 1,
-    "line": 20,
+    "line": 18,
     "handonwing": 1,
     "sceneEnd": 2,
     "shestands": 1,
@@ -156,6 +157,7 @@
     "part": 1,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -167,8 +169,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.11,
-   "wall": 0.75,
-   "speed": 407,
+   "wall": 0.73,
+   "speed": 419,
    "beats": 5,
    "of": 5,
    "times": {
@@ -191,7 +193,7 @@
    },
    "stats": {},
    "gap": 103,
-   "hash": 4228245303,
+   "hash": 4207510375,
    "cps": [
     [
      1,
@@ -218,7 +220,7 @@
     "looksup": 1,
     "wingsclose": 1,
     "hail": 1,
-    "line": 20,
+    "line": 18,
     "handonwing": 1,
     "sceneEnd": 2,
     "shestands": 1,
@@ -236,6 +238,7 @@
     "part": 1,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0

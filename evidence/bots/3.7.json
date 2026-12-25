@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:57.635Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:17.073Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "3.7",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 7.41,
-   "wall": 0.67,
-   "speed": 665,
+   "wall": 0.66,
+   "speed": 669,
    "beats": 9,
    "of": 9,
    "times": {
@@ -102,6 +102,9 @@
     "handdone": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "greatFlame": 2
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -113,8 +116,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.99,
-   "wall": 0.4,
-   "speed": 903,
+   "wall": 0.41,
+   "speed": 871,
    "beats": 9,
    "of": 9,
    "times": {
@@ -204,6 +207,9 @@
     "handdone": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "greatFlame": 2
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -215,8 +221,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.66,
-   "wall": 0.4,
-   "speed": 851,
+   "wall": 0.43,
+   "speed": 795,
    "beats": 9,
    "of": 9,
    "times": {
@@ -304,6 +310,9 @@
     "handon": 1,
     "handdone": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "greatFlame": 2
    },
    "errors": [],
    "heard": 0,

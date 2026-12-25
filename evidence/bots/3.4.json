@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:57.469Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:16.894Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "3.4",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.4,
-   "wall": 0.7,
-   "speed": 460,
+   "wall": 0.72,
+   "speed": 448,
    "beats": 7,
    "of": 7,
    "times": {
@@ -118,6 +118,14 @@
     "caughtup": 9,
     "chapterEnd": 1
    },
+   "uses": {
+    "lift": 2,
+    "gale": 2,
+    "spark": 34,
+    "dash": 18,
+    "frost": 21,
+    "slam": 23
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -129,8 +137,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.03,
-   "wall": 0.81,
-   "speed": 372,
+   "wall": 0.71,
+   "speed": 422,
    "beats": 7,
    "of": 7,
    "times": {
@@ -243,6 +251,14 @@
     "fightWon": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "lift": 2,
+    "gale": 1,
+    "spark": 56,
+    "dash": 17,
+    "frost": 24,
+    "slam": 37
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -254,8 +270,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.63,
-   "wall": 0.76,
-   "speed": 365,
+   "wall": 0.69,
+   "speed": 404,
    "beats": 7,
    "of": 7,
    "times": {
@@ -372,6 +388,18 @@
     "perfect": 1,
     "fightWon": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "lift": 2,
+    "gale": 1,
+    "comet": 5,
+    "upYouGo": 5,
+    "frost": 20,
+    "spark": 42,
+    "slam": 35,
+    "cloud": 6,
+    "dash": 13,
+    "iceBlock": 3
    },
    "errors": [],
    "heard": 0,

@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:57.076Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:16.480Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "2.4",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.03,
-   "wall": 1.75,
-   "speed": 207,
+   "wall": 1.81,
+   "speed": 199,
    "beats": 9,
    "of": 9,
    "times": {
@@ -138,6 +138,13 @@
     "leafland": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "frost": 39,
+    "dash": 10,
+    "slam": 42,
+    "spark": 54,
+    "iceBlock": 5
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -149,8 +156,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.15,
-   "wall": 1.62,
-   "speed": 191,
+   "wall": 1.58,
+   "speed": 195,
    "beats": 9,
    "of": 9,
    "times": {
@@ -283,6 +290,13 @@
     "leafland": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "frost": 42,
+    "spark": 72,
+    "dash": 22,
+    "slam": 57,
+    "iceBlock": 5
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -294,8 +308,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.01,
-   "wall": 2.3,
-   "speed": 157,
+   "wall": 2,
+   "speed": 180,
    "beats": 9,
    "of": 9,
    "times": {
@@ -431,6 +445,15 @@
     "rideramp": 2,
     "leafland": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "frost": 75,
+    "spark": 144,
+    "iceBlock": 18,
+    "slam": 116,
+    "dash": 35,
+    "upYouGo": 14,
+    "comet": 7
    },
    "errors": [],
    "heard": 0,

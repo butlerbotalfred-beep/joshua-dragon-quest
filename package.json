@@ -19,6 +19,7 @@
     "frames": "node tools/frames.mjs",
     "watch": "node tools/watch.mjs",
     "puzzles": "node tools/puzzles.mjs",
+    "verdict": "node tools/verdict.mjs",
     "scenes": "node tools/scenes.mjs",
     "matrix": "node tools/record.mjs"
   }

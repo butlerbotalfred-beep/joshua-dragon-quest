@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:59.341Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:19.081Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "s5",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.24,
-   "wall": 0.61,
-   "speed": 416,
+   "wall": 0.5,
+   "speed": 512,
    "beats": 6,
    "of": 6,
    "times": {
@@ -94,6 +94,14 @@
     "ridefork": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "upYouGo": 2,
+    "dash": 1,
+    "comet": 1,
+    "slam": 6,
+    "frost": 1,
+    "spark": 5
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -105,8 +113,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.31,
-   "wall": 0.3,
-   "speed": 659,
+   "wall": 0.32,
+   "speed": 618,
    "beats": 6,
    "of": 6,
    "times": {
@@ -189,6 +197,13 @@
     "ridefork": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "upYouGo": 2,
+    "dash": 1,
+    "comet": 1,
+    "slam": 6,
+    "frost": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -200,8 +215,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.03,
-   "wall": 0.25,
-   "speed": 720,
+   "wall": 0.29,
+   "speed": 624,
    "beats": 6,
    "of": 6,
    "times": {
@@ -283,6 +298,13 @@
     "rideramp": 2,
     "ridefork": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "upYouGo": 2,
+    "dash": 1,
+    "comet": 1,
+    "slam": 6,
+    "frost": 1
    },
    "errors": [],
    "heard": 0,

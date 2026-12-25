@@ -1,4 +1,5 @@
 // npm run audio:check                 every line has its file, every file its line, and all of them are the right loudness
+// npm run audio:check -- --chapters   every chapter is played with the real length of its lines: nothing missing, no two at once, quiet where it should be
 // npm run audio:check -- --mix 1.6    a bot plays the chapter and the whole sound of it is recorded and measured, faster than real time
 //    [--diff hard] [--secs 120] [--from beat] [--all, as if everything had been found] [--out folder]   writes <chapter>.mp3 and .json; tools/audio/curve.py draws them
 // It measures. It cannot hear: whether any of it is beautiful is for a person to say.
@@ -11,6 +12,21 @@ async function files() {
   const off = [], q = [...disk]; await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) { const f = q.pop(), l = await loud(`${A}voice/${f}.mp3`); if (V[f] && V[f].t > 1.2 && !(Math.abs(l.lufs + 18) < 1.5)) off.push([f, l.lufs]); } }));
   const every = Array.isArray(script) ? script.length : Object.keys(script).length; console.log(`${disk.length} lines have a file (script: ${every} scenes). Without a file ${missing.length}, without a line ${extra.length}, effects missing ${gone.length} ${gone.join(' ')}`); console.log(`voices not within 1.5 of -18 LUFS: ${off.length}`, off.slice(0, 12).map((o) => o.join(' ')).join(', '));
   const ok = !missing.length && !extra.length && !gone.length; record('audio/files', { lines: disk.length, missing, extra, gone, off }, [{ row: 'audio/files', status: ok ? 'pass' : 'fail', by: 'check', value: disk.length }]); return ok;
+}
+// every chapter played by a bot with the real length of every line: is each line of its scenes said, is there a file for it, do two ever speak at once, does each sound have a file, and is it quiet where the plan wants it quiet
+const QUIET = ['0', '3.7', '4.35', '4.6', '5.55', '5.7', '6.4', '6.7', 's4'];
+async function chapters(only) {
+  const [{ Game, DT, ORDER }, { Bot }, { load, READY }, { taughtBy }, { script }] = await Promise.all(['../src/sim/sim.js', '../src/sim/bot.js', '../src/chapters/index.js', '../src/sim/boons.js', '../data/all.js'].map((f) => import(f)));
+  const V = J(A + 'voice/lines.json'), D = Object.fromEntries(Object.entries(V).map(([k, l]) => [k, l.t])), fx = J(A + 'fx.json'), TEXT = Object.fromEntries(script.flatMap((q) => q.lines.map((l) => [l.id, l.text]))), byId = Object.fromEntries(script.map((q) => [q.id, q])), ids = only.length ? only : [...READY], rows = [], out = [];
+  const names = new Set(); for (const f of fs.readdirSync('src/audio').filter((q) => q.endsWith('.js'))) for (const m of fs.readFileSync('src/audio/' + f, 'utf8').matchAll(/\.at\('([a-z0-9-]+)'/g)) names.add(m[1]); const lost = [...names].filter((n) => !n.endsWith('-') && !fx.fx[n] && !fs.existsSync(`${A}sfx/${n}.mp3`));
+  for (const k in V) { const one = k.split('@')[0]; if (one !== k) D[one] = Math.max(D[one] || 0, V[k].t); }   // said by several at once
+  for (const id of ids) {
+    const ch = await load(id), g = new Game(ch, { diff: 'medium', seed: 1, durations: D, lessons: taughtBy(id, ORDER) }), bot = new Bot('family', 1, 0), bad = lost.map((n) => `no sound called ${n}`), said = new Set(); let till = 0, last = '', quiet = 0, two = 0;
+    while (!g.s.over && g.s.t < 2400) { g.step([bot.think(g)]); const b = g.def.beats[g.s.beat.i]; if (b && b.music === 'none') quiet += DT; for (const e of g.take()) { if (e.e === 'skipped') till = 0; if (e.e !== 'line') continue; said.add(e.id); if (!D[e.id] && /[a-z]/i.test(TEXT[e.id] ?? 'x')) bad.push(`${e.id} has no voice`); if (g.s.t < till - .06) { two++; bad.push(`${e.id} begins ${(till - g.s.t).toFixed(1)} s before the end of ${last}`); } till = g.s.t + (D[e.id] || 0); last = e.id; } }
+    if (!g.s.over) bad.push('was not finished'); for (const b of g.def.beats) if (['scene', 'talk'].includes(b.k) && byId[b.data && b.data.id || b.id]) { const q = byId[b.data && b.data.id || b.id], miss = q.lines.filter((l) => !l.choice && !said.has(l.id)); if (miss.length) bad.push(`${q.id}: never said ${miss.map((l) => l.id).join(' ')}`); }
+    if (QUIET.includes(id) && quiet < 20) bad.push(`only ${quiet.toFixed(0)} s without music`); console.log(`${bad.length ? 'NO ' : 'ok '} ${id.padEnd(5)} ${said.size} lines said, ${quiet.toFixed(0)} s without music  ${bad.slice(0, 4).join('; ')}`); out.push({ id, said: said.size, quiet: Math.round(quiet), two, bad }); rows.push({ row: `sound/${id}`, status: bad.length ? 'fail' : 'pass', by: 'bot', value: said.size });
+  }
+  if (!only.length) record('audio/chapters', { chapters: out }, rows); return rows.every((r) => r.status === 'pass');
 }
 async function mix(id) {
   const secs = +opt('secs', 0), diff = opt('diff', 'medium'), from = +opt('from', 0), all = a.includes('--all'), out = opt('out', '/tmp/mix'); fs.mkdirSync(out, { recursive: true }); const T = await open(), { page } = T; await page.goto(T.url + 'assets/audio/fx.json');
@@ -30,4 +46,4 @@ async function mix(id) {
   const raw = `${out}/${id}.raw`, fd = fs.openSync(raw, 'w'); for (let i = 0; i < r.bytes; i += 3e6) fs.writeSync(fd, Buffer.from(await page.evaluate((i) => { const u = window.pcm.subarray(i, i + 3e6); let s = ''; for (let k = 0; k < u.length; k += 32768) s += String.fromCharCode(...u.subarray(k, k + 32768)); return btoa(s); }, i), 'base64')); fs.closeSync(fd); await T.close(); const mp3 = `${out}/${id}.mp3`; spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 's16le', '-ar', '32000', '-ac', '2', '-i', raw, '-b:a', '128k', mp3]); fs.rmSync(raw);
   const l = await loud(mp3); fs.writeFileSync(`${out}/${id}.json`, JSON.stringify({ ...r, loud: l })); const errs = r.log.filter((x) => x[1] === 'ERROR'); console.log(`${id}: ${(r.len / 60).toFixed(1)} min in ${r.wall.toFixed(0)} s. ${l.lufs} LUFS (wanted -20 to -16), range ${l.range}, loudest ${l.peak} dB (wanted under -1). Errors ${errs.length} ${errs[0] || ''} ${T.errors.slice(0, 2).join(' | ')}`); return l;
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) { const id = opt('mix'); if (id) { const l = await mix(id); process.exit(l.lufs >= -20 && l.lufs <= -16 && l.peak <= -1 ? 0 : 1); } else process.exit(await files() ? 0 : 1); }
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) { const id = opt('mix'); if (id) { const l = await mix(id); process.exit(l.lufs >= -20 && l.lufs <= -16 && l.peak <= -1 ? 0 : 1); } else if (a.includes('--chapters')) process.exit(await chapters(a.filter((x) => /^s?\d/.test(x))) ? 0 : 1); else process.exit(await files() ? 0 : 1); }

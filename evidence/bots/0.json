@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:56.453Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:15.755Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "0",
@@ -8,9 +8,9 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 6.25,
-   "wall": 2.1,
-   "speed": 179,
+   "minutes": 6.33,
+   "wall": 1.28,
+   "speed": 297,
    "beats": 10,
    "of": 10,
    "times": {
@@ -47,7 +47,7 @@
     }
    },
    "gap": 104,
-   "hash": 1532523054,
+   "hash": 3930297929,
    "cps": [
     [
      1,
@@ -77,7 +77,7 @@
    "ev": {
     "beat": 10,
     "scene": 4,
-    "line": 67,
+    "line": 68,
     "sceneEnd": 4,
     "beatdone": 10,
     "checkpoint": 6,
@@ -92,7 +92,7 @@
     "use": 2,
     "solved": 2,
     "goal": 4,
-    "placed": 9,
+    "placed": 11,
     "hush": 1,
     "dragonpass": 1,
     "dragonland": 1,
@@ -122,6 +122,12 @@
     "fightWon": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 2,
+    "slam": 4,
+    "frost": 3,
+    "spark": 6
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -132,9 +138,9 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 5.8,
-   "wall": 2.07,
-   "speed": 168,
+   "minutes": 5.88,
+   "wall": 0.95,
+   "speed": 371,
    "beats": 10,
    "of": 10,
    "times": {
@@ -175,7 +181,7 @@
     }
    },
    "gap": 103,
-   "hash": 1575628128,
+   "hash": 4255965898,
    "cps": [
     [
      1,
@@ -205,7 +211,7 @@
    "ev": {
     "beat": 10,
     "scene": 4,
-    "line": 68,
+    "line": 70,
     "sceneEnd": 4,
     "beatdone": 10,
     "checkpoint": 6,
@@ -220,7 +226,7 @@
     "use": 2,
     "solved": 2,
     "goal": 4,
-    "placed": 10,
+    "placed": 11,
     "hush": 1,
     "dragonpass": 1,
     "dragonland": 1,
@@ -253,6 +259,12 @@
     "fightWon": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 4,
+    "slam": 7,
+    "frost": 5,
+    "spark": 11
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -263,9 +275,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 5.97,
-   "wall": 2.45,
-   "speed": 146,
+   "minutes": 6.02,
+   "wall": 1.24,
+   "speed": 291,
    "beats": 10,
    "of": 10,
    "times": {
@@ -307,7 +319,7 @@
     }
    },
    "gap": 103,
-   "hash": 934996452,
+   "hash": 3129349962,
    "cps": [
     [
      1,
@@ -337,7 +349,7 @@
    "ev": {
     "beat": 10,
     "scene": 4,
-    "line": 75,
+    "line": 76,
     "sceneEnd": 4,
     "beatdone": 10,
     "checkpoint": 6,
@@ -352,7 +364,7 @@
     "land": 33,
     "solved": 2,
     "goal": 4,
-    "placed": 10,
+    "placed": 11,
     "hush": 1,
     "dragonpass": 1,
     "dragonland": 1,
@@ -389,6 +401,12 @@
     "freed": 1,
     "fightWon": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 15,
+    "slam": 29,
+    "frost": 18,
+    "spark": 43
    },
    "errors": [],
    "heard": 0,

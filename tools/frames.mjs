@@ -26,5 +26,5 @@ async function one({ id, view }) {
   await page.close();
 }
 await Promise.all(Array.from({ length: 3 }, async () => { while (jobs.length) await one(jobs.shift()); }));
-for (const id of ids) { const g = got[id] || {}, all = ['high', 'medium'].flatMap((q) => VIEWS.map((v) => g[q] && g[q][v])); record(`weight/${id}`, { id, limits: LIMIT, ...g, note: 'texture memory is worked out from the size of the pictures; thinking time is measured by the bots' }, [{ id: `weight/${id}`, ok: all.every((w) => w && w.ok), note: all.filter(Boolean).map((w) => `${w.calls}/${(w.tris / 1e6).toFixed(2)}M`).join(' ') }]); }
+for (const id of ids) { const g = got[id] || {}, all = ['high', 'medium'].flatMap((q) => VIEWS.map((v) => g[q] && g[q][v])); record(`weight/${id}`, { id, limits: LIMIT, ...g, note: 'texture memory is worked out from the size of the pictures; thinking time is measured by the bots' }, [{ row: `weight/${id}`, status: all.every((w) => w && w.ok) ? 'pass' : 'fail', by: 'measure', note: all.filter(Boolean).map((w) => `${w.calls}/${(w.tris / 1e6).toFixed(2)}M`).join(' ') }]); }
 await o.close(); process.exit(0);

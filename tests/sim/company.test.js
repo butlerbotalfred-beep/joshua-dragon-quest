@@ -1,6 +1,6 @@
 // More than one person: the firefly, somebody left behind, and skipping a scene together.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { newLab, as, put, foe, onlyOne, blank } from './help.js';
+import { newLab, as, put, foe, onlyOne, blank, step } from './help.js';
 import { addHelper, dropHelper, FLY } from '../../src/sim/firefly.js';
 const run = (g, n, inp, small) => { const ev = []; for (let i = 0; i < n; i++) { g.step([{ ...blank(), ...inp }], [small || {}]); ev.push(...g.take()); } return ev; };
 test('the firefly flies where the stick points, never farther than nine steps, and comes back by itself', () => {
@@ -13,4 +13,8 @@ test('nothing can hurt it and nobody can bump into it', () => { const g = newLab
 test('it is remembered for the last picture', () => { const g = newLab(); addHelper(g); assert.equal(g.s.story.helper, 1); });
 test('somebody left far behind is brought to the first player, also when the first player has just become somebody else', () => {
   const g = newLab({ players: 2 }), a = g.leader(), b = g.s.heroes[g.s.players[1].hero]; onlyOne(g); put(g, a, 0, 60); put(g, b, 0, 5); g.s.trail = [[0, 0, 5], [0, 0, 5], [0, 0, 5], [0, 0, 5], [0, 0, 60]]; for (let i = 0; i < 60 * 4; i++) { g.step([blank(), blank()]); g.take(); } assert.ok(Math.hypot(b.x - a.x, b.z - a.z) < 13, `${Math.hypot(b.x - a.x, b.z - a.z).toFixed(1)} apart`);
+});
+test('holding hands: while the button is held everybody walks close together, and lets go with it', () => {
+  const g = newLab(), h = as(g, 'vanessa'); if (!g.s.known.includes('holdHands')) g.s.known.push('holdHands'); put(g, h, 0, 40, 0); g.heroes.filter((o) => o !== h).forEach((o, i) => put(g, o, i * 2 - 2, 35, 0)); const wide = () => Math.max(...g.heroes.map((o) => Math.hypot(o.x - h.x, o.z - h.z)));
+  step(g, 240, { mz: .5 }); const loose = wide(); step(g, 240, { mz: .4, rb: 1 }); assert.equal(g.s.hold.on, 1); assert.ok(wide() < loose, `${wide()} against ${loose}`); assert.ok(wide() < 3, String(wide())); step(g, 5); assert.equal(g.s.hold.on, 0);
 });

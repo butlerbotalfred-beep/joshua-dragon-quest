@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:17:58.077Z",
- "commit": "0b264e9+",
+ "at": "2026-12-25T03:45:17.570Z",
+ "commit": "adc7260+",
  "runs": [
   {
    "id": "4.7",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 7.64,
-   "wall": 0.65,
-   "speed": 703,
+   "wall": 0.68,
+   "speed": 679,
    "beats": 8,
    "of": 8,
    "times": {
@@ -100,6 +100,10 @@
     "handdone": 3,
     "chapterEnd": 1
    },
+   "uses": {
+    "icePath": 2,
+    "greatFreeze": 2
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -111,8 +115,8 @@
    "seed": 1,
    "done": true,
    "minutes": 7.26,
-   "wall": 0.67,
-   "speed": 649,
+   "wall": 0.66,
+   "speed": 662,
    "beats": 8,
    "of": 8,
    "times": {
@@ -202,6 +206,11 @@
     "handdone": 3,
     "chapterEnd": 1
    },
+   "uses": {
+    "frost": 4,
+    "icePath": 3,
+    "greatFreeze": 2
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -213,8 +222,8 @@
    "seed": 1,
    "done": true,
    "minutes": 7.41,
-   "wall": 0.63,
-   "speed": 707,
+   "wall": 0.52,
+   "speed": 860,
    "beats": 8,
    "of": 8,
    "times": {
@@ -301,6 +310,11 @@
     "handon": 3,
     "handdone": 3,
     "chapterEnd": 1
+   },
+   "uses": {
+    "frost": 11,
+    "icePath": 2,
+    "greatFreeze": 2
    },
    "errors": [],
    "heard": 0,
