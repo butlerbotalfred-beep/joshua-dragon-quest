@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:24:46.237Z",
- "commit": "aec4d04+",
+ "at": "2026-12-25T06:20:54.245Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "1.2",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 13.44,
-   "wall": 6.54,
-   "speed": 123,
+   "wall": 4.47,
+   "speed": 181,
    "beats": 11,
    "of": 11,
    "times": {
@@ -158,6 +158,13 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 46,
+    "spark": 134,
+    "frost": 68,
+    "lift": 40,
+    "slam": 123
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -170,8 +177,8 @@
    "seed": 2,
    "done": true,
    "minutes": 13.27,
-   "wall": 6.4,
-   "speed": 124,
+   "wall": 4.21,
+   "speed": 189,
    "beats": 11,
    "of": 11,
    "times": {
@@ -315,6 +322,13 @@
     "bossDone": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 53,
+    "spark": 149,
+    "frost": 59,
+    "slam": 136,
+    "lift": 39
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -327,8 +341,8 @@
    "seed": 3,
    "done": true,
    "minutes": 13.07,
-   "wall": 5.59,
-   "speed": 140,
+   "wall": 4.31,
+   "speed": 182,
    "beats": 11,
    "of": 11,
    "times": {
@@ -475,6 +489,13 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 59,
+    "frost": 58,
+    "slam": 124,
+    "spark": 116,
+    "lift": 27
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -487,8 +508,8 @@
    "seed": 4,
    "done": true,
    "minutes": 13.51,
-   "wall": 6.24,
-   "speed": 130,
+   "wall": 4.37,
+   "speed": 185,
    "beats": 11,
    "of": 11,
    "times": {
@@ -633,6 +654,13 @@
     "bossDone": 1,
     "sceneEnd": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 59,
+    "frost": 79,
+    "slam": 134,
+    "spark": 168,
+    "lift": 25
    },
    "errors": [],
    "heard": 0,

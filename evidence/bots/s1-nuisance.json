@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:24:49.029Z",
- "commit": "aec4d04+",
+ "at": "2026-12-25T06:20:57.617Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "s1",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 12.77,
-   "wall": 0.67,
-   "speed": 1145,
+   "wall": 0.51,
+   "speed": 1493,
    "beats": 7,
    "of": 7,
    "times": {
@@ -87,6 +87,7 @@
     "king": 12,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -99,8 +100,8 @@
    "seed": 2,
    "done": true,
    "minutes": 12.91,
-   "wall": 0.66,
-   "speed": 1169,
+   "wall": 0.56,
+   "speed": 1379,
    "beats": 7,
    "of": 7,
    "times": {
@@ -178,6 +179,7 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -190,8 +192,8 @@
    "seed": 3,
    "done": true,
    "minutes": 12.88,
-   "wall": 0.69,
-   "speed": 1115,
+   "wall": 0.47,
+   "speed": 1655,
    "beats": 7,
    "of": 7,
    "times": {
@@ -268,6 +270,7 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -280,8 +283,8 @@
    "seed": 4,
    "done": true,
    "minutes": 11.36,
-   "wall": 0.52,
-   "speed": 1322,
+   "wall": 0.5,
+   "speed": 1376,
    "beats": 7,
    "of": 7,
    "times": {
@@ -363,6 +366,7 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0,

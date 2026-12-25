@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T23:43:35.443Z",
- "commit": "ee6d6e6+",
+ "at": "2026-12-25T06:18:46.170Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "s5",
@@ -8,16 +8,16 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 4.11,
-   "wall": 0.61,
-   "speed": 403,
+   "minutes": 4.12,
+   "wall": 0.7,
+   "speed": 352,
    "beats": 6,
    "of": 6,
    "times": {
     "0": 17.7,
-    "1": 35.6,
+    "1": 36.6,
     "2": 42.1,
-    "3": 40.7,
+    "3": 40.3,
     "4": 64.4,
     "5": 44.2
    },
@@ -34,23 +34,23 @@
    },
    "stats": {},
    "gap": 64,
-   "hash": 3379599446,
+   "hash": 1702849458,
    "cps": [
     [
      2,
-     53.3
+     54.3
     ],
     [
      3,
-     97.6
+     98.6
     ],
     [
      4,
-     138.3
+     138.9
     ],
     [
      5,
-     202.7
+     203.3
     ]
    ],
    "ev": {
@@ -60,12 +60,12 @@
     "line": 5,
     "sceneEnd": 2,
     "beatdone": 6,
-    "land": 8,
+    "land": 10,
     "together": 3,
     "part": 13,
     "thrown": 2,
     "step": 12,
-    "jump": 8,
+    "jump": 9,
     "caughtup": 4,
     "gift": 9,
     "railon": 1,
@@ -93,6 +93,14 @@
     "ridefork": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "skate": 1,
+    "upYouGo": 2,
+    "dash": 1,
+    "slam": 6,
+    "frost": 1,
+    "spark": 4
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -103,16 +111,16 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 3.36,
-   "wall": 0.29,
-   "speed": 704,
+   "minutes": 3.35,
+   "wall": 0.33,
+   "speed": 611,
    "beats": 6,
    "of": 6,
    "times": {
     "0": 17.7,
     "1": 20.6,
     "2": 37,
-    "3": 25.4,
+    "3": 25,
     "4": 55.6,
     "5": 44.2
    },
@@ -129,7 +137,7 @@
    },
    "stats": {},
    "gap": 56,
-   "hash": 1756109112,
+   "hash": 647918944,
    "cps": [
     [
      2,
@@ -141,11 +149,11 @@
     ],
     [
      4,
-     101.6
+     101.3
     ],
     [
      5,
-     157.2
+     156.9
     ]
    ],
    "ev": {
@@ -155,13 +163,14 @@
     "line": 5,
     "sceneEnd": 2,
     "beatdone": 6,
-    "land": 8,
+    "land": 9,
     "together": 3,
     "part": 13,
     "thrown": 2,
     "step": 12,
-    "jump": 42,
+    "jump": 18,
     "gift": 9,
+    "caughtup": 6,
     "railon": 1,
     "railoff": 1,
     "railland": 1,
@@ -170,7 +179,6 @@
     "goal": 2,
     "tidy": 60,
     "climbup": 1,
-    "caughtup": 4,
     "use": 1,
     "panin": 1,
     "panstep": 13,
@@ -189,6 +197,14 @@
     "ridefork": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "skate": 1,
+    "upYouGo": 2,
+    "dash": 1,
+    "slam": 6,
+    "frost": 1,
+    "spark": 4
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -199,16 +215,16 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 3.04,
-   "wall": 0.3,
-   "speed": 614,
+   "minutes": 3.01,
+   "wall": 0.32,
+   "speed": 559,
    "beats": 6,
    "of": 6,
    "times": {
     "0": 17.7,
     "1": 15.6,
     "2": 36,
-    "3": 18,
+    "3": 16.5,
     "4": 49.9,
     "5": 44.2
    },
@@ -225,7 +241,7 @@
    },
    "stats": {},
    "gap": 50,
-   "hash": 1705380103,
+   "hash": 4008886109,
    "cps": [
     [
      2,
@@ -237,11 +253,11 @@
     ],
     [
      4,
-     88.2
+     86.7
     ],
     [
      5,
-     138
+     136.5
     ]
    ],
    "ev": {
@@ -251,13 +267,13 @@
     "line": 5,
     "sceneEnd": 2,
     "beatdone": 6,
-    "land": 9,
+    "land": 10,
     "together": 3,
     "part": 13,
     "thrown": 2,
     "step": 12,
-    "jump": 37,
-    "gift": 9,
+    "jump": 30,
+    "gift": 8,
     "railon": 1,
     "railoff": 1,
     "railland": 1,
@@ -273,9 +289,9 @@
     "panout": 1,
     "slam": 3,
     "swap": 3,
-    "boon": 5,
-    "shot": 4,
-    "shotend": 4,
+    "boon": 4,
+    "shot": 3,
+    "shotend": 3,
     "ridehit": 4,
     "ridejump": 5,
     "rideland": 7,
@@ -284,6 +300,14 @@
     "rideramp": 2,
     "ridefork": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "skate": 1,
+    "upYouGo": 2,
+    "dash": 1,
+    "slam": 6,
+    "frost": 1,
+    "spark": 3
    },
    "errors": [],
    "heard": 0,

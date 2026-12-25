@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:24:48.475Z",
- "commit": "aec4d04+",
+ "at": "2026-12-25T06:20:56.939Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "6.1",
@@ -8,9 +8,9 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 12.83,
-   "wall": 1.89,
-   "speed": 408,
+   "minutes": 12.89,
+   "wall": 1.43,
+   "speed": 540,
    "beats": 8,
    "of": 8,
    "times": {
@@ -36,7 +36,7 @@
    },
    "stats": {},
    "gap": 609,
-   "hash": 2909847612,
+   "hash": 2820442370,
    "cps": [
     [
      1,
@@ -52,7 +52,7 @@
     ],
     [
      6,
-     708.6
+     712.2
     ]
    ],
    "ev": {
@@ -66,7 +66,7 @@
     "beat": 8,
     "placed": 7,
     "scene": 3,
-    "line": 52,
+    "line": 53,
     "stance": 188,
     "skipped": 1,
     "beatdone": 8,
@@ -91,9 +91,9 @@
     "folklook": 205,
     "folkshow": 172,
     "hint": 8,
-    "caughtup": 6,
+    "caughtup": 8,
     "melted": 3,
-    "climbup": 10,
+    "climbup": 11,
     "traytaken": 1,
     "step": 5,
     "bows": 4,
@@ -109,6 +109,20 @@
     "sitsby": 4,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 3,
+    "skate": 3,
+    "gale": 3,
+    "greatFlame": 2,
+    "greatFreeze": 1,
+    "cloud": 2,
+    "icePath": 1,
+    "iceBlock": 4,
+    "mightyPush": 2,
+    "lift": 2,
+    "slam": 4,
+    "littleSun": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -120,9 +134,9 @@
    "diff": "medium",
    "seed": 2,
    "done": true,
-   "minutes": 13.05,
-   "wall": 1.72,
-   "speed": 456,
+   "minutes": 13.09,
+   "wall": 1.37,
+   "speed": 572,
    "beats": 8,
    "of": 8,
    "times": {
@@ -148,7 +162,7 @@
    },
    "stats": {},
    "gap": 655,
-   "hash": 3322010975,
+   "hash": 1663239457,
    "cps": [
     [
      1,
@@ -164,7 +178,7 @@
     ],
     [
      6,
-     721.2
+     723.4
     ]
    ],
    "ev": {
@@ -177,7 +191,7 @@
     "dragon": 4,
     "dodge": 3,
     "beat": 8,
-    "placed": 7,
+    "placed": 6,
     "scene": 3,
     "line": 43,
     "skipped": 1,
@@ -213,6 +227,15 @@
     "sitsby": 4,
     "chapterEnd": 1
    },
+   "uses": {
+    "skate": 2,
+    "gale": 3,
+    "windRun": 1,
+    "dash": 1,
+    "cloud": 1,
+    "greatFlame": 1,
+    "littleSun": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -224,9 +247,9 @@
    "diff": "medium",
    "seed": 3,
    "done": true,
-   "minutes": 12.84,
-   "wall": 1.85,
-   "speed": 417,
+   "minutes": 12.9,
+   "wall": 1.45,
+   "speed": 535,
    "beats": 8,
    "of": 8,
    "times": {
@@ -252,7 +275,7 @@
    },
    "stats": {},
    "gap": 644,
-   "hash": 154601994,
+   "hash": 3710895416,
    "cps": [
     [
      1,
@@ -268,7 +291,7 @@
     ],
     [
      6,
-     709
+     712.7
     ]
    ],
    "ev": {
@@ -277,7 +300,7 @@
     "placed": 7,
     "scene": 3,
     "hands": 360,
-    "line": 45,
+    "line": 46,
     "stance": 189,
     "skipped": 1,
     "together": 3,
@@ -296,12 +319,12 @@
     "shot": 1,
     "brace": 2,
     "shotend": 1,
-    "climbup": 21,
+    "climbup": 22,
     "part": 29,
     "use": 9,
     "solved": 2,
     "goal": 3,
-    "caughtup": 6,
+    "caughtup": 8,
     "folklook": 219,
     "folkshow": 171,
     "hint": 5,
@@ -320,6 +343,17 @@
     "sitsby": 4,
     "chapterEnd": 1
    },
+   "uses": {
+    "skate": 2,
+    "gale": 5,
+    "windRun": 3,
+    "cloud": 1,
+    "littleSun": 1,
+    "icePath": 2,
+    "greatFreeze": 1,
+    "mightyPush": 1,
+    "greatFlame": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -331,9 +365,9 @@
    "diff": "medium",
    "seed": 4,
    "done": true,
-   "minutes": 12.99,
-   "wall": 1.76,
-   "speed": 444,
+   "minutes": 13.04,
+   "wall": 1.35,
+   "speed": 580,
    "beats": 8,
    "of": 8,
    "times": {
@@ -359,7 +393,7 @@
    },
    "stats": {},
    "gap": 646,
-   "hash": 3419475832,
+   "hash": 619391461,
    "cps": [
     [
      1,
@@ -375,7 +409,7 @@
     ],
     [
      6,
-     717.8
+     720.5
     ]
    ],
    "ev": {
@@ -427,6 +461,16 @@
     "righttune": 1,
     "sitsby": 4,
     "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 2,
+    "skate": 3,
+    "windRun": 1,
+    "cloud": 2,
+    "littleSun": 2,
+    "greatFlame": 2,
+    "greatFreeze": 1,
+    "icePath": 1
    },
    "errors": [],
    "heard": 0,

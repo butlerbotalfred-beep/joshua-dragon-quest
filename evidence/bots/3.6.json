@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:45:17.012Z",
- "commit": "adc7260+",
+ "at": "2026-12-25T06:15:59.570Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "3.6",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.77,
-   "wall": 1.79,
-   "speed": 194,
+   "wall": 2.38,
+   "speed": 146,
    "beats": 7,
    "of": 7,
    "times": {
@@ -156,8 +156,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.75,
-   "wall": 1.9,
-   "speed": 181,
+   "wall": 2.43,
+   "speed": 142,
    "beats": 7,
    "of": 7,
    "times": {
@@ -269,11 +269,11 @@
     "caught": 16,
     "freed": 16,
     "brace": 1,
-    "magicFull": 1,
     "bossDone": 3,
     "raft": 1,
     "sink": 3,
     "climbup": 16,
+    "magicFull": 1,
     "sit": 4,
     "inhale": 11,
     "exhale": 11,
@@ -300,49 +300,49 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 5.73,
-   "wall": 1.96,
-   "speed": 175,
+   "minutes": 5.45,
+   "wall": 2.42,
+   "speed": 135,
    "beats": 7,
    "of": 7,
    "times": {
     "0": 6.5,
     "1": 33,
     "2": 20,
-    "3": 60.5,
-    "4": 94,
-    "5": 69.1,
+    "3": 60.7,
+    "4": 85.4,
+    "5": 60.8,
     "6": 60
    },
    "count": {
     "foes": 4,
     "reactions": 15,
     "together": 19,
-    "rescues": 25,
-    "caught": 7,
+    "rescues": 23,
+    "caught": 6,
     "falls": 0,
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "vanessa": 441.32000000000005,
-     "joshua": 535.4800000000001,
-     "michael": 607.2,
-     "daniel": 645.9200000000001
+     "vanessa": 437.57,
+     "joshua": 567.76,
+     "michael": 553.19,
+     "daniel": 629.3299999999999
     }
    },
    "stats": {
     "boss3": {
-     "t": 60.5
+     "t": 60.7
     },
     "boss4": {
-     "t": 94
+     "t": 85.4
     },
     "boss5": {
-     "t": 69.1
+     "t": 60.8
     }
    },
-   "gap": 94,
-   "hash": 1179807821,
+   "gap": 85,
+   "hash": 3892276167,
    "cps": [
     [
      2,
@@ -354,28 +354,28 @@
     ],
     [
      4,
-     120.7
+     120.9
     ],
     [
      5,
-     214.6
+     206.3
     ],
     [
      6,
-     283.8
+     267.1
     ]
    ],
    "ev": {
     "beat": 7,
     "beatdone": 7,
     "line": 22,
-    "swap": 22,
+    "swap": 20,
     "caughtup": 1,
     "together": 19,
     "laneblock": 4,
-    "jump": 30,
+    "jump": 32,
     "icepush": 15,
-    "land": 37,
+    "land": 34,
     "fin": 3,
     "step": 3,
     "bump": 5,
@@ -398,38 +398,37 @@
     "strike": 14,
     "reaction": 15,
     "heatwave": 5,
-    "bosswarn": 30,
-    "bossstrike": 30,
-    "swing": 28,
+    "bosswarn": 27,
+    "bossstrike": 27,
+    "swing": 29,
     "knot": 13,
     "shot": 15,
     "boon": 7,
     "shotend": 15,
     "handup": 4,
     "thud": 1,
-    "hurt": 73,
+    "hurt": 66,
     "jumpfire": 3,
     "crack": 5,
     "slam": 5,
     "mended": 1,
     "cometend": 1,
     "unbound": 4,
+    "dodge": 5,
+    "caught": 23,
+    "freed": 23,
     "magicFull": 1,
-    "dodge": 10,
-    "caught": 25,
-    "freed": 25,
     "bossDone": 3,
     "raft": 1,
     "sink": 3,
-    "brace": 1,
-    "fell": 6,
-    "climbup": 17,
-    "perfect": 1,
+    "brace": 4,
+    "fell": 7,
+    "climbup": 16,
     "sit": 4,
-    "inhale": 8,
-    "exhale": 8,
+    "inhale": 7,
+    "exhale": 7,
     "breath": 6,
-    "breathmiss": 2,
+    "breathmiss": 1,
     "chapterEnd": 1
    },
    "uses": {

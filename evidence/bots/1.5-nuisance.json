@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:24:46.418Z",
- "commit": "aec4d04+",
+ "at": "2026-12-25T06:20:54.461Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "1.5",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 17.02,
-   "wall": 3.16,
-   "speed": 323,
+   "wall": 2.23,
+   "speed": 459,
    "beats": 8,
    "of": 8,
    "times": {
@@ -127,6 +127,16 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 38,
+    "spark": 47,
+    "icePath": 22,
+    "iceBlock": 51,
+    "littleSun": 23,
+    "lift": 17,
+    "slam": 54,
+    "frost": 21
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -139,8 +149,8 @@
    "seed": 2,
    "done": true,
    "minutes": 16.11,
-   "wall": 2.81,
-   "speed": 344,
+   "wall": 2.07,
+   "speed": 467,
    "beats": 8,
    "of": 8,
    "times": {
@@ -257,6 +267,16 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 38,
+    "spark": 53,
+    "iceBlock": 62,
+    "icePath": 31,
+    "lift": 30,
+    "slam": 82,
+    "frost": 18,
+    "littleSun": 20
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -269,8 +289,8 @@
    "seed": 3,
    "done": true,
    "minutes": 17.77,
-   "wall": 2.6,
-   "speed": 410,
+   "wall": 2.24,
+   "speed": 475,
    "beats": 8,
    "of": 8,
    "times": {
@@ -385,6 +405,16 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 33,
+    "icePath": 19,
+    "iceBlock": 73,
+    "lift": 15,
+    "slam": 64,
+    "frost": 19,
+    "littleSun": 28,
+    "spark": 37
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -397,8 +427,8 @@
    "seed": 4,
    "done": true,
    "minutes": 14.98,
-   "wall": 2.65,
-   "speed": 338,
+   "wall": 2,
+   "speed": 450,
    "beats": 8,
    "of": 8,
    "times": {
@@ -514,6 +544,16 @@
     "use": 1,
     "sceneEnd": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 47,
+    "iceBlock": 60,
+    "icePath": 21,
+    "lift": 32,
+    "slam": 70,
+    "spark": 39,
+    "littleSun": 18,
+    "frost": 20
    },
    "errors": [],
    "heard": 0,

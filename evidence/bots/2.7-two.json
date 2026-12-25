@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T23:43:33.292Z",
- "commit": "ee6d6e6+",
+ "at": "2026-12-25T06:18:43.927Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "2.7",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.64,
-   "wall": 0.83,
-   "speed": 407,
+   "wall": 0.87,
+   "speed": 389,
    "beats": 8,
    "of": 8,
    "times": {
@@ -36,7 +36,7 @@
    },
    "stats": {},
    "gap": 97,
-   "hash": 3310452298,
+   "hash": 2122054684,
    "cps": [
     [
      3,
@@ -86,6 +86,9 @@
     "handdone": 2,
     "chapterEnd": 1
    },
+   "uses": {
+    "gale": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -97,8 +100,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.12,
-   "wall": 0.73,
-   "speed": 421,
+   "wall": 0.7,
+   "speed": 441,
    "beats": 8,
    "of": 8,
    "times": {
@@ -124,7 +127,7 @@
    },
    "stats": {},
    "gap": 83,
-   "hash": 929099031,
+   "hash": 2741774448,
    "cps": [
     [
      3,
@@ -175,6 +178,9 @@
     "handdone": 2,
     "chapterEnd": 1
    },
+   "uses": {
+    "gale": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -185,9 +191,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 4.85,
-   "wall": 0.72,
-   "speed": 403,
+   "minutes": 4.84,
+   "wall": 0.73,
+   "speed": 399,
    "beats": 8,
    "of": 8,
    "times": {
@@ -196,7 +202,7 @@
     "2": 51.2,
     "3": 13.8,
     "4": 52.9,
-    "5": 9,
+    "5": 8.9,
     "6": 72.4,
     "7": 83.4
    },
@@ -206,14 +212,14 @@
     "together": 0,
     "rescues": 0,
     "caught": 0,
-    "falls": 1,
+    "falls": 0,
     "restarts": 0,
     "hints": 0,
     "hurt": {}
    },
    "stats": {},
    "gap": 73,
-   "hash": 4225320168,
+   "hash": 1501840287,
    "cps": [
     [
      3,
@@ -225,7 +231,7 @@
     ],
     [
      6,
-     134.2
+     134.1
     ],
     [
      7,
@@ -234,7 +240,7 @@
    ],
    "ev": {
     "beat": 8,
-    "jump": 50,
+    "jump": 49,
     "beatdone": 8,
     "line": 24,
     "threadrace": 1,
@@ -256,13 +262,16 @@
     "learned": 1,
     "dragon": 1,
     "step": 3,
-    "fell": 3,
+    "fell": 2,
     "solved": 1,
     "ridefast": 9,
     "found": 3,
     "handon": 2,
     "handdone": 2,
     "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 1
    },
    "errors": [],
    "heard": 0,

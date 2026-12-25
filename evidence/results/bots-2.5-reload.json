@@ -1,8 +1,8 @@
 [
  {
   "evidence": "evidence/bots/2.5-reload.json",
-  "commit": "5a4f64e",
-  "at": "2026-12-25T02:31:56.112Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:17:50.753Z",
   "row": "lanterns/2.5/easy",
   "status": "pass",
   "by": "bot",
@@ -10,17 +10,17 @@
  },
  {
   "evidence": "evidence/bots/2.5-reload.json",
-  "commit": "5a4f64e",
-  "at": "2026-12-25T02:31:56.112Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:17:50.753Z",
   "row": "finish/2.5/easy",
   "status": "pass",
   "by": "bot",
-  "value": 4.91
+  "value": 5.24
  },
  {
   "evidence": "evidence/bots/2.5-reload.json",
-  "commit": "5a4f64e",
-  "at": "2026-12-25T02:31:56.112Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:17:50.753Z",
   "row": "lanterns/2.5/medium",
   "status": "pass",
   "by": "bot",
@@ -28,17 +28,17 @@
  },
  {
   "evidence": "evidence/bots/2.5-reload.json",
-  "commit": "5a4f64e",
-  "at": "2026-12-25T02:31:56.112Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:17:50.753Z",
   "row": "finish/2.5/medium",
   "status": "pass",
   "by": "bot",
-  "value": 3.89
+  "value": 4.57
  },
  {
   "evidence": "evidence/bots/2.5-reload.json",
-  "commit": "5a4f64e",
-  "at": "2026-12-25T02:31:56.112Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:17:50.753Z",
   "row": "lanterns/2.5/hard",
   "status": "pass",
   "by": "bot",
@@ -46,17 +46,17 @@
  },
  {
   "evidence": "evidence/bots/2.5-reload.json",
-  "commit": "5a4f64e",
-  "at": "2026-12-25T02:31:56.112Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:17:50.753Z",
   "row": "finish/2.5/hard",
   "status": "pass",
   "by": "bot",
-  "value": 4.56
+  "value": 4.19
  },
  {
   "evidence": "evidence/bots/2.5-reload.json",
-  "commit": "5a4f64e",
-  "at": "2026-12-25T02:31:56.112Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:17:50.753Z",
   "row": "beats/2.5",
   "status": "pass",
   "by": "bot",

@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T23:43:34.683Z",
- "commit": "ee6d6e6+",
+ "at": "2026-12-25T06:18:45.427Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "6.1",
@@ -8,9 +8,9 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 4.52,
-   "wall": 0.45,
-   "speed": 602,
+   "minutes": 4.55,
+   "wall": 0.55,
+   "speed": 500,
    "beats": 8,
    "of": 8,
    "times": {
@@ -21,7 +21,7 @@
     "4": 17,
     "5": 28.5,
     "6": 23.2,
-    "7": 28.4
+    "7": 27.9
    },
    "count": {
     "foes": 0,
@@ -36,7 +36,7 @@
    },
    "stats": {},
    "gap": 82,
-   "hash": 1617772282,
+   "hash": 2322109425,
    "cps": [
     [
      1,
@@ -52,12 +52,12 @@
     ],
     [
      6,
-     219.5
+     222
     ]
    ],
    "ev": {
     "beat": 8,
-    "placed": 7,
+    "placed": 5,
     "scene": 3,
     "line": 58,
     "sceneEnd": 3,
@@ -72,6 +72,7 @@
     "step": 5,
     "folklook": 7,
     "caughtup": 3,
+    "climbup": 4,
     "bows": 2,
     "bowwait": 1,
     "tablesit": 2,
@@ -79,8 +80,7 @@
     "tablegood": 4,
     "tablerise": 2,
     "hint": 1,
-    "climbup": 2,
-    "land": 1,
+    "land": 2,
     "traydown": 1,
     "jump": 13,
     "found": 1,
@@ -88,6 +88,7 @@
     "sitsby": 3,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -98,20 +99,20 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 4.33,
-   "wall": 0.42,
-   "speed": 615,
+   "minutes": 4.37,
+   "wall": 0.49,
+   "speed": 536,
    "beats": 8,
    "of": 8,
    "times": {
     "0": 78.1,
     "1": 5.1,
-    "2": 67.4,
+    "2": 67.1,
     "3": 12,
     "4": 16.2,
     "5": 28.5,
     "6": 23.2,
-    "7": 25.6
+    "7": 25.5
    },
    "count": {
     "foes": 0,
@@ -126,7 +127,7 @@
    },
    "stats": {},
    "gap": 79,
-   "hash": 2668464356,
+   "hash": 148656088,
    "cps": [
     [
      1,
@@ -134,20 +135,20 @@
     ],
     [
      3,
-     152.8
+     152.5
     ],
     [
      4,
-     166.5
+     166.2
     ],
     [
      6,
-     211.2
+     213.2
     ]
    ],
    "ev": {
     "beat": 8,
-    "placed": 6,
+    "placed": 7,
     "scene": 3,
     "line": 56,
     "sceneEnd": 3,
@@ -160,7 +161,7 @@
     "goal": 3,
     "traytaken": 1,
     "step": 5,
-    "climbup": 2,
+    "climbup": 3,
     "jump": 18,
     "bows": 4,
     "bowwait": 1,
@@ -176,6 +177,7 @@
     "sitsby": 3,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -186,9 +188,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 3.77,
-   "wall": 0.34,
-   "speed": 674,
+   "minutes": 3.82,
+   "wall": 0.36,
+   "speed": 640,
    "beats": 8,
    "of": 8,
    "times": {
@@ -214,7 +216,7 @@
    },
    "stats": {},
    "gap": 79,
-   "hash": 1150154093,
+   "hash": 3627346481,
    "cps": [
     [
      1,
@@ -230,14 +232,14 @@
     ],
     [
      6,
-     200.1
+     203.1
     ]
    ],
    "ev": {
     "beat": 8,
-    "placed": 6,
+    "placed": 8,
     "scene": 3,
-    "line": 50,
+    "line": 51,
     "sceneEnd": 3,
     "beatdone": 8,
     "checkpoint": 4,
@@ -248,7 +250,7 @@
     "goal": 3,
     "traytaken": 1,
     "step": 5,
-    "climbup": 2,
+    "climbup": 4,
     "folklook": 1,
     "jump": 21,
     "bows": 6,
@@ -263,6 +265,7 @@
     "righttune": 1,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0

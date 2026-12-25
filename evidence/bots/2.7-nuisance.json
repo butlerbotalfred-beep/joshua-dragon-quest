@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:24:46.967Z",
- "commit": "aec4d04+",
+ "at": "2026-12-25T06:20:55.106Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "2.7",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 8.68,
-   "wall": 1.61,
-   "speed": 324,
+   "wall": 1.29,
+   "speed": 403,
    "beats": 8,
    "of": 8,
    "times": {
@@ -107,6 +107,17 @@
     "handdone": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 37,
+    "littleSun": 5,
+    "dash": 1,
+    "icePath": 5,
+    "iceBlock": 8,
+    "lift": 1,
+    "slam": 2,
+    "gale": 5,
+    "spark": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -118,8 +129,8 @@
    "seed": 2,
    "done": true,
    "minutes": 7.84,
-   "wall": 1.54,
-   "speed": 306,
+   "wall": 1.07,
+   "speed": 441,
    "beats": 8,
    "of": 8,
    "times": {
@@ -214,6 +225,17 @@
     "found": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 33,
+    "littleSun": 7,
+    "spark": 2,
+    "iceBlock": 6,
+    "icePath": 4,
+    "lift": 3,
+    "slam": 6,
+    "dash": 10,
+    "gale": 6
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -225,8 +247,8 @@
    "seed": 3,
    "done": true,
    "minutes": 9.29,
-   "wall": 1.69,
-   "speed": 329,
+   "wall": 1.17,
+   "speed": 478,
    "beats": 8,
    "of": 8,
    "times": {
@@ -323,6 +345,17 @@
     "handon": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 29,
+    "icePath": 9,
+    "iceBlock": 18,
+    "lift": 8,
+    "slam": 12,
+    "littleSun": 9,
+    "dash": 11,
+    "frost": 2,
+    "gale": 8
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -334,8 +367,8 @@
    "seed": 4,
    "done": true,
    "minutes": 12.86,
-   "wall": 2.17,
-   "speed": 356,
+   "wall": 1.5,
+   "speed": 514,
    "beats": 8,
    "of": 8,
    "times": {
@@ -432,6 +465,17 @@
     "handdone": 2,
     "sceneEnd": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "windRun": 49,
+    "iceBlock": 25,
+    "icePath": 10,
+    "lift": 14,
+    "slam": 18,
+    "dash": 8,
+    "spark": 2,
+    "littleSun": 6,
+    "gale": 13
    },
    "errors": [],
    "heard": 0,

@@ -1,9 +1,9 @@
-// npm run balance -- 1.4 [2.1 ...] | all | trials   [--runs 12] [--quick: without the two bots that only use one button or one hero]
+// npm run balance -- 1.4 [2.1 ...] | all | trials   [--runs 12] [--quick: without the two bots that only use one button or one hero] [--only hard: one setting alone]
 // Every fight, every guardian and every trial, played many times by people made of rules and held against the table in docs/longform/05-difficulty.md.
 // All times are model times. They say whether the numbers hang together, not whether it is fun.
 import os from 'node:os'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url';
 import { taughtBy } from '../src/sim/boons.js'; import { play } from './play.mjs'; import { READY, load } from '../src/chapters/index.js'; import { Game, ORDER } from '../src/sim/sim.js'; import { Bot } from '../src/sim/bot.js'; import { TRIALS, GUARD, trialOf, trialChapter, enter } from '../src/sim/trial.js'; import { record } from './record.mjs';
-const file = fileURLToPath(import.meta.url), WHO = [['child', 'easy'], ['family', 'medium'], ['teen', 'hard']];
+const file = fileURLToPath(import.meta.url), ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '', WHO = [['child', 'easy'], ['family', 'medium'], ['teen', 'hard']].filter(([, d]) => !ONLY || d === ONLY);
 export const TABLE = { fight: { easy: [35, 100], medium: [35, 110], hard: [40, 110] }, guardian: { easy: [45, 90], medium: [70, 130], hard: [90, 170] }, caught: { easy: [0, 1], medium: [.5, 2], hard: [1.5, 4] }, again: { easy: [0, .15], medium: [.1, .5], hard: [.4, 1.2] }, worst: { easy: 1, medium: 2, hard: 4 }, share: { easy: [35, 45], medium: [25, 35], hard: [15, 25] }, moves: { easy: 1, medium: 2, hard: 4 } };
 const mid = (l) => { const a = [...l].sort((x, y) => x - y); return a.length ? a[a.length >> 1] : NaN; }, mean = (l) => l.reduce((a, b) => a + b, 0) / Math.max(1, l.length), round = (v, n = 1) => +v.toFixed(n), inside = (v, [a, b]) => v >= a && v <= b;
 
@@ -37,7 +37,7 @@ async function chapter(id, runs, quick) {
     for (const f of fights) { const key = f.id || String(f.i), q = done.map((r) => r.stats[key]).filter((x) => x && x.t); const t = mid(q.map((x) => x.t)), share = mean(q.map((x) => 100 * x.dc / Math.max(1, x.dc + x.dp))), combos = mid(q.map((x) => x.combos || 0)), worst = mean(q.map((x) => x.tries || 0)), solo = (b) => res.filter((r) => r.i === f.i && r.bot === b && r.diff === d && r.won).length, ok = (id === '0' || inside(t, TABLE.fight[d])) && worst < TABLE.worst[d] && combos >= TABLE.moves[d]; (out.fights[key] = out.fights[key] || {})[d] = { t, share: round(share), combos, again: round(worst, 2), masher: `${solo('masher')}/3`, single: `${solo('single')}/3` }; line(ok, `  ${key.padEnd(7)} ${d.padEnd(6)} ${String(t).padStart(5)}s  family ${share.toFixed(0)}%  together ${combos}  again ${worst.toFixed(2)}  one button ${solo('masher')}/3  one hero ${solo('single')}/3`); rows.push({ row: `fight/${f.id || id + '#' + f.i}/${d}`, status: ok ? 'pass' : 'fail', by: 'bot', value: t }); }
     for (const f of acts) { const q = done.map((r) => r.stats['boss' + f.i]).filter(Boolean), t = mid(q.map((x) => x.t)), s = f.s || 0, range = s && s <= 75 ? [s * .4, s * 1.6] : TABLE.guardian[d], ok = inside(t, range); (out.acts[f.i] = out.acts[f.i] || {})[d] = { t }; line(ok, `  act ${f.i} ${d.padEnd(6)} ${t}s`); rows.push({ row: `guardian/${id}#${f.i}/${d}`, status: ok ? 'pass' : 'fail', by: 'bot', value: t }); }
   }
-  record(`balance/${id}`, out, rows); return bad;
+  record(`balance/${id}${ONLY ? '-' + ONLY : ''}`, out, rows); return bad;
 }
 if (isMainThread && process.argv[1] === file) {
   const a = process.argv.slice(2), n = a.includes('--runs') ? +a[a.indexOf('--runs') + 1] : 12, ids = a.filter((x, i) => /^(s?\d|all|trials)/.test(x) && a[i - 1] !== '--runs'); let bad = 0;

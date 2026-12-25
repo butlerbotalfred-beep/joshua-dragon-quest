@@ -1,17 +1,17 @@
 [
  {
   "evidence": "evidence/bots/2.4-nuisance.json",
-  "commit": "aec4d04",
-  "at": "2026-12-25T03:24:46.779Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:20:54.891Z",
   "row": "nuisance/2.4",
   "status": "pass",
   "by": "bot",
-  "value": 12.71
+  "value": 12.56
  },
  {
   "evidence": "evidence/bots/2.4-nuisance.json",
-  "commit": "aec4d04",
-  "at": "2026-12-25T03:24:46.779Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:20:54.891Z",
   "row": "nuisance/2.4",
   "status": "pass",
   "by": "bot",
@@ -19,20 +19,20 @@
  },
  {
   "evidence": "evidence/bots/2.4-nuisance.json",
-  "commit": "aec4d04",
-  "at": "2026-12-25T03:24:46.779Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:20:54.891Z",
   "row": "nuisance/2.4",
   "status": "pass",
   "by": "bot",
-  "value": 14.54
+  "value": 14.53
  },
  {
   "evidence": "evidence/bots/2.4-nuisance.json",
-  "commit": "aec4d04",
-  "at": "2026-12-25T03:24:46.779Z",
+  "commit": "059fe0d",
+  "at": "2026-12-25T06:20:54.891Z",
   "row": "nuisance/2.4",
   "status": "pass",
   "by": "bot",
-  "value": 11.59
+  "value": 11.58
  }
 ]

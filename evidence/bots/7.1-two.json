@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T23:43:35.154Z",
- "commit": "ee6d6e6+",
+ "at": "2026-12-25T06:18:45.891Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "7.1",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.28,
-   "wall": 0.52,
-   "speed": 718,
+   "wall": 0.74,
+   "speed": 512,
    "beats": 7,
    "of": 7,
    "times": {
@@ -35,7 +35,7 @@
    },
    "stats": {},
    "gap": 61,
-   "hash": 4044969194,
+   "hash": 1175288904,
    "cps": [
     [
      1,
@@ -98,6 +98,9 @@
     "melted": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "iceBlock": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -109,8 +112,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.81,
-   "wall": 0.53,
-   "speed": 774,
+   "wall": 0.54,
+   "speed": 752,
    "beats": 7,
    "of": 7,
    "times": {
@@ -135,7 +138,7 @@
    },
    "stats": {},
    "gap": 93,
-   "hash": 589175988,
+   "hash": 2821277303,
    "cps": [
     [
      1,
@@ -209,6 +212,9 @@
     "melted": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "iceBlock": 2
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -220,8 +226,8 @@
    "seed": 1,
    "done": true,
    "minutes": 6.11,
-   "wall": 0.62,
-   "speed": 596,
+   "wall": 0.54,
+   "speed": 680,
    "beats": 7,
    "of": 7,
    "times": {
@@ -246,7 +252,7 @@
    },
    "stats": {},
    "gap": 60,
-   "hash": 1123682448,
+   "hash": 1364151128,
    "cps": [
     [
      1,
@@ -307,6 +313,7 @@
     "caughtup": 3,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 0

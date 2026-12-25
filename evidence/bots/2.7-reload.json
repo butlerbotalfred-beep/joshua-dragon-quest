@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:31:56.364Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T06:17:50.877Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "2.7",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.64,
-   "wall": 5.43,
-   "speed": 62,
+   "wall": 4.62,
+   "speed": 73,
    "beats": 8,
    "of": 8,
    "times": {
@@ -86,6 +86,9 @@
     "handdone": 2,
     "chapterEnd": 1
    },
+   "uses": {
+    "gale": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 4
@@ -97,8 +100,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.12,
-   "wall": 6.14,
-   "speed": 50,
+   "wall": 4.75,
+   "speed": 65,
    "beats": 8,
    "of": 8,
    "times": {
@@ -175,6 +178,9 @@
     "handdone": 2,
     "chapterEnd": 1
    },
+   "uses": {
+    "gale": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 4
@@ -186,8 +192,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.85,
-   "wall": 5.01,
-   "speed": 58,
+   "wall": 4.4,
+   "speed": 66,
    "beats": 8,
    "of": 8,
    "times": {
@@ -263,6 +269,9 @@
     "handon": 2,
     "handdone": 2,
     "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 1
    },
    "errors": [],
    "heard": 0,

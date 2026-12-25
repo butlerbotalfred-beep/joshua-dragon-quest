@@ -6,6 +6,8 @@ A view passes with no "no" on questions 1, 4, 6, 7 and 10 of `docs/longform/07-a
 |---|---|---|---|---|
 | Dec 24 | before the picture rework | 46 (places 0 to 4) | 2 | 1.1-wide, 3.2-play |
 | Dec 24 | 61cb1ef | 60 (chapters 0 to 4.7) | 11 | 1.5-play, 1.7-play, 2.3-wide, 2.4-wide, 3.1-play, 3.4-play, 3.5-play, 3.6-play, 4.1-wide, 4.5-play, 4.6-play |
+| Dec 24 | 610d865 | 18 (the Craglands) | 1 | 5.6-play |
+| Dec 25 | 09c6cdc | all 106 | 1 | 2.6-wide |
 
 ## Open, from the reading of 61cb1ef
 
@@ -32,3 +34,24 @@ A view passes with no "no" on questions 1, 4, 6, 7 and 10 of `docs/longform/07-a
 - 5.7-wide: firs and peaks are repeated cut-outs; Samson cut by the left edge; not the vault. 5.7-play: the iron ring is cut by the top edge, no fixing to be seen
 
 Many of these are the bookmark, not the place: the play view of a chapter has to show what its *Look* line names.
+
+## The whole game, reading of 09c6cdc (106 views, 1 passes: 2.6-wide)
+
+Four fresh readers, one for each quarter of the game. They were stricter than the readers before them: views that had passed did not pass this time, and several counted dragons in flight as floating things. So the number says more about the bar than about progress. The bar was not lowered and the pictures were not sent round again until somebody liked them.
+
+Repaired after this reading, looked at by the builder only and not read again:
+
+- 7.1, both: the bookmark showed the dark hall of the last scene instead of the festival. The festival itself was lit all the time.
+- 6.5-play: whoever carried the lantern dissolved in its light. The light stands a little away from them now, in every chapter.
+- 6.2-play: hatchlings flew inside big foes. They keep out now, in every chapter.
+- 1.2, first fight: sheets of web hung between the eye and the family. Web thins out near the eye now.
+- 2.1-play: clumps of leaves hung beside their limbs. 3.1-play: pipes ended in the air.
+- 4.7-wide and 5.5-wide: other places in the same chapter, which show the green sky and the black water.
+
+Still open:
+
+- **Things that cut through each other:** hatchlings through pipe, lantern, chain, beam, arch or tree in 3.3, 3.4, 3.5, 4.1, 4.35, 4.5-wide, 5.2 and 5.5 (play); two hatchlings in each other in 4.5-play; Speedy in a boy in 5.4-play; a wolf in Daniel's leg in 1.3-play; Hollows through chair backs in 6.4.
+- **Pieces without support:** upper rope bridge in 2.2, hanging house in 2.3, logs and a rope in 2.4, a slab in 2.7, a rock in 3.1-wide, stones round the arch in 3.7-play, a rake in s4.
+- **Something the Look line names is missing or too small:** dunes and geysers (3.2), the lake (3.6-wide), mirrors (5.2-play), gears (5.3-play), the causeway (5.7-wide), autumn (s1-wide), the Button (s2-wide), the clinker (s3-wide), the hatchlings (s5-wide), the source of the beam (4.4), the Bear (1.7-wide, only his head in the mist).
+- **Repeated shapes:** towers, blocks, mushrooms, huts, copied soldiers.
+- **Light:** flat in 0; an orange outline that looks pasted on in 6.3; a figure cut off in 6.6; the Long Watch's legs in the battlement in 5.6-play.

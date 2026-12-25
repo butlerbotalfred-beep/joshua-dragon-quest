@@ -35,3 +35,5 @@
 - `npm run frames -- 1.4` draws the two bookmarked views of a chapter into `evidence/frames/` and counts draw calls and triangles on High and Medium into `evidence/weight/` (about a minute a chapter; `--weigh` only counts).
 - The cloud machine has no graphics chip: a drawn frame takes 2 to 3 seconds. It says nothing about frames a second. `bench.html` measures speed on a real machine.
 - `src/chapters/lab.js` has one of everything (`?ch=lab`).
+- With real buttons in a browser: `npm run browser -- controls | access | all | again`. Memory and long sittings: `npm run soak [-- leaks|soak|first|stalls|offline]`. Rides, also with nobody at the buttons: `npm run rides`. Gates and puzzles left in a mess: `npm run puzzles`. Speech read back by a machine: `tools/audio/readback.py`, counted by `npm run audio:check`.
+- `npm run verdict` runs all rule tests; run it alone, because one test measures speed. `npm run matrix` puts every result into `evidence/matrix.md`. A result goes stale when a file it depends on changes.

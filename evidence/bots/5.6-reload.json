@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:31:59.456Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T06:17:52.342Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "5.6",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.17,
-   "wall": 1.33,
-   "speed": 143,
+   "wall": 0.71,
+   "speed": 266,
    "beats": 5,
    "of": 5,
    "times": {
@@ -43,7 +43,7 @@
     }
    },
    "gap": 61,
-   "hash": 1644030736,
+   "hash": 358810261,
    "cps": [
     [
      1,
@@ -75,7 +75,7 @@
     "part": 18,
     "thrown": 2,
     "knot": 6,
-    "line": 13,
+    "line": 12,
     "ropeup": 1,
     "wakes": 2,
     "gift": 10,
@@ -116,6 +116,15 @@
     "lightningwalks": 3,
     "chapterEnd": 1
    },
+   "uses": {
+    "upYouGo": 2,
+    "windRun": 1,
+    "spark": 4,
+    "frost": 3,
+    "slam": 4,
+    "gale": 1,
+    "skate": 3
+   },
    "errors": [],
    "heard": 0,
    "reloads": 4
@@ -127,8 +136,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.66,
-   "wall": 1.44,
-   "speed": 152,
+   "wall": 0.72,
+   "speed": 304,
    "beats": 5,
    "of": 5,
    "times": {
@@ -166,7 +175,7 @@
     }
    },
    "gap": 72,
-   "hash": 4130948862,
+   "hash": 3106640793,
    "cps": [
     [
      1,
@@ -203,7 +212,7 @@
     "part": 67,
     "thrown": 2,
     "knot": 6,
-    "line": 13,
+    "line": 12,
     "ropeup": 1,
     "gift": 13,
     "notyet": 1,
@@ -236,7 +245,6 @@
     "strike": 1,
     "parries": 11,
     "cometend": 4,
-    "magicFull": 1,
     "platecracks": 1,
     "launched": 1,
     "threadshines": 3,
@@ -245,6 +253,18 @@
     "found": 1,
     "lightningwalks": 5,
     "chapterEnd": 1
+   },
+   "uses": {
+    "upYouGo": 2,
+    "windRun": 1,
+    "spark": 6,
+    "frost": 3,
+    "gale": 1,
+    "slam": 6,
+    "comet": 4,
+    "greatFlame": 1,
+    "cloud": 2,
+    "skate": 2
    },
    "errors": [],
    "heard": 0,
@@ -257,8 +277,8 @@
    "seed": 1,
    "done": true,
    "minutes": 2.71,
-   "wall": 0.96,
-   "speed": 170,
+   "wall": 0.52,
+   "speed": 311,
    "beats": 5,
    "of": 5,
    "times": {
@@ -278,10 +298,10 @@
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "daniel": 153.12000000000003,
-     "joshua": 48.400000000000006,
-     "michael": 36.300000000000004,
-     "vanessa": 72.60000000000001
+     "daniel": 124.78500000000001,
+     "joshua": 51.7,
+     "michael": 38.775000000000006,
+     "vanessa": 77.55000000000001
     }
    },
    "stats": {
@@ -296,7 +316,7 @@
     }
    },
    "gap": 37,
-   "hash": 1380902574,
+   "hash": 1430372247,
    "cps": [
     [
      1,
@@ -329,7 +349,7 @@
     "part": 37,
     "thrown": 2,
     "knot": 6,
-    "line": 13,
+    "line": 12,
     "ropeup": 1,
     "stoned": 2,
     "wakes": 1,
@@ -337,7 +357,7 @@
     "notyet": 1,
     "perches": 4,
     "climbup": 2,
-    "hurt": 8,
+    "hurt": 7,
     "bossDone": 3,
     "beatdone": 5,
     "checkpoint": 4,
@@ -357,7 +377,7 @@
     "shotend": 6,
     "reaction": 10,
     "warn": 9,
-    "strike": 8,
+    "strike": 7,
     "slam": 4,
     "swing": 13,
     "dodge": 4,
@@ -366,7 +386,6 @@
     "unbound": 2,
     "parries": 2,
     "cometend": 1,
-    "magicFull": 1,
     "melted": 2,
     "platecracks": 1,
     "mended": 1,
@@ -379,6 +398,21 @@
     "found": 1,
     "lightningwalks": 5,
     "chapterEnd": 1
+   },
+   "uses": {
+    "upYouGo": 2,
+    "windRun": 1,
+    "spark": 6,
+    "gale": 1,
+    "frost": 4,
+    "slam": 8,
+    "comet": 1,
+    "skate": 2,
+    "cloud": 2,
+    "iceBlock": 2,
+    "greatFreeze": 1,
+    "dash": 1,
+    "greatFlame": 1
    },
    "errors": [],
    "heard": 0,

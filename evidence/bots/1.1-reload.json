@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:31:54.660Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T06:17:50.016Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "1.1",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 5.08,
-   "wall": 9.41,
-   "speed": 32,
+   "wall": 3.39,
+   "speed": 90,
    "beats": 14,
    "of": 14,
    "times": {
@@ -127,6 +127,12 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "spark": 50,
+    "frost": 28,
+    "dash": 23,
+    "slam": 41
+   },
    "errors": [],
    "heard": 0,
    "reloads": 5
@@ -138,8 +144,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.31,
-   "wall": 9.05,
-   "speed": 29,
+   "wall": 3.24,
+   "speed": 80,
    "beats": 14,
    "of": 14,
    "times": {
@@ -261,6 +267,12 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "spark": 70,
+    "frost": 35,
+    "slam": 46,
+    "dash": 20
+   },
    "errors": [],
    "heard": 0,
    "reloads": 5
@@ -272,8 +284,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.28,
-   "wall": 9.31,
-   "speed": 28,
+   "wall": 2.75,
+   "speed": 93,
    "beats": 14,
    "of": 14,
    "times": {
@@ -302,10 +314,10 @@
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "joshua": 275.22,
-     "michael": 335.9070000000001,
-     "daniel": 126.72,
-     "vanessa": 124.74
+     "joshua": 293.98500000000007,
+     "michael": 358.80975,
+     "daniel": 135.36,
+     "vanessa": 133.24500000000003
     }
    },
    "stats": {
@@ -327,7 +339,7 @@
     }
    },
    "gap": 63,
-   "hash": 2156258717,
+   "hash": 1378399256,
    "cps": [
     [
      4,
@@ -395,6 +407,12 @@
     "scene": 1,
     "sceneEnd": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "spark": 104,
+    "frost": 45,
+    "slam": 64,
+    "dash": 25
    },
    "errors": [],
    "heard": 0,

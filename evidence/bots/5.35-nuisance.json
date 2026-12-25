@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:24:48.142Z",
- "commit": "aec4d04+",
+ "at": "2026-12-25T06:20:56.491Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "5.35",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 7.53,
-   "wall": 0.32,
-   "speed": 1430,
+   "wall": 0.37,
+   "speed": 1218,
    "beats": 7,
    "of": 7,
    "times": {
@@ -97,6 +97,14 @@
     "skipped": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 1,
+    "skate": 1,
+    "gale": 1,
+    "cloud": 1,
+    "greatFlame": 1,
+    "littleSun": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -108,8 +116,8 @@
    "seed": 2,
    "done": true,
    "minutes": 7.84,
-   "wall": 0.48,
-   "speed": 981,
+   "wall": 0.31,
+   "speed": 1520,
    "beats": 7,
    "of": 7,
    "times": {
@@ -205,6 +213,20 @@
     "skipped": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "skate": 2,
+    "gale": 3,
+    "windRun": 1,
+    "greatFlame": 1,
+    "cloud": 2,
+    "littleSun": 1,
+    "spark": 1,
+    "greatFreeze": 1,
+    "icePath": 2,
+    "iceBlock": 2,
+    "lift": 1,
+    "slam": 2
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -216,8 +238,8 @@
    "seed": 3,
    "done": true,
    "minutes": 12.86,
-   "wall": 0.75,
-   "speed": 1026,
+   "wall": 0.64,
+   "speed": 1204,
    "beats": 7,
    "of": 7,
    "times": {
@@ -307,6 +329,18 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "skate": 3,
+    "gale": 2,
+    "windRun": 2,
+    "cloud": 2,
+    "greatFreeze": 3,
+    "icePath": 5,
+    "iceBlock": 3,
+    "lift": 1,
+    "slam": 2,
+    "greatFlame": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -319,8 +353,8 @@
    "seed": 4,
    "done": true,
    "minutes": 12.85,
-   "wall": 0.68,
-   "speed": 1129,
+   "wall": 0.61,
+   "speed": 1267,
    "beats": 7,
    "of": 7,
    "times": {
@@ -412,6 +446,19 @@
     "gatefalls": 1,
     "sceneEnd": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 4,
+    "skate": 4,
+    "windRun": 3,
+    "greatFlame": 1,
+    "cloud": 1,
+    "spark": 1,
+    "greatFreeze": 1,
+    "icePath": 1,
+    "iceBlock": 4,
+    "lift": 5,
+    "slam": 6
    },
    "errors": [],
    "heard": 0,

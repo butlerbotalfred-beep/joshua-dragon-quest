@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:24:47.633Z",
- "commit": "aec4d04+",
+ "at": "2026-12-25T06:20:55.896Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "4.35",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 11,
-   "wall": 1.92,
-   "speed": 343,
+   "wall": 1.01,
+   "speed": 653,
    "beats": 7,
    "of": 7,
    "times": {
@@ -119,6 +119,19 @@
     "climbup": 2,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 11,
+    "skate": 16,
+    "gale": 10,
+    "cloud": 16,
+    "greatFlame": 15,
+    "littleSun": 12,
+    "icePath": 22,
+    "iceBlock": 16,
+    "lift": 6,
+    "slam": 10,
+    "frost": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -131,8 +144,8 @@
    "seed": 2,
    "done": true,
    "minutes": 10.87,
-   "wall": 1.72,
-   "speed": 379,
+   "wall": 1.02,
+   "speed": 640,
    "beats": 7,
    "of": 7,
    "times": {
@@ -239,6 +252,21 @@
     "clawout": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "skate": 23,
+    "gale": 18,
+    "windRun": 12,
+    "greatFlame": 15,
+    "cloud": 22,
+    "littleSun": 11,
+    "spark": 2,
+    "icePath": 11,
+    "iceBlock": 20,
+    "lift": 7,
+    "slam": 17,
+    "dash": 1,
+    "frost": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -251,8 +279,8 @@
    "seed": 3,
    "done": true,
    "minutes": 11,
-   "wall": 1.78,
-   "speed": 371,
+   "wall": 0.94,
+   "speed": 700,
    "beats": 7,
    "of": 7,
    "times": {
@@ -360,6 +388,21 @@
     "clawout": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "skate": 28,
+    "gale": 13,
+    "windRun": 13,
+    "cloud": 18,
+    "icePath": 20,
+    "iceBlock": 19,
+    "lift": 11,
+    "slam": 23,
+    "greatFlame": 15,
+    "dash": 3,
+    "littleSun": 9,
+    "spark": 1,
+    "frost": 2
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -372,8 +415,8 @@
    "seed": 4,
    "done": true,
    "minutes": 11.09,
-   "wall": 1.76,
-   "speed": 377,
+   "wall": 1.04,
+   "speed": 638,
    "beats": 7,
    "of": 7,
    "times": {
@@ -482,6 +525,21 @@
     "clawout": 1,
     "sceneEnd": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "gale": 19,
+    "skate": 25,
+    "windRun": 13,
+    "greatFlame": 11,
+    "cloud": 19,
+    "spark": 2,
+    "icePath": 18,
+    "iceBlock": 25,
+    "lift": 21,
+    "slam": 31,
+    "littleSun": 8,
+    "dash": 1,
+    "frost": 2
    },
    "errors": [],
    "heard": 0,

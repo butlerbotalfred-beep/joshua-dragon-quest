@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:32:01.504Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T06:17:53.320Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "s5",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.24,
-   "wall": 3.25,
-   "speed": 78,
+   "wall": 1.16,
+   "speed": 220,
    "beats": 6,
    "of": 6,
    "times": {
@@ -34,7 +34,7 @@
    },
    "stats": {},
    "gap": 65,
-   "hash": 1376620080,
+   "hash": 2311882342,
    "cps": [
     [
      2,
@@ -68,7 +68,7 @@
     "jump": 20,
     "caughtup": 7,
     "gift": 10,
-    "climbup": 2,
+    "climbup": 3,
     "railon": 1,
     "railoff": 1,
     "railland": 1,
@@ -94,6 +94,14 @@
     "ridefork": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "upYouGo": 2,
+    "dash": 1,
+    "comet": 1,
+    "slam": 6,
+    "frost": 1,
+    "spark": 5
+   },
    "errors": [],
    "heard": 0,
    "reloads": 4
@@ -105,8 +113,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.31,
-   "wall": 1.7,
-   "speed": 117,
+   "wall": 0.82,
+   "speed": 243,
    "beats": 6,
    "of": 6,
    "times": {
@@ -130,7 +138,7 @@
    },
    "stats": {},
    "gap": 56,
-   "hash": 930717805,
+   "hash": 3720210695,
    "cps": [
     [
      2,
@@ -161,7 +169,7 @@
     "part": 13,
     "thrown": 2,
     "step": 12,
-    "jump": 66,
+    "jump": 46,
     "gift": 5,
     "caughtup": 7,
     "climbup": 2,
@@ -189,6 +197,13 @@
     "ridefork": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "upYouGo": 2,
+    "dash": 1,
+    "comet": 1,
+    "slam": 6,
+    "frost": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 4
@@ -200,8 +215,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.03,
-   "wall": 1.66,
-   "speed": 110,
+   "wall": 0.78,
+   "speed": 234,
    "beats": 6,
    "of": 6,
    "times": {
@@ -225,7 +240,7 @@
    },
    "stats": {},
    "gap": 50,
-   "hash": 931516318,
+   "hash": 904059723,
    "cps": [
     [
      2,
@@ -251,12 +266,12 @@
     "line": 5,
     "sceneEnd": 2,
     "beatdone": 6,
-    "land": 11,
+    "land": 12,
     "together": 3,
     "part": 13,
     "thrown": 2,
     "step": 12,
-    "jump": 72,
+    "jump": 60,
     "gift": 5,
     "caughtup": 5,
     "railon": 1,
@@ -283,6 +298,13 @@
     "rideramp": 2,
     "ridefork": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "upYouGo": 2,
+    "dash": 1,
+    "comet": 1,
+    "slam": 6,
+    "frost": 1
    },
    "errors": [],
    "heard": 0,

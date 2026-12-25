@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:31:58.252Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T06:17:51.784Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "4.6",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.3,
-   "wall": 3.18,
-   "speed": 81,
+   "wall": 1.3,
+   "speed": 198,
    "beats": 7,
    "of": 7,
    "times": {
@@ -126,6 +126,14 @@
     "jump": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "spark": 15,
+    "frost": 11,
+    "slam": 12,
+    "dash": 2,
+    "upYouGo": 3,
+    "greatFlame": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 5
@@ -137,8 +145,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.71,
-   "wall": 2.98,
-   "speed": 75,
+   "wall": 1.15,
+   "speed": 194,
    "beats": 7,
    "of": 7,
    "times": {
@@ -249,11 +257,19 @@
     "setdown": 3,
     "brace": 5,
     "land": 2,
-    "magicFull": 1,
     "dragon": 1,
+    "magicFull": 1,
     "bellfalls": 1,
     "winddrops": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "spark": 26,
+    "slam": 24,
+    "dash": 13,
+    "frost": 13,
+    "upYouGo": 3,
+    "greatFlame": 1
    },
    "errors": [],
    "heard": 0,
@@ -265,9 +281,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 5.82,
-   "wall": 3.53,
-   "speed": 99,
+   "minutes": 4.63,
+   "wall": 1.61,
+   "speed": 173,
    "beats": 7,
    "of": 7,
    "times": {
@@ -275,24 +291,24 @@
     "1": 23.8,
     "2": 17.2,
     "3": 33,
-    "4": 83.1,
+    "4": 11.8,
     "5": 30,
     "6": 60
    },
    "count": {
-    "foes": 13,
-    "reactions": 43,
-    "together": 23,
-    "rescues": 5,
+    "foes": 7,
+    "reactions": 41,
+    "together": 14,
+    "rescues": 3,
     "caught": 4,
     "falls": 0,
     "restarts": 1,
     "hints": 0,
     "hurt": {
-     "michael": 372.72400000000005,
-     "daniel": 240.68000000000006,
-     "vanessa": 330.88000000000005,
-     "joshua": 193.60000000000002
+     "michael": 350.00899999999996,
+     "daniel": 206.33000000000004,
+     "vanessa": 227.01000000000002,
+     "joshua": 200.69
     }
    },
    "stats": {
@@ -300,14 +316,14 @@
      "t": 33
     },
     "boss4": {
-     "t": 83.1
+     "t": 11.8
     },
     "boss5": {
      "t": 30
     }
    },
-   "gap": 176,
-   "hash": 3246294069,
+   "gap": 104,
+   "hash": 208273322,
    "cps": [
     [
      2,
@@ -323,11 +339,11 @@
     ],
     [
      5,
-     259.2
+     187.7
     ],
     [
      6,
-     289.2
+     217.7
     ]
    ],
    "ev": {
@@ -344,55 +360,69 @@
     "goal": 3,
     "boss": 4,
     "hears": 103,
-    "greatbell": 32,
-    "bosswarn": 64,
-    "bossstrike": 34,
-    "part": 35,
-    "use": 4,
-    "caughtup": 13,
-    "swing": 84,
+    "greatbell": 21,
+    "bosswarn": 41,
+    "bossstrike": 23,
+    "part": 43,
+    "use": 3,
+    "caughtup": 4,
+    "swing": 91,
     "knot": 7,
-    "dodge": 36,
+    "dodge": 37,
     "bossDone": 3,
     "bellloose": 2,
-    "swap": 39,
+    "swap": 24,
     "foe": 22,
     "helpcomes": 4,
-    "gift": 122,
-    "shot": 147,
-    "mark": 127,
-    "hit": 184,
-    "boon": 53,
-    "reaction": 43,
-    "shotend": 147,
-    "warn": 117,
-    "strike": 106,
-    "together": 23,
-    "jump": 41,
+    "gift": 130,
+    "shot": 163,
+    "mark": 129,
+    "hit": 200,
+    "boon": 60,
+    "reaction": 41,
+    "shotend": 163,
+    "warn": 107,
+    "strike": 100,
+    "together": 14,
+    "jump": 5,
     "land": 8,
-    "hurt": 45,
+    "hurt": 36,
     "slam": 25,
-    "crack": 37,
-    "unbound": 13,
-    "brace": 11,
-    "jumpfire": 9,
-    "mended": 24,
+    "crack": 50,
+    "unbound": 7,
+    "brace": 10,
+    "jumpfire": 8,
+    "mended": 40,
     "melted": 3,
-    "thrown": 3,
+    "thrown": 2,
     "strapcut": 3,
     "setdown": 3,
-    "magicFull": 1,
-    "perfect": 1,
-    "cometend": 8,
+    "perfect": 2,
+    "cometend": 3,
     "climbup": 3,
-    "caught": 9,
-    "freed": 5,
-    "braced": 4,
-    "again": 1,
+    "magicFull": 1,
+    "caught": 8,
+    "freed": 3,
+    "allTogether": 1,
     "dragon": 1,
+    "braced": 3,
+    "found": 1,
+    "again": 1,
     "bellfalls": 1,
     "winddrops": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "spark": 64,
+    "frost": 25,
+    "dash": 14,
+    "iceBlock": 3,
+    "slam": 52,
+    "upYouGo": 6,
+    "comet": 3,
+    "allTogether": 1,
+    "greatFlame": 1,
+    "cloud": 2
    },
    "errors": [],
    "heard": 0,

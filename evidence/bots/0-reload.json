@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:31:54.544Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T06:17:49.949Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "0",
@@ -8,9 +8,9 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 6.25,
-   "wall": 5.91,
-   "speed": 63,
+   "minutes": 6.33,
+   "wall": 2.19,
+   "speed": 173,
    "beats": 10,
    "of": 10,
    "times": {
@@ -47,7 +47,7 @@
     }
    },
    "gap": 104,
-   "hash": 1532523054,
+   "hash": 3930297929,
    "cps": [
     [
      1,
@@ -77,7 +77,7 @@
    "ev": {
     "beat": 10,
     "scene": 4,
-    "line": 67,
+    "line": 68,
     "sceneEnd": 4,
     "beatdone": 10,
     "checkpoint": 6,
@@ -92,7 +92,7 @@
     "use": 2,
     "solved": 2,
     "goal": 4,
-    "placed": 9,
+    "placed": 11,
     "hush": 1,
     "dragonpass": 1,
     "dragonland": 1,
@@ -104,6 +104,7 @@
     "learned": 4,
     "gift": 13,
     "step": 4,
+    "leftbehind": 1,
     "slam": 2,
     "shot": 6,
     "notyet": 2,
@@ -121,6 +122,12 @@
     "fightWon": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 2,
+    "slam": 4,
+    "frost": 3,
+    "spark": 6
+   },
    "errors": [],
    "heard": 0,
    "reloads": 6
@@ -131,9 +138,9 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 5.8,
-   "wall": 5.92,
-   "speed": 59,
+   "minutes": 5.88,
+   "wall": 1.97,
+   "speed": 179,
    "beats": 10,
    "of": 10,
    "times": {
@@ -174,7 +181,7 @@
     }
    },
    "gap": 103,
-   "hash": 1575628128,
+   "hash": 4255965898,
    "cps": [
     [
      1,
@@ -204,7 +211,7 @@
    "ev": {
     "beat": 10,
     "scene": 4,
-    "line": 68,
+    "line": 70,
     "sceneEnd": 4,
     "beatdone": 10,
     "checkpoint": 6,
@@ -219,7 +226,7 @@
     "use": 2,
     "solved": 2,
     "goal": 4,
-    "placed": 10,
+    "placed": 11,
     "hush": 1,
     "dragonpass": 1,
     "dragonland": 1,
@@ -231,6 +238,7 @@
     "learned": 4,
     "gift": 24,
     "step": 4,
+    "leftbehind": 1,
     "slam": 3,
     "shot": 11,
     "notyet": 2,
@@ -251,6 +259,12 @@
     "fightWon": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "dash": 4,
+    "slam": 7,
+    "frost": 5,
+    "spark": 11
+   },
    "errors": [],
    "heard": 0,
    "reloads": 6
@@ -261,9 +275,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 5.97,
-   "wall": 6.16,
-   "speed": 58,
+   "minutes": 6.02,
+   "wall": 1.96,
+   "speed": 185,
    "beats": 10,
    "of": 10,
    "times": {
@@ -288,10 +302,10 @@
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "michael": 110.187,
-     "joshua": 108.9,
-     "vanessa": 21.78,
-     "daniel": 19.8
+     "michael": 117.69975000000002,
+     "joshua": 116.32500000000002,
+     "vanessa": 23.265000000000004,
+     "daniel": 21.150000000000002
     }
    },
    "stats": {
@@ -305,7 +319,7 @@
     }
    },
    "gap": 103,
-   "hash": 934996452,
+   "hash": 4149018550,
    "cps": [
     [
      1,
@@ -335,7 +349,7 @@
    "ev": {
     "beat": 10,
     "scene": 4,
-    "line": 75,
+    "line": 76,
     "sceneEnd": 4,
     "beatdone": 10,
     "checkpoint": 6,
@@ -350,7 +364,7 @@
     "land": 33,
     "solved": 2,
     "goal": 4,
-    "placed": 10,
+    "placed": 11,
     "hush": 1,
     "dragonpass": 1,
     "dragonland": 1,
@@ -362,6 +376,7 @@
     "learned": 4,
     "gift": 92,
     "step": 4,
+    "leftbehind": 1,
     "slam": 13,
     "shot": 41,
     "notyet": 2,
@@ -386,6 +401,12 @@
     "freed": 1,
     "fightWon": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "dash": 15,
+    "slam": 29,
+    "frost": 18,
+    "spark": 43
    },
    "errors": [],
    "heard": 0,

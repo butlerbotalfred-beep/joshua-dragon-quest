@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:24:48.966Z",
- "commit": "aec4d04+",
+ "at": "2026-12-25T06:20:57.541Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "7.1",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 7.53,
-   "wall": 1.04,
-   "speed": 435,
+   "wall": 0.78,
+   "speed": 582,
    "beats": 7,
    "of": 7,
    "times": {
@@ -114,6 +114,21 @@
     "thud": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "skate": 14,
+    "gale": 19,
+    "greatFlame": 19,
+    "greatFreeze": 14,
+    "icePath": 14,
+    "mightyPush": 13,
+    "slam": 24,
+    "lift": 21,
+    "windRun": 14,
+    "littleSun": 13,
+    "cloud": 7,
+    "iceBlock": 6,
+    "frost": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -125,8 +140,8 @@
    "seed": 2,
    "done": true,
    "minutes": 13.07,
-   "wall": 2.06,
-   "speed": 381,
+   "wall": 1.52,
+   "speed": 516,
    "beats": 7,
    "of": 7,
    "times": {
@@ -239,6 +254,23 @@
     "sceneEnd": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "skate": 21,
+    "windRun": 15,
+    "greatFlame": 26,
+    "littleSun": 19,
+    "cloud": 16,
+    "spark": 1,
+    "greatFreeze": 21,
+    "frost": 5,
+    "lift": 33,
+    "slam": 50,
+    "gale": 26,
+    "icePath": 29,
+    "mightyPush": 26,
+    "iceBlock": 21,
+    "dash": 1
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -251,8 +283,8 @@
    "seed": 3,
    "done": true,
    "minutes": 3.2,
-   "wall": 0.46,
-   "speed": 421,
+   "wall": 0.37,
+   "speed": 524,
    "beats": 7,
    "of": 7,
    "times": {
@@ -349,6 +381,21 @@
     "melted": 2,
     "chapterEnd": 1
    },
+   "uses": {
+    "gale": 3,
+    "cloud": 2,
+    "greatFlame": 4,
+    "greatFreeze": 4,
+    "icePath": 4,
+    "skate": 1,
+    "frost": 1,
+    "iceBlock": 3,
+    "mightyPush": 3,
+    "littleSun": 3,
+    "windRun": 2,
+    "lift": 2,
+    "slam": 4
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -360,8 +407,8 @@
    "seed": 4,
    "done": true,
    "minutes": 5.91,
-   "wall": 0.85,
-   "speed": 419,
+   "wall": 0.59,
+   "speed": 604,
    "beats": 7,
    "of": 7,
    "times": {
@@ -462,6 +509,23 @@
     "snowsplat": 2,
     "matchwon": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "skate": 5,
+    "windRun": 12,
+    "littleSun": 7,
+    "greatFreeze": 9,
+    "icePath": 12,
+    "cloud": 5,
+    "mightyPush": 7,
+    "lift": 13,
+    "slam": 16,
+    "iceBlock": 2,
+    "gale": 9,
+    "greatFlame": 8,
+    "dash": 1,
+    "frost": 4,
+    "spark": 1
    },
    "errors": [],
    "heard": 0,

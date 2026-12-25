@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:24:46.542Z",
- "commit": "aec4d04+",
+ "at": "2026-12-25T06:20:54.600Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "1.7",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 16.64,
-   "wall": 2.44,
-   "speed": 410,
+   "wall": 1.85,
+   "speed": 540,
    "beats": 8,
    "of": 8,
    "times": {
@@ -141,6 +141,17 @@
     "handdone": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 26,
+    "littleSun": 16,
+    "icePath": 21,
+    "iceBlock": 27,
+    "lift": 27,
+    "slam": 85,
+    "frost": 28,
+    "spark": 57,
+    "dash": 15
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -153,8 +164,8 @@
    "seed": 2,
    "done": true,
    "minutes": 16.07,
-   "wall": 2.63,
-   "speed": 367,
+   "wall": 1.83,
+   "speed": 528,
    "beats": 8,
    "of": 8,
    "times": {
@@ -288,6 +299,17 @@
     "handdone": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 18,
+    "littleSun": 21,
+    "spark": 43,
+    "iceBlock": 46,
+    "icePath": 31,
+    "lift": 31,
+    "slam": 74,
+    "frost": 23,
+    "dash": 17
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -300,8 +322,8 @@
    "seed": 3,
    "done": true,
    "minutes": 16.29,
-   "wall": 2.44,
-   "speed": 401,
+   "wall": 2.04,
+   "speed": 479,
    "beats": 8,
    "of": 8,
    "times": {
@@ -435,6 +457,17 @@
     "handdone": 1,
     "chapterEnd": 1
    },
+   "uses": {
+    "windRun": 26,
+    "icePath": 27,
+    "iceBlock": 41,
+    "lift": 28,
+    "slam": 83,
+    "frost": 25,
+    "littleSun": 19,
+    "dash": 28,
+    "spark": 52
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0,
@@ -447,8 +480,8 @@
    "seed": 4,
    "done": true,
    "minutes": 15.75,
-   "wall": 3.03,
-   "speed": 312,
+   "wall": 2.2,
+   "speed": 429,
    "beats": 8,
    "of": 8,
    "times": {
@@ -582,6 +615,17 @@
     "handon": 1,
     "handdone": 1,
     "chapterEnd": 1
+   },
+   "uses": {
+    "windRun": 25,
+    "iceBlock": 38,
+    "icePath": 18,
+    "lift": 40,
+    "slam": 84,
+    "littleSun": 16,
+    "spark": 50,
+    "dash": 24,
+    "frost": 21
    },
    "errors": [],
    "heard": 0,

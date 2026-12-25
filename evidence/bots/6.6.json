@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T03:45:18.551Z",
- "commit": "adc7260+",
+ "at": "2026-12-25T06:16:01.350Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "6.6",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 3.73,
-   "wall": 0.46,
-   "speed": 489,
+   "wall": 0.45,
+   "speed": 501,
    "beats": 6,
    "of": 6,
    "times": {
@@ -132,8 +132,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.44,
-   "wall": 0.58,
-   "speed": 457,
+   "wall": 0.56,
+   "speed": 477,
    "beats": 6,
    "of": 6,
    "times": {
@@ -172,7 +172,7 @@
     }
    },
    "gap": 70,
-   "hash": 3815389173,
+   "hash": 97659142,
    "cps": [
     [
      2,
@@ -223,7 +223,6 @@
     "brace": 9,
     "jump": 2,
     "land": 1,
-    "magicFull": 1,
     "bossDone": 3,
     "shegoesup": 1,
     "melted": 2,
@@ -263,15 +262,15 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 4.82,
-   "wall": 0.64,
-   "speed": 452,
+   "minutes": 4.85,
+   "wall": 0.73,
+   "speed": 397,
    "beats": 6,
    "of": 6,
    "times": {
     "0": 23.4,
     "1": 45,
-    "2": 55.5,
+    "2": 57.3,
     "3": 82.1,
     "4": 67,
     "5": 16
@@ -286,15 +285,15 @@
     "restarts": 0,
     "hints": 0,
     "hurt": {
-     "joshua": 212.59999999999994,
-     "daniel": 107.00000000000001,
-     "vanessa": 138.68,
-     "michael": 73.12
+     "joshua": 228.04999999999998,
+     "daniel": 115.25000000000003,
+     "vanessa": 106.79000000000002,
+     "michael": 117.13000000000002
     }
    },
    "stats": {
     "boss2": {
-     "t": 55.5
+     "t": 57.3
     },
     "boss3": {
      "t": 82.1
@@ -304,7 +303,7 @@
     }
    },
    "gap": 82,
-   "hash": 4244152297,
+   "hash": 4266975393,
    "cps": [
     [
      2,
@@ -312,15 +311,15 @@
     ],
     [
      3,
-     124
+     125.8
     ],
     [
      4,
-     206.1
+     207.9
     ],
     [
      5,
-     273.1
+     274.9
     ]
    ],
    "ev": {
@@ -336,7 +335,7 @@
     "checkpoint": 4,
     "boss": 3,
     "bosswarn": 33,
-    "dodge": 19,
+    "dodge": 17,
     "hatchshield": 4,
     "bossstrike": 32,
     "flinch": 4,
@@ -344,12 +343,12 @@
     "knotcloses": 8,
     "knot": 8,
     "swap": 10,
-    "boon": 23,
+    "boon": 22,
     "swing": 67,
     "hurt": 20,
     "stuckfast": 4,
     "together": 5,
-    "brace": 8,
+    "brace": 9,
     "jump": 6,
     "land": 4,
     "caught": 3,

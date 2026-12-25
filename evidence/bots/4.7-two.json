@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T23:43:34.114Z",
- "commit": "ee6d6e6+",
+ "at": "2026-12-25T06:18:44.827Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "4.7",
@@ -8,18 +8,18 @@
    "diff": "easy",
    "seed": 1,
    "done": true,
-   "minutes": 7.74,
-   "wall": 0.62,
-   "speed": 749,
+   "minutes": 7.91,
+   "wall": 0.73,
+   "speed": 654,
    "beats": 8,
    "of": 8,
    "times": {
     "0": 19.2,
-    "1": 65.4,
+    "1": 74.6,
     "2": 25,
     "3": 47,
     "4": 85,
-    "5": 25.7,
+    "5": 25.8,
     "6": 97.5,
     "7": 87.4
    },
@@ -29,54 +29,54 @@
     "together": 0,
     "rescues": 0,
     "caught": 0,
-    "falls": 3,
+    "falls": 7,
     "restarts": 0,
     "hints": 1,
     "hurt": {}
    },
    "stats": {},
    "gap": 103,
-   "hash": 1314374223,
+   "hash": 3623626850,
    "cps": [
     [
      2,
-     85
+     94.3
     ],
     [
      3,
-     110.1
+     119.3
     ],
     [
      4,
-     157.1
+     166.3
     ],
     [
      5,
-     242.1
+     251.4
     ],
     [
      6,
-     273.9
+     284.3
     ],
     [
      7,
-     377
+     386.9
     ]
    ],
    "ev": {
     "beat": 8,
-    "caughtup": 11,
+    "caughtup": 10,
     "beatdone": 8,
     "swap": 1,
     "line": 29,
-    "gift": 5,
-    "part": 12,
-    "galewarn": 4,
+    "gift": 4,
+    "part": 14,
+    "galewarn": 6,
     "step": 6,
-    "gale": 4,
-    "fell": 3,
-    "land": 2,
-    "jump": 5,
+    "gale": 6,
+    "fell": 7,
+    "jump": 4,
+    "land": 1,
     "hint": 1,
     "solved": 2,
     "checkpoint": 6,
@@ -100,6 +100,11 @@
     "handdone": 3,
     "chapterEnd": 1
    },
+   "uses": {
+    "icePath": 3,
+    "frost": 1,
+    "greatFreeze": 2
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -111,8 +116,8 @@
    "seed": 1,
    "done": true,
    "minutes": 7.38,
-   "wall": 0.67,
-   "speed": 659,
+   "wall": 0.76,
+   "speed": 583,
    "beats": 8,
    "of": 8,
    "times": {
@@ -131,14 +136,14 @@
     "together": 0,
     "rescues": 0,
     "caught": 0,
-    "falls": 3,
+    "falls": 8,
     "restarts": 0,
     "hints": 1,
     "hurt": {}
    },
    "stats": {},
    "gap": 88,
-   "hash": 8833875,
+   "hash": 924407554,
    "cps": [
     [
      2,
@@ -167,13 +172,13 @@
    ],
    "ev": {
     "beat": 8,
-    "caughtup": 12,
+    "caughtup": 10,
     "beatdone": 8,
     "swap": 1,
     "line": 29,
     "galewarn": 6,
     "gale": 5,
-    "fell": 3,
+    "fell": 8,
     "gift": 8,
     "part": 17,
     "land": 2,
@@ -203,6 +208,11 @@
     "handdone": 3,
     "chapterEnd": 1
    },
+   "uses": {
+    "frost": 5,
+    "icePath": 3,
+    "greatFreeze": 2
+   },
    "errors": [],
    "heard": 0,
    "reloads": 0
@@ -213,14 +223,14 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 7.92,
-   "wall": 0.69,
-   "speed": 690,
+   "minutes": 12.17,
+   "wall": 1.15,
+   "speed": 632,
    "beats": 8,
    "of": 8,
    "times": {
     "0": 14,
-    "1": 110.4,
+    "1": 365,
     "2": 31,
     "3": 47,
     "4": 85,
@@ -234,53 +244,55 @@
     "together": 0,
     "rescues": 0,
     "caught": 0,
-    "falls": 9,
+    "falls": 36,
     "restarts": 0,
-    "hints": 0,
+    "hints": 3,
     "hurt": {}
    },
    "stats": {},
-   "gap": 125,
-   "hash": 2074374715,
+   "gap": 379,
+   "hash": 3315529091,
    "cps": [
     [
      2,
-     124.8
+     379.4
     ],
     [
      3,
-     155.8
+     410.4
     ],
     [
      4,
-     202.8
+     457.4
     ],
     [
      5,
-     287.9
+     542.4
     ],
     [
      6,
-     310.6
+     565.1
     ],
     [
      7,
-     388.1
+     642.6
     ]
    ],
    "ev": {
     "beat": 8,
-    "caughtup": 10,
+    "caughtup": 63,
     "beatdone": 8,
     "swap": 1,
     "line": 29,
-    "galewarn": 13,
-    "gale": 12,
-    "fell": 9,
-    "gift": 13,
-    "part": 31,
-    "jump": 13,
-    "land": 4,
+    "galewarn": 42,
+    "gale": 41,
+    "fell": 36,
+    "gift": 46,
+    "part": 83,
+    "jump": 18,
+    "land": 9,
+    "comealong": 50,
+    "hint": 3,
     "step": 6,
     "solved": 2,
     "checkpoint": 6,
@@ -303,6 +315,11 @@
     "handon": 3,
     "handdone": 3,
     "chapterEnd": 1
+   },
+   "uses": {
+    "frost": 44,
+    "icePath": 2,
+    "greatFreeze": 2
    },
    "errors": [],
    "heard": 0,

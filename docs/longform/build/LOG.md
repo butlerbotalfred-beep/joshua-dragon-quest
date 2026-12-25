@@ -67,11 +67,19 @@ Around the chapters: the map with side adventures and fifteen Guardian Trials, 4
 ## Known faults
 
 - **Model time is far under the plan's minutes.** The plan counts a person who looks around, listens and thinks; the bots hardly do. Neither is a real person's time.
-- Over the limits on High (250 draw calls, 1.5 million triangles), measured at `e6bfbeb`: draw calls in 1.4, 2.3, 2.4, 2.5, 2.6, 3.5, 4.3, 5.4, 5.5, 6.1 and s3; triangles in 0, 4.3, 5.1, 6.1 and s2 (4.3 million).
+- **Over the limits on Medium** (150 draw calls, 700,000 triangles) in about 25 of 106 views. Heaviest: s2 (1.46 million), s2-wide 1.19, 5.1-wide 1.1, 4.3-wide 0.99, 6.1-wide 0.93; most draw calls 2.5 (212), 6.1-wide (193), 2.4-play (187), 2.6-play (186). On High every view is inside its limit.
+- First load in the prologue: about 31 to 33 MB where 30 was the goal, and some 700 small files where the plan hoped for 40 (nothing is bundled; each line of speech is a file).
+- The plan wanted the next chapter fetched quietly during the one before. That was not built; each chapter loads behind its picture.
 - Michael's cape lets his armor through in some poses (5.1, 7.1).
 - The opening film is a little loud: -15.4 LUFS where -16 is the upper end.
 
 ### Faults that came in during the build and are repaired
+
+- After the prologue the next chapter did not open in the real menus, although every test player passed: they never used the menus. Checks that press real buttons were added (`npm run browser -- controls`, `access`, `all`, `again`).
+- Chapters left their pictures behind in memory: over 1 GB after a few places. Now 67 to 143 MB over 106 chapters in a row.
+- With fingers one could not change hero, ask the way or go back in some menus.
+- On Easy the plan wants every ride to arrive even if nobody presses anything. The three chases on foot (1.6, 2.7) did not: now whoever lets go for three seconds is taken by the hand and runs with the others.
+- The bookmarks for 7.1 photographed the dark hall of the last scene. The game itself was right.
 
 - From `166b0d3` to `ee6d6e6` the difficulty settings that are words or lists arrived as "not a number": the pair rule and the hints did not work on any setting. A test now compares every value.
 - In 5.7 the fight round the last egg could go round in circles on Hard: the walls took back more warmth than four people could give. In 2.5 and 5.7 the weavers mended without end; their thread wears thin now. In 2.5 the moving hedges stopped wherever they were and could stand in the way.

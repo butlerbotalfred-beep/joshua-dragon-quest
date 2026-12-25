@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T02:31:59.708Z",
- "commit": "5a4f64e+",
+ "at": "2026-12-25T06:17:52.470Z",
+ "commit": "059fe0d",
  "runs": [
   {
    "id": "6.1",
@@ -9,8 +9,8 @@
    "seed": 1,
    "done": true,
    "minutes": 4.93,
-   "wall": 2.03,
-   "speed": 146,
+   "wall": 1.37,
+   "speed": 216,
    "beats": 8,
    "of": 8,
    "times": {
@@ -21,7 +21,7 @@
     "4": 19.1,
     "5": 28.5,
     "6": 23.2,
-    "7": 40.5
+    "7": 39.4
    },
    "count": {
     "foes": 0,
@@ -36,7 +36,7 @@
    },
    "stats": {},
    "gap": 87,
-   "hash": 1820384010,
+   "hash": 594314691,
    "cps": [
     [
      1,
@@ -52,12 +52,12 @@
     ],
     [
      6,
-     232.1
+     233.1
     ]
    ],
    "ev": {
     "beat": 8,
-    "placed": 7,
+    "placed": 5,
     "scene": 3,
     "line": 60,
     "sceneEnd": 3,
@@ -87,6 +87,7 @@
     "sitsby": 4,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 4
@@ -97,9 +98,9 @@
    "diff": "medium",
    "seed": 1,
    "done": true,
-   "minutes": 4.54,
-   "wall": 1.9,
-   "speed": 143,
+   "minutes": 4.59,
+   "wall": 0.96,
+   "speed": 286,
    "beats": 8,
    "of": 8,
    "times": {
@@ -125,7 +126,7 @@
    },
    "stats": {},
    "gap": 79,
-   "hash": 215722986,
+   "hash": 852837399,
    "cps": [
     [
      1,
@@ -141,7 +142,7 @@
     ],
     [
      6,
-     210.8
+     213.3
     ]
    ],
    "ev": {
@@ -159,7 +160,7 @@
     "goal": 3,
     "traytaken": 1,
     "step": 5,
-    "climbup": 8,
+    "climbup": 9,
     "jump": 31,
     "caughtup": 2,
     "bows": 4,
@@ -175,6 +176,7 @@
     "sitsby": 4,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 4
@@ -185,9 +187,9 @@
    "diff": "hard",
    "seed": 1,
    "done": true,
-   "minutes": 3.77,
-   "wall": 1.54,
-   "speed": 147,
+   "minutes": 3.82,
+   "wall": 0.81,
+   "speed": 284,
    "beats": 8,
    "of": 8,
    "times": {
@@ -213,7 +215,7 @@
    },
    "stats": {},
    "gap": 79,
-   "hash": 1362303856,
+   "hash": 2025601839,
    "cps": [
     [
      1,
@@ -229,14 +231,14 @@
     ],
     [
      6,
-     200.1
+     203.2
     ]
    ],
    "ev": {
     "beat": 8,
     "placed": 7,
     "scene": 3,
-    "line": 50,
+    "line": 51,
     "sceneEnd": 3,
     "beatdone": 8,
     "checkpoint": 4,
@@ -247,7 +249,7 @@
     "goal": 3,
     "traytaken": 1,
     "step": 5,
-    "climbup": 7,
+    "climbup": 8,
     "folklook": 1,
     "jump": 41,
     "caughtup": 2,
@@ -263,6 +265,7 @@
     "righttune": 1,
     "chapterEnd": 1
    },
+   "uses": {},
    "errors": [],
    "heard": 0,
    "reloads": 4
